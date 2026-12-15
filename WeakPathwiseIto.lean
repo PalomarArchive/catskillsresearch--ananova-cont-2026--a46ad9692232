@@ -77,6 +77,7 @@ public import WeakPathwiseIto.Occupation.OccupationConstant
 public import WeakPathwiseIto.Occupation.OccupationSeminorm
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Occupation.Remark44
+public import WeakPathwiseIto.Occupation.Remark44Integrability
 public import WeakPathwiseIto.Occupation.Remark45
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Smooth.Corollary32
