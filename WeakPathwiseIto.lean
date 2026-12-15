@@ -58,6 +58,7 @@ public import WeakPathwiseIto.Main.Eq18
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Main.Theorem51Trace
+public import WeakPathwiseIto.Main.Definition43Subspace
 public import WeakPathwiseIto.Main.Theorem52Mollify
 public import WeakPathwiseIto.Main.Theorem52Steps
 public import WeakPathwiseIto.Main.Theorem52PathSteps
