@@ -18,6 +18,7 @@ public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Smooth.FollmerIntegral
 public import WeakPathwiseIto.Main.Theorem52PathSteps
+public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 
 /-! # Proof of Proposition 5.3, following the paper step by step
 
@@ -95,15 +96,6 @@ theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSp
       C * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖H u ω‖ₑ ^ 2) ∂CanonicalWienerSpace.P (T := T) x := by
   refine ⟨4, fun x H I hI hc => ?_⟩
   simpa using itoL2.lintegral_sup_sq_le x hI hc
-
-/-- **Subgoal** (P53.D, Tonelli step): if `∑_n E X_n < ∞` for nonnegative `X_n`, then
-`∑_n X_n < ∞` almost surely, hence `X_n → 0` almost surely. -/
-theorem ae_tendsto_zero_of_tsum_lintegral_lt_top {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {X : ℕ → Ω → ℝ≥0∞} (hX : ∀ n, AEMeasurable (X n) μ) (h : ∑' n, ∫⁻ ω, X n ω ∂μ < ∞) :
-    ∀ᵐ ω ∂μ, Tendsto (fun n => X n ω) atTop (𝓝 0) := by
-  have hsum : ∫⁻ ω, ∑' n, X n ω ∂μ < ∞ := by rwa [lintegral_tsum hX]
-  filter_upwards [ae_lt_top' (AEMeasurable.tsum hX) hsum.ne] with ω hω
-  exact ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
 
 /-- **Subgoal** (P53.D, `τ_R > T` for some `R`): Brownian paths are bounded on `[0, T]`, so every
 path has `τ_R = ∞` for some integer `R ≥ 1`. -/
@@ -1717,7 +1709,7 @@ theorem ae_tendsto_sup_itoRiemannSum_sub (hT : 0 < T) {π : ℕ → Partition T}
     rw [ENNReal.tsum_mul_left, ← ENNReal.ofReal_tsum_of_nonneg
       (fun n => mul_nonneg (mul_nonneg (Nat.cast_nonneg d) hT.le) (π n).mesh_nonneg) hs]
     exact ENNReal.mul_lt_top (by simp [ENNReal.mul_lt_top]) ENNReal.ofReal_lt_top
-  filter_upwards [ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
+  filter_upwards [appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
   exact tendsto_iSup_of_tendsto_iSup_sq (f := fun n t => itoRiemannSum (π n) g t ω - J t ω) hω
 
 /-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
@@ -1797,7 +1789,7 @@ theorem ae_tendsto_sup_stopped (x₀ : Rd d) (R : ℕ) (g : ℕ → Rd d → Rd 
     refine lt_of_le_of_lt (ENNReal.tsum_le_tsum fun m => hC x₀ _ (D m) (hD m) (hDc m)) ?_
     rw [ENNReal.tsum_mul_left]
     exact ENNReal.mul_lt_top ENNReal.coe_lt_top h
-  filter_upwards [ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
+  filter_upwards [appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
   exact tendsto_iSup_of_tendsto_iSup_sq (f := fun m t => D m t ω) hω
 
 /-- **Subgoal** (P53.D, `D_m^R = J_m - J` when `τ_R > T`): almost surely, on paths with
