@@ -96,6 +96,7 @@ public import WeakPathwiseIto.Smooth.Proposition31
 public import WeakPathwiseIto.Sobolev.IsLebesguePoint
 public import WeakPathwiseIto.Sobolev.IsWeakDerivative
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
+public import WeakPathwiseIto.Sobolev.WeakDerivReal
 public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 public import WeakPathwiseIto.Sobolev.Lemma22

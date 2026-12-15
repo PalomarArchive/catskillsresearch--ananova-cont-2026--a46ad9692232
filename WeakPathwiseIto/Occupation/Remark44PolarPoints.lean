@@ -36,8 +36,8 @@ namespace remark_4_4
 
 variable {d : ℕ}
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): \`∫_{B̄(0,δ)} g_1² = ∞\` for every \`δ > 0\`
-when \`d ≥ 2\`. -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): `∫_{B̄(0,δ)} g_1² = ∞` for every `δ > 0`
+when `d ≥ 2`. -/
 theorem lintegral_besselKernel_sq_eq_top (hd : 2 ≤ d) {δ : ℝ} (hδ : 0 < δ) :
     ∫⁻ z in closedBall (0 : Rd d) δ, ENNReal.ofReal (besselKernel d 1 z) ^ 2 = ⊤ := by
   have hd1 : (1 : ℝ) < d := by exact_mod_cast hd
@@ -120,7 +120,7 @@ theorem besselCapacity_le_of_admissible {α : ℝ} {p : ℝ≥0∞} {S : Set (Rd
     besselCapacity d α p S ≤ eLpNorm h p volume ^ p.toReal :=
   iInf_le_of_le h (iInf_le_of_le hm (iInf_le_of_le h0 (iInf_le _ hS)))
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): \`g_1\` is measurable. -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): `g_1` is measurable. -/
 theorem measurable_besselKernel_one : Measurable (besselKernel d 1) := by
   have h := (besselCapacity.lowerSemicontinuous_besselKernel (d := d) one_pos).measurable
   have : besselKernel d 1 = fun z => (ENNReal.ofReal (besselKernel d 1 z)).toReal := by
@@ -128,7 +128,7 @@ theorem measurable_besselKernel_one : Measurable (besselKernel d 1) := by
   rw [this]; exact h.ennreal_toReal
 
 /-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): the truncated kernel
-\`v_n = min(g_1, n) 1_{B̄(0,1)}\`. -/
+`v_n = min(g_1, n) 1_{B̄(0,1)}`. -/
 def truncKernel (d : ℕ) (n : ℕ) : Rd d → ℝ :=
   (closedBall (0 : Rd d) 1).indicator fun z => min (besselKernel d 1 z) n
 
@@ -152,7 +152,7 @@ theorem le_kernel (n : ℕ) (z : Rd d) : truncKernel d n z ≤ besselKernel d 1 
   · rw [indicator_of_mem hz]; exact min_le_left _ _
   · rw [indicator_of_notMem hz]; exact besselKernel.nonneg one_pos z
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): \`a_n = ‖v_n‖₂² < ∞\`. -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): `a_n = ‖v_n‖₂² < ∞`. -/
 theorem lintegral_sq_lt_top (n : ℕ) :
     ∫⁻ z, ENNReal.ofReal (truncKernel d n z) ^ 2 < ⊤ := by
   refine lt_of_le_of_lt (lintegral_mono fun z => ?_ : _ ≤ ∫⁻ z,
@@ -165,8 +165,8 @@ theorem lintegral_sq_lt_top (n : ℕ) :
   · rw [lintegral_indicator_const isClosed_closedBall.measurableSet]
     exact ENNReal.mul_lt_top (by simp) measure_closedBall_lt_top
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): \`a_n → ∞\` (monotone convergence and
-\`∫_{B̄(0,1)} g_1² = ∞\`). -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): `a_n → ∞` (monotone convergence and
+`∫_{B̄(0,1)} g_1² = ∞`). -/
 theorem tendsto_lintegral_sq (hd : 2 ≤ d) :
     Tendsto (fun n : ℕ => ∫⁻ z, ENNReal.ofReal (truncKernel d n z) ^ 2) atTop (𝓝 ⊤) := by
   have hlim := lintegral_tendsto_of_tendsto_of_monotone (μ := (volume : Measure (Rd d)))
@@ -196,9 +196,9 @@ theorem tendsto_lintegral_sq (hd : 2 ≤ d) :
 
 end truncKernel
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for \`d ≥ 2\` every singleton is
-\`(1,2)\`-polar, \`B_{1,2}({x}) = 0\`. Test functions \`h_n(y) = a_n⁻¹ v_n(x - y)\`:
-\`g_1 ⋆ h_n(x) ≥ 1\` and \`‖h_n‖₂² = a_n⁻¹ → 0\`. -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for `d ≥ 2` every singleton is
+`(1,2)`-polar, `B_{1,2}({x}) = 0`. Test functions `h_n(y) = a_n⁻¹ v_n(x - y)`:
+`g_1 ⋆ h_n(x) ≥ 1` and `‖h_n‖₂² = a_n⁻¹ → 0`. -/
 theorem isNull_singleton (hd : 2 ≤ d) (x : Rd d) : besselCapacity.IsNull d 1 2 {x} := by
   set a : ℕ → ℝ≥0∞ := fun n => ∫⁻ z, ENNReal.ofReal (truncKernel d n z) ^ 2 with ha
   have hbound : ∀ n, 1 < a n → besselCapacity d 1 2 {x} ≤ (a n)⁻¹ := by
@@ -243,15 +243,15 @@ theorem isNull_singleton (hd : 2 ≤ d) (x : Rd d) : besselCapacity.IsNull d 1 2
   refine le_antisymm (ge_of_tendsto hinv ?_) bot_le
   exact (hlim.eventually (lt_mem_nhds ENNReal.one_lt_top)).mono fun n hn => hbound n hn
 
-/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for \`d ≥ 2\`, \`T > 0\`, singletons are polar
-for Brownian motion (Definition 2.8 via [Fuk93, p. 25], \`IsBrownianPolar.iff_isNull\`). -/
+/-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for `d ≥ 2`, `T > 0`, singletons are polar
+for Brownian motion (Definition 2.8 via [Fuk93, p. 25], `IsBrownianPolar.iff_isNull`). -/
 theorem isBrownianPolar_singleton {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d) (x : Rd d) :
     IsBrownianPolar d T {x} :=
   (IsBrownianPolar.iff_isNull hT _).2 (isNull_singleton hd x)
 
-/-- **Remark 4.4** (Brownian range): for \`d ≥ 2\` and \`T > 0\`, the Brownian range \`B([0,T])\` has
-Lebesgue measure zero \`ℙ_x\`-almost surely, for every starting point \`x\` (singletons are polar, then
-Fubini over \`(ω, y)\`). -/
+/-- **Remark 4.4** (Brownian range): for `d ≥ 2` and `T > 0`, the Brownian range `B([0,T])` has
+Lebesgue measure zero `ℙ_x`-almost surely, for every starting point `x` (singletons are polar, then
+Fubini over `(ω, y)`). -/
 theorem remark_4_4_brownian_range_null {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d) (x : Rd d) :
     ∀ᵐ (ω : CanonicalWienerSpace d T) ∂(CanonicalWienerSpace.P (T := T) x),
       (volume : Measure (Rd d)) (Set.range ⇑ω) = 0 := by
@@ -317,9 +317,9 @@ theorem remark_4_4_brownian_range_null {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d) (x 
   have : Prod.mk ω ⁻¹' S = Set.range ⇑ω := by ext y; simp [hS]
   simpa [this] using hω
 
-/-- **Remark 4.4** (Brownian range, path form): for \`d ≥ 2\`, \`T > 0\`, \`ℙ_x\`-a.s. the path
-\`t ↦ B(t)\` has Lebesgue-null range \`B([0,T])\`, the hypothesis \`hnull\` of
-\`remark_4_4_not_weakLpTendsto\`. -/
+/-- **Remark 4.4** (Brownian range, path form): for `d ≥ 2`, `T > 0`, `ℙ_x`-a.s. the path
+`t ↦ B(t)` has Lebesgue-null range `B([0,T])`, the hypothesis `hnull` of
+`remark_4_4_not_weakLpTendsto`. -/
 theorem remark_4_4_brownian_path_range_null {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d) (x : Rd d) :
     ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x),
       volume (CanonicalWienerSpace.path ω '' Icc 0 T) = 0 := by
@@ -332,7 +332,7 @@ theorem remark_4_4_brownian_path_range_null {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d
     · rintro ⟨t, rfl⟩; exact ⟨t, t.2, by simp [t.2]⟩
   rw [this]; exact hω
 
-/-- **Subgoal** (Remark 4.4, Brownian case): \`t ↦ B(t)\` is continuous on \`[0,T]\`. -/
+/-- **Subgoal** (Remark 4.4, Brownian case): `t ↦ B(t)` is continuous on `[0,T]`. -/
 theorem continuousOn_brownianPath {T : ℝ} (ω : CanonicalWienerSpace d T) :
     ContinuousOn (CanonicalWienerSpace.path ω) (Icc 0 T) := by
   rw [continuousOn_iff_continuous_domRestrict]
@@ -342,15 +342,15 @@ theorem continuousOn_brownianPath {T : ℝ} (ω : CanonicalWienerSpace d T) :
     simp [CanonicalWienerSpace.B, t.2]
   rw [this]; exact ω.continuous
 
-/-- **Subgoal** (Remark 4.4, Brownian case): \`∑ (2Δy)² = 4 ∑ (Δy)²\`. -/
+/-- **Subgoal** (Remark 4.4, Brownian case): `∑ (2Δy)² = 4 ∑ (Δy)²`. -/
 theorem discreteQuadraticVariation_add_self {T : ℝ} (p : Partition T) (y : ℝ → ℝ) (t : ℝ) :
     discreteQuadraticVariation p (fun s => y s + y s) t = 4 * discreteQuadraticVariation p y t := by
   unfold discreteQuadraticVariation
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring
 
-/-- **Subgoal** (Remark 4.4, Brownian case): if \`[ω]_{ii}(t) = t\` on \`[0,T]\` for all \`i\`, then
-\`tr[ω]_π(t) = d t\` there. -/
+/-- **Subgoal** (Remark 4.4, Brownian case): if `[ω]_{ii}(t) = t` on `[0,T]` for all `i`, then
+`tr[ω]_π(t) = d t` there. -/
 theorem trace_eq_of_covariation {T : ℝ} {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (h : HasQuadraticVariation π ω) (hcov : ∀ i j : Fin d, ∀ t, h.covariation i j t = if i = j then t else 0)
     {t : ℝ} (ht : t ∈ Icc 0 T) : h.trace t = d * t := by
@@ -365,10 +365,10 @@ theorem trace_eq_of_covariation {T : ℝ} {π : ℕ → Partition T} {ω : ℝ �
     linarith
   simp [HasQuadraticVariation.trace, hq]
 
-/-- **Remark 4.4** (Brownian motion, \`d ≥ 2\`): for \`T > 0\` and \`∑_n |π_n| < ∞\`, \`ℙ_x\`-almost surely
+/-- **Remark 4.4** (Brownian motion, `d ≥ 2`): for `T > 0` and `∑_n |π_n| < ∞`, `ℙ_x`-almost surely
 the Brownian path has Lebesgue-null range and quadratic variation with nonzero trace, so the
-weak-\`L^r\` hypothesis of Remark 4.4 fails: \`𝓛^{π_n}_B\` has no weak \`L^r\` limit \`ℓ ≥ 0\`,
-\`1 < r ≤ ∞\`. -/
+weak-`L^r` hypothesis of Remark 4.4 fails: `𝓛^{π_n}_B` has no weak `L^r` limit `ℓ ≥ 0`,
+`1 < r ≤ ∞`. -/
 theorem remark_4_4_brownian_not_weakLpTendsto {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d)
     {π : ℕ → Partition T} (hπ : Summable fun n => (π (n + 1)).mesh) (x : Rd d) :
     ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x),
