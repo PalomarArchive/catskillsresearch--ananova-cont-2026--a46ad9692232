@@ -12,7 +12,7 @@ public import WeakPathwiseIto.Main.BalancedPartitions
 public import WeakPathwiseIto.Main.GeometricMeshDecay
 public import WeakPathwiseIto.Main.Theorem52Steps
 public import WeakPathwiseIto.Main.Theorem52PathSteps
-public import WeakPathwiseIto.Appendix.LemmaA1
+public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Appendix.LemmaB2
 
 @[expose] public section
@@ -84,7 +84,7 @@ theorem theorem_5_2_deterministic {π : ℕ → Partition T}
       (isBrownianPolar_union (isBrownianPolar_union
         (isBrownianPolar_nonLebesgue hT hp ⟨s, hs, hFs⟩) hE2) hE1)
       (fun x hx => Or.inl (Or.inl hx)) hx₀ hφN,
-    hB2 x₀ hx₂, lemma_A_1_bounded (h2.summable_mesh hT) hpq.symm.lt x₀, ae_path_zero hT.le x₀,
+    hB2 x₀ hx₂, bounded_normalizedQuadraticDensity (h2.summable_mesh hT) hpq.symm.lt x₀, ae_path_zero hT.le x₀,
     ae_forall_partition_not_mem hnull π x₀] with ω hconv hlim hρ h0 hfin
   -- step 4: path convergence; step 5: occupation seminorm
   refine ⟨hconv, ?_⟩

@@ -11,7 +11,7 @@ public import WeakPathwiseIto.Main.IsLocalItoIntegral
 public import WeakPathwiseIto.Main.ItoRiemannSum
 public import WeakPathwiseIto.Main.GeometricMeshDecay
 public import WeakPathwiseIto.Main.PartitionEta
-public import WeakPathwiseIto.Appendix.LemmaB1
+public import WeakPathwiseIto.Appendix.LemmaA1
 public import WeakPathwiseIto.Appendix.HeatKernel
 public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.IsWeakGradient

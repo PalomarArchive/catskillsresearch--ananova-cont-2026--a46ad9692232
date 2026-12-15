@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Occupation.DiscreteSeminorm
 public import WeakPathwiseIto.Main.BalancedPartitions
 public import WeakPathwiseIto.Main.GeometricMeshDecay
-public import WeakPathwiseIto.Appendix.LemmaB1
+public import WeakPathwiseIto.Appendix.LemmaA1
 public import WeakPathwiseIto.Appendix.HeatKernel
 
 /-! # Proof of Lemma B.2, step by step

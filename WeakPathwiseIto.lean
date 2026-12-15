@@ -5,8 +5,8 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 public import WeakPathwiseIto.Appendix.GaussianMoment
 public import WeakPathwiseIto.Appendix.HeatKernel
+public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Appendix.LemmaA1
-public import WeakPathwiseIto.Appendix.LemmaB1
 public import WeakPathwiseIto.Appendix.LemmaB1Steps
 public import WeakPathwiseIto.Appendix.LemmaB2
 public import WeakPathwiseIto.Appendix.LemmaB2Steps

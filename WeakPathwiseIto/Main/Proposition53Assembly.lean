@@ -278,7 +278,7 @@ theorem theorem_5_2_deterministic_grad {π : ℕ → Partition T}
       (isBrownianPolar_union (isBrownianPolar_union
         (isBrownianPolar_nonLebesgue hT hp ⟨s, hs, hFs⟩) hE2) hE1)
       (fun x hx => Or.inl (Or.inl hx)) hx₀ hφN,
-    hB2 x₀ hx₂, lemma_A_1_bounded (h2.summable_mesh hT) hpq.symm.lt x₀, ae_path_zero hT.le x₀,
+    hB2 x₀ hx₂, bounded_normalizedQuadraticDensity (h2.summable_mesh hT) hpq.symm.lt x₀, ae_path_zero hT.le x₀,
     ae_forall_partition_not_mem hnull π x₀] with ω hconv hlim hρ h0 hfin
   refine ⟨hconv, ?_⟩
   have heq : ∀ m, occupationSeminorm π (CanonicalWienerSpace.path ω)

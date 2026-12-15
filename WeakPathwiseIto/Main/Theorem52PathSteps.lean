@@ -17,7 +17,7 @@ public import WeakPathwiseIto.Main.Theorem52Steps
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Sobolev.Theorem21Second
 public import WeakPathwiseIto.Main.GeometricMeshDecay
-public import WeakPathwiseIto.Appendix.LemmaB1
+public import WeakPathwiseIto.Appendix.LemmaA1
 
 /-! # Path-side steps of the proof of Theorem 5.2 (Appendix C)
 
