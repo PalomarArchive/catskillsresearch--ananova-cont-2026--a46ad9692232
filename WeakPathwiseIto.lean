@@ -7,6 +7,7 @@ public import WeakPathwiseIto.Appendix.GaussianMoment
 public import WeakPathwiseIto.Appendix.HeatKernel
 public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Appendix.LemmaA1
+public import WeakPathwiseIto.Appendix.SemigroupMaximal
 public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 public import WeakPathwiseIto.Appendix.LemmaB1Steps
 public import WeakPathwiseIto.Appendix.LemmaB2
