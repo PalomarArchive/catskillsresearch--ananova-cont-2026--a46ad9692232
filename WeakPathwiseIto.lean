@@ -7,6 +7,7 @@ public import WeakPathwiseIto.Appendix.GaussianMoment
 public import WeakPathwiseIto.Appendix.HeatKernel
 public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Appendix.LemmaA1
+public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 public import WeakPathwiseIto.Appendix.LemmaB1Steps
 public import WeakPathwiseIto.Appendix.LemmaB2
 public import WeakPathwiseIto.Appendix.LemmaB2Steps
@@ -36,6 +37,7 @@ public import WeakPathwiseIto.Bessel.Theorem29Steps
 public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Bessel.Young
 public import WeakPathwiseIto.Main.BalancedPartitions
+public import WeakPathwiseIto.Main.MeshSummability
 public import WeakPathwiseIto.Main.GeometricMeshDecay
 public import WeakPathwiseIto.Main.IsItoIntegral
 public import WeakPathwiseIto.Main.ExitTime
