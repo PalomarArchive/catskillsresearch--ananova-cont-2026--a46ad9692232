@@ -170,6 +170,15 @@ VERIFIED: set[str] = {
     "Appendix.LemmaA1",
     "Bessel.WienerLawExists",
     "Bessel.BesselKernel",
+    "Occupation.Remark45LeftSums",
+    "Sobolev.WeakDerivReal",
+    "Occupation.Remark44PolarPoints",
+    "Appendix.SemigroupMaximal",
+    "Appendix.BrownianQuadraticVariation",
+    "Main.MeshSummability",
+    "Main.Definition43Subspace",
+    "Occupation.Remark44Integrability",
+    "Main.Theorem51Trace",
 }
 
 # Paper labels for modules that carry a numbered result or definition.
@@ -248,6 +257,7 @@ PAPER_LABEL: dict[str, str] = {
     "Bessel.WienerLawExists": "Section 2.2 ℙ_x exists (subgoals)",
     "Occupation.DiscreteLocalTime": "Remark 4.5 λ^{n,±}_T [DOS18]",
     "Occupation.Remark45": "Remark 4.5",
+    "Occupation.Remark45LeftSums": "Remark 4.5 (d = 1 left sums)",
     "Main.Remark54": "Remark 5.4",
 }
 
