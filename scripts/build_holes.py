@@ -171,6 +171,7 @@ VERIFIED: set[str] = {
     "Bessel.WienerLawExists",
     "Bessel.BesselKernel",
     "Occupation.Remark45LeftSums",
+    "Appendix.LemmaA2",
     "Sobolev.WeakDerivReal",
     "Occupation.Remark44PolarPoints",
     "Appendix.SemigroupMaximal",
@@ -258,6 +259,7 @@ PAPER_LABEL: dict[str, str] = {
     "Occupation.DiscreteLocalTime": "Remark 4.5 λ^{n,±}_T [DOS18]",
     "Occupation.Remark45": "Remark 4.5",
     "Occupation.Remark45LeftSums": "Remark 4.5 (d = 1 left sums)",
+    "Appendix.LemmaA2": "Lemma A.2",
     "Main.Remark54": "Remark 5.4",
 }
 
