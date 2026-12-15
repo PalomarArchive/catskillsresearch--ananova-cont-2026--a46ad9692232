@@ -66,6 +66,32 @@ theorem add_le (π : ℕ → Partition T) (ω : ℝ → Rd d) {f g : Rd d → F}
           exact mul_le_mul_left (enorm_add_le (f x) (g x)) _
     _ = _ := lintegral_add_left' (hf.enorm.mul (hL n)) _
 
+/-- **Subgoal** (Section 4.2: `‖·‖_{W^0_{ω,π}}` is defined on equivalence classes modulo
+Lebesgue-null sets). -/
+theorem congr_ae (π : ℕ → Partition T) (ω : ℝ → Rd d) {f g : Rd d → F} (h : f =ᵐ[volume] g) :
+    occupationSeminorm π ω f = occupationSeminorm π ω g := by
+  unfold occupationSeminorm
+  congr 1
+  funext n
+  apply lintegral_congr_ae
+  filter_upwards [h] with x hx
+  rw [hx]
+
+/-- **Subgoal** (Section 4.2 seminorm): symmetry. -/
+theorem neg (π : ℕ → Partition T) (ω : ℝ → Rd d) (f : Rd d → F) :
+    occupationSeminorm π ω (fun x => -f x) = occupationSeminorm π ω f := by
+  unfold occupationSeminorm
+  simp only [enorm_neg]
+
+/-- **Subgoal** (Section 4.2 seminorm): absolute homogeneity. -/
+theorem smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (π : ℕ → Partition T)
+    (ω : ℝ → Rd d) (c : ℝ) (f : Rd d → F) :
+    occupationSeminorm π ω (fun x => c • f x) = ‖c‖ₑ * occupationSeminorm π ω f := by
+  unfold occupationSeminorm
+  simp only [enorm_smul, mul_assoc]
+  simp_rw [lintegral_const_mul' _ _ enorm_ne_top]
+  exact ENNReal.limsup_const_mul_of_ne_top enorm_ne_top
+
 namespace eq_10
 
 /-- **Subgoal** (Eq. (10) proof, maximal function on a closed ball): for `0 < ρ ≤ 1`,

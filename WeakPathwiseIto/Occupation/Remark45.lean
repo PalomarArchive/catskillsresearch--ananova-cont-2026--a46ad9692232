@@ -395,20 +395,22 @@ theorem remark_4_5_bounded (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadratic
   exact remark_4_4 hω hQV hosc ENNReal.one_lt_top (fun x => le_max_right (ℓ x) 0)
     (remark_4_5.weakLpTendsto_posPart ENNReal.one_lt_top hL0 hweak) hF hFc hH hHr
 
-/-- **Remark 4.5** (comparison with Davis–Obłój–Siorpaes). For `d = 1`, if a local time
-`(ℓ_t)_{t ∈ [0,T]}` exists in the sense of [DOS18] and the DOS change-of-variable formula
-`F(ω(t)) - F(ω(0)) = ∫_0^t F'(ω(s)) d^π ω(s) + ½ ∫ ℓ_t(u) F''(u) du` applies to the same `F`,
-with the same pathwise integral (eq. (16)), then
+/-- **Remark 4.5** (comparison with Davis–Obłój–Siorpaes). For `d = 1`, let `F ∈ W^2_{ω,π}`, taken
+in its continuous representative (`W^{2,1}(ℝ) ⊂ C^1(ℝ)`), with `(F_m)` as in Definition 4.3. If a
+local time `(ℓ_t)_{t ∈ [0,T]}` exists in the sense of [DOS18] and the DOS change-of-variable
+formula `F(ω(t)) - F(ω(0)) = ∫_0^t F'(ω(s)) d^π ω(s) + ½ ∫ ℓ_t(u) F''(u) du` applies to the same
+`F`, with the same pathwise integral (eq. (11)), then comparison with eq. (14) gives
 `[F'(ω), ω]_π(t) = ∫ ℓ_t(u) F''(u) du` for `t ∈ [0, T]`. -/
 theorem remark_4_5_local_time (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd 1 → ℝ} (hF : MemW 2 1 F)
-    {H : Rd 1 → (Rd 1 →L[ℝ] Rd 1)} (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H)
-    (ℓ : ℝ → Rd 1 → ℝ)
+    (hosc : pathOscillation.Vanishes ω π) {F : Rd 1 → ℝ} (hF : F ∈ PathwiseSobolevSpace π ω)
+    (hFc : Continuous F) {H : Rd 1 → (Rd 1 →L[ℝ] Rd 1)} (hH : IsWeakHessian F H)
+    (A : ApproximatingSequence π ω (preciseRepresentative F) H) (ℓ : ℝ → Rd 1 → ℝ)
     (hDOS : ∀ t ∈ Icc 0 T, F (ω t) - F (ω 0) = weakPathwiseIntegral A t +
       1 / 2 * ∫ v, ℓ t v * Rd.coord 0 (H v (Rd.basisVec 0))) :
     ∀ t ∈ Icc 0 T, weakCovariation A t = ∫ v, ℓ t v * Rd.coord 0 (H v (Rd.basisVec 0)) := by
   intro t ht
   have h51 := theorem_5_1 hω hQV hosc hF hH A t ht
+  rw [preciseRepresentative.eq_of_continuous hFc, preciseRepresentative.eq_of_continuous hFc] at h51
   have hd := hDOS t ht
   linarith
 

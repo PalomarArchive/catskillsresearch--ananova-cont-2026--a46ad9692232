@@ -200,8 +200,8 @@ theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
 sequence form a Cauchy sequence, hence converge to `[∇F(ω), ω]_π(t)`. -/
 theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
-    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hosc : pathOscillation.Vanishes ω π) {F Fb : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
+    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω Fb H) {t : ℝ} (ht : t ∈ Icc 0 T) :
     Tendsto (fun m => pathwiseCovariation π (gradient (A.seq m)) ω t) atTop
       (𝓝 (weakCovariation A t)) := by
   obtain ⟨hHm, -⟩ := isWeakHessian_ae hH hH
@@ -252,10 +252,10 @@ theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
 sequence converge to `F(ω(t)) - F(ω(0)) - ½ [∇F(ω), ω]_π(t)`. -/
 theorem tendsto_integral {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
-    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hosc : pathOscillation.Vanishes ω π) {F Fb : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
+    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω Fb H) {t : ℝ} (ht : t ∈ Icc 0 T) :
     Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop
-      (𝓝 (F (ω t) - F (ω 0) - 1 / 2 * weakCovariation A t)) := by
+      (𝓝 (Fb (ω t) - Fb (ω 0) - 1 / 2 * weakCovariation A t)) := by
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, (π 0).nonneg⟩
   have h := ((A.tendsto_path t ht).sub (A.tendsto_path 0 h0)).sub
     ((tendsto_covariation hω hQV hosc hH A ht).const_mul (1 / 2))

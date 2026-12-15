@@ -7,6 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Sobolev.IsWeakHessian
 public import WeakPathwiseIto.Occupation.ApproximatingSequence
+public import WeakPathwiseIto.Sobolev.PreciseRepresentative
 
 @[expose] public section
 
@@ -17,11 +18,15 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-/-- The pathwise Sobolev space `𝓦^2_{ω,π}` (Definition 4.3, eq. (9)): functions
-`F ∈ W^{2,1}(ℝ^d)` admitting an approximating sequence satisfying (8). -/
+/-- The pathwise Sobolev space `W^2_{ω,π}` (Definition 4.3): the set of `F ∈ W^{2,1}(ℝ^d)` whose
+precise representative (3) exists and is finite at every point of `ω([0,T])`, and for which there
+is a sequence `(F_m)_{m ≥ 1} ⊂ C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d)` satisfying (8), with `F(ω(t))` evaluated
+through the precise representative. The paper states the definition for `ω ∈ Q^π` satisfying
+(6); the set itself makes sense for every `ω`. -/
 def PathwiseSobolevSpace {T : ℝ} {d : ℕ} (π : ℕ → Partition T) (ω : ℝ → Rd d) : Set (Rd d → ℝ) :=
-  {F | MemW 2 1 F ∧ ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧
-    Nonempty (ApproximatingSequence π ω F H)}
+  {F | MemW 2 1 F ∧ (∀ t ∈ Icc 0 T, preciseRepresentative.Exists F (ω t)) ∧
+    ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧
+      Nonempty (ApproximatingSequence π ω (preciseRepresentative F) H)}
 
 namespace PathwiseSobolevSpace
 
@@ -177,15 +182,19 @@ theorem occupationSeminorm_sub_self (π : ℕ → Partition T) (ω : ℝ → Rd 
   simp only [h]
   exact limsup_const 0
 
-/-- **Subgoal** (Definition 4.3). Section 4.2: `C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d) ⊂ 𝓦^2_{ω,π}`. -/
+/-- **Subgoal** (Definition 4.3). Section 4.2: `C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d) ⊂ W^2_{ω,π}`. -/
 theorem contDiffBounded_subset (π : ℕ → Partition T) (ω : ℝ → Rd d) :
     {F : Rd d → ℝ | ContDiffBounded 2 F ∧ MemW 2 1 F} ⊆ PathwiseSobolevSpace π ω := by
   rintro F ⟨hFb, hW⟩
-  refine ⟨hW, smoothHessian F, isWeakHessian_smoothHessian hFb.1, ⟨{
+  have hc : Continuous F := hFb.1.continuous
+  refine ⟨hW, fun t _ => preciseRepresentative.Exists.of_continuous hc (ω t), smoothHessian F,
+    isWeakHessian_smoothHessian hFb.1, ⟨{
     seq := fun _ => F
     smooth := fun _ _ => hFb
     sobolev := fun _ _ => hW
-    tendsto_path := fun _ _ => tendsto_const_nhds
+    tendsto_path := fun t _ => by
+      rw [preciseRepresentative.eq_of_continuous hc]
+      exact tendsto_const_nhds
     tendsto_hessian := by
       simp only [occupationSeminorm_sub_self]
       exact tendsto_const_nhds }⟩⟩

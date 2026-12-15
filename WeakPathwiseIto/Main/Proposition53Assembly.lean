@@ -888,7 +888,8 @@ theorem weakPathwiseIntegral_eq_limit {π : ℕ → Partition T} {ω : ℝ → R
       Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop (𝓝 (J t))) :
     ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t := by
   intro t ht
-  exact tendsto_nhds_unique ((theorem_5_1_tendsto hω hQV hosc hF hH A t ht).1) (hJ t ht)
+  unfold weakPathwiseIntegral
+  exact (hJ t ht).limUnder_eq
 
 
 /-- **Subgoal** (P53.E, assembly of Proposition 5.3): `E = E_0 ∪ E_1`; for `x₀ ∉ E`, `J` is the
@@ -976,8 +977,10 @@ theorem proposition_5_3_proof {π : ℕ → Partition T} (hT : 0 < T)
   have hw := weakPathwiseIntegral_eq_limit (theorem_5_2.continuousOn_path ω) hQV'
     (theorem_5_2.vanishes_path hT h2 ω) hF1 hH A hlim
   refine ⟨A, rfl, fun t ht => ⟨hw t ht, ?_⟩⟩
-  rw [theorem_5_1 (theorem_5_2.continuousOn_path ω) hQV' (theorem_5_2.vanishes_path hT h2 ω)
-    hF1 hH A t ht, hw t ht]
+  have hI := theorem_5_1.tendsto_integral (theorem_5_2.continuousOn_path ω) hQV'
+    (theorem_5_2.vanishes_path hT h2 ω) hH A ht
+  have := tendsto_nhds_unique hI (hlim t ht)
+  linarith
 
 
 end proposition_5_3

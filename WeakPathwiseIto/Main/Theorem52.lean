@@ -111,10 +111,11 @@ theorem theorem_5_2 {π : ℕ → Partition T} (hT : 0 < T)
     (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
-        F ∈ PathwiseSobolevSpace π (CanonicalWienerSpace.path ω) := by
+        ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧
+          Nonempty (ApproximatingSequence π (CanonicalWienerSpace.path ω) F H) := by
   obtain ⟨H, hH, Fm, hFm, E, hE, hdet⟩ := theorem_5_2_deterministic hT h1 h2 hp hF hF1 hFrep
   refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
   filter_upwards [hdet x₀ hx₀] with ω hω
-  exact ⟨hF1, H, hH, ⟨⟨Fm, fun m hm => (hFm m hm).1, fun m hm => (hFm m hm).2, hω.1, hω.2⟩⟩⟩
+  exact ⟨H, hH, ⟨⟨Fm, fun m hm => (hFm m hm).1, fun m hm => (hFm m hm).2, hω.1, hω.2⟩⟩⟩
 
 end WeakPathwiseIto

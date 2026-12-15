@@ -211,12 +211,13 @@ theorem remark_4_4 (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariatio
   obtain ⟨G, hG⟩ := theorem_5_2.exists_isWeakGradient_of_memW (by norm_num) hF
   have hψc : ∀ n, Continuous (ψ n) := fun n => (hψs n).continuous
   have hFl : LocallyIntegrable F := hF.1.locallyIntegrable le_rfl
-  refine ⟨hF, H, hH, ⟨{
+  refine ⟨hF, fun t _ => preciseRepresentative.Exists.of_continuous hFc (ω t), H, hH, ⟨{
     seq := fun m x => ∫ y, F y * ψ m (x - y)
     smooth := fun m _ => (theorem_5_2.mollify_mem hF (hψs m) (hψk m)).1
     sobolev := fun m _ => (theorem_5_2.mollify_mem hF (hψs m) (hψk m)).2
-    tendsto_path := fun t _ =>
-      remark_4_4.tendsto_mollify_of_continuousAt hFl hψc hψk hψ0 hψ1 hψb hFc.continuousAt
+    tendsto_path := fun t _ => by
+      rw [preciseRepresentative.eq_of_continuous hFc]
+      exact remark_4_4.tendsto_mollify_of_continuousAt hFl hψc hψk hψ0 hψ1 hψb hFc.continuousAt
     tendsto_hessian := ?_ }⟩⟩
   have heq : ∀ m, (fun x => smoothHessian (fun z => ∫ y, F y * ψ m (z - y)) x - H x) =
       fun x => (∫ y, ψ m (x - y) • H y) - H x := fun m => by
