@@ -1,5 +1,5 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/ananova-cont-2026/build.yml?label=Lean%204)](https://github.com/catskillsresearch/ananova-cont-2026/actions/workflows/build.yml)
-[![Palomar](https://img.shields.io/badge/Palomar-2026--12--03--000043-0f766e.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-03-000043.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043)
 [![Zenodo 24782615](https://img.shields.io/badge/Zenodo-24782615-0f766e.svg)](https://zenodo.org/records/24782615) 
 [![HAL.science hal-05893023v1](https://img.shields.io/badge/HAL.science-hal--05893023v1-0f766e.svg)](https://hal.science/hal-05893023) 
 
