@@ -195,6 +195,8 @@ VERIFIED: set[str] = {
     "Main.Corollary53",
     "Sobolev.WeakLaplacian",
     "Main.Proposition54Steps",
+    "Main.SuccessiveRatioBound",
+    "Appendix.LemmaC1",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -298,6 +300,8 @@ PAPER_LABEL: dict[str, str] = {
     "Main.Corollary53": "Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths",
     "Sobolev.WeakLaplacian": "Weak Laplacian Delta F = tr H (Proposition 5.4)",
     "Main.Proposition54Steps": "Proposition 5.4 steps: eq. (24) [grad F(B), B]_pi(t) = int_0^t Delta F(B) ds",
+    "Main.SuccessiveRatioBound": "Step-ratio constant M_2 = sup Delta t_i / Delta t_{i-1} (Lemma C.1)",
+    "Appendix.LemmaC1": "Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths",
     "Main.Remark54": "Remark 5.4",
 }
 
