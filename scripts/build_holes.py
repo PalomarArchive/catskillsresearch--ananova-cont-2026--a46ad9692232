@@ -199,6 +199,7 @@ VERIFIED: set[str] = {
     "Appendix.LemmaC1",
     "Main.Proposition55Steps",
     "Main.Proposition55Covariation",
+    "Main.Remark56",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -306,6 +307,7 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.LemmaC1": "Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths",
     "Main.Proposition55Steps": "Proposition 5.5 steps: endpoint control (Theorem 2.3 both ways + Lemma C.1), Assumption 1 => M_2 < inf",
     "Main.Proposition55Covariation": "Proposition 5.5 steps: eq. (direct-covariation) under M_2 < inf given continuity of F(B), smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1)",
+    "Main.Remark56": "Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-covariation given continuity of F(B)); right endpoint sums and Prop 5.4 eq. (24) need only eq. (16)",
     "Main.Remark54": "Remark 5.4",
 }
 
