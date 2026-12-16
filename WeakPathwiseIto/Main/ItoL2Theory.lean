@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Main.Proposition53Steps
+public import WeakPathwiseIto.Stochastic.BrownianIncrements
 public import WeakPathwiseIto.Main.IsL2ItoIntegral
 public import WeakPathwiseIto.Main.DoobL2
 public import WeakPathwiseIto.Main.Theorem52PathSteps
@@ -20,7 +20,7 @@ vendored code for the `d`-dimensional canonical process, so they are built here.
   expectation of an elementary integral; common refinement of two elementary integrands;
   the isometry in `∫⁻` form; uniqueness of the `L²` integral; `E[I(t) | 𝓕_{t'}] = I(t')`.
 * **L2.BDG** (`p = 2`): Doob's `L²` inequality along finite time sets, then the supremum over
-  `[0, T]` by path continuity; this proves `proposition_5_3.bdg_two` with `C = 4`.
+  `[0, T]` by path continuity; this proves `brownianIto.bdg_two` with `C = 4`.
 * **L2.E** (existence): density of elementary integrands in `L²(dℙ ⊗ ds)` for progressive
   integrands (bounded continuous adapted; bounded progressive; truncation), existence at a fixed
   time, and a version with continuous paths on `[0, T]`. -/
@@ -34,7 +34,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-open proposition_5_3
+open brownianIto
 
 namespace itoL2
 
@@ -1895,7 +1895,7 @@ theorem continuousOn_elementaryIntegral_min {k : ℕ} {s : Fin (k + 1) → ℝ}
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω)
       (Icc 0 T) := by
-  have hp := theorem_5_2.continuousOn_path ω
+  have hp := corollary_5_3.continuousOn_path ω
   have hmin : ∀ c : ℝ, ContinuousOn (fun t => CanonicalWienerSpace.path ω (min c t)) (Icc 0 T) := by
     intro c
     by_cases hc : c < 0

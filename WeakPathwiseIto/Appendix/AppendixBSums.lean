@@ -53,7 +53,7 @@ theorem lintegral_B_heatTime {g : Rd d → ℝ≥0∞} (hg : Measurable g) (x : 
   have hm := measurable_heatSemigroup_uncurry hg
   have hj : Measurable (Function.uncurry fun (ω : CanonicalWienerSpace d T) (s : ℝ) =>
       brownianHitting.heatSemigroup d s g (CanonicalWienerSpace.B t ω)) :=
-    hm.comp (measurable_snd.prodMk ((proposition_5_3.measurable_B t).comp measurable_fst))
+    hm.comp (measurable_snd.prodMk ((brownianIto.measurable_B t).comp measurable_fst))
   rw [lintegral_lintegral_swap hj.aemeasurable]
   refine setLIntegral_congr_fun measurableSet_Ioc fun s hs => ?_
   have hsm : Measurable fun y => brownianHitting.heatSemigroup d s g y :=
@@ -152,7 +152,7 @@ theorem sum_setLIntegral_heat_le (π : Partition T) (g : Rd d → ℝ≥0∞) (x
   have hmono : Monotone fun j : Fin (π.m + 1) => 16 * π.t j :=
     fun a b hab => by simpa using π.strictMono.monotone hab
   show ∑ i : Fin π.m, ∫⁻ r in Ioc (16 * π.t i.castSucc) (16 * π.t i.succ), f r ≤ _
-  rw [← lintegral_biUnion_finset (fun i _ j _ hij => proposition_5_3.disjoint_Ioc_grid hmono hij)
+  rw [← lintegral_biUnion_finset (fun i _ j _ hij => brownianIto.disjoint_Ioc_grid hmono hij)
     (fun _ _ => measurableSet_Ioc)]
   refine lintegral_mono_set (iUnion₂_subset fun i _ => Ioc_subset_Ioc ?_ ?_)
   · have := (π.t_mem i.castSucc).1; linarith

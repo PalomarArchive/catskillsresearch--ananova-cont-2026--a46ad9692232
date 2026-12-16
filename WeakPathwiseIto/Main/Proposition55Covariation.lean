@@ -373,10 +373,10 @@ theorem exists_subseq_hessian {p : ℝ} (hp : 1 < p) {η : Rd d → ℝ} (hη : 
         (fun z => ‖H z - smoothHessian (standardMollification η F (m j)) z‖) z ^ p ≠ ∞ := by
   have : CompleteSpace (Rd d →L[ℝ] Rd d) := FiniteDimensional.complete ℝ _
   have hp0 : (0 : ℝ) < p := by linarith
-  have hHp : MemLp H (ENNReal.ofReal p) := theorem_5_2.memLp_of_isWeakHessian hFp hH
+  have hHp : MemLp H (ENNReal.ofReal p) := corollary_5_3.memLp_of_isWeakHessian hFp hH
   set ψ : ℕ → Rd d → ℝ := fun n => mollifierScale η (n + 1) with hψ
   have h1 : ∀ n : ℕ, 1 ≤ n + 1 := fun n => by omega
-  have hconv := theorem_5_2.tendsto_eLpNorm_mollify_sub hp.le hHp (ψ := ψ)
+  have hconv := corollary_5_3.tendsto_eLpNorm_mollify_sub hp.le hHp (ψ := ψ)
     (fun n => (corollary_5_3.contDiff_scale hη (n + 1)).continuous)
     (fun n x => corollary_5_3.nonneg_scale hη (n + 1) x)
     (fun n => corollary_5_3.integral_scale hη (h1 n))
@@ -385,11 +385,11 @@ theorem exists_subseq_hessian {p : ℝ} (hp : 1 < p) {η : Rd d → ℝ} (hη : 
       simpa using this)
   have hsH : ∀ n z, smoothHessian (standardMollification η F (n + 1)) z =
       ∫ y, ψ n (z - y) • H y := fun n z =>
-    theorem_5_2.smoothHessian_convolution hG hH (corollary_5_3.contDiff_scale hη (n + 1))
+    corollary_5_3.smoothHessian_convolution hG hH (corollary_5_3.contDiff_scale hη (n + 1))
       (corollary_5_3.hasCompactSupport_scale hη (h1 n)) z
   have hcH : ∀ n, Continuous (smoothHessian (standardMollification η F (n + 1))) := fun n =>
     (theorem_5_1.smoothHessian_continuous_bounded
-      (theorem_5_2.mollify_mem hF1 (corollary_5_3.contDiff_scale hη (n + 1))
+      (corollary_5_3.mollify_mem hF1 (corollary_5_3.contDiff_scale hη (n + 1))
         (corollary_5_3.hasCompactSupport_scale hη (h1 n))).1).1
   set a : ℕ → ℝ≥0∞ := fun n =>
     ∫⁻ z, ‖H z - smoothHessian (standardMollification η F (n + 1)) z‖ₑ ^ p with ha
@@ -784,7 +784,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
   obtain ⟨m, hm1, hmtop, hmfin, hmsum⟩ := exists_subseq_hessian hp hη hFp hF1 hG hH hHs
   set Fm : ℕ → Rd d → ℝ := standardMollification η F with hFm
   have hmem : ∀ k, 1 ≤ k → ContDiffBounded 2 (Fm k) ∧ MemW 2 1 (Fm k) := fun k hk =>
-    theorem_5_2.mollify_mem hF1 (corollary_5_3.contDiff_scale hη k)
+    corollary_5_3.mollify_mem hF1 (corollary_5_3.contDiff_scale hη k)
       (corollary_5_3.hasCompactSupport_scale hη hk)
   have hcH : ∀ k, 1 ≤ k → Continuous (smoothHessian (Fm k)) := fun k hk =>
     (theorem_5_1.smoothHessian_continuous_bounded (hmem k hk).1).1
@@ -803,7 +803,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
   have hHint : Integrable H := theorem_2_1_second.integrable_hessian hF1 hH
   have hHp : ∫⁻ z, ‖H z‖ₑ ^ p ≠ ∞ := by
     have h := appendix_B.lintegral_enorm_rpow_ne_top (by linarith)
-      (theorem_5_2.memLp_of_isWeakHessian hFp hH).norm
+      (corollary_5_3.memLp_of_isWeakHessian hFp hH).norm
     simpa [enorm_norm] using h
   have hgfull : ∀ z, localMaximalFunction.full H z =
       localMaximalFunction.full (fun z => ‖H z‖) z := fun z => (full_norm H z).symm
@@ -866,7 +866,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
     appendix_B.ae_tendsto_discreteQV_inner hT hsum x (Rd.basisVec i + Rd.basisVec j)
   have h6' := ae_all_iff.2 fun j => h6 j x (hx6 j)
   filter_upwards [hAae, htr H hH hHs, hq1, hq2, appendix_B.ae_hasQuadraticVariation hT hsum x,
-    theorem_5_2.ae_path_zero hT.le x, h4 x hx4, h5 x hx5, h6', h7 x hx7,
+    corollary_5_3.ae_path_zero hT.le x, h4 x hx4, h5 x hx5, h6', h7 x hx7,
     ae_forall_notMem_of_null x π hN] with ω hωA htrω hq1ω hq2ω hQVω h0 h4ω h5ω h6ω h7ω hNω
   intro hcont
   have hω := appendix_B.continuousOn_path ω

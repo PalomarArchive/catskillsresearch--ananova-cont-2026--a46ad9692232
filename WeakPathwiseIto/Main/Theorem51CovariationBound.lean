@@ -13,7 +13,11 @@ public import WeakPathwiseIto.Occupation.Lemma42
 public import WeakPathwiseIto.Smooth.Proposition31
 public import WeakPathwiseIto.Smooth.FollmerItoFormula
 
-/-! # Eq. (18) of Theorem 5.1, for `C²_b` functions -/
+/-! # Theorem 5.1, proof step: covariation bound for `C²_b` functions
+
+v2 numbered this bound eq. (18) (in v3, eq. (18) is the Brownian seminorm identity of
+Theorem 5.2). Formerly `Main/Eq18.lean`; the namespace `theorem_5_1.eq_18` is now
+`theorem_5_1.covBound` and the bound is `theorem_5_1.covariation_bound`. -/
 
 @[expose] public section
 
@@ -28,7 +32,7 @@ variable {T : ℝ} {d : ℕ}
 
 namespace theorem_5_1
 
-namespace eq_18
+namespace covBound
 
 /-! ### Eq. (18), proved directly for `C²_b` functions
 
@@ -243,11 +247,11 @@ theorem abs_riemannSum_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     fun k _ _ => abs_nonneg _
 
-end eq_18
+end covBound
 
 /-- **Subgoal** (Theorem 5.1 proof, eq. (18)): for `H ∈ C²_b(ℝ^d)`,
-`|[∇H(ω), ω]_π(t)| ≤ C_d ‖∇²H‖_{W^0_{ω,π}}` (proved directly; see `eq_18`). -/
-theorem eq_18 {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn ω (Icc 0 T))
+`|[∇H(ω), ω]_π(t)| ≤ C_d ‖∇²H‖_{W^0_{ω,π}}` (proved directly; see `covariation_bound`). -/
+theorem covariation_bound {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn ω (Icc 0 T))
     (hQV : HasQuadraticVariation π ω) (hosc : pathOscillation.Vanishes ω π) :
     ∃ C : ℝ≥0, ∀ (H : Rd d → ℝ), ContDiffBounded 2 H → ∀ t ∈ Icc 0 T,
       ENNReal.ofReal |pathwiseCovariation π (gradient H) ω t| ≤
@@ -274,7 +278,7 @@ theorem eq_18 {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn
   rw [pathwiseCovariation, hlim.limUnder_eq]
   set v := hQV.matrixIntegral
     (fun u i j => Rd.coord i (fderiv ℝ (gradient H) (ω u) (Rd.basisVec j))) t with hv
-  obtain ⟨e, he, hRS⟩ := eq_18.abs_riemannSum_le (π := π) hω hosc hH ht
+  obtain ⟨e, he, hRS⟩ := covBound.abs_riemannSum_le (π := π) hω hosc hH ht
   have hA : Tendsto (fun n => ENNReal.ofReal |pathwiseCovariation.riemannSum (π n) (gradient H) ω t|)
       atTop (𝓝 (ENNReal.ofReal |v|)) :=
     (ENNReal.continuous_ofReal.tendsto _).comp hlim.abs
@@ -283,7 +287,7 @@ theorem eq_18 {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn
     rw [ENNReal.ofReal_zero] at h0
     exact h0
   refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
-  have hev := eq_18.eventually_sum_abs_le hω hQV hosc hH (ε := (ε : ℝ)) hε
+  have hev := covBound.eventually_sum_abs_le hω hQV hosc hH (ε := (ε : ℝ)) hε
   calc ENNReal.ofReal |v|
       = limsup (fun n => ENNReal.ofReal
           |pathwiseCovariation.riemannSum (π n) (gradient H) ω t|) atTop := hA.limsup_eq.symm

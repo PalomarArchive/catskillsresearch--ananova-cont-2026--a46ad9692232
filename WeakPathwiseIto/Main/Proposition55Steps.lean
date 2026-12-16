@@ -139,7 +139,7 @@ theorem ae_notMem_of_null (x : Rd d) {t : ℝ} (ht : 0 < t) (htT : t ≤ T) {N :
   have hB0 := brownianHitting.ae_B_zero (T := T) (ht.le.trans htT) x
   have hDm : Measurable fun ω : CanonicalWienerSpace d T =>
       CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B 0 ω :=
-    (proposition_5_3.measurable_B t).sub (proposition_5_3.measurable_B 0)
+    (brownianIto.measurable_B t).sub (brownianIto.measurable_B 0)
   have hN' : volume ((fun u : Rd d => u + x) ⁻¹' N) = 0 := by
     rw [measure_preimage_add_right]; exact hN
   have h1 : ∀ᵐ u ∂(CanonicalWienerSpace.P (T := T) x).map (fun ω =>

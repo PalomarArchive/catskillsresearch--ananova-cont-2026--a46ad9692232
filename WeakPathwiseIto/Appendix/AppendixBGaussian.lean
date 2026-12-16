@@ -77,7 +77,7 @@ theorem hasLaw_increment_heatKernel (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst :
   have hsI : s ∈ Icc 0 T := ⟨hs, hst.le.trans ht⟩
   have hF : Measurable fun ω : CanonicalWienerSpace d T =>
       CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B s ω :=
-    (proposition_5_3.measurable_B t).sub (proposition_5_3.measurable_B s)
+    (brownianIto.measurable_B t).sub (brownianIto.measurable_B s)
   set Y : Fin d → Ω' → ℝ := fun i ω' => W i t.toNNReal ω' - W i s.toNNReal ω' with hY
   have hcomp : (fun ω => CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B s ω) ∘ g =
       fun ω' => WithLp.toLp 2 fun i => Y i ω' := by
@@ -129,12 +129,12 @@ theorem lintegral_past_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s 
   set D : CanonicalWienerSpace d T → Rd d := fun ω =>
     CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B s ω with hD
   have hDm : Measurable D :=
-    (proposition_5_3.measurable_B t).sub (proposition_5_3.measurable_B s)
+    (brownianIto.measurable_B t).sub (brownianIto.measurable_B s)
   have hZm : Measurable Z := hZ.mono (itoL2.naturalSigma_le s) le_rfl
   have hind : IndepFun Z D P := by
     rw [IndepFun_iff_Indep]
     exact indep_of_indep_of_le_left
-      (proposition_5_3.indep_naturalSigma_increment x hs hst.le ht) hZ.comap_le
+      (brownianIto.indep_naturalSigma_increment x hs hst.le ht) hZ.comap_le
   have hlaw := hasLaw_increment_heatKernel x hs hst ht
   have hmap : P.map (fun ω => (Z ω, D ω)) = (P.map Z).prod (P.map D) :=
     (indepFun_iff_map_prod_eq_prod_map_map hZm.aemeasurable hDm.aemeasurable).1 hind

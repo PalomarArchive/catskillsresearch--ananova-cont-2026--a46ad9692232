@@ -67,7 +67,7 @@ theorem lintegral_mul_timeIntegral (x : Rd d) {s τ : ℝ} (hs : 0 ≤ s) (hτ :
   have hZm : Measurable Z := hZ.mono (itoL2.naturalSigma_le s) le_rfl
   have hBu := brownianHitting.measurable_B_uncurry (d := d) hT
   have hBs : Measurable (CanonicalWienerSpace.B (d := d) (T := T) s) :=
-    proposition_5_3.measurable_B s
+    brownianIto.measurable_B s
   have hBsN := itoL2.measurable_B_naturalSigma (d := d) (T := T) ⟨hs, by linarith⟩ le_rfl
   have hm1 : Measurable fun q : CanonicalWienerSpace d T × ℝ =>
       Z q.1 * G (CanonicalWienerSpace.B q.2 q.1) :=
@@ -146,7 +146,7 @@ theorem sum_timeIntegral_le (G : Rd d → ℝ≥0∞) (π : Partition T) (ω : C
     ∑ i, timeIntegral G π i ω ≤ ∫⁻ r in Ioc 0 T, G (CanonicalWienerSpace.B r ω) := by
   show ∑ i : Fin π.m, ∫⁻ r in Ioc (π.t i.castSucc) (π.t i.succ), G (CanonicalWienerSpace.B r ω) ≤ _
   rw [← lintegral_biUnion_finset (fun i _ j _ hij =>
-    proposition_5_3.disjoint_Ioc_grid π.strictMono.monotone hij) (fun _ _ => measurableSet_Ioc)]
+    brownianIto.disjoint_Ioc_grid π.strictMono.monotone hij) (fun _ _ => measurableSet_Ioc)]
   exact lintegral_mono_set (iUnion₂_subset fun i _ =>
     Ioc_subset_Ioc (π.t_mem _).1 (π.t_mem _).2)
 
@@ -195,7 +195,7 @@ theorem ae_tendsto_sum_heatMean_tsub (x : Rd d) (hT : 0 ≤ T) (π : ℕ → Par
     intro n i
     have hH := measurable_heatSemigroup_uncurry (d := d) (hGK n)
     have hB : Measurable (CanonicalWienerSpace.B (d := d) (T := T) ((π n).left i)) :=
-      proposition_5_3.measurable_B _
+      brownianIto.measurable_B _
     have h2 : Measurable fun q : CanonicalWienerSpace d T × ℝ =>
         brownianHitting.heatSemigroup d q.2 (fun z => G z - K n)
           (CanonicalWienerSpace.B ((π n).left i) q.1) := by

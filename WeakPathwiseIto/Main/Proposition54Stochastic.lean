@@ -6,7 +6,7 @@ module
 
 public import Mathlib
 public import WeakPathwiseIto.Main.Proposition54Steps
-public import WeakPathwiseIto.Main.Proposition53Proof
+public import WeakPathwiseIto.Stochastic.ItoRiemannSums
 public import WeakPathwiseIto.Main.Proposition53Assembly
 public import WeakPathwiseIto.Stochastic.ItoLimit
 public import WeakPathwiseIto.Appendix.AppendixBLr
@@ -53,7 +53,7 @@ theorem ae_tendsto_sup_itoRiemannSum_sub_of_summable (hT : 0 < T) {π : ℕ → 
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
       Tendsto (fun n => ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ) atTop (𝓝 0) := by
   set P := CanonicalWienerSpace.P (T := T) x with hPdef
-  obtain ⟨C, hC⟩ := proposition_5_3.lintegral_sup_itoRiemannSum_sub_le (d := d) (T := T)
+  obtain ⟨C, hC⟩ := brownianIto.lintegral_sup_itoRiemannSum_sub_le (d := d) (T := T)
   set X : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun n ω =>
     ⨆ t ∈ Icc 0 T, ‖itoRiemannSum (π n) g t ω - J t ω‖ₑ ^ 2 with hXdef
   have hXm : ∀ n, AEMeasurable (X n) P := by
@@ -65,15 +65,15 @@ theorem ae_tendsto_sup_itoRiemannSum_sub_of_summable (hT : 0 < T) {π : ℕ → 
       intro t
       by_cases ht : t ∈ Icc 0 T
       · simp only [hD', ht, ite_true]
-        exact ((proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz x (π n) hg ht).2.1.sub
+        exact ((brownianIto.isL2ItoIntegral_itoRiemannSum_of_lipschitz x (π n) hg ht).2.1.sub
           (hJ t ht).2.1).aestronglyMeasurable.aemeasurable
       · simp only [hD', ht, ite_false]
         exact aemeasurable_const
     have h2' : ∀ᵐ ω ∂P, ContinuousOn (fun t => D' t ω) (Icc 0 T) := by
       filter_upwards [hJc] with ω hω
-      exact ((proposition_5_3.continuousOn_itoRiemannSum (π n) g ω).sub hω).congr fun t ht => by
+      exact ((brownianIto.continuousOn_itoRiemannSum (π n) g ω).sub hω).congr fun t ht => by
         simp only [hD', ht, ite_true, Pi.sub_apply]
-    refine (proposition_5_3.aemeasurable_iSup_Icc h1 h2').congr (Eventually.of_forall fun ω => ?_)
+    refine (brownianIto.aemeasurable_iSup_Icc h1 h2').congr (Eventually.of_forall fun ω => ?_)
     exact iSup_congr fun t => iSup_congr fun ht => by simp only [hD', ht, ite_true]
   have hs : Summable fun n => (d : ℝ) * T * (π n).mesh := hs0.mul_left _
   have hsum : ∑' n, ∫⁻ ω, X n ω ∂P < ∞ := by
@@ -82,7 +82,7 @@ theorem ae_tendsto_sup_itoRiemannSum_sub_of_summable (hT : 0 < T) {π : ℕ → 
       (fun n => mul_nonneg (mul_nonneg (Nat.cast_nonneg d) hT.le) (π n).mesh_nonneg) hs]
     exact ENNReal.mul_lt_top (by simp [ENNReal.mul_lt_top]) ENNReal.ofReal_lt_top
   filter_upwards [appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top hXm hsum] with ω hω
-  exact proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+  exact brownianIto.tendsto_iSup_of_tendsto_iSup_sq
     (f := fun n t => itoRiemannSum (π n) g t ω - J t ω) hω
 
 /-- **Subgoal** (Proposition 5.4): the gradient of a mollification is the mollified weak
@@ -225,20 +225,20 @@ theorem exists_hessian_dominator {η : Rd d → ℝ} (hη : IsStandardMollifier 
   obtain ⟨C, hC⟩ := corollary_5_3.exists_bound hη
   set c : ℝ≥0∞ := ENNReal.ofReal C * volume (Metric.ball (0 : Rd d) 1) with hc
   have hcne : c ≠ ∞ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne
-  obtain ⟨H₁, hH₁⟩ := theorem_5_2.exists_isWeakHessian hF1
-  obtain ⟨G₁, hG₁⟩ := theorem_5_2.exists_isWeakGradient (k := 2) (by norm_num) hF1
+  obtain ⟨H₁, hH₁⟩ := corollary_5_3.exists_isWeakHessian hF1
+  obtain ⟨G₁, hG₁⟩ := corollary_5_3.exists_isWeakGradient (k := 2) (by norm_num) hF1
   have hH₁m : AEStronglyMeasurable H₁ volume := (theorem_5_1.isWeakHessian_ae hH₁ hH₁).1
   set H₀ := hH₁m.mk H₁ with hH₀
   have hH₀s : StronglyMeasurable H₀ := hH₁m.stronglyMeasurable_mk
   have hH₀e : H₁ =ᵐ[volume] H₀ := hH₁m.ae_eq_mk
   have hH₀i : Integrable H₀ := (theorem_2_1_second.integrable_hessian hF1 hH₁).congr hH₀e
   have hH₀p : MemLp H₀ (ENNReal.ofReal p) :=
-    (theorem_5_2.memLp_of_isWeakHessian hFp hH₁).ae_eq hH₀e
+    (corollary_5_3.memLp_of_isWeakHessian hFp hH₁).ae_eq hH₀e
   set Fm : ℕ → Rd d → ℝ := standardMollification η F with hFm
   have hhess : ∀ m, 1 ≤ m → ∀ z,
       smoothHessian (Fm m) z = ∫ y, mollifierScale η m (z - y) • H₀ y := by
     intro m hm z
-    have h := theorem_5_2.smoothHessian_convolution hG₁ hH₁ (corollary_5_3.contDiff_scale hη m)
+    have h := corollary_5_3.smoothHessian_convolution hG₁ hH₁ (corollary_5_3.contDiff_scale hη m)
       (corollary_5_3.hasCompactSupport_scale hη hm) z
     refine h.trans (integral_congr_ae ?_)
     filter_upwards [hH₀e] with y hy
@@ -514,7 +514,7 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
     exists_hessian_dominator hη hp hFp hF1
   obtain ⟨Gf, hGfm, hGfp, hGfle⟩ := exists_function_dominator hη hp hFp
   obtain ⟨Ed, hEd, hEdfin⟩ := exists_polar_lintegral_timeIntegral_lt_top hT hp.le hGdm hGdp
-  obtain ⟨H₁, hH₁⟩ := theorem_5_2.exists_isWeakHessian hF1
+  obtain ⟨H₁, hH₁⟩ := corollary_5_3.exists_isWeakHessian hF1
   refine ⟨Ecov ∪ Ec ∪ Ed, appendix_B.isBrownianPolar_union
     (appendix_B.isBrownianPolar_union hEcov hEc) hEd, fun x hx G hG hGm => ?_⟩
   have hxcov : x ∉ Ecov := fun h => hx (Or.inl (Or.inl h))
@@ -529,12 +529,12 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
   -- the smooth approximants `F_{m+1}` and their Itô integrals `J_m`
   set Fs : ℕ → Rd d → ℝ := fun m => standardMollification η F (m + 1) with hFsdef
   have hFs : ∀ m, ContDiffBounded 2 (Fs m) ∧ MemW 2 1 (Fs m) := fun m =>
-    theorem_5_2.mollify_mem hF1 (corollary_5_3.contDiff_scale hη (m + 1))
+    corollary_5_3.mollify_mem hF1 (corollary_5_3.contDiff_scale hη (m + 1))
       (corollary_5_3.hasCompactSupport_scale hη (by omega))
-  choose K hK using fun m => proposition_5_3.lipschitz_gradient_of_contDiffBounded (hFs m).1
+  choose K hK using fun m => brownianIto.lipschitz_gradient_of_contDiffBounded (hFs m).1
   choose Js hJs hJsc using fun m =>
-    proposition_5_3.exists_isL2ItoIntegral_of_lipschitz (T := T) x (hK m)
-  have hfol := proposition_5_3.ae_follmerIntegral_eq (π := π) x (fun m => gradient (Fs m)) Js
+    brownianIto.exists_isL2ItoIntegral_of_lipschitz (T := T) x (hK m)
+  have hfol := brownianIto.ae_follmerIntegral_eq (π := π) x (fun m => gradient (Fs m)) Js
     fun m => ae_tendsto_sup_itoRiemannSum_sub_of_summable hT hsum0 x (hK m) (Js m) (hJs m)
       (hJsc m)
   -- almost sure events
@@ -558,7 +558,7 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
   have hTI : T ∈ Icc 0 T := ⟨hT.le, le_rfl⟩
   have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
   have hBm : ∀ t, Measurable (CanonicalWienerSpace.B (d := d) (T := T) t) :=
-    proposition_5_3.measurable_B
+    brownianIto.measurable_B
   have hBu := brownianHitting.measurable_B_uncurry (d := d) hT.le
   -- the three error terms
   set a : ℕ → CanonicalWienerSpace d T → ℝ≥0∞ := fun m ω =>
@@ -571,7 +571,7 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
     ∫⁻ s in Ioc 0 T, u (m + 1) (CanonicalWienerSpace.B s ω) with hI
   have hum : ∀ m, 1 ≤ m → Measurable (u m) := fun m hm =>
     (((theorem_5_1.smoothHessian_continuous_bounded
-      (theorem_5_2.mollify_mem hF1 (corollary_5_3.contDiff_scale hη m)
+      (corollary_5_3.mollify_mem hF1 (corollary_5_3.contDiff_scale hη m)
         (corollary_5_3.hasCompactSupport_scale hη hm)).1).1).stronglyMeasurable.sub
       hH₀s).measurable.enorm
   have hIm : ∀ m, Measurable (I m) := fun m => by
@@ -711,7 +711,7 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
           exact hmi
       _ = Y m ω + Y k ω := by simp only [hY]; ring) hlimY
   -- the limit
-  have hθ := proposition_5_3.isProgressive_comp_path_of_measurable (T := T) hGm
+  have hθ := brownianIto.isProgressive_comp_path_of_measurable (T := T) hGm
   obtain ⟨J, hJgen, hunif⟩ := itoLimit.exists_isGeneralLocalItoIntegral_limit x hT.le hθ hJs
     hJsc hcau (ae_ae_tendsto_gradient hT.le hη hG x)
   obtain ⟨φ, hφ, hsub⟩ := exists_subseq_ae_tendsto_zero hunif
@@ -731,7 +731,7 @@ theorem stochastic_part (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : �
   obtain ⟨S, hSseq, hScov⟩ := hSω
   obtain ⟨hQV, -⟩ := hQVω
   have hosc := pathOscillation.vanishes_of_mesh (appendix_B.continuousOn_path ω) hmesh
-  have hsup := proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq
+  have hsup := brownianIto.tendsto_iSup_of_tendsto_iSup_sq
     (f := fun k t => Js (φ k) t ω - J t ω) (S := Icc 0 T) hsubω
   -- integrability of `ΔF(B(·))` on `[0, T]`
   have hsm : Measurable fun s => CanonicalWienerSpace.B s ω :=

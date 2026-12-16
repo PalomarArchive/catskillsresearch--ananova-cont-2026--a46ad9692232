@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Sobolev.StandardMollification
 public import WeakPathwiseIto.Sobolev.LocalMaximalFunction
-public import WeakPathwiseIto.Main.Theorem52Occupation
+public import WeakPathwiseIto.Main.Theorem52
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Occupation.Lemma42

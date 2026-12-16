@@ -8,7 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
-public import WeakPathwiseIto.Main.Eq18
+public import WeakPathwiseIto.Main.Theorem51CovariationBound
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Occupation.Lemma42
 public import WeakPathwiseIto.Smooth.Proposition31
@@ -151,7 +151,7 @@ theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
             pathwiseCovariation π (gradient G) ω t| ≤
           C * (occupationSeminorm π ω (fun x => smoothHessian F x - H x) +
             occupationSeminorm π ω (fun x => smoothHessian G x - H' x)) := by
-  obtain ⟨C, hC⟩ := eq_18 hω hQV hosc
+  obtain ⟨C, hC⟩ := covariation_bound hω hQV hosc
   refine ⟨C, fun F G H H' hF hG hHm hHH' t ht => ?_⟩
   have hcongr : ∀ f g : Rd d → (Rd d →L[ℝ] Rd d), f =ᵐ[volume] g →
       occupationSeminorm π ω f = occupationSeminorm π ω g := by

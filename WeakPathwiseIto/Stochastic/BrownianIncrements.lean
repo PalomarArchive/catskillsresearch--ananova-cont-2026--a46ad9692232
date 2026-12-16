@@ -8,7 +8,10 @@ public import Mathlib
 public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Main.IsItoIntegral
 
-/-! # Steps of the proof of Proposition 5.3
+/-! # Brownian increments and elementary Itô calculus (infrastructure for Proposition 5.4 and Appendix B)
+
+Formerly `Main/Proposition53Steps.lean` (v2 Proposition 5.3); namespace `brownianIto` (was
+`proposition_5_3`). The step labels P53.A–E below refer to the v2 proof.
 
 Route A (approved): a direct `d`-dimensional elementary Itô calculus for the canonical process
 `B` under `ℙ_x` and its natural filtration.
@@ -30,7 +33,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-namespace proposition_5_3
+namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
@@ -542,6 +545,6 @@ theorem elementary_isometry (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ} (hs :
     integral_finsetSum _ fun j _ => ((hξ2 j).norm.integrable_sq).const_mul _]
   exact Finset.sum_congr rfl fun j _ => (integral_const_mul _ _).symm
 
-end proposition_5_3
+end brownianIto
 
 end WeakPathwiseIto

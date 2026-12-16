@@ -6,7 +6,7 @@ module
 
 public import Mathlib
 public import WeakPathwiseIto.Main.Corollary53Steps
-public import WeakPathwiseIto.Main.Theorem52Mollify
+public import WeakPathwiseIto.Main.Corollary53Mollify
 public import WeakPathwiseIto.Main.Theorem52Steps
 public import WeakPathwiseIto.Main.Theorem52PathSteps
 public import WeakPathwiseIto.Main.Theorem51Steps
@@ -74,23 +74,23 @@ theorem corollary_5_3 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ
   obtain ⟨C, hC⟩ := corollary_5_3.exists_bound hη
   set c : ℝ≥0∞ := ENNReal.ofReal C * volume (Metric.ball (0 : Rd d) 1) with hc
   have hcne : c ≠ ∞ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top measure_ball_lt_top.ne
-  obtain ⟨H₁, hH₁⟩ := theorem_5_2.exists_isWeakHessian hF1
-  obtain ⟨G₁, hG₁⟩ := theorem_5_2.exists_isWeakGradient (k := 2) (by norm_num) hF1
+  obtain ⟨H₁, hH₁⟩ := corollary_5_3.exists_isWeakHessian hF1
+  obtain ⟨G₁, hG₁⟩ := corollary_5_3.exists_isWeakGradient (k := 2) (by norm_num) hF1
   have hH₁m : AEStronglyMeasurable H₁ volume := (theorem_5_1.isWeakHessian_ae hH₁ hH₁).1
   set H₀ := hH₁m.mk H₁ with hH₀
   have hH₀s : StronglyMeasurable H₀ := hH₁m.stronglyMeasurable_mk
   have hH₀e : H₁ =ᵐ[volume] H₀ := hH₁m.ae_eq_mk
   have hH₀i : Integrable H₀ := (theorem_2_1_second.integrable_hessian hF1 hH₁).congr hH₀e
   have hH₀p : MemLp H₀ (ENNReal.ofReal p) :=
-    (theorem_5_2.memLp_of_isWeakHessian hFp hH₁).ae_eq hH₀e
+    (corollary_5_3.memLp_of_isWeakHessian hFp hH₁).ae_eq hH₀e
   set Fm : ℕ → Rd d → ℝ := standardMollification η F with hFm
   have hmem : ∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m) := fun m hm =>
-    theorem_5_2.mollify_mem hF1 (corollary_5_3.contDiff_scale hη m)
+    corollary_5_3.mollify_mem hF1 (corollary_5_3.contDiff_scale hη m)
       (corollary_5_3.hasCompactSupport_scale hη hm)
   have hhess : ∀ m, 1 ≤ m → ∀ z,
       smoothHessian (Fm m) z = ∫ y, mollifierScale η m (z - y) • H₀ y := by
     intro m hm z
-    have h := theorem_5_2.smoothHessian_convolution hG₁ hH₁ (corollary_5_3.contDiff_scale hη m)
+    have h := corollary_5_3.smoothHessian_convolution hG₁ hH₁ (corollary_5_3.contDiff_scale hη m)
       (corollary_5_3.hasCompactSupport_scale hη hm) z
     refine h.trans (integral_congr_ae ?_)
     filter_upwards [hH₀e] with y hy
@@ -181,7 +181,7 @@ theorem corollary_5_3 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ
       (∀ k : ℕ, occupationSeminorm π (CanonicalWienerSpace.path ω) (ur (k + 1)) =
         ENNReal.ofReal (d * ∫ s in (0 : ℝ)..T, |ur (k + 1) (CanonicalWienerSpace.B s ω)|)) := by
     have hk := ae_all_iff.2 fun k => h3 k x (hx3 k)
-    filter_upwards [theorem_5_2.ae_path_zero hT.le x, theorem_5_2.ae_forall_path_not_mem hE1 x,
+    filter_upwards [corollary_5_3.ae_path_zero hT.le x, corollary_5_3.ae_forall_path_not_mem hE1 x,
       hG2 x hx2, corollary_5_3.ae_ae_notMem_of_null hT.le hN x, hk] with ω h0 hpos hGfin hNs hk'
     refine ⟨fun t ht => ?_, hGfin, hNs, fun k => (hk' k).2.1.2⟩
     rcases ht.1.eq_or_lt with h | h
@@ -233,7 +233,7 @@ theorem corollary_5_3 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ
         (𝓝 (preciseRepresentative F (CanonicalWienerSpace.path ω t))) := fun t ht => by
       have h : Tendsto (fun n => Fm (n + 1) (CanonicalWienerSpace.path ω t)) atTop
           (𝓝 (preciseRepresentative F (CanonicalWienerSpace.path ω t))) :=
-        theorem_5_2.tendsto_mollify_of_isLebesguePoint hFloc
+        corollary_5_3.tendsto_mollify_of_isLebesguePoint hFloc
           (ψ := fun n => mollifierScale η (n + 1)) (fun n z => corollary_5_3.nonneg_scale hη _ z)
           (fun n => corollary_5_3.integral_scale hη (by omega))
           (fun n => by

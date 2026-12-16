@@ -6,7 +6,7 @@ module
 
 public import Mathlib
 public import WeakPathwiseIto.Appendix.AppendixBOriginal
-public import WeakPathwiseIto.Main.Theorem52Occupation
+public import WeakPathwiseIto.Main.Theorem52
 
 /-!
 # Theorem 5.2 (v3): the original authors' proof

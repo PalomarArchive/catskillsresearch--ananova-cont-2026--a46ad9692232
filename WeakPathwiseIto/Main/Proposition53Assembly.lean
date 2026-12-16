@@ -5,8 +5,8 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Main.Proposition53Proof
-public import WeakPathwiseIto.Main.Theorem52
+public import WeakPathwiseIto.Stochastic.ItoRiemannSums
+public import WeakPathwiseIto.Main.Theorem52V2
 public import WeakPathwiseIto.Main.Theorem51
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Main.WeakCovariation
@@ -38,7 +38,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-namespace proposition_5_3
+namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
@@ -98,7 +98,7 @@ theorem enorm_sq_eq_sum_coord (v : Rd d) : ‖v‖ₑ ^ 2 = ∑ i, ‖Rd.coord i
   rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), EuclideanSpace.norm_sq_eq,
     ENNReal.ofReal_sum_of_nonneg fun i _ => sq_nonneg _]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [proposition_5_3.coord_apply, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+  rw [brownianIto.coord_apply, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
     Real.norm_eq_abs, sq_abs]
 
 
@@ -108,7 +108,7 @@ theorem eLpNorm_mollify_sub_lt_top {f : Rd d → ℝ} (hf : MemLp f 2 volume) {�
     (hψs : Function.support ψ ⊆ Metric.ball 0 r) :
     eLpNorm (fun x => (∫ y, ψ (x - y) • f y) - f x) 2 volume < ∞ := by
   have hf' : MemLp f (ENNReal.ofReal 2) volume := by simpa using hf
-  have := theorem_5_2.eLpNorm_mollify_sub_le (by norm_num : (1 : ℝ) ≤ 2) hf' hψc hψ0 hψ1 hψs
+  have := corollary_5_3.eLpNorm_mollify_sub_le (by norm_num : (1 : ℝ) ≤ 2) hf' hψc hψ0 hψ1 hψs
   rw [show (ENNReal.ofReal 2) = 2 by simp] at this
   refine this.trans_lt ?_
   refine lt_of_le_of_lt (iSup₂_le fun z _ => ?_ : _ ≤ eLpNorm f 2 volume + eLpNorm f 2 volume)
@@ -164,7 +164,7 @@ theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F
       rw [Metric.mem_ball, dist_zero_right] at hy
       rw [Metric.mem_closedBall, dist_zero_right]; linarith
     simp only [D, f, Set.indicator_of_mem hyR]
-    rw [Rd.coord, inner_sub_left, ← Rd.coord, ← Rd.coord, proposition_5_3.coord_sum_smul_basisVec,
+    rw [Rd.coord, inner_sub_left, ← Rd.coord, ← Rd.coord, brownianIto.coord_sum_smul_basisVec,
       mollify_eq_indicator_of_mem_ball (hψs1 n) hy]
     congr 1
     refine integral_congr_ae (Eventually.of_forall fun z => ?_)
@@ -179,7 +179,7 @@ theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F
         fun y => (∫ z, Gi i z * ψ n (y - z)) - Gi i y := by
       funext y
       rw [(theorem_2_1_first.contDiff_convolution hG (hψ n) (hψc n)).2 y, Rd.coord,
-        inner_sub_left, ← Rd.coord, ← Rd.coord, proposition_5_3.coord_sum_smul_basisVec]
+        inner_sub_left, ← Rd.coord, ← Rd.coord, brownianIto.coord_sum_smul_basisVec]
     refine (AEMeasurable.enorm ?_).pow_const 2
     rw [heq]
     exact (hc.aestronglyMeasurable.sub (hGl i).aestronglyMeasurable).aemeasurable
@@ -206,7 +206,7 @@ theorem tendsto_gradient_mollify_L2loc {F : Rd d → ℝ} (hFloc : MemWLoc 1 2 F
     exact eLpNorm_mollify_sub_lt_top (hf2 R i) (hψ n).continuous (hψ0 n) (hψ1 n) (hψs n)
   · have hlim : Tendsto (fun n => ∑ i, eLpNorm (D n R i) 2 volume ^ 2) atTop (𝓝 0) := by
       have : ∀ i, Tendsto (fun n => eLpNorm (D n R i) 2 volume ^ 2) atTop (𝓝 0) := fun i => by
-        have h := theorem_5_2.tendsto_eLpNorm_mollify_sub (by norm_num : (1 : ℝ) ≤ 2) (hD2 R i)
+        have h := corollary_5_3.tendsto_eLpNorm_mollify_sub (by norm_num : (1 : ℝ) ≤ 2) (hD2 R i)
           (fun n => (hψ n).continuous) hψ0 hψ1 hψs
         rw [show ENNReal.ofReal 2 = 2 by simp] at h
         have := (ENNReal.continuous_pow 2).continuousAt.tendsto.comp h
@@ -236,7 +236,7 @@ theorem theorem_5_2_deterministic_grad {π : ℕ → Partition T}
             (𝓝 (F (CanonicalWienerSpace.path ω t)))) ∧
           Tendsto (fun m => occupationSeminorm π (CanonicalWienerSpace.path ω)
             (fun x => smoothHessian (Fm m) x - H x)) atTop (𝓝 0) := by
-  open theorem_5_2 in (
+  open corollary_5_3 in (
   -- Theorem 5.2's construction (`theorem_5_2_deterministic`), keeping `F_m = ψ_{φ(m)+N} ⋆ F`
   obtain ⟨s, hs, hFs⟩ := hF
   obtain ⟨H, hH⟩ := exists_isWeakHessian hF1
@@ -536,7 +536,7 @@ theorem proposition_5_3_proof {π : ℕ → Partition T} (hT : 0 < T)
     (fun R _ => by
       rw [lintegral_indicator measurableSet_ball]
       exact lintegral_GR_lt_top hFloc hG R)
-  refine ⟨H, hH, Fm, fun m _ => hFm m, E0 ∪ E1, theorem_5_2.isBrownianPolar_union hE0 hE1,
+  refine ⟨H, hH, Fm, fun m _ => hFm m, E0 ∪ E1, corollary_5_3.isBrownianPolar_union hE0 hE1,
     fun x₀ hx₀ => ?_⟩
   have hx0 : x₀ ∉ E0 := fun h => hx₀ (Or.inl h)
   have hx1 : x₀ ∉ E1 := fun h => hx₀ (Or.inr h)
@@ -566,15 +566,15 @@ theorem proposition_5_3_proof {π : ℕ → Partition T} (hT : 0 < T)
     rw [edist_eq_enorm_sub]
     exact le_iSup₂ (f := fun t (_ : t ∈ Icc 0 T) => ‖Jm m t ω - J t ω‖ₑ) t ht
   have hQV' := hQV.some
-  have hw := weakPathwiseIntegral_eq_limit (theorem_5_2.continuousOn_path ω) hQV'
-    (theorem_5_2.vanishes_path hT h2 ω) hF1 hH A hlim
+  have hw := weakPathwiseIntegral_eq_limit (corollary_5_3.continuousOn_path ω) hQV'
+    (corollary_5_3.vanishes_path hT h2 ω) hF1 hH A hlim
   refine ⟨A, rfl, fun t ht => ⟨hw t ht, ?_⟩⟩
-  have hI := theorem_5_1.tendsto_integral (theorem_5_2.continuousOn_path ω) hQV'
-    (theorem_5_2.vanishes_path hT h2 ω) hH A ht
+  have hI := theorem_5_1.tendsto_integral (corollary_5_3.continuousOn_path ω) hQV'
+    (corollary_5_3.vanishes_path hT h2 ω) hH A ht
   have := tendsto_nhds_unique hI (hlim t ht)
   linarith
 
 
-end proposition_5_3
+end brownianIto
 
 end WeakPathwiseIto

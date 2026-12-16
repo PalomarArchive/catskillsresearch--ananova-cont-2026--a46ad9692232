@@ -13,7 +13,9 @@ public import WeakPathwiseIto.Sobolev.IsWeakHessian
 public import WeakPathwiseIto.Sobolev.Theorem21Second
 public import WeakPathwiseIto.Main.Theorem51Steps
 
-/-! # Mollification steps of the proof of Theorem 5.2 (Appendix C)
+/-! # Mollification steps for Corollary 5.3 (v3; formerly the v2 Theorem 5.2 helpers, Appendix C)
+
+Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`).
 
 The purely analytic mollification lemmas of Appendix C (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`,
 `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of
@@ -28,7 +30,7 @@ open scoped ENNReal NNReal RealInnerProductSpace Convolution
 
 namespace WeakPathwiseIto
 
-namespace theorem_5_2
+namespace corollary_5_3
 
 variable {d : ℕ}
 
@@ -581,6 +583,6 @@ theorem memLp_of_isWeakHessian {p : ℝ} {F : Rd d → ℝ} (hF : MemW 2 (ENNRea
   rw [hH']
   exact hall
 
-end theorem_5_2
+end corollary_5_3
 
 end WeakPathwiseIto

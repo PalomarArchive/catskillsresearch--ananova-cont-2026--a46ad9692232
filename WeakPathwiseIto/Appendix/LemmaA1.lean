@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Bessel.IsBrownianPolar
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Appendix.PotentialProfile
 public import WeakPathwiseIto.Appendix.HeatKernel
-public import WeakPathwiseIto.Appendix.LemmaB1Steps
+public import WeakPathwiseIto.Appendix.LemmaA1Steps
 
 @[expose] public section
 
@@ -88,7 +88,7 @@ theorem lemma_A_1 {d : ℕ} (T : ℝ) {h : Rd d → ℝ} (hh : Integrable h) :
       (∀ x₀ ∉ E, ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤) ∧
       ∀ U : ℝ, 0 < U → ∀ x₀ ∉ E,
         ∫⁻ s in Ioc 0 U, brownianHitting.heatSemigroup d s (fun z => ‖h z‖ₑ) x₀ < ⊤ := by
-  obtain ⟨E, hE, hfin⟩ := lemma_B_1.proof T hh
+  obtain ⟨E, hE, hfin⟩ := lemma_A_1.proof T hh
   refine ⟨E, hE, hfin, fun U _ x₀ hx₀ => ?_⟩
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · have h1 : ∀ s (z : Rd 0), heatKernel 0 s (z - x₀) = 1 := by

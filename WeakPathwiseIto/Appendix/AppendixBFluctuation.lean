@@ -61,12 +61,12 @@ theorem integral_past_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s <
   set D : CanonicalWienerSpace d T → Rd d := fun ω =>
     CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B s ω with hD
   have hDm : Measurable D :=
-    (proposition_5_3.measurable_B t).sub (proposition_5_3.measurable_B s)
+    (brownianIto.measurable_B t).sub (brownianIto.measurable_B s)
   have hZm : Measurable Z := hZ.mono (itoL2.naturalSigma_le s) le_rfl
   have hind : IndepFun Z D P := by
     rw [IndepFun_iff_Indep]
     exact indep_of_indep_of_le_left
-      (proposition_5_3.indep_naturalSigma_increment x hs hst.le ht) hZ.comap_le
+      (brownianIto.indep_naturalSigma_increment x hs hst.le ht) hZ.comap_le
   have hlaw := hasLaw_increment_heatKernel x hs hst ht
   have hmap : P.map (fun ω => (Z ω, D ω)) = (P.map Z).prod (P.map D) :=
     (indepFun_iff_map_prod_eq_prod_map_map hZm.aemeasurable hDm.aemeasurable).1 hind
@@ -331,9 +331,9 @@ theorem lintegral_fluct_sq_le (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π 
   have hτ : 0 < τ := sub_pos.2 (π.left_lt_right i)
   have hb := itoL2.measurable_B_naturalSigma (d := d) (T := T) (π.t_mem i.castSucc) le_rfl
   have hbm : Measurable (CanonicalWienerSpace.B (d := d) (T := T) (π.left i)) :=
-    proposition_5_3.measurable_B _
+    brownianIto.measurable_B _
   have hrm : Measurable (CanonicalWienerSpace.B (d := d) (T := T) (π.right i)) :=
-    proposition_5_3.measurable_B _
+    brownianIto.measurable_B _
   have htr : ∀ ω, ENNReal.ofReal (truncReward Φ τ (CanonicalWienerSpace.B (π.left i) ω,
       CanonicalWienerSpace.B (π.right i) ω - CanonicalWienerSpace.B (π.left i) ω) ^ 2) =
         min (reward Φ π i ω) 1 ^ 2 := by
@@ -402,8 +402,8 @@ variable {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}
 /-- **Subgoal** (Theorem 5.2, Appendix B: measurability of the interval rewards). -/
 theorem measurable_reward (hΦ : ∀ τ, Measurable (Φ τ)) (π : Partition T) (i : Fin π.m) :
     Measurable (reward Φ π i) :=
-  (hΦ _).comp ((proposition_5_3.measurable_B _).prodMk
-    ((proposition_5_3.measurable_B _).sub (proposition_5_3.measurable_B _)))
+  (hΦ _).comp ((brownianIto.measurable_B _).prodMk
+    ((brownianIto.measurable_B _).sub (brownianIto.measurable_B _)))
 
 /-- **Subgoal** (Theorem 5.2, novel proof, replaces eqs. (39)-(40)): let `1 ≤ r ≤ 2` and suppose
 `∑_n ∑_i E_x Y_i^r < ∞` (this is eq. (38) combined with eq. (16)). Then for every choice of sets

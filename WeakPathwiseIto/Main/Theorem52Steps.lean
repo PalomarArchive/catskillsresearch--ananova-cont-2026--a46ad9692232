@@ -19,7 +19,7 @@ public import WeakPathwiseIto.Sobolev.Theorem21Second
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Main.Theorem51Steps
-public import WeakPathwiseIto.Main.Theorem52Mollify
+public import WeakPathwiseIto.Main.Corollary53Mollify
 
 /-! # Steps of the proof of Theorem 5.2 (Appendix C)
 
@@ -40,7 +40,7 @@ open scoped ENNReal NNReal RealInnerProductSpace Convolution
 
 namespace WeakPathwiseIto
 
-namespace theorem_5_2
+namespace corollary_5_3
 
 variable {d : ℕ} {T : ℝ}
 
@@ -334,7 +334,7 @@ theorem lintegral_gagliardo_eq_shift {E : Type*} [NormedAddCommGroup E] {A : Rd 
     refine ((hA.comp_fst.sub hsh).enorm.pow_const p).div ?_
     exact ((continuous_fst.edist (continuous_fst.add continuous_snd)).measurable.pow_const
       r).aemeasurable
-  rw [theorem_5_2.lintegral_lintegral_eq_add' (Φ := fun x y => ‖A x - A y‖ₑ ^ p / edist x y ^ r) hΦ]
+  rw [corollary_5_3.lintegral_lintegral_eq_add' (Φ := fun x y => ‖A x - A y‖ₑ ^ p / edist x y ^ r) hΦ]
   refine lintegral_congr fun h => ?_
   have he : ∀ x : Rd d, edist x (x + h) = ‖h‖ₑ := by
     intro x; rw [edist_comm, edist_eq_enorm_sub, add_sub_cancel_left]
@@ -914,6 +914,6 @@ theorem ae_forall_mem_not_mem_null {N : Set (Rd d)} (hN : volume N = 0) {S : Set
   (ae_ball_iff hS).2 fun t ht => measure_eq_zero_iff_ae_notMem.1
     (measure_path_mem_null x₀ hN (hpos t ht).1 (hpos t ht).2)
 
-end theorem_5_2
+end corollary_5_3
 
 end WeakPathwiseIto

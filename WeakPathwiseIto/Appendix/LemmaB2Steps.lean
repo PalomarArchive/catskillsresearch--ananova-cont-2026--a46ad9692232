@@ -162,7 +162,7 @@ theorem exists_polar_lintegral_potential_lt_top {f : Rd d → ℝ≥0∞} (hf : 
       ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
   have hi := integrable_toReal_of_lintegral_ne_top hf.aemeasurable hfi.ne
   have hae : ∀ᵐ x, f x < ∞ := ae_lt_top hf hfi.ne
-  obtain ⟨E, hE, hb⟩ := lemma_B_1.proof T hi
+  obtain ⟨E, hE, hb⟩ := lemma_A_1.proof T hi
   refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
   refine lt_of_eq_of_lt (lintegral_congr_ae (hae.mono fun x hx => ?_)) (hb x₀ hx₀)
   show f x * _ = ‖(f x).toReal‖ₑ * _

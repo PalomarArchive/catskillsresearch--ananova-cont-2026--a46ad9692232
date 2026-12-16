@@ -13,7 +13,7 @@ public import WeakPathwiseIto.Sobolev.IsWeakGradient
 public import WeakPathwiseIto.Main.Remark54DimOne
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
 public import WeakPathwiseIto.Sobolev.Theorem21First
-public import WeakPathwiseIto.Main.Theorem52Mollify
+public import WeakPathwiseIto.Main.Corollary53Mollify
 
 /-! # Remark 5.4, sufficient Sobolev embedding condition: subgoal decomposition
 
@@ -1229,13 +1229,13 @@ theorem exists_smooth_approx {d : ℕ} {r : ℝ} (hr : 1 ≤ r) {u : Rd d → �
   have hwr : ∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (w n) ∧ HasCompactSupport (w n) :=
     fun n => mollify_contDiff_hasCompactSupport (hu.locallyIntegrable hr1) hc (hψs n) (hψc n)
   have h1 : Tendsto (fun n => eLpNorm (w n - u) (ENNReal.ofReal r) volume) atTop (𝓝 0) := by
-    refine (theorem_5_2.tendsto_eLpNorm_mollify_sub hr hu (fun n => (hψs n).continuous) hψ0
+    refine (corollary_5_3.tendsto_eLpNorm_mollify_sub hr hu (fun n => (hψs n).continuous) hψ0
       hψ1 hψsupp).congr fun n => ?_
     congr 1; funext x
     simp only [hw, Pi.sub_apply, smul_eq_mul, mul_comm]
   have h2 : Tendsto (fun n => eLpNorm (fun x => gradient (w n) x - G x) (ENNReal.ofReal r)
       volume) atTop (𝓝 0) := by
-    refine (theorem_5_2.tendsto_eLpNorm_mollify_sub hr hG2 (fun n => (hψs n).continuous) hψ0
+    refine (corollary_5_3.tendsto_eLpNorm_mollify_sub hr hG2 (fun n => (hψs n).continuous) hψ0
       hψ1 hψsupp).congr fun n => ?_
     congr 1; funext x
     rw [gradient_mollify_eq hG (hG2.locallyIntegrable hr1) (hψs n) (hψc n)]

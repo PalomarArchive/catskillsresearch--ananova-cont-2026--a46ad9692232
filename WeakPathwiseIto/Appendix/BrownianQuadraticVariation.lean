@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Smooth.HasQuadraticVariation
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation
 public import WeakPathwiseIto.Bessel.WienerLawExists
-public import WeakPathwiseIto.Main.Proposition53Steps
+public import WeakPathwiseIto.Stochastic.BrownianIncrements
 
 /-!
 # Brownian quadratic variation under summable mesh (Section 5.2, Appendix B)
@@ -401,8 +401,8 @@ theorem ae_tendsto_discreteQV_inner_at {π : ℕ → Partition T}
   have hXm : ∀ n, Measurable (X n) := fun n => by
     simp only [X, discreteQuadraticVariation]
     refine Measurable.sub (Finset.measurable_sum _ fun i _ => ?_) measurable_const
-    exact (((proposition_5_3.measurable_B _).inner measurable_const).sub
-      ((proposition_5_3.measurable_B _).inner measurable_const)).pow_const 2
+    exact (((brownianIto.measurable_B _).inner measurable_const).sub
+      ((brownianIto.measurable_B _).inner measurable_const)).pow_const 2
   have hsum : ∑' n, ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x < ∞ := by
     calc ∑' n, ∫⁻ ω, ‖X n ω‖ₑ ^ 2 ∂CanonicalWienerSpace.P (T := T) x
         ≤ ∑' n, ENNReal.ofReal (2 * ‖a‖ ^ 4 * T * (π n).mesh) :=

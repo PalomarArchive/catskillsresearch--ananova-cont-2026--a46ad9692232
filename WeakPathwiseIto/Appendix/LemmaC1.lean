@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Main.Theorem52Occupation
+public import WeakPathwiseIto.Main.Theorem52
 public import WeakPathwiseIto.Main.SuccessiveRatioBound
 public import WeakPathwiseIto.Appendix.AppendixBEq41Rewards
 public import WeakPathwiseIto.Appendix.AppendixBFluctuation

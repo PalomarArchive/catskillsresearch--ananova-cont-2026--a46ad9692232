@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Sobolev.PreciseRepresentative
 public import WeakPathwiseIto.Sobolev.IsLebesguePoint
-public import WeakPathwiseIto.Main.Theorem52
+public import WeakPathwiseIto.Main.Theorem52V2
 public import WeakPathwiseIto.Main.Proposition53Assembly
 public import WeakPathwiseIto.Main.IsLocalItoIntegral
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
@@ -53,6 +53,6 @@ theorem proposition_5_3 {π : ℕ → Partition T} (hT : 0 < T)
               ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t ω ∧
                 F (CanonicalWienerSpace.path ω t) - F (CanonicalWienerSpace.path ω 0) =
                   J t ω + 1 / 2 * weakCovariation A t := by
-  exact proposition_5_3.proposition_5_3_proof hT h1 h2 hp hF hF1 hFloc hG hGm hFrep
+  exact brownianIto.proposition_5_3_proof hT h1 h2 hp hF hF1 hFloc hG hGm hFrep
 
 end WeakPathwiseIto

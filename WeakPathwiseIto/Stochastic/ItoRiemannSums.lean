@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Main.Proposition53Steps
+public import WeakPathwiseIto.Stochastic.BrownianIncrements
 public import WeakPathwiseIto.Main.ItoL2Theory
 public import WeakPathwiseIto.Main.IsLocalItoIntegral
 public import WeakPathwiseIto.Main.ItoRiemannSum
@@ -20,7 +20,10 @@ public import WeakPathwiseIto.Smooth.FollmerIntegral
 public import WeakPathwiseIto.Main.Theorem52PathSteps
 public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 
-/-! # Proof of Proposition 5.3, following the paper step by step
+/-! # Itô Riemann sums and L² Itô integrals (infrastructure for Proposition 5.4)
+
+Formerly `Main/Proposition53Proof.lean` (v2 Proposition 5.3); namespace `brownianIto`. The step labels
+below refer to the v2 proof; v3 Proposition 5.4 uses the Riemann-sum / BDG / Lipschitz-integrand parts.
 
 * **P53.C** (subsequence and polar set): the deterministic subsequence with
   `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`,
@@ -41,7 +44,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-namespace proposition_5_3
+namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
@@ -175,7 +178,7 @@ theorem exists_polar_of_lintegral_lt_top {f : Rd d → ℝ≥0∞} (hf : Measura
     (hfi : ∫⁻ x, f x < ∞) : ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
       ∫⁻ x, f x * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ∞ := by
   obtain ⟨hi, hae⟩ := integrable_toReal_of_lintegral_lt_top hf hfi
-  obtain ⟨E, hE, hb⟩ := lemma_B_1.proof T hi
+  obtain ⟨E, hE, hb⟩ := lemma_A_1.proof T hi
   exact ⟨E, hE, fun x₀ hx₀ => by rw [lintegral_mul_eq_toReal hae]; exact hb x₀ hx₀⟩
 
 /-- **Subgoal** (P53.C, E1.b): the empty set is Brownian-polar. -/
@@ -258,7 +261,7 @@ theorem lintegral_stopped_le_closedBall (R : ℝ) (f : Rd d → ℝ≥0∞)
   · have hlt := (le_exitTime_iff R hu.1.le ω).1 h
     -- `|B(u)| ≤ R` by continuity from the left on `[0, u)`
     have hc : ContinuousOn (fun s => ‖CanonicalWienerSpace.path ω s‖) (Icc 0 u) :=
-      (theorem_5_2.continuousOn_path ω).norm.mono (Icc_subset_Icc_right hu.2)
+      (corollary_5_3.continuousOn_path ω).norm.mono (Icc_subset_Icc_right hu.2)
     have hcl := hc.preimage_isClosed_of_isClosed isClosed_Icc (isClosed_Iic (a := R))
     have hsub : Ico 0 u ⊆ Icc 0 u ∩ (fun s => ‖CanonicalWienerSpace.path ω s‖) ⁻¹' Iic R :=
       fun s hs => ⟨Ico_subset_Icc_self hs, (hlt s hs.1 hs.2).le⟩
@@ -396,7 +399,7 @@ theorem le_exitTime_iff_rat (R : ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) (ω : Canon
       ∀ n : ℕ, ∃ m : ℕ, ∀ q : ℚ, 0 ≤ (q : ℝ) → (q : ℝ) ≤ t - 1 / ((n : ℝ) + 1) →
         ‖CanonicalWienerSpace.B (q : ℝ) ω‖ ≤ R - 1 / ((m : ℝ) + 1) := by
   rw [le_exitTime_iff R ht.1 ω]
-  have hp := theorem_5_2.continuousOn_path ω
+  have hp := corollary_5_3.continuousOn_path ω
   have hpos : ∀ k : ℕ, (0 : ℝ) < 1 / ((k : ℝ) + 1) := fun k => Nat.one_div_pos_of_nat
   constructor
   · intro h n
@@ -1288,13 +1291,13 @@ theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0
         (CanonicalWienerSpace.P (T := T) x) := by
   refine ⟨hg.continuous.measurable.comp (itoL2.measurable_path_naturalSigma hs.1 le_rfl), ?_⟩
   have := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
-  obtain ⟨hD2, -, -⟩ := proposition_5_3.increment_moments x le_rfl hs.1 hs.2
+  obtain ⟨hD2, -, -⟩ := brownianIto.increment_moments x le_rfl hs.1 hs.2
   have hf : MemLp (fun ω : CanonicalWienerSpace d T =>
       g (CanonicalWienerSpace.path ω s) - g x) 2 (CanonicalWienerSpace.P (T := T) x) := by
     refine hD2.of_le_mul (c := K) ?_ ?_
-    · exact ((hg.continuous.measurable.comp (proposition_5_3.measurable_B s)).sub
+    · exact ((hg.continuous.measurable.comp (brownianIto.measurable_B s)).sub
         measurable_const).aestronglyMeasurable
-    · filter_upwards [proposition_5_3.ae_B_zero_eq x (hs.1.trans hs.2)] with ω hω
+    · filter_upwards [brownianIto.ae_B_zero_eq x (hs.1.trans hs.2)] with ω hω
       rw [hω, ← dist_eq_norm, ← dist_eq_norm]
       exact hg.dist_le_mul _ _
   convert hf.add (memLp_const (g x)) using 1
@@ -1566,7 +1569,7 @@ theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
 theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
     (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => itoRiemannSum π g t ω) (Icc 0 T) := by
-  have hp := theorem_5_2.continuousOn_path ω
+  have hp := corollary_5_3.continuousOn_path ω
   have hT : 0 ≤ T := π.nonneg
   have hmin : ∀ r ∈ Icc 0 T,
       ContinuousOn (fun t => CanonicalWienerSpace.path ω (min r t)) (Icc 0 T) :=
@@ -1828,6 +1831,6 @@ theorem ae_stopped_eq_sub (x₀ : Rd d) {R : ℕ} (hR : 1 ≤ R) (g G : Rd d →
   have hle : ENNReal.ofReal t ≤ CanonicalWienerSpace.exitTime R ω := by rw [hτ]; exact le_top
   rw [h1 t ht hle, h2 t ht hle]
 
-end proposition_5_3
+end brownianIto
 
 end WeakPathwiseIto
