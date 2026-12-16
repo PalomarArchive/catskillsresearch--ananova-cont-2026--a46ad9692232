@@ -200,6 +200,7 @@ VERIFIED: set[str] = {
     "Main.Proposition55Steps",
     "Main.Proposition55Covariation",
     "Main.Remark56",
+    "Stochastic.ItoLimit",
     "Stochastic.ItoMaximal",
     "Stochastic.GeneralLocalIto",
     "Stochastic.IsGeneralLocalItoIntegral",
@@ -318,6 +319,7 @@ PAPER_LABEL: dict[str, str] = {
     "Stochastic.IsGeneralLocalItoIntegral": "General local Ito integral (Prop 5.4), localized at sigma_n = inf{t : int_0^t |theta|^2 > n}",
     "Stochastic.GeneralLocalIto": "General local Ito integral: existence, uniqueness, L2 integrals, clock cuts (Prop 5.4)",
     "Stochastic.ItoMaximal": "Prop 5.4 infrastructure: Doob weak-L1 for continuous L2 Ito integrals, Lenglart-type energy bound E[1_{sup|I|<=eps} int_0^T|H|^2] <= eps^2, comparison of general local integrals via a clock cut",
+    "Stochastic.ItoLimit": "Prop 5.4 infrastructure: limits of L2 Ito integrals (L1-Cauchy terminal values + ds dP-a.e. convergence of integrands => energy finite a.s., general local integral of the limit, uniform convergence in probability)",
     "Main.Remark54": "Remark 5.4",
 }
 
