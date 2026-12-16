@@ -33,6 +33,7 @@ GITHUB = "https://github.com/catskillsresearch/ananova-cont-2026/blob/main/"
 SOURCE_LABEL = "Ananova–Cont (arXiv:2608.07365v3)"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lean_decls import decls_of as lean_decls_of  # noqa: E402
 from writeup_paper_boxes import PAPER_BOXES, MODULE_TITLES, SECTION_BLURBS, ALIGNMENT  # noqa: E402
 
 SECTION_IDS = [
@@ -72,13 +73,24 @@ LEAN_IMPORT_RE = re.compile(
     r"^\s*(?:public\s+)?import\s+WeakPathwiseIto(?:\.(\S+))?",
     re.M,
 )
-DECL_RE = re.compile(
-    r"(?P<doc>(?:/--[\s\S]*?--/\s*)?)"
-    r"(?P<mods>(?:(?:private|protected|noncomputable|public|scoped|local)\s+)*)"
-    r"(?P<kind>theorem|lemma|def|structure|class|abbrev|inductive|instance|opaque)\s+"
-    r"(?P<name>[A-Za-z0-9_'.]+)",
-    re.M,
-)
+# Declarations are enumerated by scripts/lean_decls.py (comment-aware; docstrings
+# end in "-/").  Their English renderings are NOT generated here: they are the
+# reviewed translations kept in Writeup/english_translations.json, keyed by module
+# and declaration key.  A declaration without a translation is a hard error.
+TRANSLATIONS_PATH = WRITEUP / "english_translations.json"
+# Sidecar key holding the summary of a module that has no usable module docstring.
+MODULE_SUMMARY_KEY = "__module_summary__"
+MISSING_TRANSLATIONS: list[str] = []
+STALE_TRANSLATIONS: list[str] = []
+
+
+def load_translations() -> dict[str, dict[str, str]]:
+    if not TRANSLATIONS_PATH.is_file():
+        raise SystemExit(f"missing {TRANSLATIONS_PATH.relative_to(ROOT)}")
+    return json.loads(TRANSLATIONS_PATH.read_text(encoding="utf-8"))
+
+
+TRANSLATIONS = load_translations()
 
 GREEN_DIV = (
     '<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; '
@@ -181,14 +193,7 @@ def module_doc(text: str) -> str:
 
 
 def decls_of(text: str) -> list[dict]:
-    out = []
-    for m in DECL_RE.finditer(text):
-        name = m.group("name")
-        doc = re.sub(
-            r"\s+", " ", (m.group("doc") or "").replace("/--", "").replace("-/", "")
-        ).strip()
-        out.append({"kind": m.group("kind"), "name": name, "doc": doc})
-    return out
+    return lean_decls_of(text)
 
 
 def pretty_title(mod: str) -> str:
@@ -225,10 +230,15 @@ def format_math(boxes: list[dict]) -> str:
 def english_of(mod: str, text: str) -> str:
     parts = [
         "The following is an AI-generated mathematical-English account of "
-        "every declaration in this Lean module, written from the Lean source "
-        "and its docstrings.\n"
+        "every declaration in this Lean module, translated from its Lean "
+        "statement (binders, hypotheses and conclusion) and its docstring.\n"
     ]
     doc = module_doc(text)
+    # The first sentence of the module docstring is already shown as the leaf summary
+    # (summary_of); repeat only the remainder here, so the leaf does not say it twice.
+    summ = summary_of(mod, text).strip() if doc else ""
+    if doc and summ and doc.startswith(summ.rstrip(".")):
+        doc = doc[len(summ.rstrip(".")):].lstrip(". ").strip()
     if doc:
         parts.append(doc + "\n")
     note = ALIGNMENT.get(mod)
@@ -251,15 +261,18 @@ def english_of(mod: str, text: str) -> str:
         "instance": "Instance",
         "opaque": "Opaque definition",
     }
+    table = TRANSLATIONS.get(mod, {})
+    keys = set()
     for d in decls:
         kind = kind_map.get(d["kind"], d["kind"].capitalize())
-        if d["doc"]:
-            parts.append(f"**{kind}** (`{d['name']}`). {d['doc']}\n")
-        else:
-            parts.append(
-                f"**{kind}** (`{d['name']}`). Stated and proved in Lean; "
-                "see the source listing below.\n"
-            )
+        keys.add(d["key"])
+        english = (table.get(d["key"]) or "").strip()
+        if not english:
+            MISSING_TRANSLATIONS.append(f"{mod}: {d['key']}")
+            continue
+        label = d["display"] or "anonymous instance"
+        parts.append(f"**{kind}** (`{label}`). {english}\n")
+    STALE_TRANSLATIONS.extend(f"{mod}: {k}" for k in table if k not in keys and k != MODULE_SUMMARY_KEY)
     return "\n".join(parts)
 
 
@@ -294,11 +307,15 @@ def summary_of(mod: str, text: str) -> str:
         if not s.endswith("."):
             s += "."
         return s + "\n"
-    n = len(decls_of(text))
-    return (
-        f"Lean module `{lean_rel(mod)}` supporting the formalization "
-        f"({n} declarations).\n"
-    )
+    # No usable module docstring: use a reviewed summary from the sidecar instead of a
+    # generic placeholder, and fail loudly if there is none.
+    summ = (TRANSLATIONS.get(mod, {}).get(MODULE_SUMMARY_KEY) or "").strip()
+    if not summ:
+        raise SystemExit(
+            f"{mod}: no module docstring and no {MODULE_SUMMARY_KEY!r} entry in "
+            f"{TRANSLATIONS_PATH.relative_to(ROOT)}"
+        )
+    return summ + "\n"
 
 
 def write_leaf(sec: str, mod: str) -> str:
@@ -539,6 +556,19 @@ def main() -> int:
         build_section_svg(sec, ordered, titles)
         total += len(ordered)
         print(f"{sec}: {len(ordered)} modules")
+    if STALE_TRANSLATIONS:
+        print(f"warn: {len(STALE_TRANSLATIONS)} translations name no declaration:", file=sys.stderr)
+        for s in STALE_TRANSLATIONS[:50]:
+            print(f"  {s}", file=sys.stderr)
+    if MISSING_TRANSLATIONS:
+        print(
+            f"error: {len(MISSING_TRANSLATIONS)} declarations have no English translation in "
+            f"{TRANSLATIONS_PATH.relative_to(ROOT)}:",
+            file=sys.stderr,
+        )
+        for s in MISSING_TRANSLATIONS[:200]:
+            print(f"  {s}", file=sys.stderr)
+        return 1
     build_overview_svg(by_sec)
     remove_stale_leaves(by_sec)
     print(f"scaffolded {total} leaves")
