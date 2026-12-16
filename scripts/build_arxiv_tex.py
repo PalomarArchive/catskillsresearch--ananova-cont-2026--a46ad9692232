@@ -243,7 +243,7 @@ _SOURCE_HEADER_RE = re.compile(
     r"^\*\*((?:Ben Yaacov|Lyasoff|Nowakowska)\b.*?)\*\*\s*$",
 )
 
-_DEFAULT_SOURCE_TITLE = r"Ananova--Cont, arXiv:2608.07365v2"
+_DEFAULT_SOURCE_TITLE = r"Ananova--Cont, arXiv:2608.07365v3"
 
 
 def _is_source_header(stripped: str) -> bool:
@@ -860,10 +860,12 @@ def build_title_page(abstract_latex: str) -> str:
         \\begin{{center}}
           \\small
           \\textbf{{ORCID:}} {ORCID} \\\\
+          \\textbf{{Revised to arXiv:2608.07365v3:}} \\url{{https://arxiv.org/abs/2608.07365v3}} \\\\
           \\textbf{{Palomar Registration:}} {palomar_latex}
         \\end{{center}}
 
         \\begin{{abstract}}
+        \\footnotesize
         {abstract_latex.strip()}
         \\end{{abstract}}
 

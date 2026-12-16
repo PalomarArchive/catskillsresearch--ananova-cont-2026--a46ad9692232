@@ -556,20 +556,22 @@ def expand_import(
         pdf = figures / f"{stem}-{digest}.pdf"
         png = figures / f"{stem}-{digest}.png"
         if dot_src.is_file() and shutil.which("dot"):
+            # 300-dpi PNG straight from Graphviz: arXiv/journal uploads take a
+            # .zip of only .tex, .png and references.bib, so no PDF figures.
             needs = (
-                not pdf.is_file()
-                or pdf.stat().st_mtime < dot_src.stat().st_mtime
+                not png.is_file()
+                or png.stat().st_mtime < dot_src.stat().st_mtime
             )
             if needs:
                 proc = subprocess.run(
-                    ["dot", "-Tpdf", str(dot_src), "-o", str(pdf)],
+                    ["dot", "-Tpng", "-Gdpi=300", str(dot_src), "-o", str(png)],
                     capture_output=True,
                     text=True,
                     check=False,
                 )
-                if proc.returncode != 0 or not pdf.is_file():
-                    return f"\n\n*dot→PDF failed:* `{rel}`\n\n"
-            return f"\n\n![{caption}]({pdf.relative_to(ROOT).as_posix()})\n\n"
+                if proc.returncode != 0 or not png.is_file():
+                    return f"\n\n*dot→PNG failed:* `{rel}`\n\n"
+            return f"\n\n![{caption}]({png.relative_to(ROOT).as_posix()})\n\n"
         if not png.is_file():
             convert = shutil.which("convert")
             if not convert:
