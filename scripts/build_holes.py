@@ -203,6 +203,7 @@ VERIFIED: set[str] = {
     "Stochastic.ItoLimit",
     "Main.Proposition54Stochastic",
     "Main.Proposition54",
+    "Main.Proposition55",
     "Stochastic.ItoMaximal",
     "Stochastic.GeneralLocalIto",
     "Stochastic.IsGeneralLocalItoIntegral",
@@ -324,6 +325,7 @@ PAPER_LABEL: dict[str, str] = {
     "Stochastic.ItoLimit": "Prop 5.4 infrastructure: limits of L2 Ito integrals (L1-Cauchy terminal values + ds dP-a.e. convergence of integrands => energy finite a.s., general local integral of the limit, uniform convergence in probability)",
     "Main.Proposition54Stochastic": "Proposition 5.4 steps: smooth Ito integrals J_m of grad F_m(B), L1-Cauchy J_m(T) (classical Ito formula + L^p dominators + Lemma A.1), ds dP-a.e. grad F_m(B) -> grad F(B), identification with the pathwise integral, a.s. continuity of F(B)",
     "Main.Proposition54": "Proposition 5.4 (Follmer-Protter): eqs. (gradient-integrability), (stochastic-identification), (Laplacian-identification), (weak-Brownian-Ito)",
+    "Main.Proposition55": "Proposition 5.5: eq. (direct-covariation) under M_2 < inf with continuity of F(B) from Prop 5.4 (eq. (direct-integral) pending)",
     "Main.Remark54": "Remark 5.4",
 }
 
