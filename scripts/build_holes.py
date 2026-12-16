@@ -176,6 +176,8 @@ VERIFIED: set[str] = {
     "Occupation.Remark44PolarPoints",
     "Appendix.SemigroupMaximal",
     "Appendix.BrownianQuadraticVariation",
+    "Appendix.AppendixBGaussian",
+    "Appendix.AppendixBMoments",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -260,6 +262,8 @@ PAPER_LABEL: dict[str, str] = {
     "Occupation.Remark45": "Remark 4.5",
     "Occupation.Remark45LeftSums": "Remark 4.5 (d = 1 left sums)",
     "Appendix.LemmaA2": "Lemma A.2",
+    "Appendix.AppendixBGaussian": "Theorem 5.2 / App. B Gaussian increments (subgoals)",
+    "Appendix.AppendixBMoments": "Theorem 5.2 / App. B eq. (36) (subgoals)",
     "Main.Remark54": "Remark 5.4",
 }
 

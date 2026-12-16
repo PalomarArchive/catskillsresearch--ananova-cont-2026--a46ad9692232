@@ -85,6 +85,8 @@ public import WeakPathwiseIto.Occupation.Remark44PolarPoints
 public import WeakPathwiseIto.Occupation.Remark45
 public import WeakPathwiseIto.Occupation.Remark45LeftSums
 public import WeakPathwiseIto.Appendix.LemmaA2
+public import WeakPathwiseIto.Appendix.AppendixBGaussian
+public import WeakPathwiseIto.Appendix.AppendixBMoments
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Smooth.Corollary32
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation
