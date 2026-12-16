@@ -92,6 +92,7 @@ public import WeakPathwiseIto.Appendix.AppendixBFluctuation
 public import WeakPathwiseIto.Appendix.AppendixBDomination
 public import WeakPathwiseIto.Appendix.AppendixBTimeFluct
 public import WeakPathwiseIto.Appendix.AppendixBEq41
+public import WeakPathwiseIto.Appendix.AppendixBEq41Rewards
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Smooth.Corollary32
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation
