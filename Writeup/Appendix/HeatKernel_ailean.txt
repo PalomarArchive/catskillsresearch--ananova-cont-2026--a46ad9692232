@@ -1,37 +1,15 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Definition** (`heatKernel`). The Gaussian heat kernel $p_s(x) := (2πs)^{-d/2} e^{-|x|^{2}/(2s)}$ (Appendix A).
 
-The Gaussian heat kernel `p_s(x) := (2πs)^{-d/2} e^{-|x|²/(2s)}` (Appendix B).
+**Theorem** (`heatKernel.scaling`). For $x\ne0$ and $u>0$: $p_{|x|^2u}(x) = |x|^{-d}\,(2πu)^{-d/2}e^{-1/(2u)}$.
 
-**Definition** (`heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.integrableOn_unitKernel`). For $d ≥ 3$, $u ↦ (2πu)^{-d/2} e^{-1/(2u)}$ is integrable on $(0, ∞)$ (substitute $v = 1/u$).
 
-**Theorem** (`scaling`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.integral_le_potentialProfile_of_two_lt`). For $d>2$ and every $T$ there is $C$ such that $\int_0^Tp_s(x)\,ds\le C\,ν(|x|) = C|x|^{2-d}$ for all $x\ne0$ (scaling $s=|x|^2u$).
 
-**Theorem** (`integrableOn_unitKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.integral_le_potentialProfile_one`). $∫_0^T p_s(x) ds ≤ C$, since $p_s(x) ≤ (2πs)^{-1/2}$ and $s^{-1/2}$ is integrable on $(0, T]$.
 
-**Theorem** (`integral_le_potentialProfile_of_two_lt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.le_inv_two_mul_add`). In dimension $d=2$, for $s>0$: $p_s(x)\le π^{-1}/(2s+|x|^2)$, since $e^{-y}\le1/(1+y)$.
 
-**Theorem** (`integral_le_potentialProfile_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.integral_le_potentialProfile_two`). In dimension $2$, for every $T$ there is $C$ with $\int_0^Tp_s(x)\,ds\le C\,ν(|x|)$ for $x\ne0$, using $\int_0^Tp_s(x)\,ds\le(2π)^{-1}\log(1+2T/|x|^2)$.
 
-**Theorem** (`le_inv_two_mul_add`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_le_potentialProfile_two`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_le_potentialProfile`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`div_scaling`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integrableOn_unitProfile`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_div_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`le_rpow_mul`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integrableOn_Ioc`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`riemannSum_le_integral`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`riemannSum_le_potentialProfile`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`heatKernel.integrableOn_Ioc`). For $d ≥ 1$ and $x ≠ 0$, $s ↦ p_s(x)$ is integrable on $(0, T]$ (dominations from the proof of eq. (31)).

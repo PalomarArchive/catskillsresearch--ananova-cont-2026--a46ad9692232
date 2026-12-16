@@ -4,7 +4,7 @@ constant reached from the compared theorems (same walk as the strict closure che
 Template for scripts/gen_challenge.py.
 
 Strict Palomar-style closure fingerprint (mirrors Comparator/Compare.lean `loop`).
-Usage: copied to a temporary file with `WeakPathwiseItoComparator.Solution` and ``WeakPathwiseIto.theorem_5_1, `WeakPathwiseIto.theorem_5_1_tendsto, `WeakPathwiseIto.theorem_5_1_unique, `WeakPathwiseIto.theorem_5_2, `WeakPathwiseIto.theorem_5_2_deterministic, `WeakPathwiseIto.proposition_5_3` substituted (see
+Usage: copied to a temporary file with `WeakPathwiseItoComparator.Solution` and ``WeakPathwiseIto.theorem_5_1, `WeakPathwiseIto.theorem_5_1_tendsto, `WeakPathwiseIto.theorem_5_1_unique, `WeakPathwiseIto.theorem_5_2, `WeakPathwiseIto.theorem_5_2_original, `WeakPathwiseIto.corollary_5_3, `WeakPathwiseIto.proposition_5_4, `WeakPathwiseIto.proposition_5_5` substituted (see
 scripts/compare_challenge_solution_strict.sh). Prints one `name <TAB> fingerprint` line per
 constant reached from the theorem targets: targets contribute only their type (and the constants
 in it); every other reached constant contributes its full `ConstantInfo` (type, value, safety,
@@ -42,7 +42,7 @@ def usedConsts (ci : ConstantInfo) : Array Name := Id.run do
 
 run_cmd Lean.Elab.Command.liftCoreM do
   let env ← getEnv
-  let targets : Array Name := #[`WeakPathwiseIto.theorem_5_1, `WeakPathwiseIto.theorem_5_1_tendsto, `WeakPathwiseIto.theorem_5_1_unique, `WeakPathwiseIto.theorem_5_2, `WeakPathwiseIto.theorem_5_2_deterministic, `WeakPathwiseIto.proposition_5_3]
+  let targets : Array Name := #[`WeakPathwiseIto.theorem_5_1, `WeakPathwiseIto.theorem_5_1_tendsto, `WeakPathwiseIto.theorem_5_1_unique, `WeakPathwiseIto.theorem_5_2, `WeakPathwiseIto.theorem_5_2_original, `WeakPathwiseIto.corollary_5_3, `WeakPathwiseIto.proposition_5_4, `WeakPathwiseIto.proposition_5_5]
   let tset : Std.HashSet Name := Std.HashSet.ofArray targets
   let mut work : Array Name := #[]
   let mut checked : Std.HashSet Name := {}

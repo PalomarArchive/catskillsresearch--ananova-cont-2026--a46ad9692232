@@ -1,0 +1,20 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, Section 4.1, the constant $c_d$ (itosobolev.tex ll. 422–437)**
+
+the constant $c_d$ is chosen such that
+$$
+c_d
+:=
+\left[
+\int_{B(0,1/2)}
+\left(
+\frac{1}{\left|x-\frac12 e_1\right|^{d-2}} +
+\frac{1}{\left|x+\frac12 e_1\right|^{d-2}}
+\right)\,dx
+\right]^{-1} =
+\frac{2}{|B(0,1)|}.
+$$
+so that by homogeneity $\int_{{\mathbb{R}}^d} L^{n,i}_{\omega}(x) dx=|\omega(t^n_{i+1})\,-\,\omega(t^n_i)|^2$ and $$\int_{{\mathbb{R}}^d} L^{\pi_n}_{\omega}(x) dx= \sum_{i=0}^{m(n)-1} |\omega(t^n_{i+1})\,-\,\omega(t^n_i)|^2.$$
+
+</div>

@@ -1,0 +1,41 @@
+The purely analytic mollification lemmas of the proof of Corollary 5.3 (v2 Appendix C) (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`, `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of `Main.Theorem52Steps` unchanged so that they do not depend on the probabilistic steps.
+
+**Theorem** (`corollary_5_3.exists_isWeakGradient`). For $k\ge1$, every $F\in W^{k,1}$ has a weak gradient $G$.
+
+**Theorem** (`corollary_5_3.coord_toEuclideanCLM`). For a matrix $M$, the $i$-th coordinate of $Me_j$ is the entry $M_{ij}$.
+
+**Theorem** (`corollary_5_3.exists_isWeakHessian`). Every $F\in W^{2,1}$ has a weak Hessian $H:ℝ^d\to L(ℝ^d,ℝ^d)$.
+
+**Theorem** (`corollary_5_3.norm_convolution_le_of_bound`). For a bounded bilinear map $L$, integrable real $F$ and $\|g\|\le C$: $\|(F\star_Lg)(x)\|\le\|L\|\,C\,\|F\|_1$.
+
+**Theorem** (`corollary_5_3.contDiffBounded_convolution`). For $F\in W^{2,1}$ and smooth compactly supported $ψ$, the mollification $F\starψ$ lies in $C^2_b$.
+
+**Theorem** (`corollary_5_3.isWeakDerivative_zero`). A locally integrable $f$ is its own weak derivative of order $0$.
+
+**Theorem** (`corollary_5_3.isWeakDerivative_single_of_contDiff`). For $f\in C^1$, the classical partial derivative $∂_if$ is a weak derivative of $f$.
+
+**Theorem** (`corollary_5_3.le_one_cases`). A multi-index of order at most $1$ is $0$ or a unit vector $e_i$.
+
+**Theorem** (`corollary_5_3.order_le_two_cases`). A multi-index of order at most $2$ is $0$, $e_i$, or $e_i+e_j$.
+
+**Theorem** (`corollary_5_3.fderiv_convolution_apply`). For locally integrable $F$ and $g\in C^1_c$: the directional derivative $D(F\star g)(x)v$ equals $(F\star Dg(\cdot)v)(x)$.
+
+**Theorem** (`corollary_5_3.memW_convolution`). For $F\in W^{2,1}$ and smooth compactly supported $ψ$: $F\starψ\in W^{2,1}$.
+
+**Theorem** (`corollary_5_3.mollify_mem`). For $F\in W^{2,1}$ and smooth compactly supported $ψ$: $F\starψ\in C^2_b\cap W^{2,1}$.
+
+**Theorem** (`corollary_5_3.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport`). Continuity of translation for continuous compactly supported $g$: $\|g(\cdot-z)-g\|_p\to0$ as $z\to0$ ($p\ge1$).
+
+**Theorem** (`corollary_5_3.tendsto_eLpNorm_comp_sub_sub`). Continuity of translation in $L^p$, $1\le p<\infty$: $\|f(\cdot-z)-f\|_p\to0$ as $z\to0$.
+
+**Theorem** (`corollary_5_3.mollify_sub_eq`). For $f\in L^p$ and a continuous compactly supported $ψ$ with $\intψ=1$: $(ψ\star f)(x)-f(x) = \int ψ(z)(f(x-z)-f(x))\,dz$.
+
+**Theorem** (`corollary_5_3.eLpNorm_mollify_sub_le`). For $f\in L^p$ and a probability density $ψ$ supported in $B(0,r)$: $\|ψ\star f-f\|_p\le\sup_{|z|<r}\|f(\cdot-z)-f\|_p$.
+
+**Theorem** (`corollary_5_3.tendsto_eLpNorm_mollify_sub`). For $f\in L^p$, $p\ge1$, and an approximate identity $(ψ_n)$ with shrinking supports: $\|ψ_n\star f-f\|_p\to0$.
+
+**Theorem** (`corollary_5_3.exists_isWeakGradient_of_memW`). For $k\ge1$, every $F\in W^{k,q}$ has a weak gradient.
+
+**Theorem** (`corollary_5_3.smoothHessian_convolution`). If $G$ and $H$ are the weak gradient and weak Hessian of $F$ and $ψ$ is smooth with compact support, then $∇^2(F\starψ)(x) = (H\starψ)(x)$.
+
+**Theorem** (`corollary_5_3.memLp_of_isWeakHessian`). For $F\in W^{2,p}$, every weak Hessian $H$ of $F$ lies in $L^p$.

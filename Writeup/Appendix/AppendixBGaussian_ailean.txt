@@ -1,0 +1,9 @@
+This replaces conditional expectations `E_x[· | 𝓕_{t_i}]` in Appendix B by explicit integrals against `p_{Δt_i}`.
+
+**Theorem** (`appendix_B.measurable_heatKernel`). For each $s$, the Gaussian density $u\mapsto p_s(u)$ is Borel on $ℝ^d$.
+
+**Theorem** (`appendix_B.map_toLp_pi_gaussianReal`). The image of $∏_i N(0, s)$ under $v ↦ (v_1, …, v_d) ∈ ℝ^d$ is $p_s(u) du$.
+
+**Theorem** (`appendix_B.hasLaw_increment_heatKernel`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, the increment $B(t) - B(s)$ has law $p_{t-s}(u) du$, i.e. $N(0, (t-s) I_d)$.
+
+**Theorem** (`appendix_B.lintegral_past_increment`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, an $𝓕_s$-measurable $Z$ and a measurable $Φ ≥ 0$, $E_x Φ(Z, B(t) - B(s)) = E_x ∫ p_{t-s}(u) Φ(Z, u) du$. This is the form in which the paper's conditional expectations $E_x[\cdot  | 𝓕_{t_i^n}]$ are used.

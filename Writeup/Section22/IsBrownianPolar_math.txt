@@ -1,7 +1,25 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 8, Definition 2.8 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.8 and the following paragraph (itosobolev.tex ll. 274–294)**
 
-A set $E\subset\mathbb R^d$ is called polar if, for every starting point $x$, Brownian motion starting at $x$ almost surely never visits $E$ at a positive time. The paper asserts that this is equivalent to $E$ being $(1,2)$-polar, citing [Fuk93, p. 25].
+A probabilistic definition of a polar set, associated with Brownian motion, is the following [Fuk93]:
+**Definition 2.8 (Polar set).** A set $E\subset {\mathbb{R}}^d$ is called polar if
+$$
+\mathbb{P}_x\left( B(t)\in E \text{ for some } t>0\right)=0,\quad \forall x\in {\mathbb{R}}^d.
+$$
+
+For Borel sets, Brownian polarity is equivalent to vanishing capacity for
+the Dirichlet form of Brownian motion; see [FOT11, Theorem 4.2.1 and
+Section 4.2]. This is equivalent to vanishing
+Bessel $(1,2)$-capacity: the Brownian $1$-resolvent kernel is a constant
+multiple of a spatial rescaling of $g_2=g_1*g_1$, and the corresponding
+energy capacity has the same null sets as $B_{1,2}$, since the kernels
+are comparable near the origin and bounded away from the origin, by the dual
+characterization of Bessel capacity [AH96, Sections 2.5--2.6].
+Equivalently, the Brownian Dirichlet-form norm and the Bessel $L^2_1$
+norm are equivalent on $W^{1,2}(\mathbb R^d)$. Thus $E$ is polar if and
+only if it is $(1,2)$-polar. Here and below, polarity refers to hitting at
+positive times; using a fixed positive time horizon or the infinite time
+horizon yields the same polar sets.
 
 </div>

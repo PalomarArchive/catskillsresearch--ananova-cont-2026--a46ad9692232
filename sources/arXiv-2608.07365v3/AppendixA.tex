@@ -1,0 +1,59 @@
+\section{Brownian potentials and Gaussian estimates}\label{sec:appA}
+Let $p_s(z)=(2\pi s)^{-d/2}\exp(-|z|^2/(2s))$, $s>0$, denote the Brownian transition density, and let $P_s$ denote the corresponding semigroup. For every $U>0$,
+\begin{equation}\label{2eq:psx}
+\int_0^U p_s(z)\,ds\leq C_{d,U}\nu(|z|),\qquad z\ne0,
+\end{equation}
+where
+\begin{equation}\label{eq.nu}
+\nu(r)=\begin{cases}
+1,&d=1,\\
+1+\log^+(1/r),&d=2,\\
+r^{2-d},&d\geq3.
+\end{cases}
+\end{equation}
+This follows by integration of the Gaussian density (for $d\geq3$, the time integral can be extended to infinity).
+
+\begin{lemma}\label{lemma:plorset}
+For every $h\in L^1(\mathbb R^d)$ there exists a polar set $E\subset\mathbb R^d$ such that
+\[
+\int_{\mathbb R^d}|h(z)|\nu(|z-x|)\,dz<\infty,\qquad x\notin E.
+\]
+Consequently, for each $U>0$,
+\begin{equation}\label{eq:finite-potential}
+\int_0^U P_s|h|(x)\,ds<\infty,\qquad x\notin E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $d=1$ the assertion is immediate. For $d\geq2$, the behaviour of the Bessel kernel $g_2$ at the origin (see \eqref{2eq:Bessassymp}) gives
+\[
+\nu(|z|)\leq C_d(1+g_2(z)),\qquad z\ne0.
+\]
+If $E_N=\{x:(g_2*|h|)(x)>N\}$, the definition of Bessel capacity yields $B_{2,1}(E_N)\leq \|h\|_{L^1}/N$. Thus the set $E=\{x:(g_2*|h|)(x)=\infty\}$ has zero $(2,1)$-capacity. By \cite[Theorem~1]{AM}, it has zero $(1,2)$-capacity and is polar. The inequality above gives the first assertion, and \eqref{2eq:psx} gives \eqref{eq:finite-potential}.
+\end{proof}
+
+For $a,b\in\mathbb R^d$, write $L_{a,b}$ for the single-increment density $L_\omega^{n,i}$ of Section~\ref{sec:loctime}, with endpoints $a,b$. In particular, $\int L_{a,b}(z)\,dz=|b-a|^2$.
+\begin{lemma}\label{lemma:gaussian-majorant}
+Let $R_\tau$ have law $N(0,\tau I_d)$, $\tau>0$. For $1\leq a\leq2$, there exists a constant $C>0$, depending only on $a,d$, such that, for every $c\geq16$ and Lebesgue-almost every $z\in\mathbb R^d$,
+\begin{equation}\label{eq:gaussian-majorant}
+\mathbb E\big[|R_\tau|^{2(a-1)}L_{0,R_\tau}(z)\big]
+\leq C\tau^{a-1}\int_0^{c\tau}p_s(z)\,ds.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By homogeneity, $L_{0,\sqrt\tau u}(\sqrt\tau z)=\tau^{1-d/2}L_{0,u}(z)$, so it suffices to consider $\tau=1$. The ball with diameter $[0,u]$ is contained in $\overline B(0,|u|)$. Using the definition of $L_{0,u}$, we bound the left-hand side of \eqref{eq:gaussian-majorant} by a constant times
+\begin{align*}
+&|z|^{2-d}\int_{|u|\geq |z|}|u|^{2(a-1)}p_1(u)\,du\\
+&\qquad+\int_{|u|\geq |z|}|z-u|^{2-d}|u|^{2(a-1)}p_1(u)\,du.
+\end{align*}
+The first term is bounded by $C|z|^{2-d}e^{-|z|^2/8}$. In the second term, absorbing the polynomial into the Gaussian and using $|u|\geq |z|$ gives the bound
+\[
+Ce^{-|z|^2/8}\int_{\mathbb R^d}|z-u|^{2-d}e^{-|u|^2/8}\,du.
+\]
+For $d\geq2$ the last integral is uniformly bounded: for $|z-u|\leq1$ use local integrability of $|z-u|^{2-d}$, and on the complement this kernel is bounded by one. For $d=1$ the integral is bounded by $C(1+|z|)$. Thus the second term is bounded by $Ce^{-|z|^2/16}$ in every dimension, with a different constant. Near the origin, $\int_0^c p_s(z)\,ds$ is bounded below by a positive constant for $d=1,2$, and by $C|z|^{2-d}$ for $d\geq3$ (integrate over $[|z|^2,2|z|^2]$). For $|z|\geq1$, integrating over $[c/2,c]$ bounds it below by $C_c e^{-|z|^2/c}$. Taking $c=16$ proves the claim at $\tau=1$: for $|z|\geq1$, the factor $|z|^{2-d}$ in the first term is absorbed by the faster Gaussian decay. Scaling gives \eqref{eq:gaussian-majorant} for $c=16$, and the result for $c\geq16$ follows by monotonicity.
+\end{proof}
+
+We will also use the following elementary maximal-function estimate: for $h\geq0$, $c\geq1$ fixed and $u>0$,
+\begin{equation}\label{eq:semigroup-maximal}
+P_{cu}h(x)\leq C_{c,d}P_u(Mh)(x).
+\end{equation}
+Indeed, if $|y-x|\leq\sqrt u$, the Gaussian integral defining $P_{cu}h(x)$ can be split into $B(x,\sqrt u)$ and the annuli with radii $2^j\sqrt u$. The integral of $h$ on each such ball is bounded by its volume times $C_d Mh(y)$, since it is contained in a ball centred at $y$ with comparable radius. Gaussian decay makes the resulting series summable, giving $P_{cu}h(x)\leq C_{c,d}Mh(y)$. Integrating this inequality against $p_u(y-x)$ on $B(x,\sqrt u)$, whose Gaussian mass is independent of $u$, yields \eqref{eq:semigroup-maximal}.

@@ -1,15 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Abbreviation** (`CanonicalWienerSpace`). The canonical path space $Ω := C([0, T], ℝ^d)$ of Section 2.2, with its Borel σ-algebra.
 
-The canonical path space `Ω := C([0, T], ℝ^d)` of Section 2.2, with its Borel σ-algebra.
+**Definition** (`CanonicalWienerSpace.B`). The canonical coordinate process $B(t)(ω) := ω(t)$ for $t ∈ [0, T]$ (and $0$ off $[0, T]$).
 
-**Abbreviation** (`CanonicalWienerSpace`). Stated and proved in Lean; see the source listing below.
+**Definition** (`CanonicalWienerSpace.path`). The path $t ↦ B(t)(ω)$, as a path $ℝ → ℝ^d$ for the pathwise theory along partitions of $[0, T]$.
 
-**Definition** (`B`). Stated and proved in Lean; see the source listing below.
+**Definition** (`CanonicalWienerSpace.ofCoords`). The element $t ↦ x + ∑_i W^i(t) e_i$ of $Ω$ built from $d$ continuous real paths $W^i$.
 
-**Definition** (`path`). Stated and proved in Lean; see the source listing below.
+**Definition** (`CanonicalWienerSpace.IsLaw`). $P$ is the law of $d$-dimensional Brownian motion started at $x$, on $Ω$: the image of a probability $Q$ under $ω' ↦ (t ↦ x + ∑_i W^i_t(ω') e_i)$ for independent real Brownian motions $W^1, …, W^d$ with continuous paths.
 
-**Definition** (`ofCoords`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`IsLaw`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`P`). Stated and proved in Lean; see the source listing below.
+**Definition** (`CanonicalWienerSpace.P`). The law $\mathbb P_x$ of Brownian motion started at $x$ on the canonical space $Ω = C([0, T], ℝ^d)$ (Section 2.2): the law on $Ω$ of $t\mapsto x+W_t$ for a standard $d$-dimensional Brownian motion $W$; such a measure exists and is unique.

@@ -8,7 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Sobolev.WeakDerivativeBasic
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
-public import WeakPathwiseIto.Main.Eq18
+public import WeakPathwiseIto.Main.Theorem51CovariationBound
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Occupation.Lemma42
 public import WeakPathwiseIto.Smooth.Proposition31
@@ -138,7 +138,7 @@ theorem isWeakHessian_ae {F : Rd d → ℝ} {H H' : Rd d → (Rd d →L[ℝ] Rd 
     rw [hrep (H x), hrep (H' x)]
     simp only [hx]
 
-/-- **Subgoal** (Theorem 5.1 proof, eqs. (19) and (23)): for `C²_b` functions `F, G` and
+/-- **Subgoal** (Theorem 5.1 proof, covariation estimate along an approximating sequence): for `C²_b` functions `F, G` and
 a.e.-equal measurable `H, H'`,
 `|[∇F(ω), ω]_π(t) - [∇G(ω), ω]_π(t)| ≤ C_d (‖∇²F - H‖_{W^0} + ‖∇²G - H'‖_{W^0})`. -/
 theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
@@ -151,7 +151,7 @@ theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
             pathwiseCovariation π (gradient G) ω t| ≤
           C * (occupationSeminorm π ω (fun x => smoothHessian F x - H x) +
             occupationSeminorm π ω (fun x => smoothHessian G x - H' x)) := by
-  obtain ⟨C, hC⟩ := eq_18 hω hQV hosc
+  obtain ⟨C, hC⟩ := covariation_bound hω hQV hosc
   refine ⟨C, fun F G H H' hF hG hHm hHH' t ht => ?_⟩
   have hcongr : ∀ f g : Rd d → (Rd d →L[ℝ] Rd d), f =ᵐ[volume] g →
       occupationSeminorm π ω f = occupationSeminorm π ω g := by
@@ -196,12 +196,12 @@ theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
         exact occupationSeminorm.add_le π ω m1 m2
     _ = _ := by rw [hneg (fun x => smoothHessian G x - H' x)]
 
-/-- **Subgoal** (Theorem 5.1 proof, (20) and (15)): the covariations along an approximating
+/-- **Subgoal** (Theorem 5.1 proof, eq. (12)): the covariations along an approximating
 sequence form a Cauchy sequence, hence converge to `[∇F(ω), ω]_π(t)`. -/
 theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
-    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hosc : pathOscillation.Vanishes ω π) {F Fb : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
+    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω Fb H) {t : ℝ} (ht : t ∈ Icc 0 T) :
     Tendsto (fun m => pathwiseCovariation π (gradient (A.seq m)) ω t) atTop
       (𝓝 (weakCovariation A t)) := by
   obtain ⟨hHm, -⟩ := isWeakHessian_ae hH hH
@@ -248,14 +248,14 @@ theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
   rw [weakCovariation, ha.limUnder_eq]
   exact ha
 
-/-- **Subgoal** (Theorem 5.1 proof, (22) and (14)): the pathwise integrals along an approximating
+/-- **Subgoal** (Theorem 5.1 proof, eq. (11)): the pathwise integrals along an approximating
 sequence converge to `F(ω(t)) - F(ω(0)) - ½ [∇F(ω), ω]_π(t)`. -/
 theorem tendsto_integral {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
-    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    (hosc : pathOscillation.Vanishes ω π) {F Fb : Rd d → ℝ} {H : Rd d → (Rd d →L[ℝ] Rd d)}
+    (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω Fb H) {t : ℝ} (ht : t ∈ Icc 0 T) :
     Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop
-      (𝓝 (F (ω t) - F (ω 0) - 1 / 2 * weakCovariation A t)) := by
+      (𝓝 (Fb (ω t) - Fb (ω 0) - 1 / 2 * weakCovariation A t)) := by
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, (π 0).nonneg⟩
   have h := ((A.tendsto_path t ht).sub (A.tendsto_path 0 h0)).sub
     ((tendsto_covariation hω hQV hosc hH A ht).const_mul (1 / 2))

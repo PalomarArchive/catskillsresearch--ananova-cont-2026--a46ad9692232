@@ -1,0 +1,1 @@
+"For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...".

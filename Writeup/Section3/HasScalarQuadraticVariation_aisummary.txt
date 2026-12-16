@@ -1,1 +1,1 @@
-A real path `x` has finite quadratic variation along `π = (π_n)` (eq.
+A real path `x` has finite quadratic variation along `π = (π_n)` (eq. (5), [Föl81]): for every `t ∈ [0, T]` the discrete quadratic variations converge to `[x]_π(t)`, and `t ↦ [x]_π(t)` is continuous and increasing on `[0, T]`.

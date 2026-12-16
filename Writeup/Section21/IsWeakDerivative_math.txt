@@ -1,7 +1,12 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 6, Section 2.1, weak derivatives (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, weak derivatives $D^\alpha f$ (itosobolev.tex ll. 96–101)**
 
-A locally integrable function $g$ is a weak derivative of $f$ of multi-index $\alpha$ if integration by parts against every smooth compactly supported test function holds in the usual way.
+For $k\in \mathbb {N} ,p\in [1,\infty ],$ denote by $W^{k,p}({\mathbb{R}}^d)$  the Sobolev space of functions $f\in L^p({\mathbb{R}}^d)$ such that for every multi-index $\alpha=(\alpha_1, \ldots, \alpha_d)\in \mathbf{N}^d$ with $|\alpha|:=\alpha_1\,+ \ldots\,+\, \alpha_d\leq k$,
+$$
+D^{\alpha }f=\frac {\partial ^{|\alpha |}f} { \partial x_{1}^{\alpha _{1}} \dots \partial x_{d}^{\alpha _{d}} }\in L^p({\mathbb{R}}^d).
+$$
+In what follows we denote $\nabla^m f$ the vector with components $D^{\alpha }f,\, |\alpha|= m$, and we identify $\nabla^2 f$  with the matrix
+$[\frac {\partial ^{2}f} { \partial x_{i} \partial x_{j}}]_{i, j=1}^d.$
 
 </div>

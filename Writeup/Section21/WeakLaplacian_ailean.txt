@@ -1,0 +1,1 @@
+**Definition** (`weakLaplacian`). The weak Laplacian $ΔF(z) = tr H(z) = ∑_i ⟨H(z) e_i, e_i⟩$ computed from a version $H$ of the weak Hessian of $F$.

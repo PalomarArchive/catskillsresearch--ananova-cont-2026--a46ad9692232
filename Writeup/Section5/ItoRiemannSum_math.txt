@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, stochastic and pathwise integrals of $F_m$ (FPSrecovered.tex l. 8)**
+
+The stochastic and pathwise Ito formulas for $F_m$ coincide on a single event of full probability for all $m$ and $t$, since both second-order terms are $\frac12\int_0^t\Delta F_m(B(s))\,ds$. Thus by Theorem 5.1, $J_m(t)$ converges almost surely for all $t$ to the pathwise integral.
+
+</div>

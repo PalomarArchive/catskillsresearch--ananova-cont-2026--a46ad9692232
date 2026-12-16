@@ -18,7 +18,7 @@ namespace WeakPathwiseIto
 /-- A process `H : [0, ∞) × Ω → ℝ^d` is progressively measurable for the natural filtration
 `𝓕_r = σ(B(v) : v ≤ r)` of the canonical process: for every `r ≥ 0`, `(u, ω) ↦ H(u, ω)` on
 `[0, r] × Ω` is `𝓑([0, r]) ⊗ 𝓕_r`-measurable (the class of integrands of the standard Itô
-integral used in the proof of Proposition 5.3). -/
+integral used in the proof of Proposition 5.4, v2 Proposition 5.3). -/
 def IsProgressive {d : ℕ} {T : ℝ} (H : ℝ → CanonicalWienerSpace d T → Rd d) : Prop :=
   ∀ r : ℝ, 0 ≤ r →
     Measurable[MeasurableSpace.prod (inferInstance : MeasurableSpace (Icc (0 : ℝ) r))

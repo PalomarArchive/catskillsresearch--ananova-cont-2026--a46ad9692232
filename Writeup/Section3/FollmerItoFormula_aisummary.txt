@@ -1,1 +1,1 @@
-Lean module `WeakPathwiseIto/Smooth/FollmerItoFormula.lean` supporting the formalization (9 declarations).
+Föllmer's pathwise Itô formula [Föl81]: for a path $\omega$ continuous on $[0,T]$ with quadratic variation along the partitions $\pi$ and vanishing oscillation (6), and for $f\in C^2_b(\mathbb R^d)$, $f(\omega(T)) = f(\omega(0)) + \int_0^T\nabla f(\omega)\,d^\pi\omega + \tfrac12\int_0^T\langle\nabla^2 f(\omega),d[\omega]_\pi\rangle$, obtained from the second-order Taylor expansion along the partition intervals; used in the proof of Corollary 3.2.

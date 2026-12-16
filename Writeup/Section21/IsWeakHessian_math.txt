@@ -1,0 +1,8 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, the Hessian matrix $\nabla^2 f$ (itosobolev.tex ll. 100–101)**
+
+In what follows we denote $\nabla^m f$ the vector with components $D^{\alpha }f,\, |\alpha|= m$, and we identify $\nabla^2 f$  with the matrix
+$[\frac {\partial ^{2}f} { \partial x_{i} \partial x_{j}}]_{i, j=1}^d.$
+
+</div>

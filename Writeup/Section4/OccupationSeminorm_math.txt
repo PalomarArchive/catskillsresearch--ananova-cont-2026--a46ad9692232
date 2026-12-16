@@ -1,7 +1,14 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 12, Section 4.2, seminorm, (10), (11) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Section 4.2, the seminorm (itosobolev.tex ll. 476–483)**
 
-The occupation seminorm of a function $h$ along $(\omega,\pi)$ is the liminf (or limsup, according to the use) of the integrals of $|h|$ against the discrete occupation densities. The paper records elementary comparisons (10) and (11) with a maximal function and with the discrete seminorm.
+For a measurable scalar-, vector- or matrix-valued function $h$, define
+$$
+\|h\|_{W^0_{\omega,\pi}}:=\limsup_{n\to\infty}
+\int_{\mathbb R^d}|h(x)|L^{\pi_n}_\omega(x)\,dx,
+$$
+where $|\cdot|$ denotes the Euclidean or Frobenius norm, as appropriate.
+This is an extended-valued seminorm on equivalence classes modulo
+Lebesgue-null sets, and a seminorm on its finite domain.
 
 </div>

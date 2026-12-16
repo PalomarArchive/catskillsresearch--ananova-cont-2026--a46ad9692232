@@ -1,0 +1,43 @@
+The step labels A–E below are those of the v2 proof of Proposition 5.3; v3 Proposition 5.4 and Appendix B use steps A and B. Route A (approved): a direct `d`-dimensional elementary Itô calculus for the canonical process `B` under `ℙ_x` and its natural filtration. * **Step A** (this file, first part): `B` under `ℙ_x` has increments independent of the past `𝓕_s = σ(B(v) : v ≤ s)`, with covariance `(t - s) I`; hence the elementary isometry inputs `E⟨ξ, B_t - B_s⟩² = (t - s) E|ξ|²` and the vanishing of cross terms. * **Step B**: elementary isometry (the `L²` construction of the stopped integrals). * **Step C**: `∇F_m(B) → G(B)` in `L²(ds)` in probability, off a polar set. * **Step D**: Riemann sums along `π` converge in probability to the Itô integral. * **Step E**: assembly of the v2 `proposition_5_3` (removed in v3).
+
+**Alignment notes.** Relocated from the v2 Proposition 5.3 files (step labels A–E of the v2 proof).
+
+**Theorem** (`brownianIto.iIndepFun_bool`). A family of two random variables is mutually independent as soon as its two members are independent.
+
+**Theorem** (`brownianIto.indepFun_coords_past_shift`). For independent real Brownian motions $W^1, …, W^d$ and $s ≥ 0$, the past $(W^i_v)_{i, v ≤ s}$ is independent of the shifted increments $(W^i_{s+u} - W^i_s)_{i, u}$.
+
+**Theorem** (`brownianIto.indepFun_map_of_comp`). Independence transfers to an image measure: if $f ∘ G$ and $g ∘ G$ are independent under $Q$, then $f$ and $g$ are independent under the image measure $G_*Q$.
+
+**Theorem** (`brownianIto.measurable_B`). The canonical coordinate $B(t)$ is measurable on $Ω$.
+
+**Theorem** (`brownianIto.indepFun_past_increment`). Under $ℙ_x$, for $0 ≤ s ≤ t ≤ T$, the past path $(B(v))_{v ≤ s}$ is independent of the increment $B(t) - B(s)$.
+
+**Theorem** (`brownianIto.indep_naturalSigma_increment`). Under $ℙ_x$, for $0 ≤ s ≤ t ≤ T$, $B(t) - B(s)$ is independent of the natural $σ$-algebra $𝓕_s$.
+
+**Theorem** (`brownianIto.exists_rep_increment`). There is a concrete representation of $\mathbb P_x$ as the image of a probability measure $Q$ under a map $G$ built from independent real Brownian motions $W^1,\dots,W^d$, under which $B(t)-B(s) = \sum_i(W^i_t-W^i_s)e_i$.
+
+**Theorem** (`brownianIto.coord_sum_smul_basisVec`). The $i$-th coordinate of $∑_j a_j e_j$ is $a_i$.
+
+**Theorem** (`brownianIto.measurable_coord`). Each coordinate map $v\mapsto v^i$ on $ℝ^d$ is measurable.
+
+**Theorem** (`brownianIto.increment_moments`). Under $ℙ_x$, for $0 ≤ s ≤ t ≤ T$, the increment $B(t) - B(s)$ is square integrable, centred, with covariance $(t - s) I$.
+
+**Theorem** (`brownianIto.coord_apply`). The coordinate $v^i = ⟨v, e_i⟩$ is the $i$-th entry of $v$.
+
+**Theorem** (`brownianIto.inner_eq_sum_coord`). $⟨v, w⟩ = ∑_i v^i w^i$.
+
+**Theorem** (`brownianIto.norm_sq_eq_sum_coord`). $|v|^{2} = ∑_i (v^i)^{2}$.
+
+**Theorem** (`brownianIto.indepFun_naturalSigma_increment`). An $𝓕_s$-measurable real variable is independent of any measurable function of $B(t) - B(s)$ under $ℙ_x$.
+
+**Theorem** (`brownianIto.integral_inner_increment_sq`). For $0 ≤ s ≤ t ≤ T$ and $ξ ∈ L^{2}(ℙ_x)$ $𝓕_s$-measurable, $E⟨ξ, B(t) - B(s)⟩^{2} = (t - s) E|ξ|^{2}$.
+
+**Theorem** (`brownianIto.memLp_inner_increment`). For $ξ ∈ L^{2}$ $𝓕_s$-measurable, $⟨ξ, B(t) - B(s)⟩ ∈ L^{2}(ℙ_x)$.
+
+**Theorem** (`brownianIto.integral_inner_increment_mul_eq_zero`). For $0\le s\le t\le s'\le t'\le T$, $ξ\in L^2$ $𝓕_s$-measurable and $η\in L^2$ $𝓕_{s'}$-measurable: $E_x\big[⟨ξ,B(t)-B(s)⟩⟨η,B(t')-B(s')⟩\big] = 0$.
+
+**Theorem** (`brownianIto.disjoint_Ioc_grid`). The grid intervals $(s_j, s_{j+1}]$ of a monotone grid are pairwise disjoint.
+
+**Theorem** (`brownianIto.norm_sq_elementaryValue`). $|∑_j ξ_j 1_{(s_j, s_{j+1}]}(u)|^{2} = ∑_j |ξ_j|^{2} 1_{(s_j, s_{j+1}]}(u)$.
+
+**Theorem** (`brownianIto.integral_sq_elementaryIntegral`). $E[(∑_j ⟨ξ_j, B(s_{j+1}) - B(s_j)⟩)^{2}] = ∑_j (s_{j+1} - s_j) E|ξ_j|^{2}$ (diagonal terms by the one-step isometry, off-diagonal terms vanish).

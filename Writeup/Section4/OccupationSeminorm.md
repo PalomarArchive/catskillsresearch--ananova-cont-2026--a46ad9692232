@@ -1,4 +1,4 @@
-# The occupation seminorm, (10) and (11)
+# The seminorm $\|\cdot\|_{W^0_{\omega,\pi}}$
 
 @import "OccupationSeminorm_math.txt" {code_block=false}
 

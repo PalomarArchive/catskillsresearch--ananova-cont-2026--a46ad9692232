@@ -1,1 +1,1 @@
-**Assumption 1** (balanced partitions), eq.
+**Assumption 1** (balanced partitions), eq. (27): `M₁ := sup_{n ≥ 1} |π_n| / |π_n|_ < ∞`.

@@ -1,0 +1,15 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, fluctuation of the time integrals (AppendixB.tex ll. 62–70)**
+
+The maximal inequality implies $Mh\in L^r(\mathbb R^d)$, hence Lemma A.1 applied to $(Mh)^r$ yields
+$$
+\mathbb E_x\int_0^T (Mh)^r(B(s))\,ds<\infty
+$$
+outside a polar set. By Jensen's inequality,
+$$
+\sum_i\mathbb E_x[V_i(h)^r]\leq|\pi_n|^{r-1}\mathbb E_x\int_0^T(Mh)^r(B(s))\,ds.
+$$
+Applying (39) and Borel--Cantelli to the martingale differences formed from $V_i(h)$, we obtain $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to0$ almost surely.
+
+</div>

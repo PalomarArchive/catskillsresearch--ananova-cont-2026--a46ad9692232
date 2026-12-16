@@ -1,0 +1,15 @@
+As for `MeshSummable` and `BalancedPartitions`, the partition index runs over `n ≥ 1` (the Lean index `0` is unused). The paper's hypothesis `M₂ < ∞` is `BddAbove (successiveRatioBound.ratios π)`.
+
+**Definition** (`successiveRatioBound.ratios`). The set of successive step ratios $Δt_i^n / Δt_{i-1}^n$, $n ≥ 1$, $1 ≤ i < m(n)$.
+
+**Definition** (`successiveRatioBound`). **Appendix C** (the constant $M_{2}$ of Lemma C.1): $M_{2} := \sup _{n, 1 ≤ i < m(n)} Δt_i^n / Δt_{i-1}^n$.
+
+**Definition** (`successiveRatioBound.prev`). The interval $i - 1$ preceding interval $i$.
+
+**Theorem** (`successiveRatioBound.right_prev`). For $i\ge1$, interval $i-1$ ends where interval $i$ begins: $t_{(i-1)+1} = t_i$.
+
+**Theorem** (`successiveRatioBound.sum_prev_le`). For nonnegative $f$ on the intervals: $\sum_{i\ge1}f(i-1)\le\sum_jf(j)$.
+
+**Theorem** (`successiveRatioBound.nonneg`). $M_2\ge0$.
+
+**Theorem** (`successiveRatioBound.gap_le`). If $M_2<\infty$, then $Δt^n_i\le M_2\,Δt^n_{i-1}$ for all $n\ge1$ and $i\ge1$.

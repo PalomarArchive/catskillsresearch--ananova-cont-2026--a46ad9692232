@@ -1,0 +1,12 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, eqs. (39)–(40), replaced in the novel proof (AppendixB.tex ll. 45–54)**
+
+The variables $D_i(h)=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$ are martingale differences. For $1<r\leq2$, the discrete martingale moment inequality gives
+$$\mathbb E_x\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|^r
+\leq C_r\sum_i\mathbb E_x|D_i(h)|^r.\tag{39}$$
+Indeed, the discrete Burkholder--Davis--Gundy inequality and $(\sum_i |D_i|^2)^{r/2}\leq\sum_i|D_i|^r$ give this bound. By conditional Jensen, the right-hand side is bounded by a constant times (38). By (16) and Borel--Cantelli,
+$$\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|\longrightarrow0\tag{40}$$
+almost surely outside a polar set of starting points.
+
+</div>

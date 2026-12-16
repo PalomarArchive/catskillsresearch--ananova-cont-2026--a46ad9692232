@@ -1,11 +1,21 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The paper leaves the value unspecified at the other points; Lean needs a total function, and we take the `limsup` there (at points where the limit exists the two agree).
 
-The natural (precise) representative of eq. (3): `g̃(x) := limsup_{r → 0} ⨍_{B(x,r)} g(y) dy`.
+**Definition** (`preciseRepresentative`). The precise representative of eq. (3): $g^*(x) = \lim_{r\downarrow0}⨍_{B(x,r)}g(y)\,dy$ wherever this limit exists and is finite. The paper leaves the value unspecified elsewhere; to obtain an everywhere-defined function we take the $\limsup$ of the averages there (which agrees with the limit whenever the limit exists).
 
-**Definition** (`preciseRepresentative`). Stated and proved in Lean; see the source listing below.
+**Definition** (`preciseRepresentative.Exists`). The limit in eq. (3) exists and is finite at $x$.
 
-**Definition** (`IsFinite`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`preciseRepresentative.eq_of_tendsto`). Where the limit exists, the precise representative is that limit.
 
-**Definition** (`vec`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`preciseRepresentative.Exists.tendsto`). Where the limit exists, the averages converge to the precise representative.
 
-**Definition** (`VecIsFinite`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`preciseRepresentative.tendsto_of_isLebesguePoint`). At a Lebesgue point with value $c$ of a locally integrable $g$, the averages in (3) converge to $c$.
+
+**Theorem** (`preciseRepresentative.Exists.of_isLebesguePoint`). The limit in (3) exists at every Lebesgue point of a locally integrable function.
+
+**Theorem** (`preciseRepresentative.Exists.of_continuous`). For continuous $g$ the limit in (3) exists everywhere.
+
+**Theorem** (`preciseRepresentative.eq_of_continuous`). A continuous function is its own precise representative.
+
+**Theorem** (`preciseRepresentative.eq_self_of_continuous`). A continuous function is its own precise representative.
+
+**Definition** (`preciseRepresentative.vec`). Coordinatewise precise representative of a vector field $G : ℝ^d → ℝ^d$.

@@ -72,9 +72,10 @@ theorem lowerSemicontinuous_mul_measure_ball (ν : Measure (Rd d)) {r : ℝ} (hr
   simp only [hs, Metric.mem_ball] at hz hx' ⊢
   linarith [dist_triangle z x x', dist_comm x x']
 
-/-- **Subgoal** (`M_1`, `M_1 f` is Borel: a supremum of lower semicontinuous ball averages). -/
-theorem measurable (f : Rd d → ℝ) :
-    Measurable (localMaximalFunction 1 f) := by
+/-- **Subgoal** (`M_1`, `M_1 f` is Borel, any `R ∈ (0, ∞]`: a supremum of lower semicontinuous
+ball averages). -/
+theorem measurable_of (R : ℝ≥0∞) (f : Rd d → ℝ) :
+    Measurable (localMaximalFunction R f) := by
   unfold localMaximalFunction
   refine LowerSemicontinuous.measurable (lowerSemicontinuous_iSup fun r =>
     lowerSemicontinuous_iSup fun hr => lowerSemicontinuous_iSup fun _ => ?_)
@@ -87,6 +88,16 @@ theorem measurable (f : Rd d → ℝ) :
   simp_rw [h]
   exact lowerSemicontinuous_mul_measure_ball _ hr _
     (ENNReal.inv_ne_top.2 (Metric.measure_ball_pos volume _ hr).ne')
+
+/-- **Subgoal** (`M_1`, `M_1 f` is Borel). -/
+theorem measurable (f : Rd d → ℝ) :
+    Measurable (localMaximalFunction 1 f) :=
+  measurable_of 1 f
+
+/-- **Subgoal** (`M = M_∞`, `M f` is Borel). -/
+theorem measurable_full (f : Rd d → ℝ) :
+    Measurable (full f) :=
+  measurable_of ⊤ f
 
 /-- **Subgoal** (`M_1`, sublinearity: `|f| ≤ |g| + |h|` gives
 `M_1 f ≤ M_1 g + M_1 h`). -/

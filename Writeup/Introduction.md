@@ -3,39 +3,83 @@
 @import "WeakPathwiseIto.svg" {code_block=false, caption="Section dependencies from the Lean import graph: arrows point from a prerequisite section to the section that uses it; edges implied by longer paths are omitted. A few reverse imports (an earlier section importing a later helper) are omitted here so the diagram follows the paper order; they appear in the per-section module graphs."}
 
 This formalization reconstructs, in Lean 4 [@lean4; @gh-lean4] on top of
-Mathlib [@mathlib2020; @gh-mathlib4], the proofs in Ananova and Cont
-[@AnanovaCont2026], *A pathwise Ito formula for weakly differentiable
-functions*, arXiv:2608.07365v2. Page references in the green boxes are to
-that arXiv PDF. The PDF itself is in `sources/2608.07365v2.pdf`. The arXiv
-listing for this version is under the single subject class Probability
-(math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99 (from the
-arXiv abstract page; the PDF itself does not print an MSC line).
+Mathlib [@mathlib2020; @gh-mathlib4], the proofs in Ananova and Cont,
+*A pathwise Ito formula for weakly differentiable functions*, **revised to
+arXiv:2608.07365v3** [@AnanovaCont2026v3]
+(<https://arxiv.org/abs/2608.07365v3>). Page references in the green boxes
+are to the v3 PDF compiled from the authors' LaTeX source in
+`sources/arXiv-2608.07365v3/`, and line references are to those `.tex`
+files. An earlier version of this library and report formalized v2
+[@AnanovaCont2026].
 
 The Lean library `WeakPathwiseIto` follows the paper's section order, and so
 does this writeup: after this introduction come the preliminaries (the
-shared `Basic/` modules), then §2.1–§5 and Appendices A–B. Each of those
-chapters opens with a short orientation, a graph of the Lean modules
-belonging to that chapter, and then one subsection per module. Each module
-subsection has three parts. A green box restates, in our own words, the part
-of the paper that the module formalizes; it is an *AI paraphrase*, not a
-quotation, and is marked as such. Next comes an *AI Lean-to-English
-translation* of every definition, theorem, lemma and other declaration in
-the Lean file, with proofs sketched as the Lean code carries them out. Last,
-the complete Lean source of the module is reproduced, with a hyperlink to
-the file on GitHub [@gh-ananova-cont-2026].
+shared `Basic/` modules), then §2.1–§5, Appendices A–C, and a final chapter
+of stochastic-integration infrastructure. Each chapter opens with a short
+orientation and a graph of its Lean modules, followed by one subsection per
+Lean file. Each subsection has three parts. A green box quotes verbatim the
+passage of v3 that the module formalizes, with its v3 page and the TeX file
+and lines it is taken from; only non-printing markup is dropped, and
+cross-references and citations show v3's printed numbers and labels. Only the
+library root and the type alias `Basic/Rd`, which no passage of v3 states,
+have no box. Next
+comes an *AI Lean-to-English translation* of every declaration in the file,
+with alignment notes recording readings and proof-route differences. Last,
+the complete Lean source is reproduced, with a hyperlink to the file on GitHub
+[@gh-ananova-cont-2026].
 
-The main results are all proved, with no `sorry` and no Lean `axiom` beyond
-Lean's standard `propext`, `Classical.choice` and `Quot.sound`. No
-counterexample to a theorem of the paper, read with the conventions the
-authors use, was found. Divergences, added hypotheses and proofs that the
-paper omits or mis-cites are recorded in the notes below and in the relevant
-module subsections; they are not smoothed over.
+All results are proved, with no `sorry` and no axiom beyond Lean's standard
+`propext`, `Classical.choice` and `Quot.sound`. No counterexample to a
+theorem of v3, read with the conventions the authors use, was found.
+Readings, added hypotheses and proof routes that differ from the paper are
+recorded below and in the module subsections; they are not smoothed over.
+
+## Revision to v3
+
+Rama Cont audited and corrected the paper using the v2 formalization. The
+v3 acknowledgements read: “The authors thank Lars Warren Ericson for building
+a Lean formalisation of a previous version of this article posted on arXiv,
+which identified some shortcomings in the proof of Theorem 2.1 and suggested
+improvements.” This report is revised to v3. The main changes, and what the
+Lean library does about them:
+
+- **Theorem 2.1** now states the second estimate with the term
+  $\operatorname{diam}(Q)\,I^1_Q(|\nabla^2f|)(x)$ and with Lebesgue-point
+  hypotheses, which is the form the v2 formalization had to use because the
+  v2 inequality is false for $d\ge2$. The Lean statement now agrees with the
+  paper.
+- **§4.2 and Definition 4.3** are rewritten around the seminorm
+  $\|\cdot\|_{W^0_{\omega,\pi}}$ and approximating sequences in
+  $C^2_b\cap W^{2,1}$ (eq. (8)); the remarks after Definition 4.3 (subspace,
+  finite seminorm) and the new parts of Remarks 4.4 (polar points, Brownian
+  range, no weak $L^r$ density) and 4.5 (left sums in $d=1$) are formalized.
+- **Theorem 5.1** now includes the trace $\mathcal T_{\omega,\pi}(\nabla^2F)$
+  of the weak Hessian, eqs. (9)–(15).
+- **§5.2**: the v2 Assumption 2 (geometric mesh decay) is replaced by mesh
+  summability, eq. (16); the new **Theorem 5.2** (weighted occupation
+  measures, eqs. (17)–(20), proved in a new Appendix B) supersedes the v2
+  Theorem 5.2, whose Sobolev-trace conclusion becomes **Corollary 5.3** for
+  $F\in W^{2,p}\cap W^{2,1}$ (the v2 space $W^{2+,p}$ is gone).
+- **Proposition 5.4** (v2 Proposition 5.3) drops the assumption
+  $F\in W^{1,2}_{\rm loc}$, so $\nabla F(B)$ is only almost surely square
+  integrable in time and the Itô integral must be a *general local* Itô
+  integral; this is why the stochastic-integration chapter exists.
+- New **Proposition 5.5** (pathwise Riemann sums under Assumption 1, eq.
+  (27)), **Remark 5.6**, **Lemma A.2** (eq. (34)), eq. (35) and **Lemma C.1**
+  (eq. (42)). The v2 Remark 5.4 and Lemma B.2 are removed from the paper and
+  from the library; the v2 Lemma B.1 is now Lemma A.1.
+
+Files were renamed to v3 numbering (for example the v2 eq. (18) file is now
+`Main/Theorem51CovariationBound.lean` and the v2 Lemma B.1 steps are
+`Appendix/LemmaA1Steps.lean`), and code needed only by v2 results was removed.
+Docstrings of relocated files state their v2 origin.
 
 ## Sources, software and prior formalizations
 
 The evidence-chain papers gathered for the formalization are in `sources/`:
 
-- the paper itself [@AnanovaCont2026];
+- the paper itself, v3 TeX source [@AnanovaCont2026v3] and v2 PDF
+  [@AnanovaCont2026];
 - Bojarski–Hajłasz [@BH93], the source of Theorems 2.1 and 2.3, Lemma 2.2
   and the precise representative;
 - Stein [@Ste70], cited by the paper for Bessel potentials (Definition 2.4);
@@ -44,10 +88,12 @@ The evidence-chain papers gathered for the formalization are in `sources/`:
   below);
 - Meyers [@Meyers1970], used for the equilibrium measure and the
   $B_{1,2}$–$B_{2,1}$ comparison;
-- Fukushima [@Fuk93], cited by the paper for Definition 2.8 and
-  “polar iff $(1,2)$-polar”, and checked against the printed text;
-- Mörters–Peres [@MP], *Brownian Motion* (draft of 25 May 2008), Theorem 8.23,
-  whose second-moment argument is adapted in `Bessel/SecondMoment.lean`;
+- Fukushima [@Fuk93], cited by the paper for Definition 2.8, and
+  Fukushima–Oshima–Takeda [@FOT11], cited by v3 for polarity of Borel sets;
+- Mörters–Peres [@MP], *Brownian Motion*, Theorem 8.23, whose second-moment
+  argument is adapted in `Bessel/SecondMoment.lean`;
+- von Bahr–Esseen [@vonBahrEsseen1965], the moment inequality used in the
+  original authors' proof of Theorem 5.2 in place of discrete BDG;
 - Kislyakov's survey [@Kislyakov], examined as a stand-in for Carleson 1967
   and not used.
 
@@ -56,8 +102,8 @@ Vendored and Lake dependencies, with pins, are recorded in
 
 - Mathlib at `d888143` [@gh-mathlib4], on Lean v4.36.0-rc1;
 - the Carleson project [@gh-carleson], commit `f7487cc`, as a Lake
-  dependency, for the Hardy–Littlewood maximal theorem (used in Appendix C;
-  Carleson's 1966 Fourier theorem is not used);
+  dependency, for the Hardy–Littlewood maximal theorem (used in Theorem 5.2, Corollary 5.3,
+  Propositions 5.4–5.5 and Lemma C.1; Carleson's 1966 Fourier theorem is not used);
 - BrownianMotion [@gh-brownian-motion], vendored at `497e5e2`, with the
   documented rename `ENNReal.one_le_toReal_of_ne_top` to avoid a clash with
   Carleson, for the existence of Wiener measure;
@@ -71,74 +117,54 @@ Vendored and Lake dependencies, with pins, are recorded in
 The Mathlib-only Challenge in `WeakPathwiseItoComparator/` does not import
 the vendored libraries. Challenge/Solution packaging follows the Palomar
 policy and Comparator conventions [@gh-palomar-policy; @gh-comparator;
-@gh-formalization-yaml]. Palomar registration is recorded on the title page
-([PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
-version 1).
+@gh-formalization-yaml]. The v2 formalization is registered as
+[PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1)
+(version 1, shown on the title page); a version 2 registration for v3 is
+being prepared.
 
 ## Judgment calls, interpretations and divergences
 
-Statements are meant to have exactly the strength of the paper's: no
-hypothesis is added or dropped and no conclusion weakened, except where
-noted here and justified from the paper's own text or from a checked
-reference.
+Statements are meant to have exactly the strength of v3's: no hypothesis is
+added or dropped and no conclusion weakened, except where noted here and
+justified from the paper's own text or from a checked reference.
 
 **Spaces and representatives.** $\mathbb R^d$ is `EuclideanSpace ℝ (Fin d)`;
 Hessians are maps $\mathbb R^d\to L(\mathbb R^d,\mathbb R^d)$, with the
-operator norm in the occupation seminorm. For $d=1$ (Remarks 4.5 and 5.4),
+operator norm in the occupation seminorm. For $d=1$ (Remark 4.5),
 $\mathbb R$ is identified with $\mathbb R^1$ through the coordinate. Sobolev
 spaces are defined from weak derivatives against smooth compactly supported
 test functions, with $\|f\|_{W^{k,p}}=\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^p}$.
 The Bessel kernel is Stein's subordination integral; the Fourier
 characterisation of Definition 2.4 is proved as `besselKernel.fourier_eq`.
 
-**Theorem 2.1 and Lemma 2.2** quantify over every $Q$ that is a cube or a
-ball, as in the paper. Both estimates of Theorem 2.1 additionally assume
-that $x,y$ are Lebesgue points of $f$, and the second estimate that $x$ is a
-Lebesgue point of every component of $\nabla f$. The paper cites [BH93,
-Thm. 1], where $Q$ is an open cube, so the averages over $B(x,r)$ eventually
-lie in $Q$. Our `IsCubeOrBall` also admits closed $Q$ with $x\in\partial Q$
-— the case the paper uses in Theorem 5.1 — and there the estimate fails
-without the Lebesgue-point hypothesis. At a Lebesgue point the averages over
-$Q\cap B(x,r)$ converge to the precise representative, which restores the
-argument; for the $C^2$ functions to which Theorem 5.1 applies it, every
-point is a Lebesgue point.
+**Theorem 2.1** agrees with v3 ($x,y$ Lebesgue points of $f$; for the second
+estimate $x$ a Lebesgue point of every component of $\nabla f$). We also
+admit closed $Q$ with $x\in\partial Q$, the case used in the proofs of
+Theorem 5.1 and Proposition 5.5; at Lebesgue points the averages over
+$Q\cap B(x,r)$ still converge to the precise representative.
 
-**Theorem 2.1, second estimate (departure).** The paper's printed second
-estimate,
-$|\tilde f(y)-\tilde f(x)-\nabla\tilde f(x)(y-x)|\le C_d\bigl(I^2_Q(|\nabla^2 f|)(x)+I^2_Q(|\nabla^2 f|)(y)\bigr)$,
-is false for $d\ge 2$ even for smooth $f$. We therefore state it as [BH93,
-Thm. 2] with $m=2$, which has the extra term
-$\operatorname{diam} Q\cdot I^1_Q(|\nabla^2 f|)(x)$, keeping the
-Lebesgue-point hypotheses. The paper uses this estimate only in the proof of
-eq. (18) in Theorem 5.1; that identity is true, and we prove it directly
-(`Main/Eq18.lean`) from uniform continuity of $\nabla^2 H$ and the
-occupation identity $\int\mathcal L^{n,i}_\omega=|b-a|^2$, without the false
-estimate, obtaining $C_d=1$. The rest of the proof of Theorem 5.1 follows
-the paper.
+**Representatives.** Where v3 evaluates a Sobolev function pointwise it uses
+the precise representative (3), and so does the Lean code (`preciseRepresentative`).
+“Any finite-valued Borel representative” of a gradient, Hessian or Laplacian
+is read as any measurable function of that type that is a weak derivative;
+Hessians are fixed strongly measurable versions where a Lean type needs one.
+Theorem 5.2's “finite-valued $h\in L^p_{\rm loc}$” is a Borel function
+$h:\mathbb R^d\to\mathbb R$ whose truncation to every closed ball is in $L^p$;
+“$<\infty$” in (18) is an integrability conjunct; “uniformly in $t$” is
+uniform convergence on $[0,T]$; $d\ge1$ is stated where the proof needs it.
+Corollary 5.3 allows any standard mollifier $\eta$. Proposition 5.5 adds
+`Measurable G` for the paper's “Borel representative”, and lets the polar set
+depend on the chosen representative (as the paper's order of quantifiers
+does), with independence of the representative a separate theorem.
 
-**Theorem 5.2 and Proposition 5.3, representative of $F$ (added hypothesis).**
-Both statements evaluate $F$ pointwise along the path, while $W^{2+,p}$ and
-$W^{2,1}$ determine $F$ only up to null sets. Without a convention on the
-representative, a counterexample is immediate (modify $F$ at the origin, or
-in $d=2$ along a line). We add the hypothesis that $F$ equals its precise
-representative at every Lebesgue point. This is the paper's implicit
-convention, and it is satisfied by the precise representative of any $F$.
+**Seminorm helpers.** `occupationSeminorm.add_le` assumes a.e.-strong
+measurability (for non-measurable integrands Lean's lower integral is merely
+superadditive); v3 defines the seminorm for measurable functions.
 
-**Section 4.2 seminorm helpers.** `occupationSeminorm.add_le` and the
-estimates (10) and (11) carry standing assumptions that the paper leaves
-implicit: additivity assumes $f,g$ are a.e.-strongly measurable (for
-non-measurable integrands Lean's $\int^-$ is merely superadditive), and
-(10), (11) assume $\omega$ is continuous on $[0,T]$ (Section 4.1 takes
-$\omega\in C[0,T]$; without continuity the oscillation can vanish vacuously
-and (10) fails).
-
-**Indexing.** Partitions $(\pi_n)_{n\ge 1}$ and approximating sequences
-$(F_m)_{m\ge 1}$ are Lean sequences on $\mathbb N$ whose entry at $0$ is
-unconstrained. Assumptions 1 and 2, and the conditions in eq. (8),
-Theorem 5.2 and Lemma B.2, are imposed for $n,m\ge 1$ only. In the
-Proposition 5.3 assembly, a strictly increasing subsequence is sometimes
-indexed as $\phi(m)=\phi_0(m+1)$ so that the Lean `ℕ`-indexed sequence
-starts at a term the paper would call the first.
+**Indexing.** Partitions $(\pi_n)_{n\ge1}$ and approximating sequences
+$(F_m)_{m\ge1}$ are Lean sequences on $\mathbb N$ whose entry at $0$ is
+unconstrained. Eq. (16), Assumption 1, $M_2$ and eq. (8) are imposed for
+$n,m\ge1$ only.
 
 **$d=0$.** Lean's `EuclideanSpace ℝ (Fin d)` admits $d=0$. Several lemmas
 that the paper states for $d\ge 1$ (volume of balls, heat-kernel bounds,
@@ -149,21 +175,12 @@ silent assumption $d\ge 1$, not a change to a paper statement. Where a
 lemma such as `setIntegral_closedBall_eq_ball` needs $d>0$ for the sphere
 to be null, that hypothesis is stated.
 
-**Mesh.** Section 3 defines the mesh as
-$\sup\{|t_{i+1}-t_i|: i=1,\dots,m(n)-1\}$ (omitting the first interval),
-while Assumption 1 uses $\max_i$. We use $\max_i$ throughout.
+**Mesh.** Section 3 defines the mesh as a supremum that omits the first
+interval, while Assumption 1 uses $\max_i$. We use $\max_i$ throughout.
 
 **Corollary 3.2** carries hypothesis (6). Section 3 states that in the
 sequel a sequence of partitions is fixed and (6) is assumed, so this is a
 standing assumption, not an addition.
-
-**Lemma B.2 typo.** The paper prints an integral whose integrand does not
-depend on the integration variable, so the literal reading is $T$ times a
-Riemann sum. We state `lemma_B_2` with the Riemann sum (the $p=1$ case of
-the Section 4.2 seminorm, which is how Appendix C uses it), and prove
-`lemma_B_2_literal` from it. For $T>0$ the two conclusions are equivalent.
-The B.2 proof never uses the paper's hypothesis that each $h_m\in L^1$; we
-keep the hypothesis because it is in the paper's statement.
 
 **Canonical Wiener space.** $\Omega=C([0,T],\mathbb R^d)$ with its Borel
 $\sigma$-algebra, $B$ the coordinate process, and $\mathbb P_x$ the law of
@@ -171,15 +188,14 @@ $d$-dimensional Brownian motion from $x$, whose existence is proved from the
 vendored BrownianMotion construction. Polar sets (Definition 2.8) refer to
 times $t\in(0,T]$ of this $\Omega$.
 
-**Itô integral (Proposition 5.3).** The vendored MathFin integral does not
-match the paper: it is scalar, against one real Brownian motion, in that
-motion's natural filtration, and wants bounded or path-continuous
-integrands. The paper's $\int\nabla F(B)\,dB$ is $d$-dimensional, adapted
-to the joint filtration, and for $F\in W^{1,2}_{\mathrm{loc}}$ the integrand
-is only locally square integrable. We therefore define `IsItoIntegral` as
-the standard $L^2_{\mathrm{loc}}$ Itô integral [@KS91, §3.2.D; @RY99, IV.2]:
-the limit in probability of elementary predictable integrals. The Brownian
-motion itself is Mathlib's `IsBrownianReal`.
+**Itô integrals.** The vendored MathFin integral does not match the paper: it
+is scalar, against one real Brownian motion, and wants bounded or
+path-continuous integrands. We define the standard $d$-dimensional $L^2$
+integral (`IsL2ItoIntegral`), the $L^2_{\rm loc}$ integral (`IsItoIntegral`)
+[@KS91, §3.2.D; @RY99, IV.2], and, for Proposition 5.4, the general local Itô
+integral of an integrand with $\int_0^T|\theta|^2<\infty$ a.s.
+(`IsGeneralLocalItoIntegral`), localized at
+$\sigma_n=\inf\{t:\int_0^t|\theta|^2>n\}$.
 
 **Hardy–Littlewood.** The uncentred maximal theorem is imported from the
 Carleson project. Carleson's maximal function averages over all balls
@@ -195,52 +211,138 @@ $k=g_1$, the boundedness principle [@AM73, Thm. 2.3], and Fubini duality,
 together with facts from Meyers [@Meyers1970]. This is a change of
 reference, not of statement.
 
-**Definition 2.8 and “polar iff $(1,2)$-polar”.** As already stated in the
-Abstract, the paper attributes both to [@Fuk93, p. 25], which contains
-neither. We keep Definition 2.8 and prove the equivalence for arbitrary
-$E\subset\mathbb R^d$. The finite-energy step (P2) is not proved in the
-paper; Adams–Hedberg [@AH96, Thm 2.2.7] use minimax, and we use Meyers'
-equilibrium measures on shrinking compact neighbourhoods. The
-second-moment step (P3) follows the skeleton of [@MP, Thm 8.23] but not
-its hypotheses (that theorem is for transient Brownian motion, $d\ge 2$,
-and Martin capacity; we need a fixed horizon $T$, every $d$, and $B_{1,2}$).
-The adaptation is in `Bessel/SecondMoment.lean`.
+**Bessel capacities at $p=1$.** The paper cites “[AM71]” for a comparison
+that would include $p=1$. Adams–Meyers–Ziemer [@AM73] treat only $p>1$, and
+Adams [@Adams1974] treats only $p>2-\alpha/n$. We prove
+$B_{1,2}(A)\le Q\cdot B_{2,1}(A)$ from [@AM73, Cor. 2.2] at $p=2$ with
+$k=g_1$, the boundedness principle [@AM73, Thm. 2.3], and Fubini duality,
+together with facts from Meyers [@Meyers1970]. This is a change of
+reference, not of statement.
 
-**Remark 5.4.** The paper states the sufficient condition
-$1+s>d(1/p-1/2)$ and the case $p\ge 2$, and the $d=1$ characterisation and
-the non-implication, without proof. The comparison with [@FP00] is informal
-and is not formalized. The proof we give is ours: Hölder on compact sets
-for $p\ge 2$; for $1<p<2$, the fractional embedding $W^{s,p}\subset
-L^{dp/(d-sp)}$ after Di Nezza–Palatucci–Valdinoci [@DNPV12], then
-Gagliardo–Nirenberg–Sobolev, with $d=0,1$ handled separately.
+**Definition 2.8 and “polar iff $(1,2)$-polar”.** v2 attributed both to
+[@Fuk93, p. 25], which contains neither. v3 keeps [@Fuk93] for the
+definition and justifies the equivalence for Borel sets via [@FOT11, Thm.
+4.2.1] and [@AH96, §§2.5–2.6]. The formalization proves the equivalence for
+arbitrary $E\subset\mathbb R^d$ by its own route: Borel hull, Choquet
+capacitability of $B_{1,2}$, a finite-energy equilibrium measure (Meyers'
+equilibrium measures on shrinking compact neighbourhoods, where Adams–Hedberg
+[@AH96, Thm 2.2.7] use minimax) and a second-moment hitting bound following
+the skeleton, not the hypotheses, of [@MP, Thm 8.23].
 
-**Remark 4.4** is stated for $r\in(1,\infty]$ (weak-$*$ at $r=\infty$). Its
-last paragraph (“does not in general characterise all of
-$\mathcal W^2_{\omega,\pi}$”) is an informal comment and is not formalized.
-**Remark 4.5** makes two readings explicit: $F$ is its continuous
-representative, and “whenever both pathwise constructions apply” is the
-hypothesis that the Davis–Obłój–Siorpaes formula holds with the same
-pathwise integral.
+**Remarks 4.4 and 4.5** are stated for $r\in(1,\infty]$ (weak-$*$ at
+$r=\infty$). Remark 4.5 reads $F$ as its continuous representative, and
+“whenever both pathwise constructions apply” as the hypothesis that the
+Davis–Obłój–Siorpaes formula holds with the same pathwise integral.
+
+## Proof routes that differ from the paper
+
+Wherever a Lean proof takes a different route from v3, it verifies the v3
+*statement*, not the paper's own argument. Each difference is also recorded
+in the alignment notes of the module concerned. The reasons are practical:
+Mathlib has Chebyshev's inequality, Borel–Cantelli, Tonelli, dominated
+convergence and the second moments of independent Gaussian increments, but no
+discrete BDG or von Bahr–Esseen inequality in $L^r$ for $1<r\le2$, no Doob
+$L^r$ inequality, no Brownian martingale representation theorem and no
+general (non-$L^2$) stochastic integral.
+
+**Theorem 5.2: two proofs.** Both have the same Lean statement (checked by
+`rfl`).
+
+- The **novel proof**, `theorem_5_2` (`Main/Theorem52.lean` and the Appendix B
+  files marked “novel proof”), was developed for this formalization. It keeps
+  eqs. (36)–(38), but replaces the martingale moment inequality (39) and its
+  consequence (40) by truncation: each interval reward is cut at level $1$,
+  the centred truncated rewards are orthogonal in $L^2$, and the untruncated
+  excess has first moment at most $\sum_i\mathbb EY_i^r$. With eq. (16) the
+  errors are summable, and Tonelli plus Borel–Cantelli give almost sure
+  convergence (Chebyshev suffices; no maximal inequality is needed). The
+  martingale step before eq. (41) is replaced in the same way by truncating
+  $Mh$ at $K_n=|\pi_n|^{-1}$. Conditional expectations
+  $\mathbb E_x[\,\cdot\,|\mathcal F_{t_i}]$ are never formed; they are replaced
+  by explicit integrals against the Gaussian density $p_{\Delta t_i}(u)\,du$.
+  This route is easier because it reduces every probabilistic estimate to
+  bounded variables, where $L^2$ orthogonality of increments, which Mathlib
+  supports directly, does the work of the $L^r$ martingale inequality. The
+  novel proof verifies the statement of Theorem 5.2 independently of the
+  authors' argument.
+- The **original authors' proof**, `theorem_5_2_original`
+  (`Main/Theorem52Original.lean`, `Appendix/AppendixBOriginal.lean`), follows
+  Appendix B step by step: martingale differences
+  $D_i=Y_i-\mathbb E_x[Y_i|\mathcal F_{t_i}]$ with genuine conditional
+  expectations, eq. (39), eqs. (40)–(41) and Borel–Cantelli. It required new
+  infrastructure: Doob's $L^r$ maximal inequality
+  (`Stochastic/DoobLr.lean`) and a discrete martingale moment inequality
+  (`Stochastic/VonBahrEsseen.lean`). Eq. (39) is proved with the von
+  Bahr–Esseen inequality [@vonBahrEsseen1965]
+  $\mathbb E|\sum D_i|^r\le2\sum\mathbb E|D_i|^r$ plus Doob, constant
+  $2(r/(r-1))^r$, where the paper uses discrete BDG and
+  $(\sum D_i^2)^{r/2}\le\sum|D_i|^r$; von Bahr–Esseen needs only an elementary
+  pointwise inequality. “By conditional Jensen” becomes
+  $\|X-\mathbb E[X|\mathcal G]\|_r\le2\|X\|_r$. It uses none of the novel
+  proof's truncation lemmas, and so verifies the authors' argument.
+- **Shared final step.** Both proofs share the density and localization
+  step, which differs from the paper: the approximants $h_j$ are continuous
+  with compact support (paper: $C^\infty_c$), with $\sum_j\int|h-h_j|^r<\infty$
+  and $F=\sum_j(M|h-h_j|)^r$ in place of $\sum_j\|h-h_j\|_r<\infty$ and
+  $G=\sum_jM|h-h_j|$; uniformity in $t$ comes from Pólya's theorem on
+  monotone partial sums instead of step-function approximation; localization
+  to $L^p_{\rm loc}$ uses boundedness of the path; and (18) is read off (17) at
+  $t=T$ for $|h|$. In eq. (38) the kernel comparison is $p_{t_i+s}\le
+  C\,p_{16t_i+s}$ with disjoint intervals $(16t_i,16t_{i+1}]$ instead of the
+  substitution $s=cu$.
+
+**Proposition 5.4.** The paper identifies the limit of
+$J_m=\int\nabla F_m(B)\,dB$ through the martingale representation theorem and
+$J(t)=\mathbb E[Y|\mathcal F_t]$. The Lean proof constructs the limit directly:
+if continuous $L^2$ integrals have $L^1$-Cauchy terminal values and their
+integrands converge $ds\otimes d\mathbb P$-a.e., then they converge uniformly
+in probability to the general local integral of the limit integrand
+(`Stochastic/ItoLimit.lean`, via Doob's weak-$L^1$ inequality, an energy bound
+replacing Lenglart's inequality, and Fatou in probability). Locality of
+stopped integrals is proved by discrete dyadic stopping rather than optional
+stopping. The $L^1$ Cauchy property of $J_m(T)$ is proved directly by
+dominated convergence (bounded transition density, Hardy–Littlewood),
+without forming the paper's $Y$, and the a.s. uniformly convergent
+subsequence comes from an explicit Borel–Cantelli argument.
+
+**Proposition 5.5.** Eq. (28) is proved by a trapezoid decomposition: with
+$E_i=F(b_{i+1})-F(b_i)-\tfrac12\langle\nabla F(b_i)+\nabla F(b_{i+1}),\Delta_iB\rangle$,
+$S_n(t)=F(B(t))-F(x)-(\text{straddling term})-\tfrac12C_n(t)-\sum E_i$, so only
+$\sum|E_i|\to0$ is needed. The smooth part vanishes by uniform continuity of
+$\nabla^2F_m$ and bounded quadratic variation, the first interval by continuity
+of $F(B(\cdot))$ (from Proposition 5.4), and the rest by the remainder bounds
+of eq. (30) and Lemma C.1 along a deterministic subsequence. The paper instead
+proves $R_n(F,\cdot)\to\tfrac12\int\Delta F(B)$ and uses $\tau_n(t)$. Lemma C.1's
+left-endpoint sums also use the novel truncation step instead of (39)–(40).
+
+**Other results.** Theorem 5.1 uses a direct covariation bound for $C^2_b$
+functions (`Main/Theorem51CovariationBound.lean`) instead of the total-variation
+argument with $|A_\omega|\le1$. Lemma A.2 bounds the Gaussian majorant directly
+at scale $\tau$ instead of scaling to $\tau=1$. In Remark 4.4, $B_{1,2}(\{x\})=0$
+for $d\ge2$ (a one-line citation in the paper) is proved with explicit
+truncated-kernel test functions. In Remark 4.5, absolute continuity of $F'$ for
+$F\in W^{2,1}(\mathbb R)$ is derived from du Bois-Reymond's lemma and
+integration by parts instead of being taken as standard.
 
 ## What is new
 
 Relative to the paper, the formalization contributes:
 
-- a complete, machine-checked proof that $E$ is Brownian-polar in the sense
-  of Definition 2.8 if and only if $B_{1,2}(E)=0$, for arbitrary
-  $E\subset\mathbb R^d$, filling the incorrect citation of [@Fuk93];
-- a complete proof of the sufficient condition in Remark 5.4, which the
-  paper states without proof;
-- a direct proof of eq. (18) that avoids the false printed form of
-  Theorem 2.1's second estimate;
-- a custom $d$-dimensional $L^2_{\mathrm{loc}}$ Itô integral, because no
-  vendored definition matched the paper;
-- fully formal proofs of the “black box” facts the paper cites from
-  [@BH93], of the Hardy–Littlewood bound (via Carleson plus a bridge), and
-  of the existence of Wiener measure (via vendored BrownianMotion).
+- the identification of the false second estimate of Theorem 2.1 in v2,
+  now corrected in v3;
+- a second, independent proof of Theorem 5.2 (the novel proof), and a
+  machine-checked version of the authors' Appendix B argument;
+- a construction of the general local Itô integral with locality and a
+  limit theorem that avoids martingale representation;
+- Doob's $L^r$ maximal inequality and the von Bahr–Esseen inequality for
+  discrete martingales, which Mathlib lacks;
+- a complete proof that $E$ is Brownian-polar if and only if $B_{1,2}(E)=0$,
+  for arbitrary $E\subset\mathbb R^d$;
+- fully formal proofs of the facts the paper cites from [@BH93], of the
+  Hardy–Littlewood bound (via Carleson plus a bridge), and of the existence of
+  Wiener measure (via vendored BrownianMotion).
 
-No new analytical counterexample to a theorem of the paper, as the authors
-intend it, was found.
+No counterexample to a theorem of v3, as the authors intend it, was found.
 
 ## Sources, software and AI assistance
 
@@ -255,9 +357,11 @@ and scott1964 pipelines.
 Lars Warren Ericson directed and reviewed the development and takes
 responsibility for the mathematical claims. As recorded in
 `scripts/ai_model_cards.py`, AI assistance came from Grok Bot
-[@ai-grok-bot]. Grok Bot wrote the paraphrased paper boxes and the
+[@ai-grok-bot]. Grok Bot selected the v3 passages quoted in the paper boxes and wrote the
 mathematical-English module summaries from the Lean source. Following COPE
 guidance [@COPE24], no AI system is listed as an author.
 
-Anna Ananova and Rama Cont did not participate in, review or endorse this
-formalization.
+Rama Cont audited and corrected the paper using the v2 formalization, and v3
+acknowledges it. The Lean development and this report were written
+independently of the authors, and the report claims no further endorsement by
+them.

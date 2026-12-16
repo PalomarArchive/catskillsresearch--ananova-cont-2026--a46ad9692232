@@ -1,0 +1,1 @@
+`limsup_n ∑_i Y_i(h) ≤ C ∫_0^T Mh(B(s)) ds` almost surely, for each interval reward `Y_i` of eq. (36) whose one-step mean obeys eq. (37) with `a = 1`.

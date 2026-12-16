@@ -1,0 +1,23 @@
+* A Lenglart-type energy bound: `E[1_{sup_{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|²] ≤ ε²` (`lintegral_indicator_energy_le`), by discrete stopping on dyadic grids.
+
+**Alignment notes.** Route note: Lenglart's inequality is replaced by the energy bound $\mathbb E[\mathbf 1_{\sup|I|\le\varepsilon}\int_0^T|H|^2]\le\varepsilon^2$ together with Doob's weak-$L^1$ inequality.
+
+**Theorem** (`itoMaximal.meas_sup_finite_le`). Doob's weak-type inequality on a finite grid.
+
+**Theorem** (`itoMaximal.meas_sup_gt_le`). **Doob's weak-type inequality** for a continuous $L^{2}$ Itô integral: $ε P(\sup _{t ≤ T} |I(t)|^{2} > ε^{2}) ≤ E |I(T)|$.
+
+**Theorem** (`itoMaximal.sq_iSup`). In $[0,\infty]$: $(\sup_ia_i)^2 = \sup_ia_i^2$.
+
+**Theorem** (`itoMaximal.add_two_mul_sq_le`). In $[0,\infty]$: $(a+2b)^2\le9(a^2+b^2)$.
+
+**Theorem** (`itoMaximal.sum_lintegral_Ioc`). Additivity of $∫⁻$ over consecutive intervals of a monotone grid.
+
+**Theorem** (`itoMaximal.stopped_sum_bound`). Deterministic core of the discrete stopping argument: stopping the increments of $f$ at the first index where $|f| > ε$, the stopped sum is bounded by $ε$ plus the largest increment.
+
+**Theorem** (`itoMaximal.lintegral_indicator_energy_le`). **Lenglart-type energy bound** (discrete stopping): for a continuous $L^{2}$ Itô integral $I = ∫ H dB$ and $ε ≥ 0$, $E[1_{\sup _{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|^{2}] ≤ ε^{2}$.
+
+**Theorem** (`itoMaximal.add_sq_le_four`). In $[0,\infty]$: $(a+b)^2\le4(a^2+b^2)$.
+
+**Theorem** (`itoMaximal.aemeasurable_iSup_Icc`). $\sup _{t ≤ T} |X(t)|^{2}$ is a.e. measurable for a.e. continuous $X$.
+
+**Theorem** (`itoMaximal.meas_sup_sub_gt_le`). **Comparison of two general local Itô integrals** (clock $C = ∫_0^{\cdot } (|θ|^{2} + |θ'|^{2})$ cut at level $c$): $P(\sup _{t ≤ T} |J' - J|^{2} > ε^{2}) ≤ P(C(T) > c) + 4 E[\min (∫_0^T |θ' - θ|^{2}, 4c)] / ε^{2}$.

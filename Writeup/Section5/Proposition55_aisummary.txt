@@ -1,0 +1,1 @@
+Proposition 5.5 of arXiv:2608.07365v3 (`prop:direct-sums`).

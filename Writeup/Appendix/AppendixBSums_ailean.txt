@@ -1,0 +1,15 @@
+**Alignment notes.** Route: the paper substitutes $s=cu$ and compares $p_{t_i+cu}$ with $p_{c(t_i+u)}$; the Lean proof compares $p_{t_i+s}$ with $p_{16t_i+s}$ and uses disjointness of the intervals $(16t_i,16t_{i+1}]$.
+
+**Theorem** (`appendix_B.measurable_heatSemigroup_uncurry`). $(s, y) ↦ P_s g(y)$ is jointly Borel.
+
+**Theorem** (`appendix_B.lintegral_B_heatTime`). Markov property in expectation, for $0 ≤ t ≤ T$: $E_x ∫_{(0,c]} P_s g(B(t)) ds = ∫_{(0,c]} P_{t+s} g(x) ds$.
+
+**Theorem** (`appendix_B.heatKernel_le_of_le`). For $0 < σ ≤ ρ ≤ K σ$, $p_{σ} ≤ K^{d/2} p_{ρ}$.
+
+**Theorem** (`appendix_B.heatSemigroup_le_of_le`). For $0 < σ ≤ ρ ≤ K σ$, $P_{σ} g ≤ K^{d/2} P_{ρ} g$.
+
+**Theorem** (`appendix_B.setLIntegral_Ioc_add`). For $f:ℝ\to[0,\infty]$ and $a,L\inℝ$: $\int_{(0,L]}f(a+s)\,ds = \int_{(a,a+L]}f(r)\,dr$.
+
+**Theorem** (`appendix_B.sum_setLIntegral_heat_le`). For a partition $π$ of $[0, T]$, $∑_i ∫_0^{16Δt_i} P_{t_i + s} g(x) ds ≤ 16^{d/2} ∫_0^{16T} P_s g(x) ds$.
+
+**Theorem** (`appendix_B.sum_lintegral_reward_le`). If a one-step reward $Φ_{τ}(y, u)$ obeys the eq.-(36)-shaped bound $∫ p_{τ}(u) Φ_{τ}(y, u) du ≤ C τ^{a-1} ∫_0^{16τ} P_s g(y) ds$ ($a ≥ 1$), then $∑_i E_x Φ_{Δt_i}(b_i, Δ_i B) ≤ 16^{d/2} C |π|^{a-1} ∫_0^{16T} P_s g(x) ds$. With $Φ = Y^a$, $g = h^a$ this is eq. (37) summed, i.e. eq. (38).

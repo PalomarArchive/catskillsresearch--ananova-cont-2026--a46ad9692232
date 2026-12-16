@@ -1,5 +1,7 @@
 # Choquet capacitability of $B_{1,2}$
 
+@import "Capacitability_math.txt" {code_block=false}
+
 @import "Capacitability_aisummary.txt" {code_block=false}
 
 @import "Capacitability_ailean.txt" {code_block=false}

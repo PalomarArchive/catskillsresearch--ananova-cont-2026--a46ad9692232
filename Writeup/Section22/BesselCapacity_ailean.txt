@@ -1,265 +1,165 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Alignment notes.** The paper cites “[AM71]” for the comparison of exceptional classes that would include $p=1$; Adams–Meyers–Ziemer (1973) treat only $p>1$. The comparison $B_{1,2}(A)\le Q\cdot B_{2,1}(A)$ is proved from [AM73] at $p=2$ together with Meyers (1970) and Fubini duality. Statement unchanged; reference changed.
 
-The Bessel `(α, p)`-capacity (Definition 2.7): `B_{α,p}(E) := inf {‖h‖_p^p : g_α ⋆ h ≥ 1_E, h ≥ 0}`, over measurable `h ≥ 0` (elements of `L^p`), with `g_α ⋆ h ∈ [0, ∞]` the extended-real potential `BesselSpace.nonnegPotential`.
+**Definition** (`besselCapacity`). The Bessel $(α, p)$-capacity (Definition 2.7): $B_{α,p}(E) := \inf  \{‖h‖_p^p : g_{α} ⋆ h ≥ 1_E, h ≥ 0\}$, over measurable $h ≥ 0$ (elements of $L^p$), with $g_{α} ⋆ h ∈ [0, ∞]$ computed as a $[0,\infty]$-valued integral.
 
-**Alignment notes.** The paper cites “[AM71]” for comparisons that would include $p=1$. Adams–Meyers–Ziemer (1973) treat only $p>1$. The comparison $B_{1,2}(A)\le Q\cdot B_{2,1}(A)$ is proved from [AM73] at $p=2$ together with Meyers (1970) and Fubini duality. Statement unchanged; reference changed.
+**Definition** (`besselCapacity.IsNull`). A set $S\subsetℝ^d$ is $(α,p)$-null (polar for the Bessel capacity) if $B_{α,p}(S) = 0$ (Definition 2.7).
 
-**Definition** (`besselCapacity`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.nonnegPotential_mono_ae`). For $α ≠ 0$ the potential $g_{α} ⋆ h ∈ [0, ∞]$ is monotone under a.e. inequality of $h$.
 
-**Definition** (`IsNull`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.eLpNorm_rpow_eq`). For $0<p<\infty$ and measurable $h$: $\|h\|_p^p = \int|h|^p$.
 
-**Theorem** (`nonnegPotential_mono_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.one_le_of_toReal_eq_zero`). If $p\in\{0,\infty\}$ (so that the exponent $p$ in $\|h\|_p^p$ is read as $0$), then $B_{α,p}(S)\ge1$ for every $S$.
 
-**Theorem** (`eLpNorm_rpow_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.iSup_rpow_le_tsum`). For $q>0$ and $a_n\in[0,\infty]$: $(\sup_na_n)^q\le\sum_na_n^q$.
 
-**Theorem** (`one_le_of_toReal_eq_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_feasible_lt`). Below any $c > B_{α,p}(E)$ there is an admissible $h$.
 
-**Theorem** (`iSup_rpow_le_tsum`). Stated and proved in Lean; see the source listing below.
+**Definition** (`besselCapacity.supFn`). The admissible function $\sup _n h_n$, taken as $1$ on the (null) set where the supremum is $∞$.
 
-**Theorem** (`exists_feasible_lt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.supFn_props`). $\sup _n h_n$ is measurable, nonnegative, dominates each $h_n$ where finite, and $|\sup _n h_n|^q ≤ ∑_n h_n^q$.
 
-**Definition** (`supFn`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.iUnion_le`). Countable subadditivity of the Bessel capacity [Fuk93].
 
-**Theorem** (`supFn_props`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.IsNull.iUnion`). A countable union of $(α, p)$-polar sets is $(α, p)$-polar.
 
-**Theorem** (`iUnion_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_slice_le`). Monotonicity of the subordination integrand in $|z|$: if $|w|\le|z|$ and $δ>0$, then $e^{-π|z|^2/δ}e^{-δ/(4π)}δ^{(α-d)/2}/δ \le e^{-π|w|^2/δ}e^{-δ/(4π)}δ^{(α-d)/2}/δ$.
 
-**Theorem** (`IsNull.iUnion`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lowerSemicontinuous_besselKernel`). For $α>0$, the Bessel kernel $z\mapsto g_{α}(z)\in[0,\infty]$ is lower semicontinuous.
 
-**Theorem** (`besselKernel_slice_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lowerSemicontinuous_nonnegPotential`). For $α>0$ and Borel $h\ge0$, the potential $g_{α}\star h$ is lower semicontinuous.
 
-**Theorem** (`lowerSemicontinuous_besselKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_isGδ_isNull`). A $(1,2)$-null set lies in a $(1,2)$-null $G_{δ}$ set ($\{g_1 ⋆ h > 1 - ε\}$ is open for feasible $h$).
 
-**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.mono`). The Bessel capacity is monotone: $S\subset T$ implies $B_{α,p}(S)\le B_{α,p}(T)$.
 
-**Theorem** (`lowerSemicontinuous_nonnegPotential`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_one_ge_rpow`). There is $c_0>0$ with $c_0|z|^{1-d}\le g_1(z)$ for all $0<|z|\le2$.
 
-**Theorem** (`exists_isG`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_closedBall_le`). For $d\ge3$ there is $C>0$ such that every closed ball of radius $0<r\le1$ has $B_{1,2}(\bar B(c,r))\le Cr^{d-2}$.
 
-**Theorem** (`mono`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_cover_of_hausdorff_null`). If $s>0$ and $\mathcal H^s(S)=0$, then for every $ε>0$ there are balls $\bar B(c_n,r_n)$ with $0<r_n\le1$ covering $S$ and $\sum_nr_n^s<ε$.
 
-**Theorem** (`besselKernel_one_ge_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.isNull_one_two_of_hausdorff`). For $d\ge3$, a set of zero $(d-2)$-dimensional Hausdorff measure is $(1,2)$-null.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_two_le_zero`). For $d\le1$, $g_2(x)\le g_2(0)$ for every $x$.
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.eq_empty_of_isNull_two_one_low`). For $d\le1$, the only $(2,1)$-null set is the empty set.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.isNull_empty_two`). The empty set is $(α,2)$-null for every $α$.
 
-**Theorem** (`besselCapacity_closedBall_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_exp_slice_rpow`). For $δ,q>0$: $\int_{ℝ^d}\left(e^{-π|x|^2/δ}\right)^q dx = (δ/q)^{d/2}$.
 
-**Instance** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_profile_rpow_lt_top`). For $d\le2$ and $q\ge1$: $\int_0^{\infty} e^{-δ/(4π)}δ^{(2-d)/2}δ^{-1}(δ/q)^{d/(2q)}\,dδ<\infty$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_besselKernel_two_rpow_lt_top`). For $d\le2$ and $q\ge1$, $g_2\in L^q(ℝ^d)$: $\int g_2^q<\infty$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.nonnegPotential_two_le_holder`). Hölder's inequality for the potential: for $p>1$ with conjugate exponent $p'$ and Borel $h$, $(g_2\star h)(x)\le\|g_2\|_{p'}\,\|h^+\|_p$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.eq_empty_of_isNull_two_p_low`). For $d\le2$ and $p>1$, the only $(2,p)$-null set is the empty set (since $g_2\in L^{p'}$, potentials are bounded).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.one_two_of_two_p_low`). For $d\le2$ and $p>1$, every $(2,p)$-null set is $(1,2)$-null.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Definition** (`besselCapacity.measurePotential`). The potential of a measure, $(g_{β} ⋆ μ)(z) = ∫ g_{β}(z - y) dμ(y) ∈ [0, ∞]$ ([AM71] §1).
 
-**Theorem** (`exists_cover_of_hausdorff_null`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_Ioo_beta_half`). $\int_0^1t^{-1/2}(1-t)^{-1/2}\,dt = π$ (the Beta integral $B(1/2,1/2)$).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub`). For $s>0$: $\int_0^sa^{-1/2}(s-a)^{-1/2}\,da = π$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add`). For Borel $F\ge0$ on $ℝ$: $\int_0^{\infty}\int_0^{\infty} a^{-1/2}b^{-1/2}F(a+b)\,db\,da = π\int_0^{\infty} F(s)\,ds$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_exp_mul_exp_sub`). Gaussian convolution: for $a,b>0$ and $x\inℝ^d$, $\int e^{-π|x-y|^2/a}e^{-π|y|^2/b}\,dy = (ab/(a+b))^{d/2}e^{-π|x|^2/(a+b)}$.
 
-**Definition** (`refine`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.integrableOn_besselKernel_slice`). For $α>0$ and $x\ne0$, the subordination integrand $δ\mapsto e^{-π|x|^2/δ}e^{-δ/(4π)}δ^{(α-d)/2}/δ$ is integrable on $(0,\infty)$.
 
-**Theorem** (`isNull_one_two_of_hausdorff`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_conv_eq_of_ne`). Semigroup property of Bessel kernels: $g_1\star g_1 = g_2$ at every $x\ne0$.
 
-**Theorem** (`besselKernel_two_le_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.mass_le_mul_besselCapacity_two_one`). If $ν$ is a finite measure carried by $L$ and $\int g_2(x-y)\,dν(x)\le M<\infty$ for a.e. $y$, then $ν(ℝ^d)\le M\,B_{2,1}(L)$.
 
-**Theorem** (`eq_empty_of_isNull_two_one_low`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_le_of_norm_le`). For $α>0$, $g_{α}$ is radially nonincreasing: if $z\ne0$ and $|z|\le|w|$, then $g_{α}(w)\le g_{α}(z)$.
 
-**Theorem** (`isNull_empty_two`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_besselKernel_reflect_le`). Reflection inequality: let $α>0$, $e$ a unit vector, $c\inℝ$, and let $f\ge0$ be Borel with $f(R y)\le f(y)$ for a.e. $y$ in the half-space $⟨y,e⟩\ge c$, where $R$ is the reflection in the hyperplane $⟨y,e⟩=c$. Then $(g_{α}\star f)(Rx)\le(g_{α}\star f)(x)$ for every $x$ with $⟨x,e⟩\ge c$.
 
-**Theorem** (`lintegral_exp_slice_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_cone_partition`). $ℝ^d$ is a finite disjoint union of Borel cones $C_1,\dots,C_N$ such that $|z-y|\le|z|$ whenever $y,z\in C_i$ and $|y|\le|z|$.
 
-**Theorem** (`lintegral_profile_rpow_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.measurePotential_reflect_le`). If the finite measure $ν$ is carried by the half-space $⟨w,e⟩\ge c$ ($|e|=1$), then $(g_1\starν)(Ry)\le(g_1\starν)(y)$ for a.e. $y$ in that half-space, $R$ being the reflection in its boundary.
 
-**Theorem** (`lintegral_besselKernel_two_rpow_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_potential_le_of_nearer`). If $ν$-a.e. point $w$ is at least as close to $x'$ as to $x$, then $\int g_1(x-z)(g_1\starν)(z)\,dz\le\int g_1(x'-z)(g_1\starν)(z)\,dz$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.norm_sub_le_max_of_mem_closure`). If $|z-y|\le|z|$ for all $y,z\in C$ with $|y|\le|z|$, then $|z-y|\le\max(|y|,|z|)$ for all $y,z$ in the closure of $C$.
 
-**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_potential_le_of_le_on_support`). Maximum principle for the mutual energy: there is $Q$ such that for every finite measure $ν$ and $M$, if $\int g_1(x-z)(g_1\starν)(z)\,dz\le M$ for all $x$ in the support of $ν$, then the same integral is at most $QM$ for every $x\inℝ^d$.
 
-**Theorem** (`nonnegPotential_two_le_holder`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.continuousAt_besselKernel`). For $α>0$, $g_{α}$ is continuous at every $x\ne0$.
 
-**Theorem** (`eq_empty_of_isNull_two_p_low`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_ball_besselKernel_le`). For $α>0$ there is $Q<\infty$ such that $\int_{B(0,|w|)}g_{α}\le Q|w|^dg_{α}(w)$ for all $0<|w|\le1$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_le_mul_of_norm_le_two_mul`). For $α>0$ there is $Q>0$ with $g_{α}(y)\le Q\,g_{α}(w)$ whenever $y,w\ne0$, $|w|\le1$ and $|w|\le2|y|$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_le_mul_of_one_le_norm`). For $α>0$ there is $Q>0$ with $g_{α}(y)\le Q\,g_{α}(w)$ whenever $|w|\ge1$ and $|w-y|\le1/2$.
 
-**Theorem** (`one_two_of_two_p_low`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_smul_besselKernel_le`). Let $α>0$ and $Γ\subset B(0,1)$ Borel of positive measure. There is $Q<\infty$ such that for $0<ε\le1/4$ and $w\ne0$: $\int_{εΓ}g_{α}(w+h)\,dh\le Q\,|εΓ|\,g_{α}(w)$.
 
-**Definition** (`measurePotential`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.tendsto_lintegral_smul_besselKernel`). Let $α>0$, $Γ\subset B(0,1)$ Borel of positive measure, and $w\ne0$. Then the averages $|εΓ|^{-1}\int_{εΓ}g_{α}(w+h)\,dh\to g_{α}(w)$ as $ε\downarrow0$.
 
-**Theorem** (`lintegral_Ioo_beta_half`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.one_le_lintegral_besselKernel_of_ae`). For $α>0$, Borel $f\ge0$ and open $U$: if $(g_{α}\star f)(x)\ge1$ for a.e. $x\in U$, then it holds for every $x\in U$.
 
-**Theorem** (`lintegral_Ioo_rpow_neg_half_mul_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact`). Prokhorov on a compact set: every sequence of probability measures carried by a compact $L$ has a subsequence converging weakly to a probability measure carried by $L$.
 
-**Theorem** (`lintegral_Ioi_rpow_neg_half_mul_comp_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.energy_le_liminf`). For $β>0$, the energy $ν\mapsto\int(g_{β}\starν)^2$ is weakly lower semicontinuous on probability measures: if $ν_n\toμ$ then $\int(g_{β}\starμ)^2\le\liminf_n\int(g_{β}\starν_n)^2$.
 
-**Theorem** (`lintegral_exp_mul_exp_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_probabilityMeasure_energy_lt_top`). For $β>0$ and a compact $L$ of positive Lebesgue measure, there is a probability measure carried by $L$ with finite energy $\int(g_{β}\starν)^2<\infty$.
 
-**Theorem** (`integrableOn_besselKernel_slice`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.energy_le_lintegral_of_isMin`). Variational inequality for an energy minimizer: if $μ$ minimizes $\int(g_{β}\starν)^2$ among probability measures carried by $L$ and has finite energy $W$, then $W\le\int(g_{β}\starμ)(g_{β}\starν)$ for every probability measure $ν$ carried by $L$.
 
-**Theorem** (`besselKernel_conv_eq_of_ne`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.le_lintegral_ae_of_isMin`). For an energy minimizer $μ$ on a compact $L$ with finite energy $W$: $\int g_{β}(x-z)(g_{β}\starμ)(z)\,dz\ge W$ for a.e. $x\in L$.
 
-**Theorem** (`mass_le_mul_besselCapacity_two_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_le_of_mem_support_of_isMin`). For an energy minimizer $μ$ on $L$ with finite energy $W$: $\int g_{β}(x-z)(g_{β}\starμ)(z)\,dz\le W$ for every $x$ in the support of $μ$.
 
-**Theorem** (`besselKernel_le_of_norm_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_equilibrium`). Equilibrium measure: for $β>0$ and compact $L$ of positive measure there are a probability measure $μ$ carried by $L$ and $0<W<\infty$ with energy $\int(g_{β}\starμ)^2 = W$, mutual potential $\ge W$ a.e. on $L$ and $\le W$ on the support of $μ$.
 
-**Definition** (`hiw`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.ae_measure_singleton_eq_zero`). For $d\ge1$ and a finite measure $ν$, $ν(\{y\})=0$ for Lebesgue-a.e. $y$.
 
-**Theorem** (`lintegral_besselKernel_reflect_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.volume_univ_dim_zero`). The Lebesgue measure of $ℝ^0$ (a point) is $1$.
 
-**Theorem** (`exists_cone_partition`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_dim_zero`). In dimension $0$, $g_{α}\equiv1$ for $α>0$.
 
-**Theorem** (`measurePotential_reflect_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_empty_two`). $B_{α,2}(\emptyset)=0$.
 
-**Theorem** (`lintegral_potential_le_of_nearer`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_besselKernel_two_eq`). If $ν$ is finite and $d=0$ or $ν(\{y\})=0$, then $\int g_2(x-y)\,dν(x) = \int g_1(y-z)(g_1\starν)(z)\,dz$.
 
-**Theorem** (`norm_sub_le_max_of_mem_closure`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_one_two_le_two_one`). There is $Q$ such that $B_{1,2}(G)\le Q\,B_{2,1}(\bar G)$ for every bounded open $G\subsetℝ^d$.
 
-**Theorem** (`lintegral_potential_le_of_le_on_support`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_one_two_superlevel_le`). Chebyshev for capacity: for Borel $h\ge0$ and $0<a<\infty$, $B_{1,2}(\{g_1\star h\ge a\})\le a^{-2}\|h\|_2^2$.
 
-**Definition** (`obtain`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq`). Parallelogram law in $L^2$: $\|u-v\|_2^2 + 4\|(u+v)/2\|_2^2 = 2\|u\|_2^2 + 2\|v\|_2^2$.
 
-**Theorem** (`continuousAt_besselKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_test_functions_cauchy`). If $(G_j)$ is increasing with $\sup_jB_{1,2}(G_j)<\infty$, there are admissible test functions $h_j\ge0$ for $G_j$ (i.e. $g_1\star h_j\ge1$ on $G_j$) with $\|h_j\|_2^2\le B_{1,2}(G_j)+1/(j+1)$, and $(h_j)$ is Cauchy in $L^2$.
 
-**Theorem** (`lintegral_ball_besselKernel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_fast_limit`). A Cauchy sequence of nonnegative Borel functions in $L^2$ has a Borel limit $f\ge0$ and a subsequence with $\|h_{φ(k)}-f\|_2\le4^{-k}$.
 
-**Theorem** (`besselKernel_le_mul_of_norm_le_two_mul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_exceptional_le`). If $\|u_k\|_2\le4^{-k}$, then $B_{1,2}\left(\bigcup_{k\ge K}\{g_1\star|u_k|\ge2^{-k}\}\right)\le\sum_k4^{-(k+K)}$.
 
-**Theorem** (`besselKernel_le_mul_of_one_le_norm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.one_le_potential_of_not_mem_exceptional`). In the setting of the monotone limit construction, if $x\in\bigcup_jG_j$ lies outside the exceptional set $\bigcup_{k\ge K}\{g_1\star|h_{φ(k)}-f|\ge2^{-k}\}$, then $(g_1\star f)(x)\ge1$.
 
-**Theorem** (`lintegral_smul_besselKernel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselCapacity_one_two_iUnion_of_monotone`). Continuity from below of the $(1,2)$-capacity: for an increasing sequence of sets $G_j$, $B_{1,2}(\bigcup_jG_j) = \sup_jB_{1,2}(G_j)$.
 
-**Theorem** (`tendsto_lintegral_smul_besselKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_isOpen_superset_of_isNull_two_one`). Every $(2,1)$-null set $S$ is contained, for each $ε>0$, in an open set $G$ with $B_{2,1}(G)\leε$.
 
-**Theorem** (`one_le_lintegral_besselKernel_of_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_exhaustion`). Every open $G\subsetℝ^d$ is the increasing union of bounded open sets $K_j$ with $\bar K_j\subset G$.
 
-**Theorem** (`keep`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.IsNull.one_two_of_two_one`). Inclusion of exceptional classes [AM71, Thm. 1], as used in Lemma A.1: every $(2,1)$-null set is $(1,2)$-null.
 
-**Theorem** (`exists_tendsto_probabilityMeasure_of_isCompact`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.besselKernel_two_le_rpow`). For $d\ge3$ there is $C>0$ with $g_2(z)\le C|z|^{2-d}$ for all $z\ne0$.
 
-**Theorem** (`energy_le_liminf`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_far_le`). For $d\ge3$ and $p>1$ there is $A<\infty$ such that for all Borel $f\ge0$ and $x$: $\int_{|x-y|>1}g_2(x-y)f(y)\,dy\le A\|f\|_p$.
 
-**Theorem** (`exists_probabilityMeasure_energy_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_closedBall_le_holder`). Hölder on a ball: for $p>1$ and Borel $f\ge0$, $\int_{\bar B(x,r)}f\le|\bar B(x,r)|^{1-1/p}\left(\int_{\bar B(x,r)}f^p\right)^{1/p}$.
 
-**Theorem** (`energy_le_lintegral_of_isMin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.lintegral_potential_two_le_of_balls`). For $d\ge3$ and $p>1$ there are $K,A<\infty$ such that for Borel $f\ge0$, $x$ and $η$: if $\int_{\bar B(x,2^{-k})}f^p\le η\,2^{-k(d-2)}$ for every $k$, then $(g_2\star f)(x)\le Kη^{1/p}+A\|f\|_p$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.exists_disjoint_cover`). Vitali-type covering: if each $x\in S$ has a radius $0<r(x)\le R$ with $η\,r(x)^s\le\int_{\bar B(x,r(x))}F$, then there is a countable $u\subset S$ such that the balls $\bar B(x,5r(x))$, $x\in u$, cover $S$ and $η\sum_{x\in u}r(x)^s\le\int F$.
 
-**Theorem** (`le_lintegral_ae_of_isMin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.hausdorffMeasure_eq_zero_of_covers`). If $s>0$ and for all $ε,R>0$ the set $S$ is covered by countably many balls $\bar B(x,ρ(x))$ with $ρ(x)\le R$ and $\sum ρ(x)^s\leε$, then $\mathcal H^s(S) = 0$.
 
-**Theorem** (`lintegral_le_of_mem_support_of_isMin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.hausdorff_null_of_two_p`). For $d\ge3$ and $p>1$, every $(2,p)$-null set has zero $(d-2)$-dimensional Hausdorff measure (capacity–content comparison, cf. [AM71]).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_equilibrium`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_measure_singleton_eq_zero`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`volume_univ_dim_zero`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselKernel_dim_zero`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_empty_two`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_besselKernel_two_eq`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_one_two_le_two_one`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_one_two_superlevel_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_test_functions_cauchy`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_fast_limit`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_exceptional_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`one_le_potential_of_not_mem_exceptional`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_one_two_iUnion_of_monotone`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`rcases`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_isOpen_superset_of_isNull_two_one`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_exhaustion`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`IsNull.one_two_of_two_one`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselKernel_two_le_rpow`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_far_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_closedBall_le_holder`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_potential_two_le_of_balls`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_disjoint_cover`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`hausdorffMeasure_eq_zero_of_covers`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`hausdorff_null_of_two_p`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`IsNull.one_two_of_two_p`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselCapacity.IsNull.one_two_of_two_p`). Inclusion of exceptional classes [AM71, Thm. 1], as used in the proof of Corollary 5.3: for $p>1$, every $(2,p)$-null set is $(1,2)$-null.

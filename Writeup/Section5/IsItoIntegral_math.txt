@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 19, Proposition 5.3, the Itô integral (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, proof of Proposition 5.4, the smooth Itô martingales (FPSrecovered.tex ll. 4–8)**
 
-Proposition 5.3 identifies the pathwise integral with the stochastic Itô integral $\int\nabla F(B)\,dB$. The paper treats this as the classical integral of a locally square-integrable integrand against $d$-dimensional Brownian motion.
+It remains to establish stochastic integrability of the weak gradient and identify the pathwise integral. Define the smooth Ito martingales
+$$
+J_m(t)=\int_0^t\nabla F_m(B(s))\,dB(s).
+$$
+The stochastic and pathwise Ito formulas for $F_m$ coincide on a single event of full probability for all $m$ and $t$, since both second-order terms are $\frac12\int_0^t\Delta F_m(B(s))\,ds$. Thus by Theorem 5.1, $J_m(t)$ converges almost surely for all $t$ to the pathwise integral.
 
 </div>

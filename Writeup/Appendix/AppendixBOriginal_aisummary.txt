@@ -1,0 +1,1 @@
+This file follows the martingale argument of Ananova–Cont (v3, Appendix B) for eqs. (39)–(41).

@@ -1,0 +1,13 @@
+This file proves the underlying fact on `ℝ`: a locally integrable `f` with locally integrable weak derivative `g` agrees a.e. with `c + ∫_0^x g` (du Bois-Reymond lemma plus integration by parts for absolutely continuous functions).
+
+**Alignment notes.** Route note for Remark 4.5: the paper takes as standard that $F\in W^{2,1}(\mathbb R)$ has an absolutely continuous derivative. This is derived here from scratch: du Bois-Reymond's lemma and Mathlib's integration by parts for absolutely continuous functions give $f=c+\int_0^x g$ a.e. when $g$ is the weak derivative of $f$.
+
+**Theorem** (`weakDerivReal.exists_eq_zero_of_le_abs`). A compactly supported function on $ℝ$ vanishes for $|x| ≥ R$, some $R > 0$.
+
+**Theorem** (`weakDerivReal.integral_eq_intervalIntegral`). A function vanishing for $|x| ≥ R$ has $∫ h = ∫_{-R}^{R} h$.
+
+**Theorem** (`weakDerivReal.integral_primitive_mul_deriv`). Integration by parts against the primitive, $∫ (∫_0^x g) φ'(x) dx = -∫ g φ$ for $g ∈ L^1_{\operatorname{loc}}$ and smooth compactly supported $φ$.
+
+**Theorem** (`weakDerivReal.exists_ae_eq_const`). If $k ∈ L^1_{\operatorname{loc}}(ℝ)$ and $∫ k θ' = 0$ for all smooth compactly supported $θ$, then $k$ is a.e. constant.
+
+**Theorem** (`weakDerivReal.ae_eq_const_add_primitive`). If $f, g ∈ L^1_{\operatorname{loc}}(ℝ)$ and $g$ is the weak derivative of $f$, then $f(x) = c + ∫_0^x g$ for a.e. $x$; in particular $f$ has an absolutely continuous representative.

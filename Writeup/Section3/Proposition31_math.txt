@@ -1,7 +1,17 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 10, Proposition 3.1 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Proposition 3.1 (itosobolev.tex ll. 333–344)**
 
-For $F\in C^2_b(\mathbb R^d)$ and a path of finite quadratic variation along $\pi$ satisfying (6), the Föllmer–Itô formula holds: $F(x(t))-F(x(0))$ equals the pathwise integral of $\nabla F(x)$ plus one half of the covariation $[\nabla F(x),x]_\pi(t)$.
+**Proposition 3.1.** Let $\omega \in C^0([0,T], {\mathbb{R}}^d)\cap Q^\pi([0, T], \mathbb{R}^d)$ satisfying (6). For any $f\in C^1_b(\mathbb{R}^d, {\mathbb{R}}^d)$ the limit
+\begin{align*}
+[f(\omega),\omega]_\pi(t)
+&:=\lim_{n\to\infty}\sum_{k=0}^{m(n)-1}
+\big(f(\omega(t^n_{k+1}\wedge t))-f(\omega(t^n_k\wedge t))\big)\\
+&\qquad\qquad\cdot\big(\omega(t^n_{k+1}\wedge t)-\omega(t^n_k\wedge t)\big)
+\end{align*}
+exists, and is equal to the Riemann–Stieltjes integral
+$$
+\int_0^t \langle \nabla f(\omega(u)),\, d[\omega]_{\pi}(u)\rangle.
+$$
 
 </div>

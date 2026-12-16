@@ -17,13 +17,13 @@ namespace WeakPathwiseIto
 
 namespace Partition
 
-/-- The left grid point of the proof of Proposition 5.3: for a partition
+/-- The left grid point of the proof of Proposition 5.4 (v2 Proposition 5.3): for a partition
 `π = {t_0 < ⋯ < t_m}` of `[0, T]`, `η(s) := t_i` for `s ∈ [t_i, t_{i+1})` (the paper's `η_n` for
 `π = π_n`), and `η(s) := 0` off `[0, T)`. -/
 def eta {T : ℝ} (π : Partition T) (s : ℝ) : ℝ :=
   ∑ i : Fin π.m, (Ico (π.left i) (π.right i)).indicator (fun _ => π.left i) s
 
-/-- **Subgoal** (P53.D, helper): distinct cells `[t_i, t_{i+1})` are disjoint. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): distinct cells `[t_i, t_{i+1})` are disjoint. -/
 theorem cells_disjoint {T : ℝ} (π : Partition T) {i j : Fin π.m} (hij : i ≠ j) {s : ℝ}
     (hi : s ∈ Ico (π.left i) (π.right i)) : s ∉ Ico (π.left j) (π.right j) := by
   intro hj
@@ -35,7 +35,7 @@ theorem cells_disjoint {T : ℝ} (π : Partition T) {i j : Fin π.m} (hij : i �
       rw [Fin.le_def]; simp [Fin.lt_def.1 h])
     linarith [hj.2, hi.1]
 
-/-- **Subgoal** (P53.D, helper): on the `i`-th cell, `η(s) = t_i`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): on the `i`-th cell, `η(s) = t_i`. -/
 theorem eta_of_mem_Ico {T : ℝ} (π : Partition T) {i : Fin π.m} {s : ℝ}
     (hs : s ∈ Ico (π.left i) (π.right i)) : π.eta s = π.left i := by
   unfold eta
@@ -45,7 +45,7 @@ theorem eta_of_mem_Ico {T : ℝ} (π : Partition T) {i : Fin π.m} {s : ℝ}
     exact Set.indicator_of_notMem (π.cells_disjoint hji.symm hs) _
   · simp
 
-/-- **Subgoal** (P53.D, helper): the cells cover `[0, T)`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): the cells cover `[0, T)`. -/
 theorem exists_mem_Ico {T : ℝ} (π : Partition T) {s : ℝ} (hs : s ∈ Ico 0 T) :
     ∃ i : Fin π.m, s ∈ Ico (π.left i) (π.right i) := by
   classical
@@ -69,19 +69,19 @@ theorem exists_mem_Ico {T : ℝ} (π : Partition T) {s : ℝ} (hs : s ∈ Ico 0 
     rw [← hj, ← hi] at this
     exact absurd this (not_le.2 (by simp [Fin.lt_def]))
 
-/-- **Subgoal** (P53.D, helper): `η` is measurable. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): `η` is measurable. -/
 theorem measurable_eta {T : ℝ} (π : Partition T) : Measurable π.eta := by
   unfold eta
   exact Finset.measurable_sum _ fun i _ =>
     (measurable_const.indicator measurableSet_Ico)
 
-/-- **Subgoal** (P53.D, helper): for `s` in the `i`-th cell, `0 ≤ s - η(s) ≤ |π|`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): for `s` in the `i`-th cell, `0 ≤ s - η(s) ≤ |π|`. -/
 theorem eta_le_of_mem_Ico {T : ℝ} (π : Partition T) {i : Fin π.m} {s : ℝ}
     (hs : s ∈ Ico (π.left i) (π.right i)) : π.eta s ≤ s ∧ s - π.eta s ≤ π.mesh := by
   rw [π.eta_of_mem_Ico hs]
   exact ⟨hs.1, by linarith [hs.2, π.gap_le_mesh i]⟩
 
-/-- **Subgoal** (P53.D, helper): `η(s) ∈ [0, T]` for every `s`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): `η(s) ∈ [0, T]` for every `s`. -/
 theorem eta_mem_Icc {T : ℝ} (π : Partition T) (s : ℝ) : π.eta s ∈ Icc 0 T := by
   by_cases h : ∃ i : Fin π.m, s ∈ Ico (π.left i) (π.right i)
   · obtain ⟨i, hi⟩ := h

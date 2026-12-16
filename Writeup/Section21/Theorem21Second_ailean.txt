@@ -1,65 +1,29 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The splitting [BH93, (8)] then reduces the estimate to this bound at `x` and `y` plus the first estimate applied to the coordinates `∂_i f`.
 
-# Steps of the proof of Theorem 2.1, second estimate ([BH93, Thm 2], `m = 2`) Following [BH93, §2]: with the averaged Taylor polynomial `T_Q f (w) = ⨍_{z ∈ Q} (f z + ⟪∇f z, w - z⟫)`, the bound [BH93, (5)] for `m = 2` (`|f x - T_Q f x| ≤ C ∫_Q |∇²f| / |x - z|^{d-2}`) is proved for `C²` functions by Taylor's formula along segments and a homothety change of variables, extended a.e. to `W^{2,1}` by mollification, and passed to Lebesgue points by averaging over `Q ∩ B(x,r)` ([BH93, Lemma 2]). The splitting [BH93, (8)] then reduces the estimate to this bound at `x` and `y` plus the first estimate applied to the coordinates `∂_i f`.
+**Alignment notes.** Proves the v3 second estimate of Theorem 2.1 ([BH93, Thm. 2], $m=2$, with the diameter term).
 
-**Alignment notes.** Departure from the paper's printed second estimate of Theorem 2.1, which is false; we follow [BH93, Thm. 2] with $m=2$. See the Introduction and the notes under Theorem 2.1. Equation (18), the only later use of this estimate, is proved directly in `Main/Eq18.lean`.
+**Theorem** (`theorem_2_1_second.lintegral_comp_homothety_sq_le`). Let $Q$ be convex and measurable, $x\in Q$, $|z-x|\le D$ on $Q$, $g\ge0$ measurable and $0<s\le1$. Then $\int_Qg(x+s(y-x))|y-x|^2\,dy\le s^{-d-2}\int_{Q\cap\{|z-x|\le sD\}}g(z)|z-x|^2\,dz$.
 
-**Theorem** (`lintegral_comp_homothety_sq_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.abs_taylor_le`). For $f\in C^2$: $|f(x)-f(z)-⟨∇f(z),x-z⟩|\le\int_0^1t\,\|∇^2f(x+t(z-x))\|\,|z-x|^2\,dt$.
 
-**Theorem** (`abs_taylor_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.poincare2_of_contDiff`). Second-order Poincaré inequality for $C^2$ functions: if $d\ge1$, $Q$ is convex, measurable, bounded and of positive measure, and $x\in Q$, then $|f(x)-⨍_Q(f(z)+⟨∇f(z),x-z⟩)\,dz|\le\frac{(\operatorname{diam}Q)^d}{d|Q|}\int_Q\frac{\|∇^2f(z)\|}{|x-z|^{d-2}}\,dz$.
 
-**Theorem** (`poincare2_of_contDiff`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.isWeakGradient_coord`). If $G$ is a weak gradient and $H$ a weak Hessian of $f$, then $z\mapsto G^i(z)$ has weak gradient $z\mapsto\sum_j(H(z)e_j)^ie_j$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.coord_hessian_integrable`). For $f\in W^{2,1}$ with weak Hessian $H$, every entry $(H(z)e_j)^i$ is integrable.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.memW_coord`). For $f\in W^{2,1}$ with weak gradient $G$ and weak Hessian $H$, every coordinate $G^i$ belongs to $W^{1,1}$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.hessian_convolution`). If $G$ is a weak gradient and $H$ a weak Hessian of $f$ and $ψ$ is smooth with compact support, then $f*ψ\in C^2$ and $∂_i∂_j(f*ψ)(w) = \int(H(y)e_i)^jψ(w-y)\,dy$.
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.integrable_hessian`). For $f\in W^{2,1}$, any weak Hessian $H$ is integrable.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.norm_le_sum_entries`). For a bilinear form $A$ on $ℝ^d$: $\|A\|\le\sum_{i,j}|A(e_i,e_j)|$.
 
-**Theorem** (`isWeakGradient_coord`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.lintegral_potential2_le`). For $d\ge1$ and bounded measurable $Q$ there is $C$ with $\int_Q\int_Q|h(z)|\,|y-z|^{2-d}\,dz\,dy\le C\int_Q|h|$ for every a.e. strongly measurable $h$.
 
-**Theorem** (`coord_hessian_integrable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.poincare2_ae`). For $d\ge1$ there is $K$ such that, for $f\in W^{2,1}$ with weak gradient $G$ and weak Hessian $H$ and every cube or ball $Q$, for almost every $y\in Q$: $|f(y)-⨍_Q(f(z)+⟨G(z),y-z⟩)\,dz|\le K\int_Q\frac{|H(z)|}{|y-z|^{d-2}}\,dz$.
 
-**Theorem** (`memW_coord`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.lintegral_ball_kernel2_le`). For $d\ge1$ there is $C$ with $\int_{B(x,r)}|y-z|^{2-d}\,dy\le C\,|B(x,r)|\,(r+|x-z|)^{2-d}$ for all $x,z$ and $r>0$.
 
-**Theorem** (`hessian_convolution`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integrable_hessian`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`norm_le_sum_entries`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_potential2_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`poincare2_ae`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_ball_kernel2_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`abs_sub_taylorAverage_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second.abs_sub_taylorAverage_le`). ([BH93, Thm. 1, (5)] with $m = 2$ at a Lebesgue point.) For $d\ge1$ there is $C$ such that, for $f\in W^{2,1}$ with weak gradient $G$ and weak Hessian $H$, a cube or ball $Q$ and a Lebesgue point $x\in Q$ of $f$ with value $c$: $|c-⨍_Q(f(z)+⟨G(z),x-z⟩)\,dz|\le C\int_Q\frac{|H(z)|}{|x-z|^{d-2}}\,dz$.

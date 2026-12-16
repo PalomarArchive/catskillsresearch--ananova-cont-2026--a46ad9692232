@@ -1,0 +1,9 @@
+the time integrals of both `M|h - h_j|` and `|h - h_j|` along `B` tend to zero ... ". Route: `h_j` continuous with compact support (Mathlib's density of `C_c` in `L^r`; the smooth-case step only needs continuity), with `∑_j ∫ |h - h_j|^r < ∞`. Instead of `G = ∑_j M|h - h_j| ∈ L^r` we use `F = ∑_j f_j^r` with `∫ F = ∑_j ∫ f_j^r < ∞` (no Minkowski inequality for series needed): off a polar set `E_x ∫_0^T F(B) < ∞` (Lemma A.1), so a.s. `∫_0^T f_j^r(B) → 0` and then `∫_0^T f_j(B) → 0` from `y ≤ K + K^{1-r} y^r`. The abstract `tendstoUniformlyOn_of_approx` assembles the `ε/3` argument.
+
+**Alignment notes.** Shared by both proofs. Approximants $h_j$ are continuous with compact support (Mathlib's density of $C_c$ in $L^r$) instead of $C^\infty_c$; $G=\sum_jM|h-h_j|$ is replaced by $F=\sum_j(M|h-h_j|)^r$ with Lemma A.1, so no Minkowski inequality for series is needed and “Brownian motion spends zero time in null sets” is not used.
+
+**Theorem** (`appendix_B.tendstoUniformlyOn_of_approx`). If $F_j → G_j$ uniformly on $s$ for each $j$, eventually in $n$ $\sup _s |F_n - F_{j,n}| ≤ e_j + η$ for every $η > 0$, $\sup _s |G - G_j| ≤ c_j$ and $e_j, c_j → 0$, then $F_n → G$ uniformly on $s$.
+
+**Theorem** (`appendix_B.exists_continuous_approx`). For $h ∈ L^r$, $1 ≤ r < ∞$, there are continuous compactly supported $h_j$ with $∑_j ∫ |h - h_j|^r < ∞$.
+
+**Theorem** (`appendix_B.exists_polar_ae_tendsto_timeIntegral_zero`). If $f_j ≥ 0$ are Borel with $∑_j ∫ f_j^r < ∞$ ($r ≥ 1$), there is a polar set $E$ such that for $x ∉ E$, $P_x$-a.s., $∫_0^T f_j(B(s)) ds → 0$.

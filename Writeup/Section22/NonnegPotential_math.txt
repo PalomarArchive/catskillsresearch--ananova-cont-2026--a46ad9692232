@@ -1,7 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 8, Definition 2.7, the potential $g_\alpha\star h$ (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Section 2.2, the convolution $g_\alpha\star f$ (itosobolev.tex ll. 237–240)**
 
-The potential appearing in the definition of Bessel capacity is the convolution $g_\alpha\star h$, allowed to take the value $+\infty$.
+To define the Bessel potential spaces, note that for any function $f\in L^p({\mathbb{R}}^d),$ where $1\leq p \leq \infty$ the convolution $g_{\alpha}\star f$ is well defined as a function in $L^p({\mathbb{R}}^d)$, since
+$$
+\|g_{\alpha}\star f\|_{L^p({\mathbb{R}}^d)} \leq \|g_{\alpha}\|_{L^1({\mathbb{R}}^d)} \|f\|_{L^p({\mathbb{R}}^d)} .
+$$
 
 </div>

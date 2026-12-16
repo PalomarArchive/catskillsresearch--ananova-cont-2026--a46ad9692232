@@ -1,1 +1,1 @@
-**Theorem 2.9** ([BH93, Cor.
+**Theorem 2.9** ([BH93, Cor. 4]).

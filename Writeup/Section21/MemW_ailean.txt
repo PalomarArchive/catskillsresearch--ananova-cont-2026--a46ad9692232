@@ -1,9 +1,5 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Definition** (`MemW`). The Sobolev space $W^{k,p}(ℝ^d)$ (Section 2.1): $f ∈ L^p$ and every weak derivative $D^{α} f$, $|α| ≤ k$, exists and lies in $L^p$.
 
-The Sobolev space `W^{k,p}(ℝ^d)` (Section 2.1): `f ∈ L^p` and every weak derivative `D^α f`, `|α| ≤ k`, exists and lies in `L^p`.
+**Definition** (`MemW.multiIndices`). The finite set of multi-indices $α ∈ ℕ^d$ with $|α| ≤ k$.
 
-**Definition** (`MemW`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`multiIndices`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`norm`). Stated and proved in Lean; see the source listing below.
+**Definition** (`MemW.norm`). The Sobolev norm $‖f‖_{W^{k,p}} := ∑_{|α| ≤ k} ‖D^{α} f‖_{L^p}$ (Theorem 2.6), $D^0 f = f$. Weak derivatives are unique a.e., so the infimum over versions is the norm of any version.

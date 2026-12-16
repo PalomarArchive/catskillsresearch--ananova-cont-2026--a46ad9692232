@@ -9,7 +9,7 @@ public import BrownianMotion.Auxiliary.Martingale
 
 /-! # Doob's `L²` maximal inequality (discrete time)
 
-Used for the Burkholder–Davis–Gundy inequality with `p = 2` in the proof of Proposition 5.3.
+Used for the Burkholder–Davis–Gundy inequality with `p = 2` in the proof of Proposition 5.4 (v2 Proposition 5.3).
 Derived from the weak-type maximal inequality `MeasureTheory.maximal_ineq` by the layer-cake
 formula and Cauchy–Schwarz: `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`. -/
 

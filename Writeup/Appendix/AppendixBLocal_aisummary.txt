@@ -1,0 +1,1 @@
+For h in L^p_loc (every truncation h 1_{closedBall 0 R} in L^p), r = min(p, 2): each truncation lies in L^r (finite-measure support), AppendixBLr applies to every h_R (R in N), and since the Brownian path is bounded on [0, T] and its increments eventually have size at most 1, all sums and time integrals for h coincide (eventually in n) with those for h_{R+1}.

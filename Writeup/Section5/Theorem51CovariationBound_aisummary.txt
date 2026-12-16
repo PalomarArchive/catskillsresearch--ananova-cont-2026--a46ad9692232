@@ -1,0 +1,1 @@
+v2 numbered this bound eq. (18) (in v3, eq. (18) is the Brownian seminorm identity of Theorem 5.2).

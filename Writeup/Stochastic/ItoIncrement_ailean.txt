@@ -1,0 +1,43 @@
+: * `isL2ItoIntegral_afterIntegrand`: for `A ∈ 𝓕_a`, `1_A (I(b) - I(a))` is the `L²` integral at time `b` of `1_{u > a} 1_A H(u)`; * `lintegral_indicator_sub_sq`: the conditional isometry `E[1_A (I(b) - I(a))²] = E[1_A ∫_a^b |H|²]`; * `integral_mul_sub_eq_zero`: increments are orthogonal to `L²` variables measurable at the left endpoint; * `lintegral_sq_sum_indicator_sub`: for `A_j ∈ 𝓕_{r_j}`, `E (∑_j 1_{A_j} (I(r_{j+1}) - I(r_j)))² = ∑_j E[1_{A_j} ∫_{r_j}^{r_{j+1}} |H|²]`. These are the discrete stopping arguments used for the general local Itô integral (`Stochastic/GeneralLocalIto.lean`).
+
+**Definition** (`itoIncrement.afterIntegrand`). The integrand $1_{u > a} 1_A(ω) H(u, ω)$.
+
+**Theorem** (`itoIncrement.afterIntegrand_enorm_le`). $|1_{u>a}1_A(ω)H(u,ω)|\le|H(u,ω)|$.
+
+**Theorem** (`itoIncrement.afterIntegrand_sub`). The construction is linear: $1_{u>a}1_AH-1_{u>a}1_AH' = 1_{u>a}1_A(H-H')$.
+
+**Theorem** (`itoIncrement.isProgressive_afterIntegrand`). If $H$ is progressive and $A\in𝓕_a$, then $1_{u>a}1_A(ω)H(u,ω)$ is progressive.
+
+**Theorem** (`itoIncrement.max_sub_max_eq`). For any $v:ℝ\to E$: $v(y'\vee a)-v(y\vee a) = (v(y')-v(y))-(v(y'\wedge a)-v(y\wedge a))$.
+
+**Definition** (`itoIncrement.afterGrid`). The grid $0, \max (s_0, a), …, \max (s_k, a)$.
+
+**Definition** (`itoIncrement.afterCoeff`). The coefficients $0, 1_A ξ_0, …, 1_A ξ_{k-1}$.
+
+**Theorem** (`itoIncrement.afterGrid_castSucc_succ`). The $(j+1)$-st point of the grid $0,s_0\vee a,\dots,s_k\vee a$ is $s_j\vee a$.
+
+**Theorem** (`itoIncrement.afterGrid_succ_succ`). The $(j+2)$-nd point of the grid $0,s_0\vee a,\dots,s_k\vee a$ is $s_{j+1}\vee a$.
+
+**Theorem** (`itoIncrement.monotone_afterGrid`). If $s$ is nondecreasing and $a\ge0$, the grid $0,s_0\vee a,\dots,s_k\vee a$ is nondecreasing.
+
+**Theorem** (`itoIncrement.elementaryValue_after`). The elementary integrand with grid $0,s_0\vee a,\dots,s_k\vee a$ and coefficients $0,1_Aξ_0,\dots,1_Aξ_{k-1}$ is $1_{u>a}1_A$ times the elementary integrand $\sum_jξ_j1_{(s_j,s_{j+1}]}$.
+
+**Theorem** (`itoIncrement.elementaryIntegral_after`). The elementary integral of the grid $0, s_0\vee a,\dots,s_k\vee a$ with coefficients $0, 1_A\xi_0,\dots,1_A\xi_{k-1}$ equals $1_A$ times the difference of the elementary integrals of $(\xi_j)$ on the grids $(s_j)$ and $(s_j\wedge a)$.
+
+**Theorem** (`itoIncrement.tendsto_truncated`). The truncated elementary integrals $∫ (H_n 1_{u ≤ a}) dB$ of an approximating sequence for $I(b)$ converge in $L^{2}$ to $I(a)$.
+
+**Theorem** (`itoIncrement.isL2ItoIntegral_afterIntegrand`). For $A ∈ 𝓕_a$, $1_A (I(b) - I(a))$ is the $L^{2}$ Itô integral at time $b$ of $1_{u > a} 1_A H(u)$.
+
+**Theorem** (`itoIncrement.lintegral_indicator_sub_sq`). **Conditional isometry**: for $A ∈ 𝓕_a$, $E[1_A (I(b) - I(a))^{2}] = E[1_A ∫_a^b |H|^{2}]$.
+
+**Theorem** (`itoIncrement.ae_eq_zero_at_zero`). For $T\ge0$, an $L^2$ Itô integral at time $0$ vanishes almost surely: $I(0) = 0$ $\mathbb P_x$-a.s.
+
+**Theorem** (`itoIncrement.integral_mul_sub_eq_zero`). Increments are orthogonal to $L^{2}$ variables that are (a.e.) $𝓕_a$-measurable.
+
+**Theorem** (`itoIncrement.lintegral_enorm_sq_eq`). For $f\in L^2$: $\int|f|^2 = \int f^2$ (the $[0,\infty]$-valued and the real integral agree).
+
+**Theorem** (`itoIncrement.lintegral_sq_add_of_orth`). Pythagoras in $L^2$: if $f,g\in L^2$ and $\int fg = 0$, then $\int|f+g|^2 = \int|f|^2+\int|g|^2$.
+
+**Theorem** (`itoIncrement.exists_stronglyMeasurable_version`). An $L^{2}$ Itô integral at time $t$ has an $𝓕_u$-strongly measurable version for $u ≥ t$.
+
+**Theorem** (`itoIncrement.lintegral_sq_sum_indicator_sub`). **Discrete stopped sums**: for a grid $0 ≤ r_0 ≤ r_1 ≤ ⋯ ≤ r_N ≤ T$ and $A_j ∈ 𝓕_{r_j}$, $E (∑_{j<N} 1_{A_j} (I(r_{j+1}) - I(r_j)))^{2} = ∑_{j<N} E[1_{A_j} ∫_{r_j}^{r_{j+1}} |H|^{2}]$.

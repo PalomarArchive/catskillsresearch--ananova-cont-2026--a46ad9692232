@@ -1,0 +1,69 @@
+**Theorem** (`theorem_5_1.exists_norm_le`). A path continuous on $[0,T]$ is bounded there: there is $R\ge0$ with $|ω(t)|\le R$ for all $t\in[0,T]$.
+
+**Theorem** (`theorem_5_1.piece_eq_zero_of_lt_norm`). If $|a|,|b|\le R$ and $|x|>2R$, the segment occupation density $𝓛_{a,b}(x)$ vanishes.
+
+**Theorem** (`theorem_5_1.density_eq_zero_of_lt_norm`). If $|ω(t)|\le R$ on $[0,T]$, then for every partition $p$ the discrete occupation density $L^p_{ω}(x)$ vanishes for $|x|>2R$.
+
+**Theorem** (`theorem_5_1.isFiniteMeasure_occupation`). For a path with quadratic variation along $π$, the weighted occupation measure $μ^T_{ω}$ is finite.
+
+**Theorem** (`theorem_5_1.ae_norm_le`). If $ω$ is continuous on $[0,T]$ with quadratic variation along $π$ and $|ω(t)|\le R$ there, then $|x|\le R$ for $μ^T_{ω}$-almost every $x$.
+
+**Theorem** (`theorem_5_1.occupationSeminorm_eq_lintegral`). For continuous $h$, $‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_{ω}$, by Lemma 4.2, since the measures $L^{π_n}_{ω}(z) dz$ have supports in a common compact set.
+
+**Theorem** (`theorem_5_1.smoothHessian_continuous_bounded`). For $F\in C^2_b$, the Hessian $∇^2F$ is continuous and bounded.
+
+**Theorem** (`theorem_5_1.lintegral_sub_le`). For an approximating sequence, $‖∇^{2}F_m - ∇^{2}F_k‖_{L^1(μ^T_{ω})} ≤ ‖∇^{2}F_m - ∇^{2}F‖_{W^0} + ‖∇^{2}F_k - ∇^{2}F‖_{W^0}$; more generally for two approximating sequences of the same $F$.
+
+**Theorem** (`theorem_5_1.exists_trace`). The Hessians of an approximating sequence form a Cauchy sequence in $L^1(μ^T_{ω})$; by completeness they converge to a limit $𝒯_{ω,π}(∇^{2}F)$, which is symmetric $μ^T_{ω}$-almost everywhere.
+
+**Theorem** (`theorem_5_1.stieltjesMeasure_le`). If $f$ and $g$ are continuous and monotone with $g - f$ monotone, then $df ≤ dg$.
+
+**Theorem** (`theorem_5_1.continuous_qvExt`). The clamped quadratic variations are continuous.
+
+**Theorem** (`theorem_5_1.discreteQV_sub`). Increments of discrete quadratic variations over $(s, t]$ are sums over the completed intervals in $(s, t]$.
+
+**Theorem** (`theorem_5_1.qv_add_increment_le`). $[x + y]_{π}(t) - [x + y]_{π}(s) ≤ 2([x]_{π}(t) - [x]_{π}(s)) + 2([y]_{π}(t) - [y]_{π}(s))$ for $0 ≤ s ≤ t ≤ T$.
+
+**Theorem** (`theorem_5_1.stieltjesMeasure_le_four_trace`). Every measure $d[ω^i]_{π}$ and $d[ω^i + ω^j]_{π}$ entering the polarization formula is dominated by $4 d tr[ω]_{π}$.
+
+**Theorem** (`theorem_5_1.lintegral_enorm_add`). For $f$ almost everywhere strongly measurable and $g\ge0$: $\int(|f|+g)\,dμ = \int|f|\,dμ+\int g\,dμ$.
+
+**Theorem** (`theorem_5_1.exists_trace_stronglyMeasurable`). The trace may be chosen strongly measurable.
+
+**Theorem** (`theorem_5_1.trace_ae_eq`). Limits in $L^1(μ^T_{ω})$ of the Hessians of two approximating sequences of the same $F$ coincide $μ^T_{ω}$-almost everywhere.
+
+**Theorem** (`theorem_5_1.lintegral_trace_eq`). $‖𝒯_{ω,π}(∇^{2}F)‖_{L^1(μ^T_{ω})} = ‖∇^{2}F‖_{W^0_{ω,π}}$, by eq. (15) and the reverse triangle inequality for the seminorm.
+
+**Theorem** (`theorem_5_1.abs_coord_apply_basisVec_le`). The matrix entries satisfy $|L_{ij}| ≤ ‖L‖$.
+
+**Theorem** (`theorem_5_1.lintegral_Ioc_le_four`). Integrals against a measure dominated by $4 d tr[ω]_{π}$.
+
+**Theorem** (`theorem_5_1.lintegral_Ioc_trace_le`). $∫_{(a,b]} |M(ω(u))| d tr[ω]_{π}(u) ≤ ∫ |M| dμ^T_{ω}$ for $0 ≤ a$, $b ≤ T$.
+
+**Theorem** (`theorem_5_1.integrableOn_coord`). For $M ∈ L^1(μ^T_{ω})$, the entries $u ↦ M(ω(u))_{ij}$ are integrable on $(0,T]$ with respect to every measure dominated by $4 d tr[ω]_{π}$.
+
+**Theorem** (`theorem_5_1.setIntegral_Ioc_sub`). Increments of the indefinite integral $t ↦ ∫_{(0,t]} g dν$.
+
+**Theorem** (`theorem_5_1.nullSingletonClass_stieltjesMeasure`). The Stieltjes measure $d[x]_{π}$ of a scalar quadratic variation has no atoms.
+
+**Theorem** (`theorem_5_1.continuousOn_integral`). The indefinite Stieltjes integral $t ↦ ∫_0^t g d[x]_{π}$ is continuous on $[0,T]$.
+
+**Theorem** (`theorem_5_1.eVariationOn_le_measure`). If $|φ(b) - φ(a)| ≤ ρ((a,b])$ for $0 ≤ a ≤ b ≤ T$, then the variation of $φ$ on $[0,T]$ is at most $ρ((0,T])$.
+
+**Theorem** (`theorem_5_1.edist_matrixIntegral_le`). The increments of $t ↦ ∫_0^t ⟨M(ω(s)), d[ω]_{π}(s)⟩$ over $(a, b]$ are bounded by $6 d^{2} ∫_{(a,b]} |M(ω(s))| d tr[ω]_{π}(s)$.
+
+**Theorem** (`theorem_5_1.eVariationOn_matrixIntegral_le`). The total variation on $[0,T]$ of $t ↦ ∫_0^t ⟨M(ω(s)), d[ω]_{π}(s)⟩$ is at most $6 d^{2} ‖M‖_{L^1(μ^T_{ω})}$.
+
+**Theorem** (`theorem_5_1.matrixIntegral_sub`). Linearity of $M ↦ ∫_0^t ⟨M(ω(s)), d[ω]_{π}(s)⟩$ on $L^1(μ^T_{ω})$.
+
+**Theorem** (`theorem_5_1.pathwiseCovariation_eq_matrixIntegral`). For $F_m ∈ C^2_b$, $[∇F_m(ω), ω]_{π}(t) = ∫_0^t ⟨∇^{2}F_m(ω(s)), d[ω]_{π}(s)⟩$.
+
+**Theorem** (`theorem_5_1.continuousOn_matrixIntegral`). $t ↦ ∫_0^t ⟨M(ω(s)), d[ω]_{π}(s)⟩$ is continuous on $[0,T]$, since $d tr[ω]_{π}$ has no atoms.
+
+**Theorem** (`theorem_5_1.matrixIntegral_zero`). $\int_0^0⟨G(s),d[ω]_{π}(s)⟩ = 0$.
+
+**Theorem** (`theorem_5_1.integrable_smoothHessian`). Hessians of $C^2_b$ functions are $μ^T_{ω}$-integrable.
+
+**Theorem** (`theorem_5_1.matrixIntegral_congr_ae`). The right-hand side of (13) is independent of the $μ^T_{ω}$-representative of the integrand.
+
+**Theorem** (`theorem_5_1.covariation_trace`). For a strongly measurable representative $𝒯$ of the trace, the covariations $[∇F_m(ω), ω]_{π}$ converge in total variation on $[0,T]$ to $t ↦ ∫_0^t ⟨𝒯(ω(s)), d[ω]_{π}(s)⟩$, which therefore equals $[∇F(ω), ω]_{π}$ on $[0,T]$; it is continuous, of finite variation, and vanishes at $0$.

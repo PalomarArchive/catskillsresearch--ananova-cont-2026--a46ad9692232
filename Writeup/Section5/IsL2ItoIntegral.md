@@ -1,5 +1,7 @@
 # The $L^2$ Itô integral
 
+@import "IsL2ItoIntegral_math.txt" {code_block=false}
+
 @import "IsL2ItoIntegral_aisummary.txt" {code_block=false}
 
 @import "IsL2ItoIntegral_ailean.txt" {code_block=false}

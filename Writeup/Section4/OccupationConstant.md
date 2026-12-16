@@ -1,5 +1,7 @@
 # The dimensional constant $c_d$ (eq. (7))
 
+@import "OccupationConstant_math.txt" {code_block=false}
+
 @import "OccupationConstant_aisummary.txt" {code_block=false}
 
 @import "OccupationConstant_ailean.txt" {code_block=false}

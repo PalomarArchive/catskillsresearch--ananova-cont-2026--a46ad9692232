@@ -1,0 +1,19 @@
+Namespace `brownianIto` (was `lemma_A_1` / `theorem_5_2`). Used by Appendix/BrownianQuadraticVariation, Appendix B, Corollary 5.3 and Proposition 5.5.
+
+**Theorem** (`brownianIto.B_ofCoords`). On $[0,T]$, the canonical process of the path built from $x$ and real paths $W^1,\dots,W^d$ is $B(t) = x+\sum_iW^i(t)e_i$.
+
+**Theorem** (`brownianIto.hasLaw_sum_smul_basisVec`). Independent standard normal coordinates $Y^1, …, Y^d$ give $∑_i Y^i e_i ∼ N(0, I_d)$.
+
+**Theorem** (`brownianIto.hasLaw_increment`). For $0 ≤ s < t ≤ T$, $(t - s)^{-1/2} (B(t) - B(s)) ∼ N(0, I_d)$ under $ℙ_x$.
+
+**Theorem** (`brownianIto.hasGaussianLaw_coordIncrements`). For independent real Brownian motions $W^1, …, W^d$ and times $t_0 ≤ ⋯ ≤ t_m$, all coordinate increments $W^i(t_{k+1}) - W^i(t_k)$ are jointly Gaussian.
+
+**Theorem** (`brownianIto.covariance_coordIncrements_eq_zero`). Increments over different cells are uncorrelated (same coordinate: independent increments; different coordinates: independence).
+
+**Theorem** (`brownianIto.iIndepFun_map_of_comp`). Independence of $f_i ∘ g$ under $Q$ gives independence of $f_i$ under the image measure.
+
+**Theorem** (`brownianIto.iIndepFun_increments`). The increments of $B$ over the cells of a partition are independent under $ℙ_x$.
+
+**Theorem** (`brownianIto.ae_path_zero`). For $T\ge0$, $\mathbb P_{x_0}$-almost every path starts at $x_0$: $B(0) = x_0$.
+
+**Theorem** (`brownianIto.continuousOn_path`). Every path of the canonical Wiener space is continuous on $[0,T]$.

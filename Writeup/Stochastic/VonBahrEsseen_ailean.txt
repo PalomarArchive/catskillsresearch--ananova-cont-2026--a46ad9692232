@@ -1,0 +1,35 @@
+**Route note.** The paper proves eq. (39) by the discrete Burkholder–Davis–Gundy inequality and `(∑ D_i²)^{r/2} ≤ ∑ |D_i|^r`; here the same inequality (with an explicit constant) is proved by the elementary inequality `|a + b|^r ≤ |a|^r + r sgn(a)|a|^{r-1} b + 2|b|^r` (von Bahr–Esseen) and Doob's `L^r` inequality, since Mathlib has neither the discrete BDG inequality nor von Bahr–Esseen.
+
+**Alignment notes.** The paper proves eq. (39) by the discrete BDG inequality; we use the von Bahr–Esseen inequality, whose proof is an elementary pointwise inequality plus conditional centring.
+
+**Definition** (`vonBahrEsseen.signedPow`). The signed power $\operatorname{sgn}(x) |x|^{α}$.
+
+**Theorem** (`vonBahrEsseen.abs_signedPow`). $|\operatorname{sgn}(x)|x|^{α}| = |x|^{α}$.
+
+**Theorem** (`vonBahrEsseen.measurable_signedPow`). The signed power $x\mapsto\operatorname{sgn}(x)|x|^{α}$ is measurable.
+
+**Theorem** (`vonBahrEsseen.hasDerivAt_abs_rpow'`). $d/dx |x|^r = r \operatorname{sgn}(x)|x|^{r-1}$ for $r > 1$.
+
+**Theorem** (`vonBahrEsseen.abs_rpow_sub_rpow_le`). $|x^{α} - y^{α}| ≤ |x - y|^{α}$ for $x, y ≥ 0$, $0 ≤ α ≤ 1$.
+
+**Theorem** (`vonBahrEsseen.abs_signedPow_sub_le`). Hölder continuity of the signed power, $|\operatorname{sgn}(a)|a|^{α} - \operatorname{sgn}(b)|b|^{α}| ≤ 2|a - b|^{α}$, $0 < α ≤ 1$.
+
+**Theorem** (`vonBahrEsseen.abs_add_rpow_le`). The elementary von Bahr–Esseen inequality, $1 < r ≤ 2$: $|a + b|^r ≤ |a|^r + r \operatorname{sgn}(a)|a|^{r-1} b + 2|b|^r$.
+
+**Theorem** (`vonBahrEsseen.integrable_abs_rpow`). $|f|^r$ is integrable for $f ∈ L^r$.
+
+**Theorem** (`vonBahrEsseen.lintegral_enorm_rpow_eq`). For $r>0$ and $f\in L^r$: $\int|f|^r$ computed as a $[0,\infty]$-valued integral equals the real integral.
+
+**Theorem** (`vonBahrEsseen.abs_rpow_mul_abs_le`). For $r\ge1$: $|x|^{r-1}|y|\le|x|^r+|y|^r$.
+
+**Theorem** (`vonBahrEsseen.martingale_sum`). The partial sums $S_k = ∑_{i<k} D_i$ of martingale differences form a martingale.
+
+**Theorem** (`vonBahrEsseen.integral_mul_eq_zero`). Martingale differences are orthogonal to $𝓕_i$-measurable multipliers: $E[Z D_i] = 0$ for $Z$ $𝓕_i$-measurable with $Z D_i$ integrable.
+
+**Theorem** (`vonBahrEsseen.integral_rpow_sum_le`). For martingale differences $D_i ∈ L^r$, $1 < r ≤ 2$, $E|∑_{i<m} D_i|^r ≤ 2 ∑_{i<m} E|D_i|^r$.
+
+**Theorem** (`vonBahrEsseen.eq_39`). **Eq. (39)** (martingale-moments; Theorem 5.2, Appendix B, original authors' proof). For martingale differences $D_i ∈ L^r$ ($D_i$ $𝓕_{i+1}$-measurable, $E[D_i | 𝓕_i] = 0$), $1 < r ≤ 2$, and every $m$, $E \max _{k ≤ m} |∑_{i<k} D_i|^r ≤ C_r ∑_{i<m} E|D_i|^r$, with $C_r = 2 (r/(r-1))^r$.
+
+**Theorem** (`vonBahrEsseen.lintegral_enorm_rpow_eq_eLpNorm`). For $r>0$ and a.e. strongly measurable $f$: $\int|f|^r = \|f\|_r^r$.
+
+**Theorem** (`vonBahrEsseen.lintegral_rpow_sub_condExp_le`). For $X ∈ L^r$, $r ≥ 1$, $E|X - E[X | 𝓖]|^r ≤ 2^r E|X|^r$.

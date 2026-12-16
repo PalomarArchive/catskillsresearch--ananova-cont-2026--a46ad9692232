@@ -2,8 +2,8 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-02T11:07:05Z  
-**`sorry` occurrences:** 0 · 0 open · 0 blocked · 1403 done + 0 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 101} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1302} · 0 file(s) with `sorry`.
+**Updated:** 2026-12-16T06:46:08Z  
+**`sorry` occurrences:** 0 · 0 open · 0 blocked · 1593 done + 0 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 125} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1468} · 0 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
 
@@ -18,8 +18,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 | Status | Module | Paper | `sorry` | Holes |
 |---|---|---|---|---|
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
-| done | `Main.Theorem52` | Theorem 5.2 | 0 |  |
-| done | `Main.Proposition53` | Proposition 5.3 | 0 |  |
+| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), novel proof | 0 |  |
+| done | `Main.Theorem52Original` | Theorem 5.2 (v3, eqs. (17)-(20)), original authors' proof | 0 |  |
+| done | `Main.Corollary53` | Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths | 0 |  |
+| done | `Main.Proposition54` | Proposition 5.4 (Follmer-Protter): eqs. (gradient-integrability), (stochastic-identification), (Laplacian-identification), (weak-Brownian-Ito) | 0 |  |
+| done | `Main.Proposition55` | Proposition 5.5: eqs. (direct-integral), (direct-covariation) under Assumption 1 (proposition_5_5); independence of the representative | 0 |  |
 
 ## Open now
 
@@ -31,181 +34,295 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Subgoal | Label | `sorry` |
 |---|---|---|---|
-| done | `Appendix.HeatKernel::heatKernel.div_scaling` | subgoal of Lemma B.2 proof, eq. (34 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integrableOn_Ioc` | subgoal of Lemma B.2 proof, eq. (35 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integrableOn_unitKernel` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integrableOn_unitProfile` | subgoal of Lemma B.2 proof, eq. (34 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integral_div_le` | subgoal of Lemma B.2 proof, eqs. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile` | subgoal of Lemma B.2 proof, eqs. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_of_two_lt` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_one` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_two` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.le_inv_two_mul_add` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.le_rpow_mul` | subgoal of Lemma B.2 proof, eq. (35 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.riemannSum_le_integral` | subgoal of Lemma B.2 proof, eq. (35 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.riemannSum_le_potentialProfile` | subgoal of Lemma B.2 proof, eqs. (32 | 0 |
-| done | `Appendix.HeatKernel::heatKernel.scaling` | subgoal of Lemma B.2 proof, eq. (32 | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.B_ofCoords` | subgoal of Lemma A.1 proof, step 2a: coordinates of `B` | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.covariance_coordIncrements_eq_zero` | subgoal of Lemma A.1 proof, step 2d-ii: uncorrelated | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.hasGaussianLaw_coordIncrements` | subgoal of Lemma A.1 proof, step 2d-i: jointly Gaussian | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.hasLaw_increment` | subgoal of Lemma A.1 proof, step 2c: `Z_i^n ∼ N(0, I_d | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.hasLaw_sum_smul_basisVec` | subgoal of Lemma A.1 proof, step 2b: from coordinates to `N(0, I_d | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.iIndepFun_increments` | subgoal of Lemma A.1 proof, step 2d: the `Z_i^n` are independent | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.iIndepFun_map_of_comp` | subgoal of Lemma A.1 proof, step 2d-iii: transport to `ℙ_x = Q ∘ g⁻¹` | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.integral_eq` | subgoal of Lemma A.1 proof, step 3: mean | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.integral_rpow_eq_sum` | subgoal of Lemma A.1 proof, step 1: `‖ρ_{n,B}‖^q_{L^q} = ∑_i |Z_i^n|^{2q} Δ_i^n` | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.integral_rpow_eq_sum_norm` | subgoal of Lemma A.1 proof, step 1 in terms of `Z_i^n` | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.memLp_norm_rpow_stdGaussian` | subgoal of Lemma A.1 proof, step 3: Gaussian moments are finite | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.memLp_two` | subgoal of Lemma A.1 proof, step 3: square integrability | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.tendsto_ae_of_summable_variance` | subgoal of Lemma A.1 proof, step 4: Chebyshev + Borel–Cantelli | 0 |
-| done | `Appendix.LemmaA1::lemma_A_1.variance_le` | subgoal of Lemma A.1 proof, step 3: variance | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible` | subgoal of Lemma B.1, a feasible `h` bounds the capacity, Definition 2.7 | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm` | subgoal of Lemma B.1, symmetry of the radial kernel | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log` | subgoal of Lemma B.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4 | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos` | subgoal of Lemma B.1, `T ≤ 0` | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top` | subgoal of Lemma B.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential` | subgoal of Lemma B.1, the integral bound | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one` | subgoal of Lemma B.1, `d ≤ 1` | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae` | subgoal of Lemma B.1, the potential depends only on the a.e. class of `h`, `α ≠ 0` | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul` | subgoal of Lemma B.1, homogeneity of the potential | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel` | subgoal of Lemma B.1, `ν(|z| | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le` | subgoal of Lemma B.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
-| done | `Appendix.LemmaB1Steps::lemma_B_1.proof` | subgoal of Lemma B.1, assembly; same statement as `lemma_B_1` | 0 |
-| done | `Appendix.LemmaB2::lemma_B_2_literal` | subgoal of Lemma B.2, literal reading | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le` | subgoal of Lemma B.2, R.6; the first interval | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top` | subgoal of Lemma B.2, P0.b; estimate (36 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero` | subgoal of Lemma B.2, R.3; `A_n(h | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum` | subgoal of Lemma B.2, Assumption 1 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le` | subgoal of Lemma B.2, An.1; pathwise | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path` | subgoal of Lemma B.2, "every Brownian path belongs to `Ω_R` for some `R`" | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh` | subgoal of Lemma B.2, B2.5a; Assumption 2 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le` | subgoal of Lemma B.2, S.3, `limsup_n ‖h‖_{n,1,B} ≤ (1 + M_1 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top` | subgoal of Lemma B.2, R.2; Lemma B.1 for `G_{h,R}`, `R ∈ ℕ` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top` | subgoal of Lemma B.2, first claim | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top` | subgoal of Lemma B.2, P0.a; Lemma B.1 for `[0, ∞]`-valued `f` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum` | subgoal of Lemma B.2, convergence of the Riemann sums | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable` | subgoal of Lemma B.2, the subsequence | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion` | subgoal of Lemma B.2, S.4, `E := E⁰ ∪ ⋃_k E_{h_{m_k}}` is polar | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le` | subgoal of Lemma B.2, An.2; An.1, Tonelli and the increment bound | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel` | subgoal of Lemma B.2, N.1; An.2 with Tonelli | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_comp_sub` | subgoal of Lemma B.2, An.4b; time shift | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg` | subgoal of Lemma B.2, An.3; Assumption 1 on one interval | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled` | subgoal of Lemma B.2, B2.5c.1; Brownian scaling `s = |z|² u` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile` | subgoal of Lemma B.2, B2.36b; eq. (32 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le` | subgoal of Lemma B.2, Markov property and the joint density of `(B(s | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq` | subgoal of Lemma B.2, B2.Mb; the joint density of `(B(s | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel` | subgoal of Lemma B.2, B2.36a; Tonelli and the Gaussian law of `B(t | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball` | subgoal of Lemma B.2, P0.c | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential` | subgoal of Lemma B.2, estimate (36 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero` | subgoal of Lemma B.2, P0.d; `d = 0` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq` | subgoal of Lemma B.2, S.2, Tonelli along the path | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top` | subgoal of Lemma B.2, B2.5c.2; estimate (45 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top` | subgoal of Lemma B.2, S.1, `h̃ ∈ L^1` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths` | subgoal of Lemma B.2, An.2a; `Ω_R` is an event | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry` | subgoal of Lemma B.2, An.2b; joint measurability for Tonelli | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An` | subgoal of Lemma B.2, R.3a | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod` | subgoal of Lemma B.2, B2.Ma; P3.2b and M2 on rectangles | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq` | subgoal of Lemma B.2, An.4c | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg` | subgoal of Lemma B.2, An.4d | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.proof` | subgoal of Lemma B.2, assembly; same statement as `lemma_B_2` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq` | subgoal of Lemma B.2, R.4; pathwise, additivity of the integral over the partition | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential` | subgoal of Lemma B.2, estimate (35 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg` | subgoal of Lemma B.2, An.4e; one partition, An.3 on each interval with `δ = |π|`, `M = M_1` | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum` | subgoal of Lemma B.2, Assumption 1, right endpoints | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero` | subgoal of Lemma B.2, R.1; Assumption 2 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero` | subgoal of Lemma B.2, R.5; continuity of the primitive | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le` | subgoal of Lemma B.2, geometric decay with estimates (45 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le` | subgoal of Lemma B.2, B2.5b; estimate (34 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le` | subgoal of Lemma B.2, An.4a; estimate (35 | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le` | subgoal of Lemma B.2, `∑_n E[1_{Ω_R} |A_n(h | 0 |
-| done | `Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum` | subgoal of Lemma B.2, N.2; no measurability needed | 0 |
-| done | `Basic.FunctionOscillation::functionOscillation.tendsto_zero` | subgoal of Theorem 5.1 proof, Section 4 osc(φ,δ | 0 |
+| done | `Appendix.AppendixBDensity::appendix_B.exists_continuous_approx` | subgoal of Appendix B, density step | 0 |
+| done | `Appendix.AppendixBDensity::appendix_B.exists_polar_ae_tendsto_timeIntegral_zero` | subgoal of Appendix B, density step: time integrals of the errors vanish | 0 |
+| done | `Appendix.AppendixBDensity::appendix_B.tendstoUniformlyOn_of_approx` | subgoal of Appendix B, density step, the `ε/3` argument | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.ae_tendsto_sum_heatMean_tsub` | subgoal of Theorem 5.2, novel proof, large values | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.lintegral_heatKernel_mul_add` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral` | subgoal of Theorem 5.2, Appendix B: Markov property for time integrals | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral_eq` | subgoal of Theorem 5.2, Appendix B: `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0`; the paper's `E_x[V_i | 𝓕_{t_i}] = k_i` | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.lintegral_timeIntegral_eq` | subgoal of Theorem 5.2, Appendix B: Tonelli and the Markov property | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.sum_timeIntegral_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.tsub_le_rpow_mul_rpow` | subgoal of Theorem 5.2, novel proof, truncation of large values | 0 |
+| done | `Appendix.AppendixBEq41::appendix_B.ofReal_truncMean_le` | subgoal of Theorem 5.2, Appendix B: conditional means, before eq. (41 | 0 |
+| done | `Appendix.AppendixBEq41::appendix_B.setLIntegral_Ioc_mul` | subgoal of Theorem 5.2, Appendix B: the substitution `s = cu` | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.exists_polar_setLIntegral_heatSemigroup_lt_top` | subgoal of Lemma A.1 for `[0, ∞]`-valued functions | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.isBrownianPolar_union` | subgoal of Definition 2.8 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.measurable_occReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.measurable_qvReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.measurable_timeReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.mesh_pos` | subgoal of eq. (16 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.piece_eq_zero_sub` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.reward_occReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.reward_qvReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.reward_timeReward` | subgoal of eq. (36 | 0 |
+| done | `Appendix.AppendixBEq41Rewards::appendix_B.tsum_ofReal_mesh_rpow_ne_top` | subgoal of eq. (16 | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.abs_fluct_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.ae_tendsto_sum_reward_sub_truncMean` | subgoal of Theorem 5.2, novel proof, replaces eqs. (39 | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_fluct_mul_fluct` | subgoal of Theorem 5.2, novel proof, orthogonality | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_past_increment` | subgoal of Theorem 5.2, Appendix B: independence of the past, Bochner form | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_sq_sum_fluct` | subgoal of Theorem 5.2, novel proof, orthogonality | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_truncReward_mem` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.isProbabilityMeasure_incLaw` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.lintegral_fluct_sq_le` | subgoal of Theorem 5.2, novel proof, second moments | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct_naturalSigma` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_reward` | subgoal of Theorem 5.2, Appendix B: measurability of the interval rewards | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncMean_naturalSigma` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncReward` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.min_one_sq_le_rpow` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.ofReal_sq_integral_truncReward_le` | subgoal of Theorem 5.2, novel proof, Jensen | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.sub_min_one_le_rpow` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_nonneg` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_nonneg` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBGaussian::appendix_B.hasLaw_increment_heatKernel` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
+| done | `Appendix.AppendixBGaussian::appendix_B.lintegral_past_increment` | subgoal of Theorem 5.2, Appendix B: independence of the past and Fubini | 0 |
+| done | `Appendix.AppendixBGaussian::appendix_B.map_toLp_pi_gaussianReal` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
+| done | `Appendix.AppendixBGaussian::appendix_B.measurable_heatKernel` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
+| done | `Appendix.AppendixBLocal::appendix_B.exists_polar_ae_tendstoUniformlyOn_loc` | subgoal of Theorem 5.2, localization | 0 |
+| done | `Appendix.AppendixBLocal::appendix_B.occupationSeminorm_eq_of_tendsto` | subgoal of eq. (18 | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_integral_mul_piece_sub_le'` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_intervalIntegral_sub_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_mul_sub_mul_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_sum_filter_sub_le` | subgoal of finite sums | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.exists_polar_ae_setLIntegral_lt_top` | subgoal of Appendix B, density step | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr` | subgoal of Theorem 5.2, Appendix B, density step: the three convergences for h in L^r | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.integrable_mul_piece` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.lintegral_enorm_rpow_ne_top` | subgoal of L^r membership as a finite lintegral | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.tendstoUniformlyOn_of_approx_limsup` | subgoal of Appendix B, density step, the eps/3 argument with eq. (41 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.heatKernel_nonneg` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.lintegral_mul_piece_rpow_le` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.lintegral_occupationReward_le` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.lintegral_qvReward_le` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.lintegral_timeIntegral_heat_translate` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.lintegral_timeReward_le` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.measurable_heatKernel_uncurry` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.measurable_piece` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.measurable_piece_zero_uncurry` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.piece_add` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBMoments::appendix_B.rpow_mul_heatKernel_le_time` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.ae_tendsto_sup_sum_sub_condExp` | subgoal of Theorem 5.2, Appendix B, eq. (40 | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.condExp_toReal_ae_eq` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.enorm_toReal_le` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.finSeq_fin` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.le_one_add_rpow` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.lintegral_ne_top_of_rpow` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.lintegral_ne_top_of_tsum` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.measurable_rewardMean` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.measurable_reward_naturalSigma` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.memLp_finSeq` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.memLp_toReal_of_lintegral_rpow` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.ofReal_abs_le_iSup` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.partFiltration_of_lt` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.partFiltration_succ_of_lt` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.rewardMean_le` | subgoal of conditional means, before eq. (41 | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.rpow_setLIntegral_le` | subgoal of Hölder/Jensen on an interval | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.setLIntegral_reward_eq` | subgoal of Markov property | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.setLIntegral_timeIntegral_eq` | subgoal of Markov property for time integrals | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.stronglyMeasurable_finSeq` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.sum_range_eq_sum_fin` | subgoal of Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |
+| done | `Appendix.AppendixBOriginal::appendix_B_original.timeIntegral_rpow_le` | subgoal of Jensen before eq. (41 | 0 |
+| done | `Appendix.AppendixBSmooth::appendix_B.abs_grid_sub_integral_le` | subgoal of Theorem 5.2, Appendix B, Riemann sums | 0 |
+| done | `Appendix.AppendixBSmooth::appendix_B.tendstoUniformlyOn_of_monotoneOn` | subgoal of Theorem 5.2, Appendix B, uniformity in `t`; Pólya's theorem | 0 |
+| done | `Appendix.AppendixBSmooth::appendix_B.tendstoUniformlyOn_sum_weighted` | subgoal of Theorem 5.2, Appendix B, weighted right-endpoint sums, uniformly in `t` | 0 |
+| done | `Appendix.AppendixBSmooth::appendix_B.tendsto_sum_weighted` | subgoal of Theorem 5.2, Appendix B, weighted right-endpoint sums at a fixed time | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.abs_integral_mul_piece_sub_le` | subgoal of Appendix B, smooth case, right-endpoint comparison | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.ae_tendsto_sum_sq` | subgoal of Brownian quadratic variation, trace | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.continuousOn_path` | subgoal of Appendix B: Brownian paths are continuous on `[0, T]` | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.norm_sq_eq_sum_inner` | subgoal of Theorem 5.2 / App. B the three sums for continuous h, novel proof | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.norm_sub_right_le_of_mem` | subgoal of eq. (7 | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.piece_eq_zero_of_notMem` | subgoal of eq. (7 | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.tendstoUniformlyOn_occupation_of` | subgoal of Appendix B, smooth case: occupation sums vs right-endpoint quadratic sums | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.tendsto_mesh_of_meshSummable` | subgoal of eq. (16 | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.tendsto_sum_cells` | subgoal of Riemann sums | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.heatKernel_le_of_le` | subgoal of Theorem 5.2, Appendix B, eq. (38 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.heatSemigroup_le_of_le` | subgoal of Theorem 5.2, Appendix B, eq. (38 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.lintegral_B_heatTime` | subgoal of Theorem 5.2, Appendix B, eq. (37 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.measurable_heatSemigroup_uncurry` | subgoal of Theorem 5.2, Appendix B, eq. (37 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.setLIntegral_Ioc_add` | subgoal of Theorem 5.2, Appendix B, eq. (38 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.sum_lintegral_reward_le` | subgoal of Theorem 5.2, Appendix B, eqs. (37 | 0 |
+| done | `Appendix.AppendixBSums::appendix_B.sum_setLIntegral_heat_le` | subgoal of Theorem 5.2, Appendix B, eq. (38 | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.abs_timeFluct_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_limsup_sum_heatMean_le` | subgoal of Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_tendsto_sum_timeFluct_min` | subgoal of Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral comparison | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_add` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_mono` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.heatSemigroup_le_const` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.integral_mul_timeIntegral_eq_of_nonneg` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.integral_mul_timeIntegral_eq_real` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_mul_timeFluct` | subgoal of Theorem 5.2, Appendix B, orthogonality | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_sq_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.lintegral_sq_sum_timeFluct_le` | subgoal of Theorem 5.2, Appendix B, novel proof | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.lintegral_timeIntegral_sq_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean_naturalSigma` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_timeFluct` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_timeFluct_naturalSigma` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_timeIntegral` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_timeIntegral_naturalSigma` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.min_sq_le_rpow` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.sq_setLIntegral_le` | subgoal of Theorem 5.2, Appendix B, Cauchy–Schwarz on a set of times | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.timeIntegral_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.toReal_heatMean_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.toReal_timeIntegral_le` | subgoal of Theorem 5.2, Appendix B | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.abs_sum_cells_sub_le` | subgoal of Appendix B, Brownian QV, quadratic variation, deterministic step | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.ae_hasQuadraticVariation` | subgoal of Section 5.2, Appendix B: Brownian quadratic variation | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_discreteQV_inner` | subgoal of Appendix B, Brownian QV, quadratic variation in a fixed direction | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_discreteQV_inner_at` | subgoal of Appendix B, Brownian QV.6, fixed time | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of Appendix B, Borel-Cantelli / Tonelli step | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.hasLaw_inner_increment` | subgoal of Appendix B, Brownian QV.3, law of `⟨B(t | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.integral_pow_four_gaussianReal` | subgoal of Appendix B, Brownian QV.1, fourth Gaussian moment | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.integral_sq_sub_sq_gaussianReal` | subgoal of Appendix B, Brownian QV.2, variance of a squared centred Gaussian | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.lintegral_discreteQV_sub_sq_le` | subgoal of Appendix B, quadratic variation of Brownian paths, variance step | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.monotone_discreteQV` | subgoal of Appendix B, Brownian QV.7 | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.norm_basisVec_add_sq` | subgoal of Appendix B | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.sum_sq_gap_le` | subgoal of Appendix B, Brownian QV.4 | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.sum_telescope` | subgoal of Appendix B, Brownian QV.5, telescoping over a partition | 0 |
+| done | `Appendix.BrownianQuadraticVariation::appendix_B.tendsto_forall_of_rat` | subgoal of Appendix B, Brownian QV, quadratic variation, from rational times to all times | 0 |
+| done | `Appendix.HeatKernel::heatKernel.integrableOn_Ioc` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.integrableOn_unitKernel` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_of_two_lt` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_one` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.integral_le_potentialProfile_two` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.le_inv_two_mul_add` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.HeatKernel::heatKernel.scaling` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.LemmaA1::lemma_A_1.integral_heatKernel_le` | subgoal of Appendix A, eq. (31 | 0 |
+| done | `Appendix.LemmaA1::lemma_A_1.lintegral_brownianHitting.heatSemigroup_le` | subgoal of Lemma A.1, eq. (33 | 0 |
+| done | `Appendix.LemmaA1::lemma_A_1.potentialProfile_nonneg` | subgoal of Appendix A, eq. (32 | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.besselCapacity_le_of_feasible` | subgoal of Lemma A.1, a feasible `h` bounds the capacity, Definition 2.7 | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.besselKernel_sub_comm` | subgoal of Lemma A.1, symmetry of the radial kernel | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.besselKernel_two_ge_log` | subgoal of Lemma A.1, `g_2` at the origin for `d = 2`, the logarithmic case of (4 | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.isBrownianPolar_of_nonpos` | subgoal of Lemma A.1, `T ≤ 0` | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.isNull_potential_eq_top` | subgoal of Lemma A.1, `E = {g_2 ⋆ |h| = ∞}` is `(2,1 | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.lintegral_le_norm_add_potential` | subgoal of Lemma A.1, the integral bound | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.lintegral_lt_top_of_le_one` | subgoal of Lemma A.1, `d ≤ 1` | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.nonnegPotential_congr_ae` | subgoal of Lemma A.1, the potential depends only on the a.e. class of `h`, `α ≠ 0` | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.nonnegPotential_const_mul` | subgoal of Lemma A.1, homogeneity of the potential | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.potentialProfile_le_besselKernel` | subgoal of Lemma A.1, `ν(|z| | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.potentialProfile_le_of_le` | subgoal of Lemma A.1, `ν` is bounded away from the origin, `d ≥ 1` | 0 |
+| done | `Appendix.LemmaA1Steps::lemma_A_1.proof` | subgoal of Lemma A.1, assembly; same statement as `lemma_B_1` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.aux_mul` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.det_one` | subgoal of Lemma A.2, `d = 1` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.det_two` | subgoal of Lemma A.2, `d ≥ 2` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.heat_majorant_le` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.heat_majorant_le_one` | subgoal of Lemma A.2, `d = 1` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.integral_ball_rpow` | subgoal of Lemma A.2 proof, scaling of `∫_{B(0,ρ | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.le_majorant` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lintegral_exp_neg` | subgoal of Lemma A.2 proof, Gaussian integral | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lintegral_rpow_mul_exp_le` | subgoal of Lemma A.2 proof, "for `d ≥ 2` the last integral is uniformly bounded", in scaled form | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lower_far` | subgoal of Lemma A.2 proof, lower bound on `[8τ, 16τ]` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lower_far'` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lower_near` | subgoal of Lemma A.2 proof, lower bound near the origin, "integrate over `[|z|², 2|z|²]`" | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lower_rpow` | subgoal of Lemma A.2, `d ≥ 2` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.majorant` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.measurable_majorant` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.norm_le_of_mem` | subgoal of Lemma A.2 proof, "the ball with diameter `[0,u]` is contained in `B̄(0,|u| | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.occupationConstant_nonneg` | subgoal of Lemma A.2 proof, `c_d ≥ 0` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.piece_zero_le` | subgoal of Lemma A.2 proof, "using the definition of `L_{0,u}`" | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le` | subgoal of Lemma A.2 proof, "absorbing the polynomial into the Gaussian" | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_heatKernel_le` | subgoal of Lemma A.2 proof, Gaussian absorption with the cut-off `|u| ≥ |z|` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.w4` | subgoal of Lemma A.2 | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.exists_polar_ae_tendsto_fluct` | subgoal of Lemma C.1, martingale step, novel route | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.heatSemigroup_one` | subgoal of Lemma C.1 | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.leftQvReward` | subgoal of Lemma C.1 | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.lintegral_reward_rpow_le` | subgoal of Lemma C.1, `E_x|D_i|^r` bound | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.lintegral_sq_incLaw` | subgoal of Lemma C.1, Gaussian second moment | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.lintegral_sq_rpow_le` | subgoal of Lemma C.1, Gaussian moment bound | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.measurable_leftQvReward` | subgoal of Lemma C.1 | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.truncMean_le` | subgoal of Lemma C.1, conditional mean of `D_i` | 0 |
+| done | `Appendix.SemigroupMaximal::semigroup_maximal.heatKernel_le_tsum` | subgoal of eq. (35 | 0 |
+| done | `Appendix.SemigroupMaximal::semigroup_maximal.rpow_mul_pow_eq` | subgoal of eq. (35 | 0 |
+| done | `Appendix.SemigroupMaximal::semigroup_maximal.setLIntegral_ball_le` | subgoal of eq. (35 | 0 |
+| done | `Appendix.SemigroupMaximal::semigroup_maximal.summable_weights` | subgoal of eq. (35 | 0 |
 | done | `Basic.Partition::Partition.gap_le_mesh` | subgoal of Assumption 1 mesh | 0 |
 | done | `Basic.Partition::Partition.left_lt_right` | subgoal of Section 3 partitions | 0 |
 | done | `Basic.Partition::Partition.mesh_nonneg` | subgoal of Assumption 1 mesh | 0 |
 | done | `Basic.Partition::Partition.nonneg` | subgoal of Section 3 partitions | 0 |
-| done | `Basic.Partition::Partition.right_le_mul_left` | subgoal of Lemma B.2 proof, eq. (35 | 0 |
+| done | `Basic.Partition::Partition.right_le_mul_left` | subgoal of balanced partitions, ratio step | 0 |
 | done | `Basic.Partition::Partition.sum_gap` | subgoal of Lemma A.1 proof, step 3: `∑_i Δ_i^n = T` | 0 |
 | done | `Basic.Partition::Partition.t_mem` | subgoal of Section 3 partitions | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.IsNull.iUnion` | subgoal of Definition 2.7, countable unions | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one` | subgoal of Lemma B.1 proof, [AM71] | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Appendix C proof of Theorem 5.2, [AM71] | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero` | subgoal of Lemma B.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_one` | subgoal of Lemma A.1 proof, [AM71] | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.IsNull.one_two_of_two_p` | subgoal of Corollary 5.3 proof, [AM71] | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.ae_measure_singleton_eq_zero` | subgoal of Lemma A.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so at most countably many, and singletons are Lebesgue-null | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_closedBall_le` | subgoal of [AM71] for `d ≥ 3`, H2: small balls have `(1,2 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two` | subgoal of Lemma B.1 proof, AM route, S5d: the empty set has `(α, 2 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le` | subgoal of Lemma B.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4, p. 261: strong convergence gives convergence of potentials off sets of small capacity | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone` | subgoal of Lemma B.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one` | subgoal of Lemma B.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le` | subgoal of Lemma B.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne` | subgoal of Lemma B.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since `∫ g_α = ĝ_α(0 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul` | subgoal of Lemma B.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm` | subgoal of Lemma B.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le` | subgoal of Lemma B.1 proof, AM route, S2a: `g_α` is radially nonincreasing, `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_empty_two` | subgoal of Lemma A.1 proof, AM route, S5d: the empty set has `(α, 2 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_exceptional_le` | subgoal of Lemma A.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4, p. 261: strong convergence gives convergence of potentials off sets of small capacity | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_iUnion_of_monotone` | subgoal of Lemma A.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives `C_{k,p}(A_i | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_le_two_one` | subgoal of Lemma A.1 proof, AM route, S5, the comparison on bounded open sets, after [AM71] Cor. 2.2 (p. 885 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselCapacity_one_two_superlevel_le` | subgoal of Lemma A.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_conv_eq_of_ne` | subgoal of Lemma A.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at every point off the origin. Sketch: both sides are given by the subordination integral in `δ`; Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to the profile integral defining `g_2(x | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_dim_zero` | subgoal of Lemma A.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since `∫ g_α = ĝ_α(0 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_norm_le_two_mul` | subgoal of Lemma A.1 proof, AM route, S3c, the doubling step in the proof of [AM71] Prop. 2.1, p. 880, `k(r | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_mul_of_one_le_norm` | subgoal of Lemma A.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1, p. 878, `g_α(x | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.besselKernel_le_of_norm_le` | subgoal of Lemma A.1 proof, AM route, S2a: `g_α` is radially nonincreasing, `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_one_ge_rpow` | subgoal of [AM71] for `d ≥ 3`, H1: near the origin the kernel `g_1` is bounded below by the Riesz kernel, `g_1(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_slice_le` | subgoal of Definition 2.7 LSC, step 1: the subordination integrand `e^{-π|z|²/δ} e^{-δ/(4π | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_rpow` | subgoal of [AM71] for `d ≥ 3`, H2a: the kernel `g_2` is dominated by the Newtonian kernel, `g_2(z | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.besselKernel_two_le_zero` | subgoal of [AM71] in dimensions `d ≤ 2`, L1: for `d ≤ 1` the kernel `g_2` is largest at the origin, hence bounded | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off the origin | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.continuousAt_besselKernel` | subgoal of Lemma A.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off the origin | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_rpow_eq` | subgoal of Definition 2.7, countable subadditivity, step 2 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq` | subgoal of Lemma B.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.energy_le_liminf` | subgoal of Lemma B.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq` | subgoal of Lemma A.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the uniqueness in Meyers 1970 Thm. 9, p. 264 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.energy_le_liminf` | subgoal of Lemma A.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.energy_le_lintegral_of_isMin` | subgoal of Lemma A.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of Thm. 9 (p. 264 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_one_low` | subgoal of [AM71] in dimensions `d ≤ 2`, L2: for `d ≤ 1` only `∅` is `(2,1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.eq_empty_of_isNull_two_p_low` | subgoal of [AM71] in dimensions `d ≤ 2`, P3: for `p > 1` only `∅` is `(2,p | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_cone_partition` | subgoal of Lemma B.1 proof, AM route, S2c, the cone cover in the proof of [AM71] Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3` with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch: cover the unit sphere by finitely many caps of angular radius `π/6` (compactness | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_cone_partition` | subgoal of Lemma A.1 proof, AM route, S2c, the cone cover in the proof of [AM71] Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3` with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch: cover the unit sphere by finitely many caps of angular radius `π/6` (compactness | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_cover_of_hausdorff_null` | subgoal of [AM71] for `d ≥ 3`, H3: an `𝓗^s`-null set, `s > 0`, has countable covers by closed balls of radii `r_n ≤ 1` with `∑ r_n^s` arbitrarily small | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_disjoint_cover` | subgoal of [AM71] for `d ≥ 3`, H2e, Vitali covering: if each `x ∈ S` carries a radius `0 < r(x | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_equilibrium` | subgoal of Lemma B.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_exhaustion` | subgoal of Lemma B.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_fast_limit` | subgoal of Lemma B.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4, p. 261, uses a fast subsequence | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_equilibrium` | subgoal of Lemma A.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_exhaustion` | subgoal of Lemma A.1 proof, AM route, S8, exhaustion: an open set is the increasing union of bounded open sets whose closures lie inside it. Sketch: `K_j = {x : |x| < j, closedBall(x, 1/(j+1 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_fast_limit` | subgoal of Lemma A.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4, p. 261, uses a fast subsequence | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_feasible_lt` | subgoal of Definition 2.7, countable subadditivity, step 5 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.exists_isGδ_isNull` | subgoal of Definition 2.7, outer regularity of null sets | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one` | subgoal of Lemma B.1 proof, AM route, S7, the outer step: a `(2,1 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top` | subgoal of Lemma B.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma B.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy` | subgoal of Lemma B.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_isOpen_superset_of_isNull_two_one` | subgoal of Lemma A.1 proof, AM route, S7, the outer step: a `(2,1 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_probabilityMeasure_energy_lt_top` | subgoal of Lemma A.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275, characterizes compact sets of infinite capacity instead | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_tendsto_probabilityMeasure_of_isCompact` | subgoal of Lemma A.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13 (p. 272; AM Prop. 1.8 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.exists_test_functions_cauchy` | subgoal of Lemma A.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.hausdorffMeasure_eq_zero_of_covers` | subgoal of [AM71] for `d ≥ 3`, H2f: `𝓗^s(S | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.hausdorff_null_of_two_p` | subgoal of [AM71], `(2,p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iSup_rpow_le_tsum` | subgoal of Definition 2.7, countable subadditivity, step 4 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.iUnion_le` | subgoal of Definition 2.7, countable subadditivity [Fuk93] | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice` | subgoal of Lemma B.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.integrableOn_besselKernel_slice` | subgoal of Lemma A.1 proof, AM route, S0d, our own step: off the origin the subordination integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times `δ^{(α+d | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_empty_two` | subgoal of Definition 2.7, L3: the empty set is `(α,2 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.isNull_one_two_of_hausdorff` | subgoal of [AM71], `𝓗^{d-2}`-null sets are `(1,2 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add` | subgoal of Lemma B.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`, `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half` | subgoal of Lemma B.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub` | subgoal of Lemma B.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le` | subgoal of Lemma B.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for `k = g_α`, `k(r | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq` | subgoal of Lemma B.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`, `g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.le_lintegral_ae_of_isMin` | subgoal of Lemma A.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioi_rpow_neg_half_mul_comp_add` | subgoal of Lemma A.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`, `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_beta_half` | subgoal of Lemma A.1 proof, AM route, S0a, our own step: the Beta integral `B(1/2, 1/2 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_Ioo_rpow_neg_half_mul_sub` | subgoal of Lemma A.1 proof, AM route, S0b1, our own step: the scaled Beta integral `∫_0^s a^{-1/2} (s - a | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_ball_besselKernel_le` | subgoal of Lemma A.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for `k = g_α`, `k(r | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_reflect_le` | subgoal of Lemma A.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_eq` | subgoal of Lemma A.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`, `g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_besselKernel_two_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1: `g_2 ∈ L^q` for every `1 ≤ q < ∞`: Minkowski's integral inequality over the subordination formula, with P1a and P1b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_closedBall_le_holder` | subgoal of [AM71] for `d ≥ 3`, H2c: Hölder on a ball, `∫_B f ≤ |B|^{1 - 1/p} (∫_B f^p | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub` | subgoal of Lemma B.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_mul_exp_sub` | subgoal of Lemma A.1 proof, AM route, S0c, our own step: Gaussian convolution, for `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_exp_slice_rpow` | subgoal of [AM71] in dimensions `d ≤ 2`, P1a: Gaussian slice in `L^q`, `∫ e^{-qπ|x|²/δ} dx = (δ/q | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_far_le` | subgoal of [AM71] for `d ≥ 3`, H2b: the far part of `g_2 ⋆ f` is controlled by `‖f‖_p`. Sketch: Hölder with exponents `p' , p`; on `|z| > 1`, `g_2 ≤ g_2(e | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin` | subgoal of Lemma B.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support` | subgoal of Lemma B.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer` | subgoal of Lemma B.1 proof, AM route, S2e, the bisector step in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then `g_1 ⋆ (g_1 ⋆ ν | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_le_of_mem_support_of_isMin` | subgoal of Lemma A.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to Thm. 16 (p. 278; AM Prop. 1.9(iii | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_le_on_support` | subgoal of Lemma A.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3, pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that `u = g_1 ⋆ (g_1 ⋆ ν | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_le_of_nearer` | subgoal of Lemma A.1 proof, AM route, S2e, the bisector step in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then `g_1 ⋆ (g_1 ⋆ ν | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_potential_two_le_of_balls` | subgoal of [AM71] for `d ≥ 3`, H2d, the key estimate: if `∫_{B(x, 2^{-k} | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lintegral_profile_rpow_lt_top` | subgoal of [AM71] in dimensions `d ≤ 2`, P1b: the Minkowski bound is finite, `∫_0^∞ e^{-δ/(4π | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le` | subgoal of Lemma B.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.lintegral_smul_besselKernel_le` | subgoal of Lemma A.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_besselKernel` | subgoal of Definition 2.7 LSC, step 2: `g_α` is lower semicontinuous, as an `ℝ≥0∞`-valued function: at points where a dominating integrable slice exists (`z = 0` with an integrable slice, or `z ≠ 0` using an a.e.-integrable slice at smaller radius from `besselKernel.integrable_uncurry` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.lowerSemicontinuous_nonnegPotential` | subgoal of Definition 2.7, the potential of `h ≥ 0` is lower semicontinuous for `α > 0`: Fatou, `g_α` is continuous off `0` and lower semicontinuous at `0` | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one` | subgoal of Lemma B.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le` | subgoal of Lemma B.1 proof, AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.mass_le_mul_besselCapacity_two_one` | subgoal of Lemma A.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.measurePotential_reflect_le` | subgoal of Lemma A.1 proof, AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side" in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.mono` | subgoal of Definition 2.7, L4.1: the capacity is monotone in the set | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_mono_ae` | subgoal of Definition 2.7, countable subadditivity, step 1 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.nonnegPotential_two_le_holder` | subgoal of [AM71] in dimensions `d ≤ 2`, P2: Hölder, `g_2 ⋆ h (x | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure` | subgoal of Lemma B.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z| | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` | subgoal of Lemma B.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0` | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.norm_sub_le_max_of_mem_closure` | subgoal of Lemma A.1 proof, AM route, S2f, our own step for the closed cones used in the proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure, `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z| | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.one_le_lintegral_besselKernel_of_ae` | subgoal of Lemma A.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880: if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0` | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.one_le_of_toReal_eq_zero` | subgoal of Definition 2.7, countable subadditivity, step 3 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional` | subgoal of Lemma B.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5 | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.one_le_potential_of_not_mem_exceptional` | subgoal of Lemma A.1 proof, AM route, S6f, the limit tests the union off the exceptional set (Meyers 1970 Thm. 6, p. 262, via Thm. 5 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.one_two_of_two_p_low` | subgoal of [AM71] in dimensions `d ≤ 2`, `(2,p | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.supFn` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
 | done | `Bessel.BesselCapacity::besselCapacity.supFn_props` | subgoal of Definition 2.7, countable subadditivity, step 6 | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` | subgoal of Lemma B.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x | 0 |
-| done | `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` | subgoal of Lemma B.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total mass `1` | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.tendsto_lintegral_smul_besselKernel` | subgoal of Lemma A.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x | 0 |
+| done | `Bessel.BesselCapacity::besselCapacity.volume_univ_dim_zero` | subgoal of Lemma A.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total mass `1` | 0 |
 | done | `Bessel.BesselKernel::besselKernel.asymptotic_origin` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_eq` | subgoal of Definition 2.4 | 0 |
 | done | `Bessel.BesselKernel::besselKernel.fourier_fubini` | subgoal of Definition 2.4, Fourier transform step 2: Fubini | 0 |
@@ -715,18 +832,69 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.Young::BesselSpace.young.lintegral_lintegral_sub_mul` | subgoal of Definition 2.5, Young: Tonelli and translation invariance, `∫∫ K(x - y | 0 |
 | done | `Bessel.Young::BesselSpace.young.lintegral_rpow_conv_le` | subgoal of Definition 2.5, Young for `1 ≤ q < ∞` in integrated form, `∫ (∫ K(x - y | 0 |
 | done | `Bessel.Young::BesselSpace.young.rpow_lintegral_mul_le` | subgoal of Definition 2.5, Young: weighted Jensen via Hölder, `(∫ u v | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.contDiffBounded_convolution` | subgoal of Corollary 5.3 proof, mollification: `F * ψ ∈ C²_b` for `F ∈ W^{2,1}`: its derivatives of order `≤ 2` are `F * ψ`, `F * Dψ`, `F * D²ψ`, bounded by `‖F‖_1 ‖D^k ψ‖_∞` | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.coord_toEuclideanCLM` | subgoal of Corollary 5.3 proof, mollification: the `(i, j | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.eLpNorm_mollify_sub_le` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: Minkowski's integral inequality, `‖ψ ⋆ f - f‖_p ≤ sup_{|z| < r} ‖f(· - z | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.exists_isWeakGradient` | subgoal of Corollary 5.3 proof, mollification: a `W^{1,1}` function has a weak gradient, assembled from its first-order weak derivatives | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.exists_isWeakGradient_of_memW` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 1: a `W^{k,q}` function, `k ≥ 1`, has a weak gradient, assembled from its first-order weak derivatives | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.exists_isWeakHessian` | subgoal of Corollary 5.3 proof, mollification: a `W^{2,1}` function has a weak Hessian, assembled from its second-order weak derivatives | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.fderiv_convolution_apply` | subgoal of Corollary 5.3 proof, mollification: `∂_v (F * g | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.isWeakDerivative_single_of_contDiff` | subgoal of Corollary 5.3 proof, mollification: the classical partial derivative of a `C¹` function is its weak derivative, by integration by parts | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.isWeakDerivative_zero` | subgoal of Corollary 5.3 proof, mollification: `D^0 f = f` weakly | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.le_one_cases` | subgoal of Corollary 5.3 proof, mollification: the multi-indices of order `≤ 1` are `0` and `e_i` | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.memLp_of_isWeakHessian` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 4: the weak Hessian of a `W^{2,p}` function is in `L^p`, by uniqueness of weak derivatives | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.memW_convolution` | subgoal of Corollary 5.3 proof, mollification: `F * ψ ∈ W^{2,1}` for `F ∈ W^{2,1}`: its classical, hence weak, derivatives of order `≤ 2` are `F * D^α ψ`, integrable by Young's inequality | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.mollify_mem` | subgoal of Corollary 5.3 proof, mollification: `F_m ∈ C²_b ∩ W^{2,1}` | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.mollify_sub_eq` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: `(ψ ⋆ f | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.norm_convolution_le_of_bound` | subgoal of Corollary 5.3 proof, mollification: `‖(F ⋆[L] g | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.order_le_two_cases` | subgoal of Corollary 5.3 proof, mollification: the multi-indices of order `≤ 2` are `0`, `e_i` and `e_i + e_j` | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.smoothHessian_convolution` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 1: the Hessian of the mollification is the mollified weak Hessian, `∇²(F ⋆ ψ | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_comp_sub_sub` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`, `‖f(· - z | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p` for continuous compactly supported functions | 0 |
+| done | `Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_mollify_sub` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: mollification converges in `L^p`, `‖ψ_n ⋆ f - f‖_p → 0` | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.abs_mollify_sub_le` | subgoal of Corollary 5.3 proof, mollification at Lebesgue points: `|F * ψ(x | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.abs_setAverage_sub_le` | subgoal of Corollary 5.3 proof, mollification at Lebesgue points: `|⨍_s f - c| ≤ ⨍_s |f - c|` | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.ae_ae_notMem_of_null` | subgoal of Corollary 5.3, "Brownian motion spends zero Lebesgue time in each fixed Lebesgue-null set" | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.ae_forall_path_not_mem` | subgoal of Corollary 5.3 proof, Brownian motion does not enter a polar set at positive times | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.ae_tendsto_conv_sub` | subgoal of Corollary 5.3, Lebesgue differentiation | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.contDiff_scale` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.enorm_conv_le` | subgoal of Corollary 5.3, `‖η_m * H‖ ≤ ∫ η_m(x - y | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.enorm_conv_sub_le` | subgoal of Corollary 5.3, domination `u_m ≤ C M|H| + |H|` for `m ≥ 1`, everywhere, with `M` the maximal function over all radii and `C = (sup η | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.exists_bound` | subgoal of Corollary 5.3, standard mollifier | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.exists_measurableSet_of_ae` | subgoal of Corollary 5.3, the event `A_x` | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.hasCompactSupport_of` | subgoal of Corollary 5.3, standard mollifier | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.hasCompactSupport_scale` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.integral_scale` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.lintegral_kernel_le` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.lintegral_weightedOccupationMeasure` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.nonneg_scale` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.preciseRepresentative_eq_of_tendsto` | subgoal of Corollary 5.3 proof, mollification at Lebesgue points: at a Lebesgue point with value `c`, `F̃(x | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.qv_eq` | subgoal of Corollary 5.3, `[B]_π = t I_d` on the coordinates | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.scale_le` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.support_scale` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.tendsto_mollify_of_isLebesguePoint` | subgoal of Corollary 5.3 proof, mollification: `F_m(x | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.tendsto_one_div_nhdsGT` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.tendsto_setLIntegral_of_dominated` | subgoal of Corollary 5.3, dominated convergence along one path | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.traceMeasure_restrict` | subgoal of Corollary 5.3, `μ_B^T = d ∫_0^T δ_{B(s | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.trace_eq` | subgoal of Corollary 5.3 | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.average_ball_add` | subgoal of Definition 4.3 prose: ball averages of locally integrable functions are additive | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.contDiffBounded_add` | subgoal of Definition 4.3 prose: `C^2_b` is closed under addition | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.contDiffBounded_smul` | subgoal of Definition 4.3 prose: `C^2_b` is closed under scalar multiplication | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.gradient_add` | subgoal of Definition 4.3 prose: gradients of differentiable functions are additive | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.gradient_smul` | subgoal of Definition 4.3 prose: gradients are homogeneous | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.isWeakDerivative_add` | subgoal of Definition 4.3 prose: weak derivatives are additive | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.isWeakDerivative_smul` | subgoal of Definition 4.3 prose: weak derivatives are homogeneous | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.isWeakHessian_add` | subgoal of Definition 4.3 prose: weak Hessians are additive | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.isWeakHessian_smul` | subgoal of Definition 4.3 prose: weak Hessians are homogeneous | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.memW_add` | subgoal of Definition 4.3 prose: `W^{k,p}` is closed under addition | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.memW_smul` | subgoal of Definition 4.3 prose: `W^{k,p}` is closed under scalar multiplication | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_add` | subgoal of Definition 4.3 prose: the finite-limit convention (3 | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_smul` | subgoal of Definition 4.3 prose: the finite-limit convention (3 | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.smoothHessian_add` | subgoal of Definition 4.3 prose: the Hessian of `C^2_b` functions is additive | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.smoothHessian_smul` | subgoal of Definition 4.3 prose: the Hessian of `C^2_b` functions is homogeneous | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.zero_mem` | subgoal of Definition 4.3 prose: `0 ∈ W^2_{ω,π}` | 0 |
 | done | `Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type` | subgoal of Doob `L²`, weak type ⇒ strong type | 0 |
 | done | `Main.DoobL2::DoobL2.lintegral_sup_sq_le` | subgoal of Doob's `L²` maximal inequality, discrete time | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18` | subgoal of Theorem 5.1 proof, eq. (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le_lintegral` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.eventually_hessian_close` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.eventually_sum_abs_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.Eq18::theorem_5_1.eq_18.le_lintegral_piece` | subgoal of Theorem 5.1 proof, (18 | 0 |
-| done | `Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ` | subgoal of Assumption 2, eqs. (30 | 0 |
-| done | `Main.GeometricMeshDecay::GeometricMeshDecay.sum_inv_mesh_le` | subgoal of Assumption 2, eq. (31 | 0 |
-| done | `Main.GeometricMeshDecay::GeometricMeshDecay.summable_mesh` | subgoal of Assumption 2, eq. (30 | 0 |
 | done | `Main.ItoL2Theory::itoL2.ae_eq_condExp_of_add` | subgoal of L2.M, helper | 0 |
 | done | `Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_ae_of_eLpNorm` | subgoal of L2.E, almost sure and `L²` limits agree (a subsequence converges a.s. | 0 |
 | done | `Main.ItoL2Theory::itoL2.ae_eq_of_tendsto_eLpNorm` | subgoal of L2.M, uniqueness of `L²` limits | 0 |
@@ -770,7 +938,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.lintegral_elementaryIntegral_sub_sq` | subgoal of L2.M, the isometry for differences | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sq_isL2ItoIntegral` | subgoal of L2.M, the isometry for the `L²` integral | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sub_sq_le_two_mul` | subgoal of L2.M, triangle inequality in `L²(dℙ ⊗ ds | 0 |
-| done | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le` | subgoal of L2.E, Doob for elementary processes | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le` | subgoal of L2.Eb, Doob for differences of elementary processes | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_finite_le` | subgoal of L2.BDG, finite time sets | 0 |
 | done | `Main.ItoL2Theory::itoL2.lintegral_sup_sq_le` | subgoal of L2.BDG, `p = 2` | 0 |
@@ -798,356 +965,145 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.ItoL2Theory::itoL2.tendsto_lintegral_truncate` | subgoal of L2.E, truncations converge in `L²(dℙ ⊗ ds | 0 |
 | done | `Main.ItoL2Theory::itoL2.tendsto_movingAverage` | subgoal of L2.E, Lebesgue differentiation: `H_n(u | 0 |
 | done | `Main.ItoL2Theory::itoL2.truncate` | subgoal of L2.E, the truncation `H_n = H 1_{|H| ≤ n}` | 0 |
-| done | `Main.PartitionEta::Partition.cells_disjoint` | subgoal of P53.D, helper | 0 |
-| done | `Main.PartitionEta::Partition.eta_le_of_mem_Ico` | subgoal of P53.D, helper | 0 |
-| done | `Main.PartitionEta::Partition.eta_mem_Icc` | subgoal of P53.D, helper | 0 |
-| done | `Main.PartitionEta::Partition.eta_of_mem_Ico` | subgoal of P53.D, helper | 0 |
-| done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of P53.D, helper | 0 |
-| done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of P53.D, helper | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le` | subgoal of P53.E, quadratic variation, deterministic step | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path` | subgoal of P53.E, Brownian paths have quadratic variation along `π` | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner` | subgoal of P53.E, quadratic variation in a fixed direction | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at` | subgoal of P53.E, QV.6, fixed time | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J` | subgoal of P53.E, `J_m → J` uniformly | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.continuous_mollify` | subgoal of P53.E, G.6 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top` | subgoal of P53.E, G.5 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord` | subgoal of P53.E, G.4 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment` | subgoal of P53.E, QV.3, law of `⟨B(t | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal` | subgoal of P53.E, QV.1, fourth Gaussian moment | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal` | subgoal of P53.E, QV.2, variance of a squared centred Gaussian | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le` | subgoal of P53.E, quadratic variation of Brownian paths, variance step | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top` | subgoal of P53.E, `E ∫_0^{T∧τ_R} |∇F(B(s | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded` | subgoal of P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc` | subgoal of P53.E, G.1 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball` | subgoal of P53.E, G.2 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV` | subgoal of P53.E, QV.7 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof` | subgoal of P53.E, assembly of Proposition 5.3 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm` | subgoal of P53.E, G.3 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le` | subgoal of P53.E, QV.4 | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.sum_telescope` | subgoal of P53.E, QV.5, telescoping over a partition | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat` | subgoal of P53.E, quadratic variation, from rational times to all times | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc` | subgoal of P53.E, mollified gradients converge in `L²_loc` | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.theorem52_subseq` | subgoal of P53.E, "Passing to this subsequence does not affect the two conclusions obtained from Theorem 5.2" | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad` | subgoal of P53.E, Theorem 5.2's construction with gradient convergence | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top` | subgoal of P53.E, `∑_m E ∫_0^{T∧τ_R} |∇F_m(B | 0 |
-| done | `Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit` | subgoal of P53.E, Theorem 5.1 identifies the limit | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq` | subgoal of P53.D, helper | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime` | subgoal of P53.C, local property of the `L²` integral at `τ_R` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq` | subgoal of P53.D, pathwise integral of `∇F_m` is `J_m` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn` | subgoal of P53.C/D, indistinguishability from fixed times | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent` | subgoal of P53.C, consistency of the stopped integrals | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub` | subgoal of P53.D, `D_m^R = J_m - J` when `τ_R > T` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub` | subgoal of P53.D, Tonelli for `S_n^m` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped` | subgoal of P53.D, `D_m^R → 0` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top` | subgoal of P53.D, Tonelli step | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc` | subgoal of P53.D, measurability of the running supremum | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.bdg_two` | subgoal of P53.D, Burkholder–Davis–Gundy inequality, `p = 2` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid` | subgoal of P53.Ca, mesh of a refinement of the dyadic grid | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum` | subgoal of P53.D, `S` has continuous paths on `[0, T]` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq` | subgoal of P53.D, the integrand `g(B(η(u | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top` | subgoal of P53.D, `τ_R > T` for some `R` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_fine_elementary` | subgoal of P53.Cd, approximations with vanishing mesh | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_glued` | subgoal of P53.C, gluing | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz` | subgoal of P53.D, existence of `J_m` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral` | subgoal of P53.C, the local Itô integral `J` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_polar_E1` | subgoal of P53.C, the polar set `E_1` via Lemma B.1 | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_polar_family` | subgoal of P53.C, E1.d, per-`R` polar sets | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_polar_of_lintegral_lt_top` | subgoal of P53.C, E1.a, Lemma B.1 for one `ℝ≥0∞`-valued function | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary` | subgoal of P53.Cb, stopping an elementary integrand at `τ_R` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball` | subgoal of P53.C, deterministic subsequence | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.exitTime_mono` | subgoal of P53.C, `τ_R` is monotone in `R` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top` | subgoal of P53.C, finite integral gives a.e. finiteness and an integrable real part | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isBrownianPolar_empty` | subgoal of P53.C, E1.b | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union` | subgoal of P53.C, E1.c | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand` | subgoal of P53.D, the `L²` integral only sees the integrand a.e. in time | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum` | subgoal of P53.D, `S_n^m` is an elementary integral | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz` | subgoal of P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub` | subgoal of P53.C, linearity of the `L²` Itô integral | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta` | subgoal of P53.D, `g(B(η(u | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path` | subgoal of P53.D, `g(B(u | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable` | subgoal of P53.C, `G(B | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand` | subgoal of P53.C, the stopped integrand is progressive | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of` | subgoal of P53.C, stopping at `τ_R` preserves progressivity | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral` | subgoal of P53.D, `S` as an elementary integral | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff` | subgoal of P53.C, `τ_R` is a first exit time | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat` | subgoal of P53.C, first exit of a continuous path from an open ball, countable form | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top` | subgoal of P53.C, `G_R ∈ L¹` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top` | subgoal of P53.C, `H_R ∈ L¹` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball` | subgoal of P53.C, the sphere `|x| = R` is Lebesgue-null for `d ≥ 1` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top` | subgoal of P53.D, finite energy of `g(B | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le` | subgoal of P53.D, helper | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq` | subgoal of P53.D, helper | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le` | subgoal of P53.D, Lipschitz step of the BDG bound | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal` | subgoal of P53.C, weighted integrals of an a.e.-finite `f` agree with those of `|f.toReal|` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel` | subgoal of P53.C, Tonelli and the Gaussian law of `B(u | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le` | subgoal of P53.D, the last step of the BDG bound | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall` | subgoal of P53.C, before `τ_R` the path stays in `B̄_R` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential` | subgoal of P53.C, stopped energy via the Brownian transition density and eq. (32 | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le` | subgoal of P53.D, BDG bound for `S_n^m - J_m` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime` | subgoal of P53.C, `τ_R` is a stopping time | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg` | subgoal of P53.C, the stopping time past `T` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod` | subgoal of P53.C, `1_{u ≤ τ_R}` is progressive | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime` | subgoal of P53.C, the stopped clock is adapted | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurable_path_prod` | subgoal of P53.C, joint measurability of `B`, piecewise | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod` | subgoal of P53.C, joint measurability of the clamped path, Carathéodory | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj` | subgoal of P53.D, helper | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz` | subgoal of P53.D, the coefficients `g(B(t_j | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.path_eq_ite` | subgoal of P53.C, the path through the clamp to `[0, T]` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum` | subgoal of P53.D, `S_n^m` is the Föllmer Riemann sum along `B` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand` | subgoal of P53.C, stopping twice | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.summable_mesh` | subgoal of P53.D, Assumption 2 ⇒ summable mesh | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq` | subgoal of P53.D, `sup |·|² → 0` gives `sup |·| → 0` | 0 |
-| done | `Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window` | subgoal of P53.Cc, the window after `τ_R` is negligible | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.coord_apply` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid` | subgoal of P53.B, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.elementary_isometry` | subgoal of P53.B, elementary Itô isometry | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.exists_rep_increment` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.iIndepFun_bool` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.increment_moments` | subgoal of P53.A, increment moments | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.indepFun_coords_past_shift` | subgoal of P53.A, independent Brownian coordinates: the joint past is independent of the joint future increments | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.indepFun_map_of_comp` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.indepFun_naturalSigma_increment` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.indepFun_past_increment` | subgoal of P53.A, canonical space | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.indep_naturalSigma_increment` | subgoal of P53.A | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.inner_eq_sum_coord` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero` | subgoal of P53.A, cross terms | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.integral_inner_increment_sq` | subgoal of P53.A, one-step isometry | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral` | subgoal of P53.B, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue` | subgoal of P53.B, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.measurable_B` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.measurable_coord` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.memLp_inner_increment` | subgoal of P53.A, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue` | subgoal of P53.B, helper | 0 |
-| done | `Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord` | subgoal of P53.A, helper | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const` | subgoal of Remark 5.4 dim one, D5.6: adding a constant keeps absolute continuity and the derivative | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test` | subgoal of Remark 5.4 dim one, D3.5: a test function is absolutely continuous on every interval | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive` | subgoal of Remark 5.4 dim one, D5.1: the primitive of a locally integrable function is absolutely continuous on every interval | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff` | subgoal of Remark 5.4 dim one, D1.7: a.e. statements transfer along `v ↦ v⁰` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive` | subgoal of Remark 5.4 dim one, D5.2: Lebesgue differentiation: `P' = g` a.e. | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero` | subgoal of Remark 5.4 dim one, D4.4: du Bois-Reymond: zero weak derivative means a.e. constant | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero` | subgoal of Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac` | subgoal of Remark 5.4 dim one, D3.1: a locally absolutely continuous function is continuous | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero` | subgoal of Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply` | subgoal of Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single` | subgoal of Remark 5.4 dim one, D1.2: `(t e_0 | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc` | subgoal of Remark 5.4 dim one, D5.9: (⇒ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative` | subgoal of Remark 5.4 dim one, D3.11: a locally integrable `F` on `ℝ¹` with a locally integrable weak derivative `D^{e_0} F = g` has a continuous representative: `F = G(v⁰ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test` | subgoal of Remark 5.4 dim one, D4.2: a test function of integral zero is the derivative of a test function, `χ(t | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one` | subgoal of Remark 5.4 dim one, D4.1: a test function of integral one | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo` | subgoal of Remark 5.4 dim one, D3.4: a test function vanishes, with its derivative, off a bounded interval | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real` | subgoal of Remark 5.4 dim one, D5.8: the weak derivative of `F ∈ W^{1,2}_loc(ℝ¹ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero` | subgoal of Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral` | subgoal of Remark 5.4 dim one, D3.6: an integral of a function vanishing off `(-R, R | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac` | subgoal of Remark 5.4 dim one, D3.7: integration by parts against test functions for a locally absolutely continuous `G`: `∫ G φ' = -∫ G' φ` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero` | subgoal of Remark 5.4 dim one, D4.3: zero weak derivative gives `∫ u φ = (∫ φ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv` | subgoal of Remark 5.4 dim one, D5.3: `g` is the weak derivative of its primitive | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero` | subgoal of Remark 5.4 dim one, D5.4: two functions with the same weak derivative differ by a function of zero weak derivative | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae` | subgoal of Remark 5.4 dim one, D2.8: weak derivatives are insensitive to a.e. changes of `f` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac` | subgoal of Remark 5.4 dim one, D3.9: `G'(v⁰ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff` | subgoal of Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self` | subgoal of Remark 5.4 dim one, D2.7: `D^0 f = f` weakly for locally integrable `f` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff` | subgoal of Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc` | subgoal of Remark 5.4 dim one, D3.3: `L²` on every interval implies locally integrable | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive` | subgoal of Remark 5.4 dim one, D5.5: the primitive is locally integrable | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero` | subgoal of Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero` | subgoal of Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero` | subgoal of Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue measure on `ℝ` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq` | subgoal of Remark 5.4 dim one, D5.7: `L²` on intervals passes to an a.e. equal function | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact` | subgoal of Remark 5.4 dim one, D1.10: `L²` on intervals from `L²` on compact sets of `ℝ¹` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc` | subgoal of Remark 5.4 dim one, D1.9: `L²` on compact sets of `ℝ¹` from `L²` on intervals | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq` | subgoal of Remark 5.4 dim one, D3.8: `F = G(v⁰ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous` | subgoal of Remark 5.4 dim one, D3.2: continuous functions are `L²` on intervals | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac` | subgoal of Remark 5.4 dim one, D3.10: (⇐ | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases` | subgoal of Remark 5.4 dim one, D2.6: the multi-indices of order `≤ 1` in `ℕ¹` are `0` and `e_0` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero` | subgoal of Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero` | subgoal of Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv` | subgoal of Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero` | subgoal of Remark 5.4 dim one, D2.4: the zeroth test derivative is the function | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero` | subgoal of Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on `ℝ¹` | 0 |
-| done | `Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single` | subgoal of Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative` | subgoal of Remark 5.4 not implied, N7.1: every weak partial derivative of `F` equals the classical one a.e. (uniqueness of weak derivatives | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.bump` | subgoal of Remark 5.4 not implied, N0.1: the cutoff `χ`, `χ = 1` on `B_1`, `χ = 0` off `B_2` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm` | subgoal of Remark 5.4 not implied, N2.1: `|x|^{-b}` is smooth on `ℝ^d \ {0}` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample` | subgoal of Remark 5.4 not implied, N3.3: `F` is smooth on `ℝ^{10} \ {0}` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample` | subgoal of Remark 5.4 not implied, N0.2: the counterexample `F(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one` | subgoal of Remark 5.4 not implied, N3.1: `F = |x|^{-4}` on `B_1` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero` | subgoal of Remark 5.4 not implied, N3.2: `F = 0` off `B_2` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff` | subgoal of Remark 5.4 not implied, N4.1: shrinking cutoffs `η_ε = 1` on `B_ε`, `= 0` off `B_{2ε}`, `|∇η_ε| ≤ C/ε` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.exponents` | subgoal of Remark 5.4 not implied, N1.1: the exponents: `p(6 + s | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top` | subgoal of Remark 5.4 not implied, N6.4: the far part `|y - x| ≥ |x|/2` is finite (`|A - B|^p ≤ 2^p (|A|^p + |B|^p | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top` | subgoal of Remark 5.4 not implied, N6.3: the near-diagonal part of the Gagliardo integral is finite (N6.2, N1.5 with `β = p - sp = 3/4`, then `|x|^{-10.5 + 0.75}` integrable, N1.2 | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm` | subgoal of Remark 5.4 not implied, N2.2: `∇|x|^{-b} = -b |x|^{-b-2} x` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.2: `|x|^{-a}` is integrable on balls for `a < d` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero` | subgoal of Remark 5.4 not implied, N4.2: `∫ ∂_i u = 0` for `u ∈ C¹_c` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish` | subgoal of Remark 5.4 not implied, N4.3a: integration by parts against a `C¹_c` function `ψ` vanishing on `B_ε`, for `f` that is `C¹` off `0`: `∫ f ∂_i ψ = -∫ ∂_i f ψ` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero` | subgoal of Remark 5.4 not implied, N4.3: removable singularity: if `f` is `C¹` off `0`, `f` and its classical partials are locally integrable and `|f| ≤ C |x|^{-a}` near `0` with `a + 1 < d`, the classical partial `∂_i f` is the weak derivative | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample` | subgoal of Remark 5.4 not implied, N4.4: the classical gradient of `F` is its weak gradient (N4.3 with `a = 4` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample` | subgoal of Remark 5.4 not implied, N4.5: the classical Hessian of `F` is its weak Hessian (N4.3 applied to `∂_j F` with `a = 5` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top` | subgoal of Remark 5.4 not implied, N6.4a: for `c > 0`, `∫ |∇²F(z | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near` | subgoal of Remark 5.4 not implied, N1.5: kernel near the diagonal `∫_{|h| < ρ} |h|^{β - d} dh ≤ C ρ^β`, `β > 0` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail` | subgoal of Remark 5.4 not implied, N1.4: kernel tail `∫_{|h| ≥ ρ} |h|^{-(d+σ | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample` | subgoal of Remark 5.4 not implied, N5.1: `F ∈ L¹ ∩ L^{3/2}` (`|x|^{-4}`, `|x|^{-6}` near `0` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample` | subgoal of Remark 5.4 not implied, N5.2: `∇F ∈ L¹ ∩ L^{3/2}` (`|x|^{-5}`, `|x|^{-7.5}` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample` | subgoal of Remark 5.4 not implied, N5.3: `∇²F ∈ L¹ ∩ L^{3/2}` (`|x|^{-6}`, `|x|^{-9}` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow` | subgoal of Remark 5.4 not implied, N5.0: a function vanishing off `B_2` with `|g(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample` | subgoal of Remark 5.4 not implied, N6.5: `F ∈ W^{2+1/2, 3/2}(ℝ^{10} | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample` | subgoal of Remark 5.4 not implied, N6.6: `F ∈ W^{2+,3/2}(ℝ^{10} | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp` | subgoal of Remark 5.4 not implied, N5.5a: `F ∈ W^{2,p}` once `F`, `∇F` and `∇²F` are in `L^p` (the weak derivatives of order `≤ 2` are N4.4 and N4.5 | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample` | subgoal of Remark 5.4 not implied, N5.5: `F ∈ W^{2,1}(ℝ^{10} | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample` | subgoal of Remark 5.4 not implied, N5.6: `F ∈ W^{2,3/2}(ℝ^{10} | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two` | subgoal of Remark 5.4 not implied, N5.4: the multi-indices of order `≤ 2` are `0`, `e_i`, `e_i + e_j` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample` | subgoal of Remark 5.4 not implied, N3.5: `|∇F(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le` | subgoal of Remark 5.4 not implied, N6.1: `|∇²F(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near` | subgoal of Remark 5.4 not implied, N6.2: near the diagonal, `|y - x| < |x|/2`, the mean value theorem with `|∇³F| ≲ |z|^{-7}`, `|z| ≥ |x|/2`, gives `|∇²F(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le` | subgoal of Remark 5.4 not implied, N3.4: `|D^k F(x | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le` | subgoal of Remark 5.4 not implied, N2.3: homogeneity: `|D^k |x|^{-b}| ≤ C_k |x|^{-b-k}` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow` | subgoal of Remark 5.4 not implied, N1.3: `|x|^{-a}` is not integrable on any ball for `a ≥ d ≥ 1` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq` | subgoal of Remark 5.4 not implied, N7.2: `∑_i |∂_i F|² = 16 |x|^{-10}` is not integrable on `B_1` (N3.5, N1.3 with `a = d = 10` | 0 |
-| done | `Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample` | subgoal of Remark 5.4 not implied, N7.3: `F ∉ W^{1,2}_loc(ℝ^{10} | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff` | subgoal of Remark 5.4 sufficient, S5.1: GNS for `C¹_c` (Mathlib's `eLpNorm_le_eLpNorm_fderiv_of_eq` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf` | subgoal of Remark 5.4 sufficient, S4.6: Fatou for `L^q` norms along a.e. convergence | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded` | subgoal of Remark 5.4 sufficient, S4.3 = DNPV Lemma 6.3: for bounded compactly supported `f`, `‖f‖_{p*}^p ≤ C ∫∫ |f(x | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx` | subgoal of Remark 5.4 sufficient, S4.7: approximation by bounded compactly supported functions with controlled Gagliardo seminorm (truncation S4.4 and cutoff S4.5 | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff` | subgoal of Remark 5.4 sufficient, S5.5: a smooth cutoff equal to `1` on a compact set | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc` | subgoal of Remark 5.4 sufficient, S7.4: `∇F ∈ L²_loc` in every case (S1.5 / S7.1–S7.3 | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx` | subgoal of Remark 5.4 sufficient, S5.3: mollification of a compactly supported `W^{1,r}` function: smooth compactly supported `u_n → u` in `L^r` and a.e., `∇u_n → G` in `L^r` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient` | subgoal of Remark 5.4 sufficient, S3.1: `F ∈ W^{1,p}` has a weak gradient with `L^p` components | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a` | subgoal of Remark 5.4 sufficient, S6.1: case (a | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le` | subgoal of Remark 5.4 sufficient, S6.5: case (b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r` | subgoal of Remark 5.4 sufficient, S6.3: case (b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp` | subgoal of Remark 5.4 sufficient, S6.2: case (b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le` | subgoal of Remark 5.4 sufficient, S6.4: case (b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le` | subgoal of Remark 5.4 sufficient, S4.4: truncation `max (min u M | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level` | subgoal of Remark 5.4 sufficient, S4.3c, DNPV Lemma 6.3 lower bound | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le` | subgoal of Remark 5.4 sufficient, S3.4: each Hessian entry has Gagliardo seminorm at most that of `∇²F`, `|(A | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le` | subgoal of Remark 5.4 sufficient, S4.5 = DNPV Lemma 5.3: multiplication by a Lipschitz cutoff `0 ≤ ψ ≤ 1` is bounded in `W^{s,p}` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a` | subgoal of Remark 5.4 sufficient, S7.1: case (a | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b` | subgoal of Remark 5.4 sufficient, S7.2: case (b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S7.3: `d = 1`: `∂_0 F ∈ W^{1,p}(ℝ | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq` | subgoal of Remark 5.4 sufficient, S5.3a: the gradient of the mollification is the mollified weak gradient, `∇(u ⋆ ψ | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord` | subgoal of Remark 5.4 sufficient, S3.2: the Hessian entries are the weak derivatives of the gradient components, `∂_j (∂_i F | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff` | subgoal of Remark 5.4 sufficient, S5.6: product rule `∇(χ f | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge` | subgoal of Remark 5.4 sufficient, S4.1b, annulus bound | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl` | subgoal of Remark 5.4 sufficient, S4.1a, DNPV Lemma 6.1 rearrangement | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge` | subgoal of Remark 5.4 sufficient, S4.1 = DNPV Lemma 6.1: for `E` of finite measure, `∫_{Eᶜ} |x - y|^{-(d+sp | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top` | subgoal of Remark 5.4 sufficient, S4.5a, DNPV Lemma 5.3 kernel bound | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level` | subgoal of Remark 5.4 sufficient, S4.3a, DNPV Lemma 6.3 layer-cake bound | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp` | subgoal of Remark 5.4 sufficient, S1.3: `L^p` with `p ≥ 1` is locally integrable | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord` | subgoal of Remark 5.4 sufficient, S3.3: the weak Hessian of `F ∈ W^{2,p}` has `L^p` entries | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate` | subgoal of Remark 5.4 sufficient, S8.3b: iterating S8.3a from `F ∈ L¹_loc`: `F ∈ L^{d/(d-k | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient` | subgoal of Remark 5.4 sufficient, S5.7: local GNS: `f, ∇f ∈ L^r_loc`, `1 ≤ r < d`, gives `f ∈ L^{dr/(d-r | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step` | subgoal of Remark 5.4 sufficient, S8.3a: one GNS step (S5.7 | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient` | subgoal of Remark 5.4 sufficient, S5.4: GNS for compactly supported `W^{1,r}`, `1 ≤ r < d` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo` | subgoal of Remark 5.4 sufficient, S4.8 = DNPV Theorem 6.5: fractional Sobolev embedding `W^{s,p}(ℝ^d | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent` | subgoal of Remark 5.4 sufficient, S1.2: Hölder on a compact set: `L^r(K | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp` | subgoal of Remark 5.4 sufficient, S1.1: `L^q` implies `L^q` on every set | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one` | subgoal of Remark 5.4 sufficient, S6.6: dimension one: a function with a weak derivative is `L²` on compact sets (continuous representative, D3.11, then D3.8 | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad` | subgoal of Remark 5.4 sufficient, S8.4: `F ∈ L¹_loc` with `∇F ∈ L²_loc` is `L²_loc` (S8.1–S8.3; `d = 0` trivially | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one` | subgoal of Remark 5.4 sufficient, S8.1: `d = 1`: `F` with a weak gradient is `L²_loc` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two` | subgoal of Remark 5.4 sufficient, S8.2: `d = 2`: GNS with `r = 1`, `W^{1,1}_loc ⊂ L²_loc` (one step of S8.3b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le` | subgoal of Remark 5.4 sufficient, S8.3: `d ≥ 3`: bootstrap GNS from `L¹_loc` (S8.3b | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero` | subgoal of Remark 5.4 sufficient, S6.7: dimension zero: every function on `ℝ⁰` is in `W^{1,2}_loc` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad` | subgoal of Remark 5.4 sufficient, S2.2: `F ∈ L²_loc` with a weak gradient in `L²_loc` is in `W^{1,2}_loc` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le` | subgoal of Remark 5.4 sufficient, S1.5: the case `p ≥ 2`: `W^{1,p} ⊂ W^{1,2}_loc` by Hölder on compact sets | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two` | subgoal of Remark 5.4 sufficient, S1.4: `W^{2,p} ⊂ W^{1,p}` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport` | subgoal of Remark 5.4 sufficient, S5.3b: the mollification of a compactly supported locally integrable `u` is smooth and compactly supported | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases` | subgoal of Remark 5.4 sufficient, S2.1: the multi-indices of order `≤ 1` are `0` and the `e_i` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient` | subgoal of Remark 5.4 sufficient, S5.2: `‖Du(x | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow` | subgoal of Remark 5.4 sufficient, S4.3b, concavity in DNPV Lemma 6.3 | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone` | subgoal of Remark 5.4 sufficient, S4.2 = DNPV Lemma 6.2: for a bounded nonincreasing `a_k ≥ 0` vanishing for `k ≥ N`, `∑_k a_k^{(d-sp | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step` | subgoal of Remark 5.4 sufficient, S4.2a: pointwise step of DNPV Lemma 6.2: for `y ≤ x`, `y^γ ≤ λ^γ x^γ + λ^{-θ} y x^{-θ}` (`γ = 1 - θ`; split on `y < λx` | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le` | subgoal of Remark 5.4 sufficient, S4.3d, DNPV Lemma 6.3 summation by parts | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top` | subgoal of Remark 5.4 sufficient, S4.2c: `∑_k a_k^γ T^k < ∞` for bounded `a` vanishing for `k ≥ N`, `γ > 0`, `T > 1` (geometric tail | 0 |
-| done | `Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift` | subgoal of Remark 5.4 sufficient, S4.2b: index shift `∑_k f_k T^k = T ∑_k f_{k+1} T^k` over `ℤ` | 0 |
-| done | `Main.SmoothItoAt::theorem_5_1.ito_at` | subgoal of Theorem 5.1 proof, eq. (21 | 0 |
+| done | `Main.MeshSummability::MeshSummable.mesh_le` | subgoal of eq. (16 | 0 |
+| done | `Main.MeshSummability::MeshSummable.summable_mesh` | subgoal of Section 5.2, after eq. (16 | 0 |
+| done | `Main.PartitionEta::Partition.cells_disjoint` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_le_of_mem_Ico` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_mem_Icc` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.PartitionEta::Partition.eta_of_mem_Ico` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.PartitionEta::Partition.exists_mem_Ico` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.PartitionEta::Partition.measurable_eta` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Main.Proposition54Steps::proposition_5_4.integral_eq` | subgoal of Proposition 5.4, eq. (25 | 0 |
+| done | `Main.Proposition54Steps::proposition_5_4.matrixIntegral_eq` | subgoal of Proposition 5.4, eq. (25 | 0 |
+| done | `Main.Proposition54Steps::proposition_5_4.norm_basisVec_add_sq` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Steps::proposition_5_4.stieltjesMeasure_restrict` | subgoal of Proposition 5.4, eq. (25 | 0 |
+| done | `Main.Proposition54Steps::proposition_5_4.weakCovariation_eq_of` | subgoal of Proposition 5.4, eq. (25 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.ae_ae_tendsto_gradient` | subgoal of Proposition 5.4, `∇F_m(B(s | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.ae_tendsto_sup_itoRiemannSum_sub_of_summable` | subgoal of Proposition 5.4, smooth integrals `J_m` along `π` | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.enorm_matrixIntegral_sub_le` | subgoal of Proposition 5.4, second-order terms of the smooth Itô formulas | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.exists_function_dominator` | subgoal of Proposition 5.4, the function dominator | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.exists_hessian_dominator` | subgoal of Proposition 5.4, the Hessian dominator of Corollary 5.3 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.exists_polar_lintegral_timeIntegral_lt_top` | subgoal of Proposition 5.4, Lemma A.1 in expectation | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.exists_subseq_ae_tendsto_zero` | subgoal of Proposition 5.4, a.s. uniformly convergent subsequence | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.gradient_mollify_eq` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.le_one_add_rpow` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.lintegral_B_le` | subgoal of Proposition 5.4, `F_m(B(T | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.lintegral_cauchy_of_le` | subgoal of Proposition 5.4, `L¹`-Cauchy criterion | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.lintegral_dom_rpow_ne_top` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.locallyIntegrable_of_isWeakGradient` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.norm_coord_apply_le` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.norm_weakLaplacian_le` | subgoal of Proposition 5.4 | 0 |
+| done | `Main.Proposition54Stochastic::proposition_5_4.stochastic_part` | subgoal of Proposition 5.4, stochastic part, assembly | 0 |
+| done | `Main.Proposition55::proposition_5_5.approximatingSequence_ext` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.abs_le_three` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.abs_sum_sub_le` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.abs_trapezoid_split` | subgoal of Proposition 5.5, eq. (direct-integral | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.coord_gradient` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.coord_sub` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.exists_abs_inner_le` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.exists_polar_ae_tendstoUniformlyOn_cov` | subgoal of Proposition 5.5, eq. (direct-covariation | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.exists_subseq_hessian` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.first_taylor_le` | subgoal of Proposition 5.5, first interval | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.inv_rpow_le_potentialProfile` | subgoal of Proposition 5.5, first interval | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.isWeakDerivative_sub` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.isWeakGradient_gradient` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.isWeakGradient_sub` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.isWeakHessian_sub` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.left_first` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.m_pos` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.memW_sub` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.monotone_sum_right` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.pathwiseCovariation_zero` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.preciseRepresentative_sub_continuous` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.sum_coord_smul` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.sum_eq_first_add` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_cov_smooth` | subgoal of Proposition 5.5, smooth part | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_integral_of_trapezoid` | subgoal of Proposition 5.5, eq. (direct-integral | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_of_approx_eventually` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_straddle` | subgoal of Proposition 5.5, eq. (direct-integral | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendsto_first_taylor` | subgoal of Proposition 5.5, first interval | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.tendsto_sum_abs_trapezoid` | subgoal of Proposition 5.5, eq. (direct-integral | 0 |
+| done | `Main.Proposition55Covariation::proposition_5_5.vec_sub_continuous` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.abs_le_of_ofReal_le` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.ae_forall_notMem_of_null` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.ae_notMem_of_null` | subgoal of Proposition 5.5, absolute continuity of the laws at positive times | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.bddAbove_ratios_of_balanced` | subgoal of Proposition 5.5 / Remark 5.6 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.covRemSum` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.cov_le` | subgoal of Proposition 5.5, Theorem 2.3 applied in both directions | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.exists_polar_ae_limsup_le` | subgoal of Proposition 5.5, eq. (endpoint-control | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.full_norm` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.isLebesguePoint_coord_of_full_ne_top` | subgoal of Proposition 5.5, Lebesgue points | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.isLebesguePoint_of_full_ne_top` | subgoal of Proposition 5.5, Lebesgue points | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.limsup_le_of_le_mul` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.localMaximalFunction_le_full` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.maxFn` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.pos_left_of_one_le` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.taylorRemSum` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.taylor_le` | subgoal of Proposition 5.5, Theorem 2.3 at points with `M|∇²f| < ∞` | 0 |
+| done | `Main.Proposition55Steps::proposition_5_5.volume_full_eq_top` | subgoal of Proposition 5.5 | 0 |
+| done | `Main.SmoothItoAt::theorem_5_1.ito_at` | subgoal of Theorem 5.1 proof, eq. (14 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.abs_trapezoid_le` | subgoal of Theorem 5.1 proof, (21 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.stopped_sum_eq` | subgoal of Theorem 5.1 proof, (21 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.sub_eq_sum_stopped` | subgoal of Theorem 5.1 proof, (21 | 0 |
 | done | `Main.SmoothItoAt::theorem_5_1.ito_at.tendsto_trapezoid` | subgoal of Theorem 5.1 proof, (21 | 0 |
-| done | `Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le` | subgoal of Theorem 5.1 proof, eqs. (19 | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.gap_le` | subgoal of Lemma C.1 | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.nonneg` | subgoal of Lemma C.1 | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.prev` | subgoal of Lemma C.1, index shift | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.ratios` | subgoal of Lemma C.1, `M₂` | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.right_prev` | subgoal of Lemma C.1, index shift | 0 |
+| done | `Main.SuccessiveRatioBound::successiveRatioBound.sum_prev_le` | subgoal of Lemma C.1, index shift | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_inner_increment_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_inner_increment_le_lintegral` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_riemannSum_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.eventually_hessian_close` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.eventually_sum_abs_le` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covBound.le_lintegral_piece` | subgoal of Theorem 5.1 proof, (18 | 0 |
+| done | `Main.Theorem51CovariationBound::theorem_5_1.covariation_bound` | subgoal of Theorem 5.1 proof, covariation bound | 0 |
+| done | `Main.Theorem51Steps::theorem_5_1.abs_covariation_sub_le` | subgoal of Theorem 5.1 proof, covariation estimate along an approximating sequence | 0 |
 | done | `Main.Theorem51Steps::theorem_5_1.contDiffBounded_sub` | subgoal of Theorem 5.1 proof: `C²_b` is closed under differences, used for `F_m - F_k` | 0 |
 | done | `Main.Theorem51Steps::theorem_5_1.gradient_smoothHessian_sub` | subgoal of Theorem 5.1 proof: linearity of `∇` and `∇²` on `C²` | 0 |
 | done | `Main.Theorem51Steps::theorem_5_1.isWeakDerivative_ae_unique` | subgoal of Theorem 5.1 proof, uniqueness: weak derivatives are unique a.e., by the fundamental lemma of the calculus of variations | 0 |
 | done | `Main.Theorem51Steps::theorem_5_1.isWeakHessian_ae` | subgoal of Theorem 5.1 proof, uniqueness: weak Hessians are unique a.e. and a.e.-strongly measurable | 0 |
 | done | `Main.Theorem51Steps::theorem_5_1.pathwiseCovariation_sub` | subgoal of Theorem 5.1 proof: linearity of the covariation on `C²_b` | 0 |
-| done | `Main.Theorem51Steps::theorem_5_1.tendsto_covariation` | subgoal of Theorem 5.1 proof, (20 | 0 |
-| done | `Main.Theorem51Steps::theorem_5_1.tendsto_integral` | subgoal of Theorem 5.1 proof, (22 | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.abs_convolution_le` | subgoal of Appendix C, mollification: `|h * ψ| ≤ ‖h‖_1 ‖ψ‖_∞` | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.contDiffBounded_convolution` | subgoal of Appendix C, mollification: `F * ψ ∈ C²_b` for `F ∈ W^{2,1}`: its derivatives of order `≤ 2` are `F * ψ`, `F * Dψ`, `F * D²ψ`, bounded by `‖F‖_1 ‖D^k ψ‖_∞` | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.coord_toEuclideanCLM` | subgoal of Appendix C, mollification: the `(i, j | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.eLpNorm_mollify_sub_le` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 3: Minkowski's integral inequality, `‖ψ ⋆ f - f‖_p ≤ sup_{|z| < r} ‖f(· - z | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.exists_isWeakGradient` | subgoal of Appendix C, mollification: a `W^{1,1}` function has a weak gradient, assembled from its first-order weak derivatives | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.exists_isWeakGradient_of_memW` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 1: a `W^{k,q}` function, `k ≥ 1`, has a weak gradient, assembled from its first-order weak derivatives | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.exists_isWeakHessian` | subgoal of Appendix C, mollification: a `W^{2,1}` function has a weak Hessian, assembled from its second-order weak derivatives | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.fderiv_convolution_apply` | subgoal of Appendix C, mollification: `∂_v (F * g | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.isWeakDerivative_single_of_contDiff` | subgoal of Appendix C, mollification: the classical partial derivative of a `C¹` function is its weak derivative, by integration by parts | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.isWeakDerivative_zero` | subgoal of Appendix C, mollification: `D^0 f = f` weakly | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.le_one_cases` | subgoal of Appendix C, mollification: the multi-indices of order `≤ 1` are `0` and `e_i` | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.memLp_of_isWeakHessian` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 4: the weak Hessian of a `W^{2,p}` function is in `L^p`, by uniqueness of weak derivatives | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.memW_convolution` | subgoal of Appendix C, mollification: `F * ψ ∈ W^{2,1}` for `F ∈ W^{2,1}`: its classical, hence weak, derivatives of order `≤ 2` are `F * D^α ψ`, integrable by Young's inequality | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.mollify_mem` | subgoal of Appendix C, mollification: `F_m ∈ C²_b ∩ W^{2,1}` | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.mollify_sub_eq` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 3: `(ψ ⋆ f | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.norm_convolution_le_of_bound` | subgoal of Appendix C, mollification: `‖(F ⋆[L] g | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.order_le_two_cases` | subgoal of Appendix C, mollification: the multi-indices of order `≤ 2` are `0`, `e_i` and `e_i + e_j` | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.smoothHessian_convolution` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 1: the Hessian of the mollification is the mollified weak Hessian, `∇²(F ⋆ ψ | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`, `‖f(· - z | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p` for continuous compactly supported functions | 0 |
-| done | `Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 3: mollification converges in `L^p`, `‖ψ_n ⋆ f - f‖_p → 0` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem` | subgoal of Theorem 5.2, step 5: a Lebesgue-null set `N` is almost surely never visited at the positive partition points `t_j`, `j ≠ 0`, of any `π_n`; these form a countable subset of `(0, T]` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.ae_localMaximalFunction_lt_top` | subgoal of Appendix C, `N_m = {M_1 u_m = ∞}` is Lebesgue-null: `M_1 u_m ∈ L^p` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.ae_path_zero` | subgoal of Appendix C, `B(0 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.ae_tendsto_mollify_path` | subgoal of Theorem 5.2, step 4: if the polar set `E` contains every non-Lebesgue point of `F` and `x₀ ∉ E`, then a.s. the path stays at Lebesgue points on `[0, T]` (at `t = 0` it sits at `x₀` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.continuousOn_path` | subgoal of Appendix C, Brownian paths are continuous on `[0, T]` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.discreteSeminorm_enorm_rpow` | subgoal of Appendix C, `‖g‖_{n,p,B} = ‖g^p‖^{1/p}_{n,1,B}` for `g ≥ 0` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.exists_index_memLp_gagliardo` | subgoal of Theorem 5.2, step 1: since `‖A_n‖_p → 0` and the Gagliardo seminorms of `u_n = |A_n|` tend to `0`, from some index `N` on every `u_n` is in `L^p` with finite Gagliardo seminorm; the sequence is then re-indexed from `N` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.exists_mollifier` | subgoal of Appendix C, standard mollifier `η_m(x | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top` | subgoal of Theorem 5.2, step 3: Lemma B.1 for each `u_k`, and a countable union of polar sets is polar, give one polar set off which every `u_k` has finite potential `∫ |u_k(x | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub` | subgoal of Appendix C, `u_m ∈ L^1` for Lemma B.1 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union` | subgoal of Theorem 5.2, step 3: the union of two polar sets is polar, since the event of hitting `A ∪ B` at some `t ∈ (0, T]` is the union of the two null hitting events | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.le_limsup_discreteSeminorm_first` | subgoal of Appendix C, (11 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.lemma_B_2_hyps_maximal` | subgoal of Theorem 5.2, step 2: for `u ∈ L^p` with finite Gagliardo seminorm, `h = (M_1 u | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.lintegral_le_maximal_first` | subgoal of Appendix C, (10 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.lintegral_piece_le_first` | subgoal of Appendix C, `i = 0` increment: the kernel centred at `a = x₀` is kept explicit, `∫ |f| 𝓛^{n,0} ≤ C (∫_{B̄(a,|b-a| | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.memLp_maximal_toReal` | subgoal of Theorem 5.2, step 2: `g = (M_1 u | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.occupationSeminorm_norm` | subgoal of Theorem 5.2, step 5: `‖f‖_{B,π}` only sees `|f|`, so the matrix-valued Hessian error can be replaced by its pointwise norm `u_m = ‖∇²F_m - H‖` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.rpow_le_potentialProfile` | subgoal of Appendix C, `‖z - x₀‖^{2-d} ≤ ν(‖z - x₀‖ | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_maximal_rpow` | subgoal of Theorem 5.2, step 2: if `u_m → 0` in `L^p` then `h_m = (M_1 u_m | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_rpow_one` | subgoal of Appendix C, `‖h_m‖_{L^1} = ‖g_m‖^p_{L^p} → 0` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.tendsto_limsup_discreteSeminorm_of_rpow` | subgoal of Theorem 5.2, step 5: Lemma B.2 controls `h_m = g_m^p` in the `n,1` seminorm; this transfers to `g_m` in the `n,p` seminorm, `‖g‖_{n,p} = ‖g^p‖_{n,1}^{1/p}`, and the `limsup` commutes with the continuous increasing map `a ↦ a^{1/p}` | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel` | subgoal of Appendix C, `J_{m,n}(x₀ | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal` | subgoal of Theorem 5.2, step 5: along one path, Appendix C (11 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.vanishes_path` | subgoal of Theorem 5.2, step 5: under Assumption 2 the mesh tends to `0`, so every Brownian path satisfies the oscillation condition (6 | 0 |
-| done | `Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top` | subgoal of Theorem 5.2, step 5: for `u_k ∈ L^p`, `p > 1`, the points where some `M_1 u_k` is infinite form a Lebesgue-null set | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le` | subgoal of Appendix C, mollification at Lebesgue points: `|F * ψ(x | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.abs_setAverage_sub_le` | subgoal of Appendix C, mollification at Lebesgue points: `|⨍_s f - c| ≤ ⨍_s |f - c|` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.ae_eq_of_isWeakHessian` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 5: the weak Hessian is unique a.e., entrywise by uniqueness of weak derivatives | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.ae_forall_mem_not_mem_null` | subgoal of Appendix C, Brownian motion has a density at positive times: it a.s. avoids a Lebesgue-null set at countably many positive times, e.g. the partition points `t^n_i > 0` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.ae_forall_path_not_mem` | subgoal of Appendix C, Brownian motion does not enter a polar set at positive times | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.ae_localMaximalFunction_ne_top` | subgoal of Appendix C, `M_1 f < ∞` a.e. for `f ∈ L^p`, `p > 1` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.eLpNorm_maximal_le` | subgoal of Appendix C, Hardy–Littlewood: `M_1` is bounded on `L^p`, `p > 1` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.enorm_rpow_sub_rpow_le` | subgoal of Appendix C, `lintegral_rpow_sub_le`: mean value bound `|a^p - b^p| ≤ p |a - b| (a^{p-1} + b^{p-1} | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.enorm_toReal_sub_le` | subgoal of Appendix C, sublinearity of `M_1` at two points: `|M_1 f(x | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.exists_lintegral_edist_rpow_le` | subgoal of Appendix C, `lintegral_rpow_sub_le`: the kernel `|x - y|^{-β}`, `β < d`, has uniformly bounded integrals over a compact set `K` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le` | subgoal of Appendix C, `M_1` is bounded on `W^{s,p}`: translation invariance and sublinearity, `[M_1 f]_{W^{s,p}} ≤ C_p [f]_{W^{s,p}}` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le_of_measurable` | subgoal of Appendix C, `[M_1 f]_{W^{s,p}} ≤ C_p [f]_{W^{s,p}}` for measurable `f ∈ L^p`, with the Hardy–Littlewood constant of `hardyLittlewood.lintegral_rpow_le` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue` | subgoal of Appendix C, `E₁` is polar: Theorem 2.9, [AM71, Thm. 1], [Fuk93] | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_gagliardo_eq_shift` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 5: the Gagliardo double integral in difference coordinates, `∫∫ ‖A x - A y‖^p / |x - y|^r = ∫ (∫ ‖A(x + h | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_lintegral_eq_add` | subgoal of Appendix C, Tonelli in difference coordinates: `∫∫ Φ(x, y | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_lintegral_eq_add'` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 5: Tonelli in difference coordinates for a.e.-measurable integrands, `∫∫ Φ(x, y | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_mul_rpow_div_lt_top` | subgoal of Appendix C, `lintegral_rpow_sub_le`: the piece with `g(x | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_mul_rpow_div_lt_top'` | subgoal of Appendix C, `lintegral_rpow_sub_le`: the piece with `g(y | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_rpow_sub_le` | subgoal of Appendix C, second hypothesis of Lemma B.2 for `h = g^p`: Hölder on `K × K` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.lintegral_shift_mollify_sub_le` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 5: domination, `‖a_n(· + h | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.localMaximalFunction_comp_add` | subgoal of Appendix C, `M_1` commutes with translations: `M_1(f(· + h | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.measure_path_mem_null` | subgoal of Appendix C, `ae_forall_mem_not_mem_null` at one time: for `0 < t ≤ T`, `ℙ_{x₀}(B(t | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.mul_rpow_div_le_add` | subgoal of Appendix C, `lintegral_rpow_sub_le`: Young's inequality off the diagonal, `a c^{p-1} / e^d ≤ a^p / e^{sp+d} + c^p / e^{d - sp/(p-1 | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.pi_absolutelyContinuous` | subgoal of Appendix C, `ae_forall_mem_not_mem_null`: a finite product of absolutely continuous measures on `ℝ` is absolutely continuous with respect to the product | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.preciseRepresentative_eq_of_tendsto` | subgoal of Appendix C, mollification at Lebesgue points: at a Lebesgue point with value `c`, `F̃(x | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.tendsto_lintegral_shift_mollify_sub` | subgoal of Appendix C, `tendsto_mollify_hessian`, step 5: for a fixed shift `h`, the difference `a_n(x + h | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.tendsto_mollify_hessian` | subgoal of Appendix C, mollification converges in `W^{2+s,p}`: `u_m → 0` in `L^p` and in the Gagliardo seminorm `[·]_{W^{s,p}}` | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.tendsto_mollify_of_isLebesguePoint` | subgoal of Appendix C, mollification: `F_m(x | 0 |
-| done | `Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null` | subgoal of Appendix C, `ae_forall_mem_not_mem_null`: in coordinates, the preimage of a Lebesgue-null set under `v ↦ x₀ + ∑_i v^i e_i` is Lebesgue-null in `ℝ^{Fin d}` | 0 |
+| done | `Main.Theorem51Steps::theorem_5_1.tendsto_covariation` | subgoal of Theorem 5.1 proof, eq. (12 | 0 |
+| done | `Main.Theorem51Steps::theorem_5_1.tendsto_integral` | subgoal of Theorem 5.1 proof, eq. (11 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.abs_coord_apply_basisVec_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.ae_norm_le` | subgoal of Theorem 5.1 proof: `μ^T_ω` is carried by the bounded range of `ω` | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.continuousOn_integral` | subgoal of Theorem 5.1 proof: continuity of the generalized covariation | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.continuousOn_matrixIntegral` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.continuous_qvExt` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.covariation_trace` | subgoal of Theorem 5.1 proof, eqs. (12 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.density_eq_zero_of_lt_norm` | subgoal of Theorem 5.1 proof, eq. (15 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.discreteQV_sub` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.eVariationOn_le_measure` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.eVariationOn_matrixIntegral_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.edist_matrixIntegral_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.exists_norm_le` | subgoal of Theorem 5.1 proof, eq. (15 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.exists_trace` | subgoal of Theorem 5.1 proof, eq. (9 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.exists_trace_stronglyMeasurable` | subgoal of Theorem 5.1 proof, eq. (9 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.integrableOn_coord` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.integrable_smoothHessian` | subgoal of Theorem 5.1 proof | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.isFiniteMeasure_occupation` | subgoal of Theorem 5.1 proof: the weighted occupation measure `μ^T_ω` is finite | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.lintegral_Ioc_le_four` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.lintegral_Ioc_trace_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.lintegral_enorm_add` | subgoal of Theorem 5.1 proof: additivity of the lower integral of norms | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.lintegral_sub_le` | subgoal of Theorem 5.1 proof, eq. (15 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.lintegral_trace_eq` | subgoal of Theorem 5.1 proof, eq. (10 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.matrixIntegral_congr_ae` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.matrixIntegral_sub` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.matrixIntegral_zero` | subgoal of Theorem 5.1 proof: the generalized covariation vanishes at zero | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.nullSingletonClass_stieltjesMeasure` | subgoal of Theorem 5.1 proof: `d[x]_π` has no atoms, since `[x]_π` is continuous | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.occupationSeminorm_eq_lintegral` | subgoal of Theorem 5.1 proof, eq. (15 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.pathwiseCovariation_eq_matrixIntegral` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.piece_eq_zero_of_lt_norm` | subgoal of Theorem 5.1 proof, eq. (15 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.qv_add_increment_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.setIntegral_Ioc_sub` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.smoothHessian_continuous_bounded` | subgoal of Theorem 5.1 proof: Hessians of `C^2_b` functions are continuous and bounded | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.stieltjesMeasure_le` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.stieltjesMeasure_le_four_trace` | subgoal of Theorem 5.1 proof, eq. (13 | 0 |
+| done | `Main.Theorem51Trace::theorem_5_1.trace_ae_eq` | subgoal of Theorem 5.1 proof: independence of the trace | 0 |
+| done | `Main.Theorem52::appendix_B.theorem_5_2_of_eq_41` | subgoal of Theorem 5.2 from eq. (41 | 0 |
+| done | `Main.Theorem52Original::theorem_5_2_original_eq_theorem_5_2` | subgoal of Theorem 5.2 (v3, eqs. (17)-(20)), original authors' proof | 0 |
 | done | `Occupation.DiscreteOccupationDensity::discreteOccupationDensity.exists_isometry_basisVec` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.DiscreteOccupationDensity::discreteOccupationDensity.integrable_piece` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.DiscreteOccupationDensity::discreteOccupationDensity.integral_closedBall_affine` | subgoal of Eq. (7 | 0 |
@@ -1164,7 +1120,6 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.Lemma42::lemma_4_2.tendsto_sum_left` | subgoal of Lemma 4.2 proof, last display | 0 |
 | done | `Occupation.Lemma42::lemma_4_2.tendsto_sum_sq` | subgoal of Lemma 4.2 proof: total discrete quadratic variation | 0 |
 | done | `Occupation.Lemma42::lemma_4_2.traceMeasure_Ioc` | subgoal of Lemma 4.2 proof: Stieltjes measure of an interval | 0 |
-| done | `Occupation.NormalizedQuadraticDensity::normalizedQuadraticDensity.memLp` | subgoal of Lemma A.1, finiteness of `‖ρ_n‖_{L^q}` | 0 |
 | done | `Occupation.OccupationConstant::occupationConstant.clm_integral_sphere` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.OccupationConstant::occupationConstant.contDiffOn_norm_rpow` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.OccupationConstant::occupationConstant.continuousOn_fderiv_fderiv_sphereMean` | subgoal of Eq. (7 | 0 |
@@ -1205,18 +1160,9 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.OccupationConstant::occupationConstant.volume_ball_eq` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.OccupationConstant::occupationConstant.volume_ball_half` | subgoal of Eq. (7 | 0 |
 | done | `Occupation.OccupationSeminorm::occupationSeminorm.add_le` | subgoal of Section 4.2 seminorm | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_closedBall_le` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_kernel_le_of_le_two` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_kernel_le_of_three_le` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_piece_le` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_shell_le` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.norm_increment_le` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_10.volume_ball_eq` | subgoal of Eq. (10 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_le_holder` | subgoal of Eq. (11 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_rpow_le` | subgoal of Eq. (11 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_rpow_le_eLpNorm` | subgoal of Eq. (11 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.le_limsup_discreteSeminorm` | subgoal of Eq. (11 | 0 |
-| done | `Occupation.OccupationSeminorm::occupationSeminorm.lintegral_le_maximal` | subgoal of Eq. (10 | 0 |
+| done | `Occupation.OccupationSeminorm::occupationSeminorm.congr_ae` | subgoal of Section 4.2: `‖·‖_{W^0_{ω,π}}` is defined on equivalence classes modulo Lebesgue-null sets | 0 |
+| done | `Occupation.OccupationSeminorm::occupationSeminorm.neg` | subgoal of Section 4.2 seminorm | 0 |
+| done | `Occupation.OccupationSeminorm::occupationSeminorm.smul` | subgoal of Section 4.2 seminorm | 0 |
 | done | `Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.contDiffBounded_subset` | subgoal of Definition 4.3 | 0 |
 | done | `Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.coord_smoothHessian` | subgoal of Definition 4.3 proof, `C²` functions have a weak Hessian: Hessian entries | 0 |
 | done | `Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.directions_single_add_single` | subgoal of Definition 4.3 proof, `C²` functions have a weak Hessian: the multi-index `e_i + e_j` | 0 |
@@ -1225,12 +1171,39 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.occupationSeminorm_sub_self` | subgoal of Definition 4.3 proof, the constant approximating sequence `F_m = F` | 0 |
 | done | `Occupation.PathwiseSobolevSpace::PathwiseSobolevSpace.testDeriv_single_add_single` | subgoal of Definition 4.3 proof, `C²` functions have a weak Hessian: the test derivative | 0 |
 | done | `Occupation.Remark44::remark_4_4.aestronglyMeasurable_mollify_sub` | subgoal of Remark 4.4 inclusion, measurability | 0 |
+| done | `Occupation.Remark44::remark_4_4.besselCapacity_le_of_admissible` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
 | done | `Occupation.Remark44::remark_4_4.conjExponent_facts` | subgoal of Remark 4.4 inclusion, conjugate exponent | 0 |
+| done | `Occupation.Remark44::remark_4_4.continuousOn_brownianPath` | subgoal of Remark 4.4, Brownian case | 0 |
+| done | `Occupation.Remark44::remark_4_4.discreteQuadraticVariation_add_self` | subgoal of Remark 4.4, Brownian case | 0 |
+| done | `Occupation.Remark44::remark_4_4.dist_midpoint_half` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.incrementBall_subset_ball` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.integrableOn_norm_sub_rpow_neg` | subgoal of Remark 4.4, `d ≥ 3`, polar coordinates | 0 |
 | done | `Occupation.Remark44::remark_4_4.integrable_mul_conj` | subgoal of Remark 4.4, Hölder | 0 |
+| done | `Occupation.Remark44::remark_4_4.isBrownianPolar_singleton` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.isNull_singleton` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.lintegral_besselKernel_sq_eq_top` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
 | done | `Occupation.Remark44::remark_4_4.lintegral_le_eLpNorm_mul` | subgoal of Remark 4.4 inclusion, Hölder | 0 |
 | done | `Occupation.Remark44::remark_4_4.lintegral_ofReal_mul_eq` | subgoal of Remark 4.4, lower vs. Bochner integral | 0 |
+| done | `Occupation.Remark44::remark_4_4.measurableSet_incrementBall` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.measurable_besselKernel_one` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.memLp_piece` | subgoal of Remark 4.4, `d ≥ 3`, sufficiency | 0 |
+| done | `Occupation.Remark44::remark_4_4.norm_sub_left_le` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.norm_sub_right_le` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.not_integrableOn_rpow_closedBall` | subgoal of Remark 4.4, `d ≥ 3`, necessity, homothety | 0 |
+| done | `Occupation.Remark44::remark_4_4.not_memLp_piece_of_le` | subgoal of Remark 4.4, `d ≥ 3`, necessity | 0 |
+| done | `Occupation.Remark44::remark_4_4.occupationConstant_pos` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.piece_eq_indicator` | subgoal of Remark 4.4 | 0 |
+| done | `Occupation.Remark44::remark_4_4.piece_le` | subgoal of Remark 4.4, `d ≤ 2` | 0 |
+| done | `Occupation.Remark44::remark_4_4.piece_self` | subgoal of Remark 4.4 | 0 |
 | done | `Occupation.Remark44::remark_4_4.tendsto_mollify_of_continuousAt` | subgoal of Remark 4.4 inclusion, path convergence | 0 |
 | done | `Occupation.Remark44::remark_4_4.tendsto_seminorm_mollify_sub` | subgoal of Remark 4.4 inclusion, Hessian convergence | 0 |
+| done | `Occupation.Remark44::remark_4_4.trace_eq_of_covariation` | subgoal of Remark 4.4, Brownian case | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel.le_kernel` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel.lintegral_sq_lt_top` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel.measurable` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel.nonneg` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
+| done | `Occupation.Remark44::remark_4_4.truncKernel.tendsto_lintegral_sq` | subgoal of Remark 4.4, singletons polar for d ≥ 2 | 0 |
 | done | `Occupation.Remark45::Partition.reverse_left` | subgoal of Remarks 4.1 and 4.5 | 0 |
 | done | `Occupation.Remark45::Partition.reverse_right` | subgoal of Remarks 4.1 and 4.5 | 0 |
 | done | `Occupation.Remark45::Rd.coord_one_apply` | subgoal of Remark 4.5, identifying `ℝ` with `ℝ^1` | 0 |
@@ -1240,11 +1213,26 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.Remark45::discreteOccupationDensity.piece_one` | subgoal of Remark 4.5, eq. (7 | 0 |
 | done | `Occupation.Remark45::incrementBall_one_iff` | subgoal of Remark 4.5, eq. (7 | 0 |
 | done | `Occupation.Remark45::occupationConstant_one` | subgoal of Remark 4.5, eq. (7 | 0 |
+| done | `Occupation.Remark45::remark_4_5.abs_coord_apply_le` | subgoal of Remark 4.5, `|⟨M e_0, e_0⟩| ≤ ‖M‖` | 0 |
+| done | `Occupation.Remark45::remark_4_5.abs_sub_le_integral` | subgoal of Remark 4.5, first increment estimate | 0 |
+| done | `Occupation.Remark45::remark_4_5.abs_taylor_le` | subgoal of Remark 4.5, second increment estimate | 0 |
 | done | `Occupation.Remark45::remark_4_5.ae_nonneg_of_weakLpTendsto` | subgoal of Remark 4.5, positivity of weak limits | 0 |
+| done | `Occupation.Remark45::remark_4_5.card_straddle_le_one` | subgoal of Remark 4.5, the single truncated increment | 0 |
+| done | `Occupation.Remark45::remark_4_5.covSum_eq_of_gradient` | subgoal of Remark 4.5, covariation sums in `d = 1` | 0 |
 | done | `Occupation.Remark45::remark_4_5.eLpNorm_top_le_of_setIntegral_abs_le` | subgoal of Remark 4.5 bounded case, `L^∞` norm by duality | 0 |
+| done | `Occupation.Remark45::remark_4_5.enorm_le_lintegral` | subgoal of Remark 4.5, increment estimate in `L^1` form | 0 |
+| done | `Occupation.Remark45::remark_4_5.enorm_stopped_sum_le` | subgoal of Remark 4.5, sum over all increments | 0 |
+| done | `Occupation.Remark45::remark_4_5.exists_deriv` | subgoal of Remark 4.5, `W^{2,1}(ℝ | 0 |
+| done | `Occupation.Remark45::remark_4_5.exists_hasDerivAt_of_weak` | subgoal of Remark 4.5, `W^{2,1}(ℝ | 0 |
 | done | `Occupation.Remark45::remark_4_5.exists_pairing` | subgoal of Remark 4.5 bounded case, the `L^1`–`L^∞` pairing | 0 |
 | done | `Occupation.Remark45::remark_4_5.exists_uniform_bound` | subgoal of Remark 4.5 bounded case, Banach–Steinhaus | 0 |
+| done | `Occupation.Remark45::remark_4_5.isWeakDerivative_deriv` | subgoal of Remark 4.5, `F'' = (F' | 0 |
+| done | `Occupation.Remark45::remark_4_5.lintegral_line_le` | subgoal of Remark 4.5, from `ℝ` back to `ℝ^1` | 0 |
+| done | `Occupation.Remark45::remark_4_5.riemannSum_eq_of_gradient` | subgoal of Remark 4.5, left sums in `d = 1` | 0 |
 | done | `Occupation.Remark45::remark_4_5.setIntegral_abs_le_opNorm` | subgoal of Remark 4.5 bounded case, testing against signs | 0 |
+| done | `Occupation.Remark45::remark_4_5.sum_completed_le` | subgoal of Remark 4.5, completed increments | 0 |
+| done | `Occupation.Remark45::remark_4_5.sum_straddle_le` | subgoal of Remark 4.5, the truncated increment | 0 |
+| done | `Occupation.Remark45::remark_4_5.tendsto_of_approx` | subgoal of Remark 4.5, the `limsup_n`, then `m → ∞` argument | 0 |
 | done | `Occupation.Remark45::remark_4_5.weakLpTendsto_congr` | subgoal of Remark 4.5, weak convergence is a.e.-invariant | 0 |
 | done | `Occupation.Remark45::remark_4_5.weakLpTendsto_half_add` | subgoal of Remark 4.5, averaging | 0 |
 | done | `Occupation.Remark45::remark_4_5.weakLpTendsto_posPart` | subgoal of Remark 4.5, positive part | 0 |
@@ -1276,8 +1264,28 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Smooth.Proposition31::proposition_3_1.tendsto_main` | subgoal of Proposition 3.1 proof: `I_1^n(t | 0 |
 | done | `Smooth.Proposition31::proposition_3_1.tendsto_remainder` | subgoal of Proposition 3.1 proof: `I_2^n(t | 0 |
 | done | `Smooth.Proposition31::proposition_3_1.tendsto_riemannStieltjes` | subgoal of Proposition 3.1 proof, convergence of `I_1^n`, [CF10] | 0 |
-| done | `Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction` | subgoal of Hardy–Littlewood, `M_1 f ≤ M f` pointwise, with `M` Carleson's uncentred `globalMaximalFunction` | 0 |
+| done | `Sobolev.DimOne::dimOne.continuous_coord_zero` | subgoal of dimension one, D1.3a: `v ↦ v⁰` is continuous | 0 |
+| done | `Sobolev.DimOne::dimOne.continuous_single_zero` | subgoal of dimension one, D1.3b: `t ↦ t e_0` is continuous | 0 |
+| done | `Sobolev.DimOne::dimOne.coord_zero_apply` | subgoal of dimension one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0` | 0 |
+| done | `Sobolev.DimOne::dimOne.coord_zero_single` | subgoal of dimension one, D1.2: `(t e_0 | 0 |
+| done | `Sobolev.DimOne::dimOne.integral_comp_coord_zero` | subgoal of dimension one, D1.6: change of variables `∫_{ℝ¹} f(v⁰ | 0 |
+| done | `Sobolev.DimOne::dimOne.isWeakDerivative_single_iff` | subgoal of dimension one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the one-variable weak derivative on `ℝ` | 0 |
+| done | `Sobolev.DimOne::dimOne.locallyIntegrable_comp_coord_zero_iff` | subgoal of dimension one, D1.8: local integrability transfers along `v ↦ v⁰` | 0 |
+| done | `Sobolev.DimOne::dimOne.measurableEmbedding_coord_zero` | subgoal of dimension one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ | 0 |
+| done | `Sobolev.DimOne::dimOne.measurable_coord_zero` | subgoal of dimension one, D1.4: `v ↦ v⁰` is measurable | 0 |
+| done | `Sobolev.DimOne::dimOne.measurePreserving_coord_zero` | subgoal of dimension one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue measure on `ℝ` | 0 |
+| done | `Sobolev.DimOne::dimOne.order_eq_apply_zero` | subgoal of dimension one, D2.5: `|α| = α_0` for `α ∈ ℕ¹` | 0 |
+| done | `Sobolev.DimOne::dimOne.single_coord_zero` | subgoal of dimension one, D1.3: `v = v⁰ e_0` in `ℝ¹` | 0 |
+| done | `Sobolev.DimOne::dimOne.testDeriv_single_eq_deriv` | subgoal of dimension one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary derivative along `ℝ` | 0 |
+| done | `Sobolev.DimOne::dimOne.test_comp_coord_zero` | subgoal of dimension one, D2.2: a test function on `ℝ` lifts to a test function on `ℝ¹` | 0 |
+| done | `Sobolev.DimOne::dimOne.test_comp_single` | subgoal of dimension one, D2.1: a test function on `ℝ¹` restricts to a test function on `ℝ` | 0 |
+| done | `Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction` | subgoal of Hardy–Littlewood, `M_1 f ≤ M f` pointwise | 0 |
+| done | `Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction_of` | subgoal of Hardy–Littlewood, `M_1 f ≤ M f` pointwise (any `M_R`, `R ∈ (0, ∞]` | 0 |
 | done | `Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le` | subgoal of Hardy–Littlewood, strong type `(p, p | 0 |
+| done | `Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le_full` | subgoal of Hardy–Littlewood maximal inequality, strong type `(p, p | 0 |
+| done | `Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le_of` | subgoal of Hardy–Littlewood, strong type `(p, p | 0 |
+| done | `Sobolev.IsLebesguePoint::IsLebesguePoint.of_continuous` | subgoal of Definition 4.3, continuous functions | 0 |
+| done | `Sobolev.IsLebesguePoint::IsLebesguePoint.tendsto_of_continuous` | subgoal of Definition 4.3, continuous functions | 0 |
 | done | `Sobolev.Lemma22::lemma_2_2.lintegral_closedBall_kernel_le_of_ge` | subgoal of Lemma 2.2 proof, `d ≤ α` | 0 |
 | done | `Sobolev.Lemma22::lemma_2_2.lintegral_closedBall_kernel_le_of_lt` | subgoal of Lemma 2.2 proof, `α < d` | 0 |
 | done | `Sobolev.Lemma22::lemma_2_2.lintegral_closedBall_le` | subgoal of Lemma 2.2 proof, maximal function on a closed ball | 0 |
@@ -1286,7 +1294,16 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.LocalMaximalFunction::localMaximalFunction.congr_ae` | subgoal of `M_1`, `M_1 f` depends only on the a.e. class of `f` | 0 |
 | done | `Sobolev.LocalMaximalFunction::localMaximalFunction.le_add` | subgoal of `M_1`, sublinearity: `|f| ≤ |g| + |h|` gives `M_1 f ≤ M_1 g + M_1 h` | 0 |
 | done | `Sobolev.LocalMaximalFunction::localMaximalFunction.lowerSemicontinuous_mul_measure_ball` | subgoal of `M_1`, `M_1 f` is Borel: `x ↦ c ν(B(x, r | 0 |
-| done | `Sobolev.LocalMaximalFunction::localMaximalFunction.measurable` | subgoal of `M_1`, `M_1 f` is Borel: a supremum of lower semicontinuous ball averages | 0 |
+| done | `Sobolev.LocalMaximalFunction::localMaximalFunction.measurable` | subgoal of `M_1`, `M_1 f` is Borel | 0 |
+| done | `Sobolev.LocalMaximalFunction::localMaximalFunction.measurable_full` | subgoal of `M = M_∞`, `M f` is Borel | 0 |
+| done | `Sobolev.LocalMaximalFunction::localMaximalFunction.measurable_of` | subgoal of `M_1`, `M_1 f` is Borel, any `R ∈ (0, ∞]`: a supremum of lower semicontinuous ball averages | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.Exists.of_continuous` | subgoal of Definition 4.3, continuous functions | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.Exists.of_isLebesguePoint` | subgoal of eq. (3 | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.Exists.tendsto` | subgoal of eq. (3 | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_continuous` | subgoal of Definition 4.3, continuous functions | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_tendsto` | subgoal of eq. (3 | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.eq_self_of_continuous` | subgoal of Definition 4.3, continuous functions | 0 |
+| done | `Sobolev.PreciseRepresentative::preciseRepresentative.tendsto_of_isLebesguePoint` | subgoal of eq. (3 | 0 |
 | done | `Sobolev.Theorem21First::theorem_2_1_first.abs_sub_average_le` | subgoal of Theorem 2.1 proof, the Lebesgue-point limit | 0 |
 | done | `Sobolev.Theorem21First::theorem_2_1_first.abs_sub_le_lintegral_segment` | subgoal of Theorem 2.1 proof, (2 | 0 |
 | done | `Sobolev.Theorem21First::theorem_2_1_first.ball_subset_subset` | subgoal of Theorem 2.1 proof: ball sandwich for cubes and balls | 0 |
@@ -1330,18 +1347,185 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.Theorem23Steps::theorem_2_3.lintegral_kernel_le_maximal` | subgoal of Theorem 2.3 proof: Lemma 2.2 for vector- or operator-valued integrands, with the maximal radius enlarged to any `R ≥ diam Q` | 0 |
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_coord_hessian_le` | subgoal of Theorem 2.3 proof: the gradient of `∂_i f` is dominated by the Hessian | 0 |
 | done | `Sobolev.Theorem23Steps::theorem_2_3.maximal_lt_top_of_isLebesguePoint` | subgoal of Theorem 2.3 proof: at a common Lebesgue point of the coordinates of a locally integrable `G`, some local maximal function of `G` is finite | 0 |
+| done | `Sobolev.WeakDerivReal::weakDerivReal.ae_eq_const_add_primitive` | subgoal of Remark 4.5, `d = 1` | 0 |
+| done | `Sobolev.WeakDerivReal::weakDerivReal.exists_ae_eq_const` | subgoal of Remark 4.5, `d = 1`, du Bois-Reymond lemma | 0 |
+| done | `Sobolev.WeakDerivReal::weakDerivReal.exists_eq_zero_of_le_abs` | subgoal of Remark 4.5, `d = 1` | 0 |
+| done | `Sobolev.WeakDerivReal::weakDerivReal.integral_eq_intervalIntegral` | subgoal of Remark 4.5, `d = 1` | 0 |
+| done | `Sobolev.WeakDerivReal::weakDerivReal.integral_primitive_mul_deriv` | subgoal of Remark 4.5, `d = 1` | 0 |
 | done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique` | subgoal of Section 2.1, uniqueness of weak derivatives | 0 |
 | done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.multiIndex_cases` | subgoal of Section 2.1, the multi-indices of order `≤ 1` are `0` and the `e_i` | 0 |
 | done | `Sobolev.WeakDerivativeBasic::IsWeakDerivative.testDeriv_zero` | subgoal of Section 2.1, `D^0 φ = φ` | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.coord_apply` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.coord_sum_smul_basisVec` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.disjoint_Ioc_grid` | subgoal of Itô infrastructure for Prop. 5.4, step B, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.exists_rep_increment` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.iIndepFun_bool` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.increment_moments` | subgoal of Itô infrastructure for Prop. 5.4, step A, increment moments | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.indepFun_coords_past_shift` | subgoal of Itô infrastructure for Prop. 5.4, step A, independent Brownian coordinates: the joint past is independent of the joint future increments | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.indepFun_map_of_comp` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.indepFun_naturalSigma_increment` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.indepFun_past_increment` | subgoal of Itô infrastructure for Prop. 5.4, step A, canonical space | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.indep_naturalSigma_increment` | subgoal of Itô infrastructure for Prop. 5.4, step A | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.inner_eq_sum_coord` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.integral_inner_increment_mul_eq_zero` | subgoal of Itô infrastructure for Prop. 5.4, step A, cross terms | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.integral_inner_increment_sq` | subgoal of Itô infrastructure for Prop. 5.4, step A, one-step isometry | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.integral_sq_elementaryIntegral` | subgoal of Itô infrastructure for Prop. 5.4, step B, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.measurable_B` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.measurable_coord` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.memLp_inner_increment` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.norm_sq_elementaryValue` | subgoal of Itô infrastructure for Prop. 5.4, step B, helper | 0 |
+| done | `Stochastic.BrownianIncrements::brownianIto.norm_sq_eq_sum_coord` | subgoal of Itô infrastructure for Prop. 5.4, step A, helper | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.B_ofCoords` | subgoal of Lemma A.1 proof, step 2a: coordinates of `B` | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.ae_path_zero` | subgoal of Corollary 5.3 proof, `B(0 | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.continuousOn_path` | subgoal of Corollary 5.3 proof, Brownian paths are continuous on `[0, T]` | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.covariance_coordIncrements_eq_zero` | subgoal of Lemma A.1 proof, step 2d-ii: uncorrelated | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.hasGaussianLaw_coordIncrements` | subgoal of Lemma A.1 proof, step 2d-i: jointly Gaussian | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.hasLaw_increment` | subgoal of Lemma A.1 proof, step 2c: `Z_i^n ∼ N(0, I_d | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.hasLaw_sum_smul_basisVec` | subgoal of Lemma A.1 proof, step 2b: from coordinates to `N(0, I_d | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.iIndepFun_increments` | subgoal of Lemma A.1 proof, step 2d: the `Z_i^n` are independent | 0 |
+| done | `Stochastic.BrownianLaw::brownianIto.iIndepFun_map_of_comp` | subgoal of Lemma A.1 proof, step 2d-iii: transport to `ℙ_x = Q ∘ g⁻¹` | 0 |
+| done | `Stochastic.DoobLr::doobLr.lintegral_rpow_Ioc` | subgoal of original authors' proof of Theorem 5.2, Doob `L^r` | 0 |
+| done | `Stochastic.DoobLr::doobLr.lintegral_rpow_le_of_weak_type` | subgoal of original authors' proof of Theorem 5.2, Doob `L^r`, weak type ⇒ strong type | 0 |
+| done | `Stochastic.DoobLr::doobLr.lintegral_sup_rpow_le` | subgoal of Theorem 5.2 original authors' proof, Doob L^r maximal inequality | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.IsClock.ae_forall_eq_zero` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.IsClock.measurable_apply` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.ae_eq_of_clock` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.ae_eq_of_isGeneralLocalItoIntegral` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.cumul_left` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.cumul_mono` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_clockCut_le` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_eq_cumul` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_left` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_localizedIntegrand_le` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_mono` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.energy_of_nonpos` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.exists_isGeneralLocalItoIntegral` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isClock_cumul` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isClock_energy` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isGeneralLocalItoIntegral_of_isL2` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isProgressiveENN_enorm_sq` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isProgressive_clockCut` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.isProgressive_localizedIntegrand` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.le_localizingTime_iff` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.lintegral_cut_le` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.lintegral_energy_clockCut_lt_top` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.lintegral_energy_localizedIntegrand_lt_top` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.localizedIntegrand_eq` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.localizedIntegrand_eq_clockCut` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.measurable_cumul_prod` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.measurable_energy` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.GeneralLocalIto::generalLocalIto.measurable_energy_prod` | subgoal of Prop. 5.4 general local Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.ae_eq_zero_at_zero` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.afterGrid_castSucc_succ` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.afterGrid_succ_succ` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.afterIntegrand_enorm_le` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.afterIntegrand_sub` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.elementaryIntegral_after` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.elementaryValue_after` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.exists_stronglyMeasurable_version` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.integral_mul_sub_eq_zero` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.isL2ItoIntegral_afterIntegrand` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.isProgressive_afterIntegrand` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.lintegral_enorm_sq_eq` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.lintegral_indicator_sub_sq` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.lintegral_sq_add_of_orth` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.lintegral_sq_sum_indicator_sub` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.max_sub_max_eq` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.monotone_afterGrid` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoIncrement::itoIncrement.tendsto_truncated` | subgoal of Itô infrastructure for Prop. 5.4, increments of the L² Itô integral | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.ae_energy_lt_top` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.aemeasurable_iSup_Icc_enorm` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.aemeasurable_section` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.energy_cauchy_in_prob` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.energy_sub_comm` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.energy_sub_tendsto_in_prob` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.exists_isGeneralLocalItoIntegral_limit` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.measure_eventually_le` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLimit::itoLimit.tendsto_lintegral_min` | subgoal of Itô infrastructure for Prop. 5.4, limits of L² Itô integrals | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.ae_eq_zero_of_clock_fixed` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.ae_forall_eq_zero_of_clock` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.aemeasurable_lintegral_Ioc` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_last` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_le` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_mono` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_nonneg` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_succ_le` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoLocality::itoLocality.grid_zero` | subgoal of Itô infrastructure for Prop. 5.4, locality along a clock | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.add_sq_le_four` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.add_two_mul_sq_le` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.aemeasurable_iSup_Icc` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.lintegral_indicator_energy_le` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.meas_sup_finite_le` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.meas_sup_gt_le` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.meas_sup_sub_gt_le` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.sq_iSup` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.stopped_sum_bound` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoMaximal::itoMaximal.sum_lintegral_Ioc` | subgoal of Itô infrastructure for Prop. 5.4, maximal and energy bounds | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.ae_B_zero_eq` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.ae_follmerIntegral_eq` | subgoal of Itô infrastructure for Prop. 5.4, step D, pathwise integral of `∇F_m` is `J_m` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.aemeasurable_iSup_Icc` | subgoal of Itô infrastructure for Prop. 5.4, step D, measurability of the running supremum | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.bdg_two` | subgoal of Itô infrastructure for Prop. 5.4, step D, Burkholder–Davis–Gundy inequality, `p = 2` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.continuousOn_itoRiemannSum` | subgoal of Itô infrastructure for Prop. 5.4, step D, `S` has continuous paths on `[0, T]` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.elementaryValue_eta_ae_eq` | subgoal of Itô infrastructure for Prop. 5.4, step D, the integrand `g(B(η(u | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.exists_isL2ItoIntegral_of_lipschitz` | subgoal of Itô infrastructure for Prop. 5.4, step D, existence of `J_m` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.isL2ItoIntegral_congr_integrand` | subgoal of Itô infrastructure for Prop. 5.4, step D, the `L²` integral only sees the integrand a.e. in time | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.isL2ItoIntegral_itoRiemannSum_of_lipschitz` | subgoal of Itô infrastructure for Prop. 5.4, step D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case needed in the BDG bound for `S_n^m - J_m` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_eta` | subgoal of Itô infrastructure for Prop. 5.4, step D, `g(B(η(u | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_path` | subgoal of Itô infrastructure for Prop. 5.4, step D, `g(B(u | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_path_of_measurable` | subgoal of Itô infrastructure for Prop. 5.4, step C, `G(B | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.itoRiemannSum_eq_elementaryIntegral` | subgoal of Itô infrastructure for Prop. 5.4, step D, `S` as an elementary integral | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_comp_path_sq_lt_top` | subgoal of Itô infrastructure for Prop. 5.4, step D, finite energy of `g(B | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_eta_sub_sq_le` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_increment_sq` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_lipschitz_comp_sub_le` | subgoal of Itô infrastructure for Prop. 5.4, step D, Lipschitz step of the BDG bound | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_path_eta_sub_le` | subgoal of Itô infrastructure for Prop. 5.4, step D, the last step of the BDG bound | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lintegral_sup_itoRiemannSum_sub_le` | subgoal of Itô infrastructure for Prop. 5.4, step D, BDG bound for `S_n^m - J_m` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.lipschitz_gradient_of_contDiffBounded` | subgoal of Itô infrastructure for Prop. 5.4, step E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for `F_m ∈ C²_b` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.measurable_path_prod` | subgoal of Itô infrastructure for Prop. 5.4, step C, joint measurability of `B`, piecewise | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.measurable_projIcc_eval_prod` | subgoal of Itô infrastructure for Prop. 5.4, step C, joint measurability of the clamped path, Carathéodory | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.measurable_sq_sub_proj` | subgoal of Itô infrastructure for Prop. 5.4, step D, helper | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.memLp_comp_path_of_lipschitz` | subgoal of Itô infrastructure for Prop. 5.4, step D, the coefficients `g(B(t_j | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.path_eq_ite` | subgoal of Itô infrastructure for Prop. 5.4, step C, the path through the clamp to `[0, T]` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.riemannSum_path_eq_itoRiemannSum` | subgoal of Itô infrastructure for Prop. 5.4, step D, `S_n^m` is the Föllmer Riemann sum along `B` | 0 |
+| done | `Stochastic.ItoRiemannSums::brownianIto.tendsto_iSup_of_tendsto_iSup_sq` | subgoal of Itô infrastructure for Prop. 5.4, step D, `sup |·|² → 0` gives `sup |·| → 0` | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.abs_add_rpow_le` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.abs_rpow_mul_abs_le` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.abs_rpow_sub_rpow_le` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.abs_signedPow` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.abs_signedPow_sub_le` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.hasDerivAt_abs_rpow'` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.integrable_abs_rpow` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.integral_mul_eq_zero` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.integral_rpow_sum_le` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq_eLpNorm` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_rpow_sub_condExp_le` | subgoal of Appendix B, "by conditional Jensen" | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.martingale_sum` | subgoal of eq. (39 | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.measurable_signedPow` | subgoal of eq. (39 | 0 |
 
 ## All modules by section
+
+### Stochastic integration
+
+| Status | Module | Paper | `sorry` | Blocked by |
+|---|---|---|---|---|
+| done | `Stochastic.BrownianIncrements` | Brownian increments, natural filtration, elementary Ito integrals (Prop 5.4 / App. B infrastructure) | 0 |  |
+| done | `Stochastic.BrownianLaw` | Law of Brownian increments, independence over partitions, B(0) = x0 and path continuity (infrastructure) | 0 |  |
+| done | `Stochastic.DoobLr` | Theorem 5.2 original authors' proof (Appendix B, eq. (martingale-moments)) infrastructure: Doob L^r maximal inequality, discrete time, r > 1 | 0 |  |
+| done | `Stochastic.GeneralLocalIto` | General local Ito integral: existence, uniqueness, L2 integrals, clock cuts (Prop 5.4) | 0 |  |
+| done | `Stochastic.IsGeneralLocalItoIntegral` | General local Ito integral (Prop 5.4), localized at sigma_n = inf{t : int_0^t |theta|^2 > n} | 0 |  |
+| done | `Stochastic.ItoIncrement` | Prop 5.4 infrastructure: increments of the L2 Ito integral (conditional isometry, orthogonality, discrete stopped sums) | 0 |  |
+| done | `Stochastic.ItoLimit` | Prop 5.4 infrastructure: limits of L2 Ito integrals (L1-Cauchy terminal values + ds dP-a.e. convergence of integrands => energy finite a.s., general local integral of the limit, uniform convergence in probability) | 0 |  |
+| done | `Stochastic.ItoLocality` | Prop 5.4 infrastructure: locality of the L2 Ito integral along an adapted clock | 0 |  |
+| done | `Stochastic.ItoMaximal` | Prop 5.4 infrastructure: Doob weak-L1 for continuous L2 Ito integrals, Lenglart-type energy bound E[1_{sup|I|<=eps} int_0^T|H|^2] <= eps^2, comparison of general local integrals via a clock cut | 0 |  |
+| done | `Stochastic.ItoRiemannSums` | Ito Riemann sums of Lipschitz integrands, BDG p=2, L2 Ito integrals (Prop 5.4 infrastructure) | 0 |  |
+| done | `Stochastic.VonBahrEsseen` | Theorem 5.2 original authors' proof: App. B eq. (39) (martingale-moments), von Bahr-Esseen + Doob L^r; conditional Jensen | 0 |  |
 
 ### Preliminaries
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
 | done | `Basic.ContDiffBounded` | C^k_b | 0 |  |
-| done | `Basic.FunctionOscillation` | Section 4 osc(φ,δ) | 0 |  |
 | done | `Basic.IsCubeOrBall` | Section 2.1 cube or ball Q | 0 |  |
 | done | `Basic.Partition` | Section 3 (partitions) | 0 |  |
 | done | `Basic.Rd` |  | 0 |  |
@@ -1352,6 +1536,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
+| done | `Sobolev.DimOne` | Rd 1 = R transfer lemmas for weak derivatives (Remark 4.5, d = 1) | 0 |  |
 | done | `Sobolev.HardyLittlewood` | Hardy–Littlewood bound for M_1 (Appendix C; bridge to Carleson project) | 0 |  |
 | done | `Sobolev.IsLebesguePoint` |  | 0 |  |
 | done | `Sobolev.IsWeakDerivative` | Section 2.1 weak derivative | 0 |  |
@@ -1360,16 +1545,16 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Sobolev.Lemma22` | Lemma 2.2 | 0 |  |
 | done | `Sobolev.LocalMaximalFunction` | Section 2.1 M_R f | 0 |  |
 | done | `Sobolev.MemW` | Section 2.1 W^{k,p} | 0 |  |
-| done | `Sobolev.MemW2Plus` | Section 2.1 W^{2+,p} | 0 |  |
-| done | `Sobolev.MemW2PlusS` | Section 5.2 W^{2+s,p} | 0 |  |
-| done | `Sobolev.MemWLoc` | W^{1,2}_loc | 0 |  |
 | done | `Sobolev.PreciseRepresentative` | Eq. (3) | 0 |  |
+| done | `Sobolev.StandardMollification` | Standard mollifications F_m = eta_m * F (Corollary 5.3) | 0 |  |
 | done | `Sobolev.Theorem21` | Theorem 2.1 | 0 |  |
 | done | `Sobolev.Theorem21First` |  | 0 |  |
 | done | `Sobolev.Theorem21Second` |  | 0 |  |
 | done | `Sobolev.Theorem23` | Theorem 2.3 | 0 |  |
 | done | `Sobolev.Theorem23Steps` |  | 0 |  |
+| done | `Sobolev.WeakDerivReal` |  | 0 |  |
 | done | `Sobolev.WeakDerivativeBasic` | Section 2.1 weak derivative: uniqueness, D^0 | 0 |  |
+| done | `Sobolev.WeakLaplacian` | Weak Laplacian Delta F = tr H (Proposition 5.4) | 0 |  |
 
 ### §2.2 Bessel potentials, capacity, polar sets
 
@@ -1414,15 +1599,13 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.ApproximatingSequence` | Eq. (8) | 0 |  |
 | done | `Occupation.DiscreteLocalTime` | Remark 4.5 λ^{n,±}_T [DOS18] | 0 |  |
 | done | `Occupation.DiscreteOccupationDensity` | Eq. (7) | 0 |  |
-| done | `Occupation.DiscreteSeminorm` | Section 4.2 ‖h‖_{n,p,ω} | 0 |  |
 | done | `Occupation.IncrementBall` | Eq. (7) Q^n_i | 0 |  |
 | done | `Occupation.Lemma42` | Lemma 4.2 | 0 |  |
-| done | `Occupation.NormalizedQuadraticDensity` | Eq. (28) | 0 |  |
 | done | `Occupation.OccupationConstant` | Eq. (7) c_d | 0 |  |
-| done | `Occupation.OccupationSeminorm` | Section 4.2 seminorm, (10), (11) | 0 |  |
+| done | `Occupation.OccupationSeminorm` | Section 4.2 seminorm ||.||_{W^0_{omega,pi}} | 0 |  |
 | done | `Occupation.PathwiseSobolevSpace` | Definition 4.3 | 0 |  |
-| done | `Occupation.Remark44` | Remark 4.4 | 0 |  |
-| done | `Occupation.Remark45` | Remark 4.5 | 0 |  |
+| done | `Occupation.Remark44` | Remark 4.4 (incl. integrability for d >= 3 and polar points / null Brownian range) | 0 |  |
+| done | `Occupation.Remark45` | Remark 4.5 (incl. d = 1 left sums) | 0 |  |
 | done | `Occupation.WeightedOccupationMeasure` | Lemma 4.2 μ^T_ω | 0 |  |
 
 ### §5 Main results
@@ -1430,45 +1613,60 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
 | done | `Main.BalancedPartitions` | Assumption 1 | 0 |  |
-| done | `Main.DoobL2` | Doob L² maximal inequality (for BDG p=2, proof of Prop. 5.3) | 0 |  |
-| done | `Main.Eq18` |  | 0 |  |
-| done | `Main.ExitTime` | τ_R exit time (proof of Prop. 5.3) | 0 |  |
-| done | `Main.GeometricMeshDecay` | Assumption 2, (30), (31) | 0 |  |
+| done | `Main.Corollary53` | Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths | 0 |  |
+| done | `Main.Corollary53Mollify` | Corollary 5.3 steps: mollification (exists_isWeakHessian, mollify_mem, smoothHessian_convolution) | 0 |  |
+| done | `Main.Corollary53Steps` | Corollary 5.3 steps: maximal domination, Lebesgue differentiation, Brownian occupation of null sets, mu_B^T = d dt o B^-1 | 0 |  |
+| done | `Main.Definition43Subspace` |  | 0 |  |
+| done | `Main.DoobL2` | Doob L² maximal inequality (for BDG p=2; Itô infrastructure for Prop. 5.4) | 0 |  |
 | done | `Main.IsItoIntegral` | Itô integral (elementary integrands, natural filtration) | 0 |  |
 | done | `Main.IsL2ItoIntegral` | L² Itô integral (stopped integrals J^R) | 0 |  |
-| done | `Main.IsLocalItoIntegral` | local Itô integral J (proof of Prop. 5.3) | 0 |  |
-| done | `Main.IsProgressive` | progressively measurable integrands (proof of Prop. 5.3) | 0 |  |
-| done | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (proof of Prop. 5.3) | 0 |  |
-| done | `Main.ItoRiemannSum` | S_n^m Riemann sums (proof of Prop. 5.3) | 0 |  |
-| done | `Main.PartitionEta` | η_n left grid point (proof of Prop. 5.3) | 0 |  |
-| done | `Main.Proposition53` | Proposition 5.3 | 0 |  |
-| done | `Main.Proposition53Assembly` |  | 0 |  |
-| done | `Main.Proposition53Proof` | Proposition 5.3 proof steps C–E (per the paper) | 0 |  |
-| done | `Main.Proposition53Steps` | Proposition 5.3 proof steps (route A: P53.A–E) | 0 |  |
-| done | `Main.Remark54` | Remark 5.4 | 0 |  |
-| done | `Main.Remark54DimOne` |  | 0 |  |
-| done | `Main.Remark54NotImplied` |  | 0 |  |
-| done | `Main.Remark54Sufficient` |  | 0 |  |
+| done | `Main.IsProgressive` | progressively measurable integrands (Itô infrastructure for Prop. 5.4) | 0 |  |
+| done | `Main.ItoL2Theory` | L² Itô integral: martingale, BDG p=2, existence (Itô infrastructure for Prop. 5.4) | 0 |  |
+| done | `Main.ItoRiemannSum` | S_n^m Riemann sums (Itô infrastructure for Prop. 5.4) | 0 |  |
+| done | `Main.MeshSummability` |  | 0 |  |
+| done | `Main.PartitionEta` | η_n left grid point (Itô infrastructure for Prop. 5.4) | 0 |  |
+| done | `Main.Proposition54` | Proposition 5.4 (Follmer-Protter): eqs. (gradient-integrability), (stochastic-identification), (Laplacian-identification), (weak-Brownian-Ito) | 0 |  |
+| done | `Main.Proposition54Steps` | Proposition 5.4 steps: eq. (25) [grad F(B), B]_pi(t) = int_0^t Delta F(B) ds | 0 |  |
+| done | `Main.Proposition54Stochastic` | Proposition 5.4 steps: smooth Ito integrals J_m of grad F_m(B), L1-Cauchy J_m(T) (classical Ito formula + L^p dominators + Lemma A.1), ds dP-a.e. grad F_m(B) -> grad F(B), identification with the pathwise integral, a.s. continuity of F(B) | 0 |  |
+| done | `Main.Proposition55` | Proposition 5.5: eqs. (direct-integral), (direct-covariation) under Assumption 1 (proposition_5_5); independence of the representative | 0 |  |
+| done | `Main.Proposition55Covariation` | Proposition 5.5 steps: eqs. (direct-covariation) and (direct-integral) under M_2 < inf given continuity of F(B); smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1), trapezoid decomposition of the left sums | 0 |  |
+| done | `Main.Proposition55Steps` | Proposition 5.5 steps: endpoint control (Theorem 2.3 both ways + Lemma C.1), Assumption 1 => M_2 < inf | 0 |  |
+| done | `Main.Remark56` | Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-integral, direct-covariation); right endpoint sums and Prop 5.4 eq. (25) need only eq. (16) | 0 |  |
 | done | `Main.SmoothItoAt` |  | 0 |  |
+| done | `Main.SuccessiveRatioBound` | Step-ratio constant M_2 = sup Delta t_i / Delta t_{i-1} (Lemma C.1) | 0 |  |
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
+| done | `Main.Theorem51CovariationBound` | Theorem 5.1 proof: |[grad H(omega),omega]_pi(t)| <= C_d ||Hess H||_{W^0} for C^2_b H | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
-| done | `Main.Theorem52` | Theorem 5.2 | 0 |  |
-| done | `Main.Theorem52Mollify` | Appendix C mollification steps | 0 |  |
-| done | `Main.Theorem52PathSteps` |  | 0 |  |
-| done | `Main.Theorem52Steps` |  | 0 |  |
-| done | `Main.WeakCovariation` | Eq. (15) | 0 |  |
-| done | `Main.WeakPathwiseIntegral` | Eq. (16) | 0 |  |
+| done | `Main.Theorem51Trace` |  | 0 |  |
+| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), novel proof | 0 |  |
+| done | `Main.Theorem52Original` | Theorem 5.2 (v3, eqs. (17)-(20)), original authors' proof | 0 |  |
+| done | `Main.WeakCovariation` | Eq. (12) | 0 |  |
+| done | `Main.WeakPathwiseIntegral` | Eq. (11) | 0 |  |
 
 ### Appendices A–B
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| done | `Appendix.GaussianMoment` | Lemma A.1 c_{q,d} | 0 |  |
+| done | `Appendix.AppendixBDensity` | Theorem 5.2 / App. B density step tools, novel proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBDomination` | Theorem 5.2 / App. B time integrals toward eq. (41), novel proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBEq41` | Theorem 5.2 / App. B eq. (41), novel proof | 0 |  |
+| done | `Appendix.AppendixBEq41Rewards` | Theorem 5.2 / App. B eq. (41) for the three rewards, novel proof | 0 |  |
+| done | `Appendix.AppendixBFluctuation` | Theorem 5.2 / App. B fluctuations, novel proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBGaussian` | Theorem 5.2 / App. B Gaussian increments (subgoals) | 0 |  |
+| done | `Appendix.AppendixBLocal` | Theorem 5.2 / App. B localization to L^p_loc and eq. (18), novel proof | 0 |  |
+| done | `Appendix.AppendixBLr` | Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |  |
+| done | `Appendix.AppendixBMoments` | Theorem 5.2 / App. B eq. (36) (subgoals) | 0 |  |
+| done | `Appendix.AppendixBOriginal` | Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |  |
+| done | `Appendix.AppendixBSmooth` | Theorem 5.2 / App. B weighted right-endpoint sums, uniformly in t (subgoals) | 0 |  |
+| done | `Appendix.AppendixBSmoothSums` | Theorem 5.2 / App. B the three sums for continuous h, novel proof | 0 |  |
+| done | `Appendix.AppendixBSums` | Theorem 5.2 / App. B eqs. (37)-(38) (subgoals) | 0 |  |
+| done | `Appendix.AppendixBTimeFluct` | Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), novel proof (subgoals) | 0 |  |
+| done | `Appendix.BrownianQuadraticVariation` |  | 0 |  |
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |
-| done | `Appendix.LemmaB1` | Lemma B.1 | 0 |  |
-| done | `Appendix.LemmaB1Steps` |  | 0 |  |
-| done | `Appendix.LemmaB2` | Lemma B.2 | 0 |  |
-| done | `Appendix.LemmaB2Steps` |  | 0 |  |
+| done | `Appendix.LemmaA1Steps` | Lemma A.1 proof steps | 0 |  |
+| done | `Appendix.LemmaA2` | Lemma A.2 | 0 |  |
+| done | `Appendix.LemmaC1` | Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths | 0 |  |
 | done | `Appendix.PotentialProfile` | Eq. (33) | 0 |  |
+| done | `Appendix.SemigroupMaximal` |  | 0 |  |
 

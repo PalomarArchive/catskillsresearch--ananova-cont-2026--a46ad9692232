@@ -23,24 +23,23 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-/-- **Theorem 2.1** (first estimate, [BH93, Thm. 1]). For `f ∈ W^{1,1}(ℝ^d)` with precise
-representatives and `x, y` in a cube or ball `Q` at which `f̃` is finite and which are Lebesgue
-points of `f` (as in [BH93], "outside a null set"; see WeakPathwiseIto.md),
-`|f̃(y) - f̃(x)| ≤ C_d (∫_Q |∇f(z)| / |x - z|^{d-1} dz + ∫_Q |∇f(z)| / |y - z|^{d-1} dz)`. -/
+/-- **Theorem 2.1** (first estimate; a special case of [BH93, Thm. 2]). There is `C_d` such that
+for `f ∈ W^{1,1}(ℝ^d)` and Lebesgue points `x, y ∈ Q` of `f` (`Q` a cube or a ball),
+`|f(y) - f(x)| ≤ C_d (I¹_Q(|∇f|)(x) + I¹_Q(|∇f|)(y))`, where `I^α_Q h(x) = ∫_Q |h(z)| / |x - z|^{d-α} dz`
+and `f` is evaluated through its precise representative (3). -/
 theorem theorem_2_1_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G : Rd d → Rd d),
     MemW 1 1 f → IsWeakGradient f G →
     ∀ Q : Set (Rd d), IsCubeOrBall Q → ∀ x y : Rd d, x ∈ Q → y ∈ Q →
-      preciseRepresentative.IsFinite f x → preciseRepresentative.IsFinite f y →
       IsLebesguePoint f x → IsLebesguePoint f y →
       ENNReal.ofReal |preciseRepresentative f y - preciseRepresentative f x| ≤
         C * ((∫⁻ z in Q, ‖G z‖ₑ / edist x z ^ ((d : ℝ) - 1)) +
           ∫⁻ z in Q, ‖G z‖ₑ / edist y z ^ ((d : ℝ) - 1)) := by
   rcases Nat.eq_zero_or_pos d with rfl | hd
-  · refine ⟨0, fun f G _ _ Q _ x y _ _ _ _ _ _ => ?_⟩
+  · refine ⟨0, fun f G _ _ Q _ x y _ _ _ _ => ?_⟩
     rw [Subsingleton.elim x y, sub_self, abs_zero, ENNReal.ofReal_zero]
     exact zero_le
   obtain ⟨C, hC⟩ := theorem_2_1_first.abs_sub_average_le hd
-  refine ⟨C, fun f G hf hG Q hQ x y hx hy _ _ hLx hLy => ?_⟩
+  refine ⟨C, fun f G hf hG Q hQ x y hx hy hLx hLy => ?_⟩
   have hfl : LocallyIntegrable f := (memLp_one_iff_integrable.1 hf.1).locallyIntegrable
   obtain ⟨cx, hcx⟩ := hLx
   obtain ⟨cy, hcy⟩ := hLy
@@ -60,19 +59,16 @@ theorem theorem_2_1_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G
           C * ∫⁻ z in Q, ‖G z‖ₑ / edist x z ^ ((d : ℝ) - 1) := add_le_add h2 h1
     _ = _ := by rw [← mul_add, add_comm]
 
-/-- **Theorem 2.1** (second estimate, stated as [BH93, Thm. 2] with `m = 2`). For
-`f ∈ W^{2,1}(ℝ^d)` and `x, y ∈ Q` with `f̃(x), f̃(y), ∇̃f(x)` finite, `x, y` Lebesgue points of
-`f` and `x` a Lebesgue point of `∇f`,
-`|f̃(y) - f̃(x) - ∇̃f(x)(y - x)| ≤ C_d (I²_Q(|∇²f|)(x) + I²_Q(|∇²f|)(y) + diam Q · I¹_Q(|∇²f|)(x))`
-with `I^k_Q(g)(x) = ∫_Q g(z) / |x - z|^{d-k} dz`. The paper omits the last term; without it the
-estimate is false for `d ≥ 2` even for smooth `f` (see WeakPathwiseIto.md, "Theorem 2.1:
-second estimate"). -/
+/-- **Theorem 2.1** (second estimate; a special case of [BH93, Thm. 2]). For `f ∈ W^{2,1}(ℝ^d)`,
+Lebesgue points `x, y ∈ Q` of `f` with `x` a Lebesgue point of `∇f`,
+`|f(y) - f(x) - ∇f(x)·(y - x)| ≤ C_d (I²_Q(|∇²f|)(x) + I²_Q(|∇²f|)(y) + diam(Q) I¹_Q(|∇²f|)(x))`.
+This is the corrected estimate of arXiv:2608.07365v3. Version v2 stated it without the last term,
+which is false for `d ≥ 2` even for smooth `f`; this formalization proved the corrected form, and
+v3 adopted it (see WeakPathwiseIto.md, "Theorem 2.1: second estimate"). -/
 theorem theorem_2_1_second (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G : Rd d → Rd d)
     (H : Rd d → (Rd d →L[ℝ] Rd d)),
     MemW 2 1 f → IsWeakGradient f G → IsWeakHessian f H →
     ∀ Q : Set (Rd d), IsCubeOrBall Q → ∀ x y : Rd d, x ∈ Q → y ∈ Q →
-      preciseRepresentative.IsFinite f x → preciseRepresentative.IsFinite f y →
-      preciseRepresentative.VecIsFinite G x →
       IsLebesguePoint f x → IsLebesguePoint f y →
       (∀ i, IsLebesguePoint (fun z => Rd.coord i (G z)) x) →
       ENNReal.ofReal |preciseRepresentative f y - preciseRepresentative f x -
@@ -81,14 +77,14 @@ theorem theorem_2_1_second (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (
           (∫⁻ z in Q, ‖H z‖ₑ / edist y z ^ ((d : ℝ) - 2)) +
           Metric.ediam Q * ∫⁻ z in Q, ‖H z‖ₑ / edist x z ^ ((d : ℝ) - 1)) := by
   rcases Nat.eq_zero_or_pos d with rfl | hd
-  · refine ⟨0, fun f G H _ _ _ Q _ x y _ _ _ _ _ _ _ _ => ?_⟩
+  · refine ⟨0, fun f G H _ _ _ Q _ x y _ _ _ _ _ => ?_⟩
     rw [Subsingleton.elim x y, sub_self, sub_self, inner_zero_right, sub_zero, abs_zero,
       ENNReal.ofReal_zero]
     exact zero_le
   obtain ⟨C1, hC1⟩ := theorem_2_1_second.abs_sub_taylorAverage_le hd
   obtain ⟨C2, hC2⟩ := theorem_2_1_first.abs_sub_average_le hd
   obtain ⟨K0, hK0⟩ := theorem_2_1_first.isCubeOrBall_props hd
-  refine ⟨C1 + (d : ℝ≥0) * C2, fun f G H hf hG hH Q hQ x y hx hy _ _ _ hLx hLy hLG => ?_⟩
+  refine ⟨C1 + (d : ℝ≥0) * C2, fun f G H hf hG hH Q hQ x y hx hy hLx hLy hLG => ?_⟩
   obtain ⟨-, hQm, hQb, hQ0, -⟩ := hK0 Q hQ
   have hQt : volume Q ≠ ⊤ := hQb.measure_lt_top.ne
   have hf1 : MemW 1 1 f := ⟨hf.1, fun α h => hf.2 α (h.trans (by norm_num))⟩

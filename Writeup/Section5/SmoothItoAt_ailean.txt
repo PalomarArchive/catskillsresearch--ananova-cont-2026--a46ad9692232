@@ -1,15 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment.
 
-# The smooth pathwise Itô formula at every `t ∈ [0,T]` (eq. (21) of Theorem 5.1) Corollary 3.2 is stated at `t = T`; the proof of Theorem 5.1 uses it at every `t ∈ [0,T]` (eq. (21)). We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment.
+**Theorem** (`theorem_5_1.ito_at.abs_trapezoid_le`). If $‖∇^{2}f(z) - ∇^{2}f(x)‖ ≤ ε$ on the segment $[x, y]$, then $|f(y) - f(x) - ∇f(x)\cdot (y-x) - ½(∇f(y) - ∇f(x))\cdot (y-x)| ≤ 2ε|y-x|^{2}$.
 
-**Theorem** (`abs_trapezoid_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.ito_at.stopped_sum_eq`). For $φ$ vanishing on the diagonal, $∑_k φ(ω(t_k ∧ t), ω(t_{k+1} ∧ t))$ is the sum over complete intervals $t_{k+1} ≤ t$ plus the straddling interval $t_k < t < t_{k+1}$.
 
-**Theorem** (`stopped_sum_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.ito_at.sub_eq_sum_stopped`). For $t\in[0,T]$ and any partition: $f(ω(t))-f(ω(0)) = \sum_k\big(f(ω(t_{k+1}\wedge t))-f(ω(t_k\wedge t))\big)$.
 
-**Theorem** (`sub_eq_sum_stopped`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.ito_at.tendsto_trapezoid`). For $f ∈ C^{2}_b$ and $t ∈ [0,T]$, $∑_k (f(b_k) - f(a_k) - ∇f(a_k)\cdot (b_k - a_k) - ½(∇f(b_k) - ∇f(a_k))\cdot (b_k - a_k)) → 0$ with $a_k = ω(t_k ∧ t)$, $b_k = ω(t_{k+1} ∧ t)$.
 
-**Theorem** (`tendsto_trapezoid`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ito_at`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.ito_at`). The smooth pathwise Itô formula at every $t ∈ [0,T]$: for $f ∈ C^{2}_b$ the left Riemann sums converge to $f(ω(t)) - f(ω(0)) - ½ [∇f(ω), ω]_{π}(t)$.

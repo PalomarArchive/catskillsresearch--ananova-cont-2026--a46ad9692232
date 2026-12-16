@@ -1,5 +1,7 @@
 # The classical Hessian
 
+@import "SmoothHessian_math.txt" {code_block=false}
+
 @import "SmoothHessian_aisummary.txt" {code_block=false}
 
 @import "SmoothHessian_ailean.txt" {code_block=false}

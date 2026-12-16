@@ -1,5 +1,7 @@
 # The weak gradient
 
+@import "IsWeakGradient_math.txt" {code_block=false}
+
 @import "IsWeakGradient_aisummary.txt" {code_block=false}
 
 @import "IsWeakGradient_ailean.txt" {code_block=false}

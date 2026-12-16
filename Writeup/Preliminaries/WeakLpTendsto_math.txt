@@ -1,7 +1,30 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 13, Remarks 4.4 and 4.5, weak $L^r$ convergence (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4, weak $L^r$ convergence (itosobolev.tex ll. 519–544)**
 
-Remarks 4.4 and 4.5 speak of weak convergence in $L^r$, read as weak-$*$ convergence when $r=\infty$.
+Let
+$$
+\omega\in C([0,T];\mathbb{R}^{d})
+\cap Q^{\pi}([0,T];\mathbb{R}^{d}),
+$$
+and suppose that there exists a
+nonnegative function
+$\ell^{\omega,\pi}_{T}\in L^{r}(\mathbb{R}^{d})$
+such that
+$$
+L_{\omega}^{\pi_n}
+\rightharpoonup
+\ell^{\omega,\pi}_{T}
+\qquad\text{in }L^{r}(\mathbb{R}^{d}),
+$$
+where the admissible range of exponents is
+$$
+\begin{cases}
+1<r\leq\infty,& d=1,2,\\
+1<r<d/(d-2),& d\geq3,
+\end{cases}
+$$
+and weak convergence is replaced by weak-$*$ convergence when
+$r=\infty$.
 
 </div>

@@ -1,0 +1,17 @@
+For the right endpoint sums and for the generalized integral of Proposition 5.4, neither restriction is needed. The pieces formalized here: * `remark_5_6_balanced`: Assumption 1 implies `M₂ < ∞` (so the weakened hypothesis is weaker); * `remark_5_6_endpoint_control`: eq. (endpoint-control) under `M₂ < ∞` and eq. (16) only; * `remark_5_6`: Proposition 5.5 (eqs. (direct-integral), (direct-covariation)) under `M₂ < ∞` and eq. (16) only (no Assumption 1), with the two halves `remark_5_6_integral`, `remark_5_6_covariation`; * `remark_5_6_right_endpoint_sums`: the right endpoint sums (19), (20) converge under eq. (16) alone (no balance, no `M₂`); * `remark_5_6_covariation_pathwise`: the generalized covariation of Proposition 5.4, eq. (25), needs only eq. (16).
+
+**Alignment notes.** Proposition 5.5 is proved under $M_2<\infty$ (Assumption 1 implies $M_2<\infty$), so Remark 5.6 is a theorem here; the continuity hypothesis carried by earlier drafts of the covariation statement is discharged by Proposition 5.4.
+
+**Theorem** (`remark_5_6_balanced`). **Remark 5.6** (comparison of the hypotheses). Assumption 1 (balanced partitions, eq. (27)) implies $M_2 = \sup_{n,\,i\ge1}Δt^n_i/Δt^n_{i-1}<\infty$.
+
+**Theorem** (`remark_5_6_endpoint_control`). **Remark 5.6** (balancedness is used only for the left-endpoint terms). Assume $d\ge1$, $T>0$, $p>1$, the mesh summability (16) with $r=\min(p,2)$, and $M_2 = \sup_{n,\,i\ge1}Δt^n_i/Δt^n_{i-1}<\infty$. Then there is $C\ge0$ such that for every $f\in W^{2,1}$ with weak gradient $G$ and weak Hessian $H$, $|H|$ Borel and $\int|H|^p<\infty$, there is a polar set $E$ such that for $x\notin E$, $\mathbb P_x$-almost surely, the remainder sums $\sum_{i\ge1}|(G(B(t_{i+1}))-G(B(t_i)))\cdot Δ_iB|$ and $\sum_{i\ge1}|f(B(t_{i+1}))-f(B(t_i))-G(B(t_i))\cdot Δ_iB|$ are bounded in $n$ and have $\limsup$ at most $C\,d\,(1+M_2)\int_0^Tg(B(s))\,ds$, where $g$ is the finite-valued version of $M|H|$.
+
+**Theorem** (`remark_5_6`). **Remark 5.6** (main statement). Proposition 5.5 holds with Assumption 1 replaced by $M_2 = \sup_{n,\,i\ge1}Δt^n_i/Δt^n_{i-1}<\infty$; no condition on the ratio $|π_{n+1}|/|π_n|$ of successive mesh sizes is imposed.
+
+**Theorem** (`remark_5_6_covariation`). **Remark 5.6** (direct covariation sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ agreeing with its precise representative at Lebesgue points, off a polar set of starting points, almost surely $\sup_{t\le T}|C_n(t)-[∇F(B),B]_{π}(t)|\to0$.
+
+**Theorem** (`remark_5_6_integral`). **Remark 5.6** (direct Riemann sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ agreeing with its precise representative at Lebesgue points, off a polar set of starting points, almost surely $\sup_{t\le T}|S_n(t)-\int_0^t∇F(B(s))\,d^πB(s)|\to0$.
+
+**Theorem** (`remark_5_6_right_endpoint_sums`). **Remark 5.6** (right-endpoint sums). The right-endpoint sums (19) and (20) converge uniformly on $[0,T]$ under the mesh summability (16) alone, with neither Assumption 1 nor $M_2<\infty$.
+
+**Theorem** (`remark_5_6_covariation_pathwise`). **Remark 5.6** (the generalized covariation). The identity (25) of Proposition 5.4, $[∇F(B),B]_{π}(t) = \int_0^tΔF(B(s))\,ds$, holds under the mesh summability (16) alone.

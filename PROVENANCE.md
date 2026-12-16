@@ -2,19 +2,24 @@
 
 This repository is a standalone Lean 4 / Mathlib formalization of Anna
 Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable functions*,
-arXiv:2608.07365v2. It is not a wrapper around, or reimplementation of, an independent
-formalization. The arXiv listing for v2 is under the single subject class
+arXiv:2608.07365v3 (revised from the v2 formalization). It is not a wrapper around, or reimplementation of, an independent
+formalization. The arXiv listing for v3 is under the single subject class
 Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
-(from https://arxiv.org/abs/2608.07365v2; the source PDF does not print an MSC line).
+(from https://arxiv.org/abs/2608.07365v3; the source PDF does not print an MSC line).
 
-**Anna Ananova and Rama Cont did not participate in, review or endorse this
-formalization.** The Lean development is
+**Anna Ananova and Rama Cont did not write or review the Lean development.** Rama Cont
+audited and corrected the paper's proof after the formalization of v2, and v3 thanks Lars
+Warren Ericson "for building a Lean formalisation of a previous version of this article posted on
+arXiv, which identified some shortcomings in the proof of Theorem 2.1 and suggested
+improvements". Palomar `author_endorsement`: `other`. The Lean development is
 produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature only and
 is not licensed under this repository's Apache-2.0 terms (see `NOTICE`).
 
 Registered with [Palomar](https://palomar-registry.org/about) as
 [PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
-version 1. Packaging follows the Challenge / Solution /
+version 1 (formalizing v2). Version 2 of the same identifier, updating the registration to
+the new source version arXiv:2608.07365v3 at the authors' request, is being prepared with the
+same repository, project path and Comparator configuration path. Packaging follows the Challenge / Solution /
 `comparator.json` / `formalization.yaml` pattern.
 
 ## Original to this repository
@@ -72,10 +77,11 @@ formal-mathfin (an earlier xodarev2026 copy at `c47908e` was never imported and 
 `vendor/FROZEN.txt`), for inspection only. It is not imported by `WeakPathwiseIto/`, by
 `WeakPathwiseItoComparator/`, or by any compared theorem. Its integral is scalar (one real
 Brownian motion) and does not match the paper's d-dimensional L²_loc integral of ∇F(B).
-Proposition 5.3 therefore uses a completed project-local implementation: elementary and L²
-integrals in `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean` and `Main/ItoL2Theory.lean`,
-localized by exit times τ_R as in the paper, in `Main/IsLocalItoIntegral.lean` (with supporting
-Riemann sums in `Main/ItoRiemannSum.lean`).
+Proposition 5.4 therefore uses a completed project-local implementation: elementary and L²
+integrals in `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean` and `Main/ItoL2Theory.lean`, and the
+general local Itô integral, localized at `σ_n = inf{t : ∫_0^t |θ|² > n}`, in
+`Stochastic/IsGeneralLocalItoIntegral.lean` and `Stochastic/GeneralLocalIto.lean` (v3 drops v2's
+`W^{1,2}_loc` hypothesis, so v2's exit-time localization no longer applies).
 
 ### Where vendored and upstream code is used
 
@@ -84,7 +90,7 @@ Riemann sums in `Main/ItoRiemannSum.lean`).
 | Brownian motion predicate in `CanonicalWienerSpace.IsLaw` | Mathlib `ProbabilityTheory.IsBrownianReal` (upstreamed from RemyDegenne/brownian-motion) | imported from Mathlib |
 | Proof of `CanonicalWienerSpace.exists_isLaw` (`Bessel/WienerLawExists.lean`) | `vendor/brownian-motion`: `ProbabilityTheory.brownian`, `gaussianLimit`, `isBrownianReal_brownian`, `continuous_brownian`, `measurable_brownian` | imported unchanged by the library (`Solution.lean`); the Mathlib-only Challenge does not need it |
 | Hardy–Littlewood maximal theorem (`Sobolev/HardyLittlewood.lean`) | Carleson project `Carleson/ToMathlib/HardyLittlewood.lean` @ `f7487cc` | imported unchanged (Lake dependency); our file only bridges the paper's `M_1` to `globalMaximalFunction` |
-| Itô integral used by Proposition 5.3 (complete) | project-local `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean`, `Main/ItoL2Theory.lean`, `Main/IsLocalItoIntegral.lean`, `Main/ItoRiemannSum.lean` | written for this formalization: a d-dimensional L²_loc integral, localized by exit times τ_R as in the paper. No import of `MathFin`. |
+| Itô integral used by Proposition 5.4 (complete) | project-local `Main/IsItoIntegral.lean`, `Main/IsL2ItoIntegral.lean`, `Main/ItoL2Theory.lean`, `Stochastic/IsGeneralLocalItoIntegral.lean`, `Stochastic/GeneralLocalIto.lean`, `Stochastic/ItoLimit.lean` | written for this formalization: a d-dimensional general local Itô integral (localized by the energy clock). No import of `MathFin`. |
 | Vendored formal-mathfin Itô integral | `vendor/formal-mathfin` @ `9f1c0ab`: one-dimensional L² Itô integral (`ItoIntegralCLM`), isometry, continuous modification, Itô formula | vendored unchanged (lean_lib `MathFin`); still a default `lake` target, but not imported anywhere in `WeakPathwiseIto/` or the Challenge/Solution. Inspected and unused, because it is scalar and does not match the paper. |
 
 ## Borrowed unchanged tooling (kept at the path the tooling requires)

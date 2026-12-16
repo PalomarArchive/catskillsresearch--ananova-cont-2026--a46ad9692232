@@ -1,1 +1,1 @@
-**Lemma A.1.** If `∑_{n ≥ 1} |π_n| < ∞` and `q > 1`, then `‖ρ_{n,B}‖^q_{L^q([0,T])} → c_{q,d} T`, `ℙ_x`-almost surely.
+**Lemma A.1.** For every `h ∈ L^1(ℝ^d)` there exists a polar set `E ⊂ ℝ^d` such that `∫ |h(z)| ν(|z - x|) dz < ∞` for `x ∉ E`.

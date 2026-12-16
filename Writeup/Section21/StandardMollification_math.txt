@@ -1,0 +1,12 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Corollary 5.3, the standard mollifications (itosobolev.tex ll. 921–926)**
+
+More precisely, for every $x\notin E_F$, there exists
+$A_x\in\mathcal{B}(\Omega)$ with $\mathbb{P}_x(A_x)=1$
+such that the sequence of standard mollifications
+$F_m=\eta_m*F$ satisfies (8) on $A_x$,
+with $F$ evaluated using its precise representative
+(3). We have
+
+</div>

@@ -1,4 +1,4 @@
-# Theorem 5.2
+# Theorem 5.2: the novel proof
 
 @import "Theorem52_math.txt" {code_block=false}
 

@@ -1,0 +1,23 @@
+With `lintegral_past_increment` these give the paper's conditional bound `E_x[Y_i(h)^a | 𝓕_{t_i}] ≤ C (Δt_i)^{a-1} ∫_0^{cΔt_i} P_s(h^a)(b_i) ds`.
+
+**Theorem** (`appendix_B.measurable_heatKernel_uncurry`). The heat kernel $(s, u) ↦ p_s(u)$ is jointly Borel.
+
+**Theorem** (`appendix_B.lintegral_timeIntegral_heat_translate`). Tonelli and translation, $∫ (∫_I p_s(u) ds) g(y + u) du = ∫_I P_s g(y) ds$.
+
+**Theorem** (`appendix_B.heatKernel_nonneg`). For $s\ge0$ and $u\inℝ^d$, $p_s(u)\ge0$.
+
+**Theorem** (`appendix_B.rpow_mul_heatKernel_le_time`). For $0 ≤ β ≤ 2$, $|u|^{2β} p_{τ}(u) ≤ C τ^{β-1} ∫_0^{16τ} p_s(u) ds$ with $C = 32 \cdot  16^{d/2} / 8$ (the paper's $|u|^{2a} p_{τ} ≤ C τ^a p_{2τ}$ and $τ p_{2τ} ≤ C ∫_{2τ}^{4τ} p_s ds$, combined).
+
+**Theorem** (`appendix_B.lintegral_timeReward_le`). For $h ≥ 0$ Borel and $a ≥ 0$, $∫ p_{τ}(u) (τ h(y + u))^a du ≤ C τ^{a-1} ∫_0^{16τ} P_s(h^a)(y) ds$.
+
+**Theorem** (`appendix_B.lintegral_qvReward_le`). For $h ≥ 0$ Borel and $0 ≤ a ≤ 2$, $∫ p_{τ}(u) (|u|^2 h(y + u))^a du ≤ C τ^{a-1} ∫_0^{16τ} P_s(h^a)(y) ds$.
+
+**Theorem** (`appendix_B.measurable_piece`). For $a,b\inℝ^d$, the segment occupation density $𝓛_{a,b}$ is Borel.
+
+**Theorem** (`appendix_B.measurable_piece_zero_uncurry`). The map $(u,w)\mapsto𝓛_{0,u}(w)$ is jointly Borel on $ℝ^d\timesℝ^d$.
+
+**Theorem** (`appendix_B.piece_add`). Translation invariance $𝓛_{y, y+u}(y + w) = 𝓛_{0,u}(w)$.
+
+**Theorem** (`appendix_B.lintegral_mul_piece_rpow_le`). For $a\ge1$, Borel $g\ge0$ and $x,y\inℝ^d$: $\left(\int g\,𝓛_{x,y}\right)^a \le |y-x|^{2(a-1)}\int g^a\,𝓛_{x,y}$, by Jensen's inequality, since $\int𝓛_{x,y} = |y-x|^2$.
+
+**Theorem** (`appendix_B.lintegral_occupationReward_le`). For $1 ≤ a ≤ 2$ there is $C > 0$ (depending only on $a, d$) such that for every $τ > 0$, Borel $h ≥ 0$ and $y$, $∫ p_{τ}(u) (∫ h 𝓛_{y,y+u})^a du ≤ C τ^{a-1} ∫_0^{16τ} P_s(h^a)(y) ds$. As in the paper: Jensen, then Lemma A.2 for $R_{τ} ∼ N(0, τ I_d)$.

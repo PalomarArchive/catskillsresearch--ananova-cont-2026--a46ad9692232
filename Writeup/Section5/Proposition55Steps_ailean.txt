@@ -1,0 +1,37 @@
+This file holds the endpoint control (eq. (endpoint-control) of the proof): Theorem 2.3 at points where `M|∇²f| < ∞` (applied in both directions for the covariation increments), the almost sure finiteness of `M|∇²f|` at all positive partition points (absolute continuity of the laws of `B(t)`, `t > 0`), and Lemma C.1 for `g = M|∇²f|`. Assumption 1 implies the hypothesis `M₂ < ∞` of Lemma C.1.
+
+**Alignment notes.** First interval: both Taylor remainders are bounded with the $I_Q$ form of Theorem 2.1 on the ball with endpoints $x,b_1^n$ together with Lemma 2.2 at $b_1^n$ and Lemma A.1 at $x$, as in v3; the deterministic subsequence replaces $G=\sum_mg_m$.
+
+**Theorem** (`proposition_5_5.bddAbove_ratios_of_balanced`). Assumption 1 (eq. (27)) implies $M_2 = \sup_{n,i\ge1}Δt^n_i/Δt^n_{i-1}<\infty$.
+
+**Theorem** (`proposition_5_5.localMaximalFunction_le_full`). The local maximal function is dominated by the full one: $M_Rf\le Mf$.
+
+**Theorem** (`proposition_5_5.full_norm`). $M|f| = Mf$.
+
+**Theorem** (`proposition_5_5.isLebesguePoint_coord_of_full_ne_top`). For $f ∈ W^{2,1}$, $M|∇^{2}f|(z) < ∞$ makes $z$ a Lebesgue point of every coordinate of $∇f$.
+
+**Theorem** (`proposition_5_5.isLebesguePoint_of_full_ne_top`). For $f ∈ W^{2,1}$, $M|∇^{2}f|(z) < ∞$ makes $z$ a Lebesgue point of $f$.
+
+**Theorem** (`proposition_5_5.taylor_le`). The Taylor remainder $|f(y) - f(x) - ∇f(x)\cdot (y - x)| ≤ C_d (M|∇^{2}f|(x) + M|∇^{2}f|(y)) |x - y|^{2}$.
+
+**Theorem** (`proposition_5_5.cov_le`). For $d\ge1$ there is $C$ such that for $f\in W^{2,1}$ with weak gradient $G$ and weak Hessian $H$, and points $x,y$ with $M|H|(x),M|H|(y)<\infty$: $|(G(y)-G(x))\cdot(y-x)|\le2C(M|H|(x)+M|H|(y))|x-y|^2$.
+
+**Theorem** (`proposition_5_5.ae_notMem_of_null`). For $t > 0$ and a Lebesgue-null set $N$, $B(t) ∉ N$ $ℙ_x$-a.s.
+
+**Theorem** (`proposition_5_5.ae_forall_notMem_of_null`). Almost surely no positive partition point of any $π_n$ is mapped by $B$ into a fixed Lebesgue-null set.
+
+**Theorem** (`proposition_5_5.volume_full_eq_top`). If $h$ is Borel with $\int|h|^p<\infty$, $p>1$, then $Mh<\infty$ almost everywhere.
+
+**Definition** (`proposition_5_5.maxFn`). The finite-valued version $g = M|∇^{2}H|$.
+
+**Definition** (`proposition_5_5.covRemSum`). Covariation remainder sums over $i ≥ 1$, $∑_{i ≥ 1} |(∇f(b_{i+1}) - ∇f(b_i))\cdot Δ_i B|$.
+
+**Definition** (`proposition_5_5.taylorRemSum`). Taylor remainder sums over $i ≥ 1$, $∑_{i ≥ 1} |f(b_{i+1}) - f(b_i) - ∇f(b_i)\cdot Δ_i B|$.
+
+**Theorem** (`proposition_5_5.limsup_le_of_le_mul`). $0 ≤ u_n ≤ C v_n$, $v$ bounded above with $\limsup  v ≤ L$ give $u$ bounded above with $\limsup  u ≤ C L$.
+
+**Theorem** (`proposition_5_5.abs_le_of_ofReal_le`). The real form of an $[0, ∞]$-valued remainder bound with finite maximal functions.
+
+**Theorem** (`proposition_5_5.pos_left_of_one_le`). For $i\ge1$, the partition point $t_i$ is positive.
+
+**Theorem** (`proposition_5_5.exists_polar_ae_limsup_le`). Under eq. (16) with $r = \min (p, 2)$ and $M_{2} < ∞$, for $f ∈ W^{2,1}$ with $∇^{2}f ∈ L^p$ and $g = M|∇^{2}f|$ (finite-valued version), outside a polar set, almost surely the covariation and Taylor remainder sums over $i ≥ 1$ satisfy $\limsup _n ∑_{i ≥ 1} |…| ≤ C d (1 + M_{2}) ∫_0^T g(B(s)) ds$ (Theorem 2.3 in both directions + Lemma C.1; all positive partition points are a.s. points where $M|∇^{2}f| < ∞$, hence Lebesgue points of $f$ and $∇f$).

@@ -1,7 +1,20 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 6, Theorem 2.1 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Theorem 2.1 (itosobolev.tex ll. 120–135)**
 
-For $f\in W^{1,1}(\mathbb R^d)$ and a cube or ball $Q$, the first estimate bounds $|\tilde f(y)-\tilde f(x)|$ by a constant times the sum of the Riesz potentials $I^1_Q(|\nabla f|)$ at $x$ and at $y$. A second, second-order estimate is stated for $f\in W^{2,1}$. The paper cites Bojarski–Hajłasz as the source of both.
+The following pointwise estimates are special cases of
+[BH93, Theorem 2].
+**Theorem 2.1.** There exists a constant $C_d$ such that for $f\in W^{1,1}(\mathbb R^d)$
+and Lebesgue points $x,y\in Q$ of $f$,
+$$
+|f(y)-f(x)|\leq C_d\big(I_Q^1(|\nabla f|)(x)+I_Q^1(|\nabla f|)(y)\big).
+$$
+If $f\in W^{2,1}(\mathbb R^d)$, $x,y\in Q$ are Lebesgue points of $f$,
+and $x$ is a Lebesgue point of $\nabla f$, then
+\begin{align*}
+|f(y)-f(x)-\nabla f(x)\cdot(y-x)|
+&\leq C_d\big(I_Q^2(|\nabla^2 f|)(x)+I_Q^2(|\nabla^2 f|)(y)\\
+&\hspace{18mm}+\operatorname{diam}(Q)I_Q^1(|\nabla^2 f|)(x)\big).
+\end{align*}
 
 </div>

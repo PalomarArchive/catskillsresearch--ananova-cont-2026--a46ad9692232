@@ -1,5 +1,7 @@
 # The smooth Itô formula at a time $t$
 
+@import "SmoothItoAt_math.txt" {code_block=false}
+
 @import "SmoothItoAt_aisummary.txt" {code_block=false}
 
 @import "SmoothItoAt_ailean.txt" {code_block=false}

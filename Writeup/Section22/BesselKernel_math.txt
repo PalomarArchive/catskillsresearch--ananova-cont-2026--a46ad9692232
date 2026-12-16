@@ -1,7 +1,19 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 7, Definition 2.4 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Definition 2.4 (itosobolev.tex ll. 187–202)**
 
-The Bessel kernel $g_\alpha$ on $\mathbb R^d$ is given by Stein's subordination formula, as an integral of Gaussians against a Gamma density. It is radial, positive, and integrable, and its Fourier transform is $(1+4\pi^2|\xi|^2)^{-\alpha/2}$.
+**Definition 2.4 (Bessel Kernel).** The Bessel kernel $g_{\alpha}\colon {\mathbb{R}}^d\to {\mathbb{R}},\, \alpha>0$ is defined by its Fourier transform
+$$
+\hat g_{\alpha}(\xi):= \frac 1 { (1+4\pi ^{2}\vert \xi \vert ^{2})^{\alpha/2}}.
+$$
+where the Fourier transform is defined as
+$$
+\hat {f}(\xi )={\mathcal {F}}(f)(\xi)=\int _{\mathbb {R} ^{d}}f(x )e^{-2\pi i\, x\cdot \xi }\,{\rm d} x.
+$$
+Equivalently, one has
+$$
+(I-\Delta )^{-\alpha/2}f=g_{\alpha}\ast f,
+$$
+where $\Delta:= \sum_{i=1}^{d}{\frac {\partial ^{2}}{\partial x_{i}^{2}}}$ is the Laplace operator.
 
 </div>

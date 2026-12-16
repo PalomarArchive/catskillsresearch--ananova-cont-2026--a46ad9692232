@@ -1,21 +1,19 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The quadratic covariation `[ω]_{ij}` is then obtained by polarization.
 
-A path `ω = (ω^1, …, ω^d)` has finite quadratic variation along `π` (Section 3): every `ω^i` and every `ω^i + ω^j` has finite quadratic variation along `π`. The quadratic covariation `[ω]_{ij}` is then obtained by polarization.
+**Structure** (`HasQuadraticVariation`). A path $ω = (ω^1, …, ω^d)$ has finite quadratic variation along $π$ (Section 3): every $ω^i$ and every $ω^i + ω^j$ has finite quadratic variation along $π$. The quadratic covariation $[ω]_{ij}$ is then obtained by polarization.
 
-**Structure** (`HasQuadraticVariation`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasQuadraticVariation.covariation`). The quadratic covariation $[ω]_{ij} = ([ω^i + ω^j] - [ω^i] - [ω^j]) / 2$.
 
-**Definition** (`covariation`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasQuadraticVariation.trace`). The trace $\operatorname{tr}[ω]_{π}(t) = \sum_i[ω^i]_{π}(t)$.
 
-**Definition** (`trace`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`HasQuadraticVariation.trace_monotoneOn`). $\operatorname{tr}[ω]_{π}$ is nondecreasing on $[0,T]$.
 
-**Theorem** (`trace_monotoneOn`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasQuadraticVariation.traceExt`). $tr [ω]_{π}$ extended constantly outside $[0, T]$.
 
-**Definition** (`traceExt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`HasQuadraticVariation.traceExt_monotone`). The extended trace is monotone on $ℝ$.
 
-**Theorem** (`traceExt_monotone`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasQuadraticVariation.traceMeasure`). The Stieltjes measure $d\operatorname{tr}[ω]_{π}$ on $ℝ$.
 
-**Definition** (`traceMeasure`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasQuadraticVariation.matrixIntegral`). The matrix Stieltjes integral $∫_0^t ⟨G(u), d[ω]_{π}(u)⟩ = ∑_{i,j} ∫_0^t G_{ij}(u) d[ω]_{ij}(u)$, computed by polarization.
 
-**Definition** (`matrixIntegral`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_cross`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`HasQuadraticVariation.tendsto_cross`). Section 3: the discrete cross sums $∑_{t_{k+1} ≤ t} (ω^i(t_{k+1}) - ω^i(t_k))(ω^j(t_{k+1}) - ω^j(t_k))$ converge to $[ω]_{ij}(t)$.

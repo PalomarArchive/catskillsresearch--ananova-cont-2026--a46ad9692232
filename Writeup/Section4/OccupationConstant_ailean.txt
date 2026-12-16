@@ -1,103 +1,79 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Definition** (`occupationConstant`). The normalising constant $c_d := 2 / |B(0,1)|$ of eq. (7).
 
-The normalising constant `c_d := 2 / |B(0,1)|` of eq. (7).
+**Theorem** (`occupationConstant.volume_ball_half`). $|B(0,1/2)| = 2^{-d} |B(0,1)|$.
 
-**Definition** (`occupationConstant`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integral_reflect`). The two terms of eq. (7) have the same integral over $B(0,1/2)$.
 
-**Theorem** (`volume_ball_half`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integrableOn_term`). $x ↦ |x - y|^{2-d}$ is integrable on a ball.
 
-**Theorem** (`integral_reflect`). Stated and proved in Lean; see the source listing below.
+**Definition** (`occupationConstant.sphereMean`). The *sphere mean* $m_r(y)$: the average of $θ\mapsto|rθ-y|^{2-d}$ over the unit sphere $S^{d-1}$ with respect to surface measure $σ$.
 
-**Theorem** (`integrableOn_term`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integral_ball_polar`). For $f$ integrable on $B(0,R)$, $∫_{B(0,R)} f = ∫_0^R r^{d-1} ∫_{S^{d-1}} f(rω) dσ(ω) dr$.
 
-**Definition** (`sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integral_toSphere_isometry`). The surface measure on $S^{d-1}$ is invariant under linear isometries.
 
-**Theorem** (`integral_ball_polar`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.sphereMean_radial`). The sphere mean $m_r(y)$ depends only on $|y|$.
 
-**Theorem** (`integral_toSphere_isometry`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.hasFDerivAt_norm_rpow_of_ne`). For $x ≠ 0$ and any real $p$, $D(|\cdot |^p)(x) = p |x|^{p-2} ⟨x, \cdot ⟩$.
 
-**Theorem** (`sphereMean_radial`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.fderiv_fderiv_norm_rpow_apply`). For $z ≠ 0$, $D^{2}(|\cdot |^p)(z)(e, e) = p(p-2)|z|^{p-4}⟨z,e⟩^{2} + p|z|^{p-2}|e|^{2}$.
 
-**Theorem** (`hasFDerivAt_norm_rpow_of_ne`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.laplacian_newtonKernel`). For $d ≥ 3$ and $z ≠ 0$, $Δ |z|^{2-d} = 0$.
 
-**Theorem** (`fderiv_fderiv_norm_rpow_apply`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.hasFDerivAt_integral_sphere`). If $K(\cdot , ω)$ has derivative $K'(\cdot , ω)$ on an open $U$, with $K$ and $K'$ jointly continuous on $U × S^{d-1}$, then $y ↦ ∫ K(y, ω) dσ(ω)$ has derivative $∫ K'(y, ω) dσ(ω)$ on $U$.
 
-**Theorem** (`laplacian_newtonKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.continuousOn_integral_sphere`). If $K$ is jointly continuous on $U × S^{d-1}$ with $U$ open, $y ↦ ∫ K(y, ω) dσ(ω)$ is continuous on $U$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.fderiv_fderiv_norm_sub_rpow_apply`). For $y ≠ c$, $D^{2}(|\cdot  - c|^p)(y)(e, e) = p(p-2)|y-c|^{p-4}⟨y-c,e⟩^{2} + p|y-c|^{p-2}|e|^{2}$.
 
-**Theorem** (`hasFDerivAt_integral_sphere`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.sum_fderiv_fderiv_newtonKernel_sub`). For $d ≥ 3$ and any orthonormal basis $b$, $∑_i D^{2}(|\cdot  - c|^{2-d})(y)(b_i, b_i) = 0$ when $y ≠ c$.
 
-**Theorem** (`continuousOn_integral_sphere`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.contDiffOn_norm_rpow`). $z ↦ |z|^p$ is $C^n$ on $ℝ^d ∖ \{0\}$.
 
-**Theorem** (`fderiv_fderiv_norm_sub_rpow_apply`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.sphereMean_eq_integral`). $m_r(y) = σ(S^{d-1})^{-1}\int_{S^{d-1}}|y-rθ|^{2-d}\,dσ(θ)$.
 
-**Theorem** (`sum_fderiv_fderiv_newtonKernel_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.hasFDerivAt_sphereMean`). Off the sphere $|y| = r$, the sphere mean is differentiable with derivative the sphere integral of the kernel derivative.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.hasFDerivAt_fderiv_sphereMean`). Off the sphere $|y| = r$, the derivative of the sphere mean is itself differentiable, with derivative the sphere integral of the kernel Hessian.
 
-**Theorem** (`contDiffOn_norm_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.continuousOn_fderiv_fderiv_sphereMean`). The sphere integral of the kernel Hessian is continuous on $\{|y| ≠ r\}$.
 
-**Theorem** (`sphereMean_eq_integral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.clm_integral_sphere`). For $φ : S^{d-1} → L(ℝ^d, F)$ continuous and $L$ continuous linear, $L (∫ φ dσ) = ∫ L (φ ω) dσ(ω)$.
 
-**Theorem** (`hasFDerivAt_sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.harmonicAt_sphereMean`). For $d\ge3$, $r>0$ and $|y|\ne r$, the sphere mean $m_r$ is harmonic at $y$.
 
-**Theorem** (`hasFDerivAt_fderiv_sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.radial_eq_profile`). A radial $u$ on $ℝ^d$, $d > 0$, satisfies $u y = u(|y| e_{0})$ with $e_{0}$ the first unit vector.
 
-**Theorem** (`continuousOn_fderiv_fderiv_sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.hasFDerivAt_comp_norm`). For $x ≠ 0$ and $f$ differentiable at $|x|$, $D(f ∘ |\cdot |)(x) = (f'(|x|)/|x|) ⟨x, \cdot ⟩$.
 
-**Theorem** (`clm_integral_sphere`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.fderiv_fderiv_comp_norm_apply`). For $y ≠ 0$ and $f$ $C^{2}$ at $|y|$, with $s = |y|$, $D^{2}(f ∘ |\cdot |)(y)(e, e) = (f''(s) - f'(s)/s)/s^{2} ⟨y,e⟩^{2} + (f'(s)/s) |e|^{2}$.
 
-**Theorem** (`harmonicAt_sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.laplacian_comp_norm`). For $y ≠ 0$ and $f$ $C^{2}$ at $s = |y|$, $Δ(f ∘ |\cdot |)(y) = f''(s) + (d-1)/s f'(s)$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.radial_ode_eq`). For $d ≥ 3$ and $r ≥ 0$, if $f'' + (d-1)/s f' = 0$ on $(r, ∞)$, then $f = a + b s^{2-d}$ there.
 
-**Definition** (`rw`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.radial_harmonic_eq`). For $d ≥ 3$, a radial function harmonic on $\{|y| > r\}$ is $a + b |y|^{2-d}$ there.
 
-**Theorem** (`radial_eq_profile`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.sphereMean_bounds`). For $d\ge3$ and $0<r<|y|$: $(1+r/|y|)^{2-d}\le|y|^{d-2}m_r(y)\le(1-r/|y|)^{2-d}$.
 
-**Theorem** (`hasFDerivAt_comp_norm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.tendsto_sphereMean`). For $d\ge3$ and $r>0$: $|y|^{d-2}m_r(y)\to1$ as $|y|\to\infty$.
 
-**Theorem** (`fderiv_fderiv_comp_norm_apply`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.sphereMean_outside`). For $d\ge3$ and $0<r<|y|$: $m_r(y) = |y|^{2-d}$ (Newton's theorem for spheres).
 
-**Theorem** (`laplacian_comp_norm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.toSphere_real_univ`). For $d > 0$, $σ(S^{d-1}) = d |B(0,1)|$, and it is positive.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integral_sphere_eq_sphereMean`). For $d>0$: $\int_{S^{d-1}}|ρθ-y|^{2-d}\,dσ(θ) = σ(S^{d-1})\,m_{ρ}(y)$.
 
-**Theorem** (`radial_ode_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.volume_ball_eq`). For $d > 0$ and $R ≥ 0$, $|B(0,R)| = R^d |B(0,1)|$.
 
-**Theorem** (`radial_harmonic_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.integral_Ioo_pow_mul`). For $d > 0$ and $R > 0$, $∫_0^R ρ^{d-1} c dρ = c R^d / d$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.newton_ball_of_three_le`). Newton's theorem for a ball, $d\ge3$: if $|y| = R>0$, then $\int_{B(0,R)}|x-y|^{2-d}\,dx = |B(0,R)|\,R^{2-d}$.
 
-**Theorem** (`sphereMean_bounds`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.newton_ball_dim_one`). Newton's theorem for an interval ($d = 1$): if $|y| = R>0$, then $\int_{-R}^{R}|x-y|\,dx = 2R\cdot R$.
 
-**Theorem** (`tendsto_sphereMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.newton_ball_dim_two`). Newton's theorem for a disc ($d = 2$), where the kernel $|x-y|^{0}$ is identically $1$: $\int_{B(0,R)}|x-y|^0\,dx = |B(0,R)|\,R^0$.
 
-**Theorem** (`outside`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.newton_ball`). For $|y| = R > 0$, $∫_{B(0,R)} |x - y|^{2-d} dx = |B(0,R)| R^{2-d}$ (mean value property of the Newton kernel).
 
-**Theorem** (`sphereMean_outside`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`toSphere_real_univ`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_sphere_eq_sphereMean`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`volume_ball_eq`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_Ioo_pow_mul`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`newton_ball_of_three_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`newton_ball_dim_one`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`newton_ball_dim_two`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`newton_ball`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`eq_inv_integral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`occupationConstant.eq_inv_integral`). Eq. (7): $c_d = [∫_{B(0,1/2)} (|x - e_1/2|^{2-d} + |x + e_1/2|^{2-d}) dx]^{-1}$.

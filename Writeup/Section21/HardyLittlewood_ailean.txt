@@ -1,9 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Alignment notes.** The uncentred maximal theorem is imported from the Carleson project, not from Mathlib at our pin. A short bridge relates Carleson's maximal function (all balls containing $x$) to the paper's centred $M_R$ and $M$ and gives the $L^p$ bounds used in Theorem 5.2, Corollary 5.3, Proposition 5.5 and Lemma C.1.
 
-**Alignment notes.** The uncentred maximal theorem is imported from the Carleson project, not from Mathlib at our pin. Carleson's maximal function averages over all balls containing $x$; the paper's $M_1$ uses centred balls of radius $<1$. A two-lemma bridge gives $M_1 f\le Mf$ and the $L^p$ bound used in Appendix C.
+**Theorem** (`hardyLittlewood.le_globalMaximalFunction_of`). For every $R\in(0,\infty]$, the local maximal function is dominated pointwise by the uncentred Hardy–Littlewood maximal function: $M_Rf(x)\le Mf(x)$.
 
-**Theorem** (`le_globalMaximalFunction`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`hardyLittlewood.le_globalMaximalFunction`). $M_1f(x)\le Mf(x)$, with $M$ the uncentred Hardy–Littlewood maximal function.
 
-**Theorem** (`lintegral_rpow_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`hardyLittlewood.lintegral_rpow_le_of`). Hardy–Littlewood maximal inequality (strong type $(p,p)$ for $p>1$): for measurable $f$, $\int(Mf)^p\le p\cdot2\cdot4^d\cdot2^{p-1}/(p-1)\cdot\int|f|^p$, the constant coming from the bound $2(p/(p-1)\cdot4^d)^{1/p}$ for the uncentred maximal operator.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`hardyLittlewood.lintegral_rpow_le`). For measurable $f$ and $p>1$: $\int(M_1f)^p\le p\cdot2\cdot4^d\cdot2^{p-1}/(p-1)\cdot\int|f|^p$.
+
+**Theorem** (`hardyLittlewood.lintegral_rpow_le_full`). For measurable $f$ and $p>1$: $\int(Mf)^p\le p\cdot2\cdot4^d\cdot2^{p-1}/(p-1)\cdot\int|f|^p$, $M$ the full local maximal function.

@@ -1,0 +1,29 @@
+digraph Stochastic {
+  graph [rankdir=TD, bgcolor="white", pad="0.15", nodesep="0.22",
+         ranksep="0.40", pack=true, packmode="array_u2", size="8.2,9.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Stochastic/BrownianIncrements" [label="Brownian increments and\nelementary Itô calculus", URL="Stochastic/BrownianIncrements.md", tooltip="WeakPathwiseIto/Stochastic/BrownianIncrements.lean"];
+  "Stochastic/BrownianLaw" [label="The law of Brownian\nincrements and path facts", URL="Stochastic/BrownianLaw.md", tooltip="WeakPathwiseIto/Stochastic/BrownianLaw.lean"];
+  "Stochastic/DoobLr" [label="Doob's $L^r$ maximal\ninequality", URL="Stochastic/DoobLr.md", tooltip="WeakPathwiseIto/Stochastic/DoobLr.lean"];
+  "Stochastic/IsGeneralLocalItoIntegral" [label="The general local Itô\nintegral", URL="Stochastic/IsGeneralLocalItoIntegral.md", tooltip="WeakPathwiseIto/Stochastic/IsGeneralLocalItoIntegral.lean"];
+  "Stochastic/ItoIncrement" [label="Increments of the $L^2$ Itô\nintegral", URL="Stochastic/ItoIncrement.md", tooltip="WeakPathwiseIto/Stochastic/ItoIncrement.lean"];
+  "Stochastic/ItoLocality" [label="Locality of the Itô integral\nalong an adapted clock", URL="Stochastic/ItoLocality.md", tooltip="WeakPathwiseIto/Stochastic/ItoLocality.lean"];
+  "Stochastic/GeneralLocalIto" [label="The general local Itô\nintegral: existence and\nlocality", URL="Stochastic/GeneralLocalIto.md", tooltip="WeakPathwiseIto/Stochastic/GeneralLocalIto.lean"];
+  "Stochastic/ItoMaximal" [label="Maximal inequalities and an\nenergy bound for the Itô\nintegral", URL="Stochastic/ItoMaximal.md", tooltip="WeakPathwiseIto/Stochastic/ItoMaximal.lean"];
+  "Stochastic/ItoLimit" [label="Limits of $L^2$ Itô\nintegrals", URL="Stochastic/ItoLimit.md", tooltip="WeakPathwiseIto/Stochastic/ItoLimit.lean"];
+  "Stochastic/ItoRiemannSums" [label="Itô Riemann sums and $L^2$\nItô integrals", URL="Stochastic/ItoRiemannSums.md", tooltip="WeakPathwiseIto/Stochastic/ItoRiemannSums.lean"];
+  "Stochastic/VonBahrEsseen" [label="The martingale moment\ninequality (39)", URL="Stochastic/VonBahrEsseen.md", tooltip="WeakPathwiseIto/Stochastic/VonBahrEsseen.lean"];
+
+  "Stochastic/ItoIncrement" -> "Stochastic/ItoLocality";
+  "Stochastic/IsGeneralLocalItoIntegral" -> "Stochastic/GeneralLocalIto";
+  "Stochastic/ItoLocality" -> "Stochastic/GeneralLocalIto";
+  "Stochastic/GeneralLocalIto" -> "Stochastic/ItoMaximal";
+  "Stochastic/ItoMaximal" -> "Stochastic/ItoLimit";
+  "Stochastic/BrownianIncrements" -> "Stochastic/ItoRiemannSums";
+  "Stochastic/BrownianLaw" -> "Stochastic/ItoRiemannSums";
+  "Stochastic/DoobLr" -> "Stochastic/VonBahrEsseen";
+}

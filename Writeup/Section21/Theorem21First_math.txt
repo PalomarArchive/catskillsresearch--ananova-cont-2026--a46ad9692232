@@ -1,0 +1,13 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Theorem 2.1, first estimate (itosobolev.tex ll. 120–127)**
+
+The following pointwise estimates are special cases of
+[BH93, Theorem 2].
+**Theorem 2.1.** There exists a constant $C_d$ such that for $f\in W^{1,1}(\mathbb R^d)$
+and Lebesgue points $x,y\in Q$ of $f$,
+$$
+|f(y)-f(x)|\leq C_d\big(I_Q^1(|\nabla f|)(x)+I_Q^1(|\nabla f|)(y)\big).
+$$
+
+</div>

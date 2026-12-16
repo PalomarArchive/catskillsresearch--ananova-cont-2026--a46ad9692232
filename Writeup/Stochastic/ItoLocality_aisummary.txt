@@ -1,0 +1,1 @@
+Let `C(u, ω) ∈ [0, ∞]` be an adapted clock, nondecreasing and left-continuous in `u` (the energy `u ↦ ∫_0^u |θ|²` of a progressive integrand is the example used for the general local Itô integral).

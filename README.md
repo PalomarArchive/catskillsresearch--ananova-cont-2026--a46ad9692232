@@ -7,7 +7,9 @@
 
 A complete Lean 4 / Mathlib formalization of Anna Ananova and Rama Cont,
 *A pathwise Ito formula for weakly differentiable functions*,
-arXiv:2608.07365v2 (<https://arxiv.org/abs/2608.07365v2>).
+arXiv:2608.07365v3 (<https://arxiv.org/abs/2608.07365v3>), revised from the v2 formalization.
+Rama Cont audited and corrected the proof after the formalization, and the authors
+acknowledge Lars Warren Ericson in v3.
 The arXiv listing for this version is under the single subject class
 Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 (from the arXiv abstract page; the PDF itself does not print an MSC line).
@@ -15,7 +17,9 @@ Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 Standalone package. This repo is registered with
 [Palomar](https://palomar-registry.org/about) on its own as
 [PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
-version 1 (see `PROVENANCE.md`).
+version 1 (formalizing v2; see `PROVENANCE.md`). Version 2 of the same identifier, updating
+the registration to the new source version arXiv:2608.07365v3 at the authors' request, is being
+prepared (same repository, project path and Comparator configuration).
 
 Status: **complete**. Every paper definition is a Lean `def` / `structure` and every
 numbered result is a proved `theorem`, with no `sorry`. `#print axioms` on the main
@@ -43,8 +47,9 @@ Toolchain: Lean `v4.36.0-rc1` (see `lean-toolchain`), Mathlib pin in `lakefile.t
 | `WeakPathwiseIto/Bessel/` | §2.2: Bessel kernel / space / capacity, Wiener space, polar sets; Thm 2.6, Thm 2.9 |
 | `WeakPathwiseIto/Smooth/` | §3: quadratic variation along partitions, Föllmer integral, covariation; Prop 3.1, Cor 3.2 |
 | `WeakPathwiseIto/Occupation/` | §4: discrete occupation densities, seminorm, `𝓦²_{ω,π}` (Def 4.3); Lemma 4.2, Remarks 4.4–4.5 |
-| `WeakPathwiseIto/Main/` | §5: weak pathwise integral and covariation, Assumptions 1–2, Itô integral; Thm 5.1, Thm 5.2, Prop 5.3, Remark 5.4 |
-| `WeakPathwiseIto/Appendix/` | Lemma A.1, Lemma B.1, Lemma B.2 and the kernel estimates (32)–(35) |
+| `WeakPathwiseIto/Main/` | §5: weak pathwise integral and covariation, mesh summability (16), Assumption 1; Thm 5.1, Thm 5.2 (novel and original proofs), Cor 5.3, Prop 5.4, Prop 5.5, Remark 5.6 |
+| `WeakPathwiseIto/Stochastic/` | Brownian increments and law, general local Itô integral, Doob L^r, von Bahr–Esseen (infrastructure for Prop 5.4 and the original proof of Thm 5.2) |
+| `WeakPathwiseIto/Appendix/` | Lemmas A.1, A.2 and C.1, and the Appendix B estimates (35)–(41) |
 | `WeakPathwiseItoComparator/` | Palomar Challenge (generated) and Solution |
 | `vendor/` | brownian-motion (one documented rename), Palomar policy (see `vendor/SOURCES`); Carleson is a Lake git dependency |
 | `Writeup/` | Writeup source (one subsection per Lean file) for `WeakPathwiseIto.pdf` |
@@ -75,7 +80,7 @@ bash scripts/build_pdf.sh
 ```
 
 The pipeline flattens the Markdown tree (one subsection per Lean module, with GitHub
-links, paraphrased paper boxes, Lean-to-English accounts, and pretty-printed listings)
+links, verbatim v3 paper boxes, Lean-to-English accounts, and pretty-printed listings)
 and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 `scripts/build_pdf_short.sh`.
 
@@ -85,9 +90,10 @@ and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 |------|------|
 | [`WeakPathwiseItoComparator/Challenge.lean`](WeakPathwiseItoComparator/Challenge.lean) | statement of record: one self-contained Mathlib-only file (the definitions the statements reach, then the compared theorems with `sorry`; `python3 scripts/gen_challenge.py`) |
 | [`WeakPathwiseItoComparator/Solution.lean`](WeakPathwiseItoComparator/Solution.lean) | Imports the library |
-| [`comparator.json`](comparator.json) | Compared theorems (Theorem 5.1, Theorem 5.2, Proposition 5.3) |
+| [`comparator.json`](comparator.json) | Compared theorems (Theorem 5.1, Theorem 5.2 in both proofs, Corollary 5.3, Propositions 5.4 and 5.5) |
 | [`formalization.yaml`](formalization.yaml) | Palomar project metadata |
 | [`PROVENANCE.md`](PROVENANCE.md) | Provenance |
 
-Anna Ananova and Rama Cont did not participate in, review or
-endorse this formalization.
+Anna Ananova and Rama Cont did not write or review the Lean development. Rama Cont audited and
+corrected the paper's proof after the formalization, and v3 acknowledges it; Palomar
+`author_endorsement` is `other` (see `formalization.yaml`).

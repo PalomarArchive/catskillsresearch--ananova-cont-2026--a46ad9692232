@@ -1,0 +1,1 @@
+**Eq. (16)** (mesh summability): for `1 < p < ∞` and `r = min(p, 2)`, `∑_{n ≥ 1} |π_n|^{r-1} < ∞`.

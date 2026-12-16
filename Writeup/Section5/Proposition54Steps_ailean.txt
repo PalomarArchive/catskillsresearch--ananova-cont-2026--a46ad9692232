@@ -1,0 +1,13 @@
+This file holds the pathwise part, eq. (25): along Brownian paths the generalized covariation of Theorem 5.1 is the time integral of the weak Laplacian, `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22) (Corollary 5.3) and `[B]_π(t) = t I_d`.
+
+**Theorem** (`proposition_5_4.stieltjesMeasure_restrict`). A scalar quadratic variation $[x]_{π}(t) = c t$ on $[0, T]$ has Stieltjes measure $c$ times Lebesgue measure on $(0, T]$.
+
+**Theorem** (`proposition_5_4.integral_eq`). $∫_0^t g d[x]_{π} = c ∫_0^t g(u) du$ when $[x]_{π}(t) = c t$.
+
+**Theorem** (`proposition_5_4.norm_basisVec_add_sq`). $|e_i + e_j|^2 = 4$ if $i = j$ and $2$ otherwise.
+
+**Theorem** (`proposition_5_4.matrixIntegral_eq`). Along a Brownian path with $[B]_{π} = t I_d$ the matrix Stieltjes integral is $∫_0^t ⟨G(u), d[B]_{π}(u)⟩ = ∑_i ∫_0^t G_{ii}(u) du$.
+
+**Theorem** (`proposition_5_4.weakCovariation_eq_of`). For a fixed Brownian path carrying the full quadratic variation $[B]_{π} = t I_d$ and an approximating sequence whose Hessians converge in $L^1(μ)$ to $H$, the generalized covariation equals $∫_0^t ΔF(B(s)) ds$.
+
+**Theorem** (`proposition_5_4.ae_weakCovariation_eq`). **Proposition 5.4, eq. (25)** (pathwise part). Under the hypotheses of Corollary 5.3, off a polar set of starting points, for every Borel version $H$ of the weak Hessian, $P_x$-a.s. the standard mollifications form an approximating sequence along $B$ and $[∇F(B), B]_{π}(t) = ∫_0^t ΔF(B(s)) ds$ for all $t ∈ [0, T]$.

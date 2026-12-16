@@ -1,0 +1,16 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, proof of Theorem 5.1, the trace of the weak Hessian (itosobolev.tex ll. 861–872)**
+
+For continuous $h$ on $\mathbb R^d$, Lemma 4.2 yields
+$$\|h\|_{W^0_{\omega,\pi}}=\int_{\mathbb R^d}|h(z)|\,d\mu_\omega^T(z),\tag{15}$$
+since the measures $L_\omega^{\pi_n}(z)\,dz$ have supports in a common compact set. Applying (15) to $\nabla^2 F_m-\nabla^2 F_k$, we obtain
+\begin{align*}
+\|\nabla^2 F_m-\nabla^2 F_k\|_{L^1(\mu_\omega^T)}
+&=\|\nabla^2 F_m-\nabla^2 F_k\|_{W^0_{\omega,\pi}}\\
+&\leq\|\nabla^2 F_m-\nabla^2 F\|_{W^0_{\omega,\pi}}
++\|\nabla^2 F_k-\nabla^2 F\|_{W^0_{\omega,\pi}}.
+\end{align*}
+The right-hand side tends to zero by (8). Completeness of $L^1(\mu_\omega^T;\mathbb S^d)$ gives (9). Applying the same estimate to the difference of Hessians from two approximating sequences shows that their limits coincide. By the reverse triangle inequality for the seminorm, (15) then gives (10).
+
+</div>

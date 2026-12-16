@@ -1,7 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 19, Assumption 1 (Balanced partitions) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 22, Assumption 1, eq. (27) (itosobolev.tex ll. 971–977)**
 
-The partitions are balanced: the ratio of the longest to the shortest interval in each $\pi_n$ is bounded, uniformly in $n$.
+**Assumption 1 (Balanced partitions).** The sequence of partitions $\pi$ satisfies
+$$M_1:=\sup_n\frac{|\pi_n|}{|\underline\pi_n|}<\infty,
+\qquad |\underline\pi_n|:=\min_i\Delta t_i^n.\tag{27}$$
 
 </div>

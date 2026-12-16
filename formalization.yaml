@@ -1,24 +1,38 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # ananova-cont-2026 — Palomar packaging (Challenge/Solution/comparator).
+# Version 2 of PALOMAR-2026-12-03-000043: updated to the new source version arXiv:2608.07365v3 at the
+# authors' request (CONTRIBUTING.md section 9: same repository, selected project path and Comparator
+# configuration path as version 1; new source commit). Authorization is re-declared for this version
+# at submission (section 4): Lars Warren Ericson is the responsible author and maintainer of the
+# substantive formalization.
 version: v0.4
 project:
   name: WeakPathwiseIto — A pathwise Ito formula for weakly differentiable functions in Lean 4
   description: >-
     A Lean 4 / Mathlib formalization of Anna Ananova and Rama Cont, "A pathwise Ito
-    formula for weakly differentiable functions", arXiv:2608.07365v2. Paths of finite
+    formula for weakly differentiable functions", arXiv:2608.07365v3. Paths of finite
     quadratic variation along a sequence of partitions, discrete weighted occupation
-    densities, the path-dependent Sobolev space W^2_{ω,π} (Definition 4.3), the weak
-    pathwise integral and covariation, the change-of-variable formula (Theorem 5.1),
-    Sobolev traces along Brownian paths outside a polar set (Theorem 5.2), and the
-    pathwise Föllmer–Protter formula (Proposition 5.3). The WeakPathwiseIto library
-    and the six compared Solution theorems are sorry-free and declare no Lean
-    `axiom`; every listed theorem depends only on propext, Classical.choice and
-    Quot.sound. The only `sorry` proofs in this repository's Lean sources are the
-    intended statement stubs in WeakPathwiseItoComparator/Challenge.lean. Unfinished
-    (`sorry`) declarations were removed from vendored BrownianMotion on 2026-12-02
-    (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The Lake
-    dependency carleson still contains unfinished proofs in modules this project
-    does not import. Anna Ananova and Rama Cont did not participate in, review or endorse this formalization.
+    measures, the path-dependent Sobolev space W^2_{ω,π} (Definition 4.3), the weak
+    pathwise integral and covariation and the change-of-variable formula (Theorem 5.1);
+    for Brownian motion under the mesh summability condition (16), convergence of the
+    discrete weighted occupation measures against L^p_loc functions outside a polar set
+    of starting points (Theorem 5.2, proved twice: a novel truncation / Borel–Cantelli
+    proof and the original authors' Appendix B martingale proof), the Sobolev trace
+    W^{2,p} ∩ W^{2,1} ⊂ W^2_{B,π} almost surely (Corollary 5.3), the identification of
+    the pathwise integral with the Itô integral and of the covariation with the time
+    integral of the weak Laplacian (Proposition 5.4), and, for balanced partitions, the
+    pathwise integral and covariation as limits of Riemann sums of the weak gradient
+    (Proposition 5.5). This is version 2 of PALOMAR-2026-12-03-000043, updated from
+    arXiv:2608.07365v2 to the new source version arXiv:2608.07365v3 at the authors'
+    request. Rama Cont audited and corrected the proof after the formalization, and the
+    authors acknowledge Lars Warren Ericson in v3. The WeakPathwiseIto library and the
+    eight compared Solution theorems are sorry-free and declare no Lean `axiom`; every
+    listed theorem depends only on propext, Classical.choice and Quot.sound. The only
+    `sorry` proofs in this repository's Lean sources are the intended statement stubs
+    in WeakPathwiseItoComparator/Challenge.lean. Unfinished (`sorry`) declarations were
+    removed from vendored BrownianMotion on 2026-12-02 (see vendor/FROZEN.txt); vendored
+    formal-mathfin has no sorry proofs. The Lake dependency carleson still contains
+    unfinished proofs in modules this project does not import.
   authors:
   - Lars Warren Ericson
   license: Apache-2.0
@@ -43,12 +57,20 @@ sources:
     type: paper
     year: 2026
     arxiv: '2608.07365'
-    version: v2
+    version: v3
+    id: https://arxiv.org/abs/2608.07365v3
     relationship: formalizes
-    author_endorsement: not-contacted
+    author_endorsement: other
     note: >-
-      Primary source. Anna Ananova and Rama Cont did not participate in, review
-      or endorse this formalization.
+      Primary source, version v3 (https://arxiv.org/abs/2608.07365v3). This version of
+      the registration updates the formalization from arXiv:2608.07365v2 to v3 at the
+      authors' request. author_endorsement is other: Rama Cont audited and corrected the
+      proof after the formalization, and the authors acknowledged Lars Warren Ericson in
+      v3 ("The authors thank Lars Warren Ericson for building a Lean formalisation of a
+      previous version of this article posted on arXiv, which identified some
+      shortcomings in the proof of Theorem 2.1 and suggested improvements."). The source
+      authors did not write or review the Lean development, and this is not recorded as
+      participation in or endorsement of it.
   - title: Pointwise inequalities for Sobolev functions and some applications
     authors:
       - Bogdan Bojarski
@@ -133,7 +155,7 @@ automation:
       framework: Cursor
       role: >-
         Agent for Lean 4 / Mathlib formalization and lake build repair; wrote the
-        WeakPathwiseIto writeup (paraphrased paper boxes and mathematical-English
+        WeakPathwiseIto writeup (verbatim v3 paper boxes and mathematical-English
         module summaries) and the md -> tex -> pdf pipeline.
     - method: manual
       models: []
@@ -148,25 +170,32 @@ automation:
 
 status:
   scope: >-
-    Complete. Every numbered result of the paper is proved in Lean 4 / Mathlib:
-    Theorems 2.1, 2.3, 2.6 and 2.9; Lemma 2.2; Proposition 3.1 and Corollary 3.2;
-    Lemma 4.2 and Remarks 4.4 and 4.5; Theorem 5.1, Theorem 5.2, Proposition 5.3
-    and Remark 5.4; Lemmas A.1, B.1 and B.2. The WeakPathwiseIto library and the
-    six compared Solution theorems are sorry-free and declare no Lean `axiom`;
-    every listed theorem depends only on propext, Classical.choice and
-    Quot.sound. The only `sorry` proofs in this repository's Lean sources are the
-    intended statement stubs in WeakPathwiseItoComparator/Challenge.lean (the
-    comparator Challenge), whose proofs are in
-    WeakPathwiseItoComparator/Solution.lean. Unfinished (`sorry`) declarations
-    were removed from vendored BrownianMotion on 2026-12-02 (see
-    vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The Lake
-    dependency carleson still contains unfinished proofs in modules this project
-    does not import. The holes board has 101 paper goals
-    and 1302 labelled subgoals, all done. Packaging follows the Challenge /
-    Solution / comparator.json pattern. The informal proof account is the writeup WeakPathwiseIto.pdf
-    (sources in Writeup/), which also records modelling choices (the Bojarski–Hajłasz form of the second estimate of
-    Theorem 2.1; the precise-representative hypothesis in Theorem 5.2 and
-    Proposition 5.3; the new proof that polar iff (1,2)-polar).
+    Complete for arXiv:2608.07365v3. Every numbered result of v3 is proved in Lean 4 /
+    Mathlib, except the expository Remark 4.1 (the one-dimensional comparison with
+    discrete local times, cited from the literature): Theorems 2.1, 2.3, 2.6 and 2.9 and Lemma 2.2; Proposition 3.1 and
+    Corollary 3.2; Lemma 4.2, Definition 4.3 (subspace claim) and Remarks 4.4 and 4.5;
+    Theorems 5.1 and 5.2, Corollary 5.3, Propositions 5.4 and 5.5 and Remark 5.6;
+    Lemmas A.1, A.2 and C.1 and the Appendix B estimates (35)–(41). Theorem 5.2 has two
+    proofs with the same statement: theorem_5_2 (a novel proof by truncation, Chebyshev
+    and Borel–Cantelli) and theorem_5_2_original (the original authors' Appendix B
+    argument: martingale moment inequality and Doob's L^r maximal inequality). The v2
+    results that v3 removed or renumbered (v2 Proposition 5.3, Remark 5.4, Assumption 2,
+    Lemmas B.1 and B.2) are no longer stated; v2 Lemma B.1 is v3 Lemma A.1. The
+    WeakPathwiseIto library and the eight compared Solution theorems are sorry-free and
+    declare no Lean `axiom`; every listed theorem depends only on propext,
+    Classical.choice and Quot.sound. The only `sorry` proofs in this repository's Lean
+    sources are the intended statement stubs in WeakPathwiseItoComparator/Challenge.lean
+    (the comparator Challenge), whose proofs are in WeakPathwiseItoComparator/Solution.lean.
+    Unfinished (`sorry`) declarations were removed from vendored BrownianMotion on
+    2026-12-02 (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The
+    Lake dependency carleson still contains unfinished proofs in modules this project does
+    not import. Packaging follows the Challenge / Solution / comparator.json pattern. The
+    informal proof account is the writeup WeakPathwiseIto.pdf (sources in Writeup/), revised
+    to v3, which also records the modelling choices (the Bojarski–Hajłasz form of the second
+    estimate of Theorem 2.1; F evaluated through its precise representative in Theorem 5.1,
+    Corollary 5.3 and Proposition 5.4; the Borel representative of the weak gradient in
+    Propositions 5.4 and 5.5; the general local Itô integral in Proposition 5.4; the new
+    proof that polar iff (1,2)-polar) and every proof route that differs from the paper.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -178,6 +207,7 @@ status:
     file: WeakPathwiseIto/Main/Theorem51.lean
     paper_ref: Theorem 5.1
     kind: statement
+    note: change-of-variable formula (14)
     sorry_count: 0
     axioms:
     - propext
@@ -189,7 +219,7 @@ status:
     file: WeakPathwiseIto/Main/Theorem51.lean
     paper_ref: Theorem 5.1
     kind: statement
-    note: convergence of the Föllmer sums
+    note: existence of the limits (11) and (12)
     sorry_count: 0
     axioms:
     - propext
@@ -201,7 +231,7 @@ status:
     file: WeakPathwiseIto/Main/Theorem51.lean
     paper_ref: Theorem 5.1
     kind: statement
-    note: uniqueness of the pathwise integral
+    note: independence of the approximating sequence
     sorry_count: 0
     axioms:
     - propext
@@ -213,6 +243,11 @@ status:
     file: WeakPathwiseIto/Main/Theorem52.lean
     paper_ref: Theorem 5.2
     kind: statement
+    note: >-
+      eqs. (17)–(20); novel proof (truncation, Chebyshev, Borel–Cantelli). The statement
+      matches Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers
+      a BDG-free route which is shorter because it
+      builds on existing Mathlib results.
     sorry_count: 0
     axioms:
     - propext
@@ -220,11 +255,11 @@ status:
     - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
-  - declaration: WeakPathwiseIto.theorem_5_2_deterministic
-    file: WeakPathwiseIto/Main/Theorem52.lean
+  - declaration: WeakPathwiseIto.theorem_5_2_original
+    file: WeakPathwiseIto/Main/Theorem52Original.lean
     paper_ref: Theorem 5.2
     kind: statement
-    note: deterministic approximating sequence along Brownian paths
+    note: same statement as theorem_5_2; the original authors' proof (Appendix B, eqs. (35)–(41))
     sorry_count: 0
     axioms:
     - propext
@@ -232,10 +267,35 @@ status:
     - Quot.sound
     comparator_config: comparator.json
     literature_dependencies: []
-  - declaration: WeakPathwiseIto.proposition_5_3
-    file: WeakPathwiseIto/Main/Proposition53.lean
-    paper_ref: Proposition 5.3
+  - declaration: WeakPathwiseIto.corollary_5_3
+    file: WeakPathwiseIto/Main/Corollary53.lean
+    paper_ref: Corollary 5.3
     kind: statement
+    note: Sobolev trace along Brownian paths, eq. (22)
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WeakPathwiseIto.proposition_5_4
+    file: WeakPathwiseIto/Main/Proposition54.lean
+    paper_ref: Proposition 5.4
+    kind: statement
+    note: relation with the Föllmer–Protter formula
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: WeakPathwiseIto.proposition_5_5
+    file: WeakPathwiseIto/Main/Proposition55.lean
+    paper_ref: Proposition 5.5
+    kind: statement
+    note: pathwise Riemann sums under Assumption 1 (balanced partitions)
     sorry_count: 0
     axioms:
     - propext
@@ -255,16 +315,24 @@ review:
 
 references:
 - arxiv: '2608.07365'
-  version: v2
+  version: v3
   title: A pathwise Ito formula for weakly differentiable functions
   authors:
   - Anna Ananova
   - Rama Cont
   relationship: formalizes
-  author_endorsement: not-contacted
+  author_endorsement: other
   note: >-
-    Primary source. Anna Ananova and Rama Cont did not participate in, review or
-    endorse this formalization.
+    Primary source, version v3 (https://arxiv.org/abs/2608.07365v3). This version of
+    the registration updates the formalization from arXiv:2608.07365v2 to v3 at the
+    authors' request. author_endorsement is other: Rama Cont audited and corrected the
+    proof after the formalization, and the authors acknowledged Lars Warren Ericson in
+    v3 ("The authors thank Lars Warren Ericson for building a Lean formalisation of a
+    previous version of this article posted on arXiv, which identified some
+    shortcomings in the proof of Theorem 2.1 and suggested improvements."). The source
+    authors did not write or review the Lean development, and this is not recorded as
+    participation in or endorsement of it.
+
 - doi: 10.4064/sm-106-1-77-92
   title: Pointwise inequalities for Sobolev functions and some applications
   authors:

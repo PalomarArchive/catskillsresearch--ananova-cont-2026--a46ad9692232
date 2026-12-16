@@ -17,7 +17,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-/-- The covariation of a weak gradient (eq. (15)):
+/-- The covariation of a weak gradient (eq. (12)):
 `[∇F(ω), ω]_π(t) := lim_m [∇F_m(ω), ω]_π(t)` along an approximating sequence. -/
 def weakCovariation {T : ℝ} {d : ℕ} {π : ℕ → Partition T} {ω : ℝ → Rd d} {F : Rd d → ℝ}
     {H : Rd d → (Rd d →L[ℝ] Rd d)} (A : ApproximatingSequence π ω F H) (t : ℝ) : ℝ :=

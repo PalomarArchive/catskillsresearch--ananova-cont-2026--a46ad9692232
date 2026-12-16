@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, martingale representation (FPSrecovered.tex ll. 22–26)**
+
+Since $\mathbb E_x Y=0$, the Brownian martingale representation theorem yields a continuous version
+$$
+J(t)=\int_0^t\theta(s)\,dB(s),\qquad \int_0^T|\theta(s)|^2\,ds<\infty
+$$
+almost surely.
+
+</div>

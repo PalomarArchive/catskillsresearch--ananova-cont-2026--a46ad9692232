@@ -1,0 +1,7 @@
+Derived by the layer-cake formula and Hölder's inequality: * `doobLr.lintegral_rpow_le_of_weak_type`: if `t μ(Y ≥ t) ≤ ∫_{Y ≥ t} X` for all `t > 0` and `E Y^r < ∞`, then `E Y^r ≤ (r/(r-1))^r E X^r`; * `doobLr.lintegral_sup_rpow_le`: for a real martingale with `M_k ∈ L^r`, `E (max_{k ≤ n} |M_k|)^r ≤ (r/(r-1))^r E |M_n|^r`.
+
+**Theorem** (`doobLr.lintegral_rpow_Ioc`). $∫_{(0, y]} t^{r-2} dt = y^{r-1}/(r-1)$ for $r > 1$, $y ≥ 0$.
+
+**Theorem** (`doobLr.lintegral_rpow_le_of_weak_type`). If $0 ≤ Y$, $X$ measurable, $E Y^r < ∞$ and $t μ(Y ≥ t) ≤ ∫_{Y ≥ t} X$ for all $t > 0$, then $E Y^r ≤ (r/(r-1))^r E X^r$ (layer cake: $E Y^r = r ∫_0^{∞} t^{r-1} μ(Y ≥ t) dt ≤ r/(r-1) E[X Y^{r-1}] ≤ r/(r-1) ‖X‖_r ‖Y‖_r^{r-1}$).
+
+**Theorem** (`doobLr.lintegral_sup_rpow_le`). **Doob's $L^r$ maximal inequality** (discrete time, $r > 1$; original authors' proof of Theorem 5.2): for a real martingale $M$ with $M_k ∈ L^r$, $E (\max _{k ≤ n} |M_k|)^r ≤ (r/(r-1))^r E |M_n|^r$.

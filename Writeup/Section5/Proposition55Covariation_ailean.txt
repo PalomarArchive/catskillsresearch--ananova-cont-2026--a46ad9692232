@@ -1,0 +1,59 @@
+: * linear algebra of weak derivatives for the differences `H_m = F - F_m`; * the precise representative of `G - φ` for continuous `φ` at Lebesgue points of `G`; * the smooth part: for `f ∈ C^1_b` the covariation sums over completed intervals converge uniformly on `[0, T]` to `[f(B), B]_π` (Proposition 3.1 pointwise, then a monotone (Pólya) argument, since `|⟨f(b') - f(b), b' - b⟩| ≤ K |b' - b|^2`). * eq. (direct-integral) from eq. (direct-covariation): the smooth trapezoid errors vanish (`tendsto_sum_abs_trapezoid`), the straddling increment of a continuous `F(B(·))` vanishes uniformly (`tendstoUniformlyOn_straddle`), and the deterministic assembly `tendstoUniformlyOn_integral_of_trapezoid`.
+
+**Theorem** (`proposition_5_5.coord_gradient`). The $i$-th coordinate of $∇f(x)$ is the partial derivative $Df(x)e_i$.
+
+**Theorem** (`proposition_5_5.coord_sub`). Coordinates are linear: $(u-v)^i = u^i-v^i$.
+
+**Theorem** (`proposition_5_5.sum_coord_smul`). Expansion in the standard basis: $\sum_jv^je_j = v$.
+
+**Theorem** (`proposition_5_5.isWeakGradient_gradient`). The classical gradient of a $C^1$ function is a weak gradient.
+
+**Theorem** (`proposition_5_5.isWeakDerivative_sub`). If $g_1 = ∂^{α}f_1$ and $g_2 = ∂^{α}f_2$ weakly, then $g_1-g_2 = ∂^{α}(f_1-f_2)$ weakly.
+
+**Theorem** (`proposition_5_5.memW_sub`). $W^{k,p}$ is closed under differences.
+
+**Theorem** (`proposition_5_5.isWeakGradient_sub`). If $G,G'$ are weak gradients of $f,g$, then $G-G'$ is a weak gradient of $f-g$.
+
+**Theorem** (`proposition_5_5.isWeakHessian_sub`). If $H,H'$ are weak Hessians of $f,g$, then $H-H'$ is a weak Hessian of $f-g$.
+
+**Theorem** (`proposition_5_5.preciseRepresentative_sub_continuous`). At a Lebesgue point $z$ of a locally integrable $g$ and for continuous $φ$, the precise representative of $g - φ$ is $\tilde{g}(z) - φ(z)$.
+
+**Theorem** (`proposition_5_5.vec_sub_continuous`). Vector version: at a Lebesgue point $z$ of each coordinate of a locally integrable $g:ℝ^d\toℝ^d$ and for continuous $φ$, the precise representative of $g-φ$ at $z$ is $g^*(z)-φ(z)$.
+
+**Theorem** (`proposition_5_5.monotone_sum_right`). Sums of nonnegative terms over completed intervals are monotone in $t$.
+
+**Theorem** (`proposition_5_5.exists_abs_inner_le`). A $C^1_b$ map is Lipschitz, so $|⟨f(b) - f(a), b - a⟩| ≤ K |b - a|^2$.
+
+**Theorem** (`proposition_5_5.tendstoUniformlyOn_cov_smooth`). Along a Brownian path with $[B]_{π}(t) = t I_d$, for $f ∈ C^1_b$ the covariation sums over completed intervals converge uniformly on $[0, T]$ to $[f(B), B]_{π}$. Pointwise convergence is Proposition 3.1; uniformity comes from Pólya's theorem applied to the monotone sums $∑ (⟨Δf, ΔB⟩ + K |ΔB|^2)$ and $K ∑ |ΔB|^2$, whose limits are continuous.
+
+**Theorem** (`proposition_5_5.tendstoUniformlyOn_of_approx_eventually`). The approximation principle for uniform convergence, with the comparison hypotheses required only for all sufficiently large $j$.
+
+**Theorem** (`proposition_5_5.inv_rpow_le_potentialProfile`). For $0 < r ≤ 1$, $r^{-(d-2)} ≤ ν(r)$ (the order-two kernel is bounded by the potential profile $ν$ of eq. (32)).
+
+**Theorem** (`proposition_5_5.first_taylor_le`). Theorem 2.1 (second estimate) with the gradient evaluated at a point $y$ with $M|∇^{2}f|(y) < ∞$, and Lemma 2.2 (Hedberg) at $y$: $|f(x) - f(y) - ∇f(y)\cdot (x - y)| ≤ C (∫_{\bar{B}(x,|x-y|)} |∇^{2}f(z)| |z-x|^{2-d} dz + M|∇^{2}f|(y) |x-y|^2)$ for every Lebesgue point $x$ of $f$.
+
+**Theorem** (`proposition_5_5.abs_sum_sub_le`). Splitting off the first interval, $|∑_{t_{i+1} ≤ t} (a_i - c_i)| ≤ |a_0 - c_0| + ∑_{i ≥ 1} |a_i - c_i|$.
+
+**Theorem** (`proposition_5_5.exists_subseq_hessian`). A deterministic subsequence $m_j$ of standard mollifications with $∑_j ‖M(|∇^{2}F - ∇^{2}F_{m_j}|)‖_p^p < ∞$ (the paper's $G = ∑_m g_m ∈ L^p$).
+
+**Theorem** (`proposition_5_5.tendsto_first_taylor`). The second Taylor remainder at the starting point. If $x$ is a Lebesgue point of $f$ with $∫ |∇^{2}f(z)| ν(|z - x|) dz < ∞$ (Lemma A.1), $y_n → x$, $M|∇^{2}f|(y_n) < ∞$ and $|y_n - x|^2 M|∇^{2}f|(y_n) → 0$, then $f(x) - f(y_n) - ∇f(y_n)\cdot (x - y_n) → 0$.
+
+**Theorem** (`proposition_5_5.m_pos`). For $T > 0$ every partition has at least one interval.
+
+**Theorem** (`proposition_5_5.left_first`). If $m>0$, the first interval of a partition starts at $t_0 = 0$.
+
+**Theorem** (`proposition_5_5.pathwiseCovariation_zero`). The pathwise covariation vanishes at time $0$: $[f(ω),ω]_{π}(0) = 0$.
+
+**Theorem** (`proposition_5_5.tendsto_sum_abs_trapezoid`). For $f ∈ C^{2}_b$ along a continuous path with quadratic variation and vanishing oscillation, the total trapezoid error $∑_k |f(b_k) - f(a_k) - ∇f(a_k)\cdot Δ_k - ½(∇f(b_k) - ∇f(a_k))\cdot Δ_k| → 0$.
+
+**Theorem** (`proposition_5_5.tendstoUniformlyOn_straddle`). For $g$ continuous on $[0, T]$ and vanishing mesh, the straddling increment $∑_{t_k < t < t_{k+1}} (g(t) - g(t_k))$ (at most one term) tends to zero uniformly on $[0, T]$.
+
+**Theorem** (`proposition_5_5.sum_eq_first_add`). For $m>0$: $\sum_ka_k = a_0+\sum_{k\ge1}a_k$.
+
+**Theorem** (`proposition_5_5.tendstoUniformlyOn_integral_of_trapezoid`). Along a path $ω$, suppose the Itô identity $f(ω(t)) - f(ω(0)) = I(t) + ½ W(t)$ holds on $[0, T]$, the covariation sums $C_n$ converge to $W$ uniformly, the straddling increments of $f(ω(\cdot ))$ vanish uniformly, and the total trapezoid error $∑_k |f(b_k) - f(a_k) - G(a_k)\cdot Δ_k - ½(G(b_k) - G(a_k))\cdot Δ_k|$ tends to zero. Then the left sums $S_n(t) = ∑_{t_{k+1} ≤ t} G(a_k)\cdot Δ_k$ converge to $I$ uniformly on $[0, T]$.
+
+**Theorem** (`proposition_5_5.abs_le_three`). If $u = x+y-\tfrac12z$, then $|u|\le|x|+|y|+|z|$.
+
+**Theorem** (`proposition_5_5.abs_trapezoid_split`). If $h = F - f$ and $v = G - g$ at $a, b$, the trapezoid error of $(F, G)$ is at most that of $(f, g)$ plus the Taylor and covariation remainders of $(h, v)$.
+
+**Theorem** (`proposition_5_5.exists_polar_ae_tendstoUniformlyOn_cov`). Under the hypotheses of Corollary 5.3, with M₂ < ∞ and a finite-valued representative G of ∇F agreeing with the precise representative at Lebesgue points, there is a polar set E such that for x ∉ E, P_x-a.s., if t ↦ F(B(t)) is continuous on [0, T] then C_n → [∇F(B), B]_π and S_n → ∫_0^· ∇F(B) d^π B uniformly on [0, T] (eq. (direct-integral), by the trapezoid decomposition S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors), Theorem 5.1 and the continuity of F(B(·))). The continuity of F(B(·)) is what the paper takes from eq. (weak-Brownian-Ito) of Proposition 5.4; it is used only for the first interval (F(b_1^n) → F(x)).

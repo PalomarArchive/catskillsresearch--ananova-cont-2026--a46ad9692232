@@ -1,7 +1,27 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 11, eq. (7) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, Section 4.1, eq. (7) (itosobolev.tex ll. 412–437)**
 
-The discrete weighted occupation density $\mathcal L^{\pi_n}_\omega$ is a sum, over the increments of $\pi_n$, of a normalised indicator of the ball (or interval, in $d=1$) with diameter $[\omega(t_i),\omega(t_{i+1})]$, scaled by the squared increment and a dimensional constant $c_d$.
+Let $\pi_n := \{0 = t_0^n < t_1^n < ... < t^n_{m(n)} = T\}$ be a sequence of partitions of $[0, T]$, and  $\omega\in C([0,T],\mathbb R^d)$ be a path with finite quadratic variation $[\omega]_{\pi}$ along the partitions $\pi_n$ with (6).
+
+Motivated by the order-two potential estimate in Lemma 2.2,  we introduce the following sequence of functions in $L^1({\mathbb{R}}^d)$, which resemble the approximations of semimartingale local time in dimension $d=1$ defined in [Ber87, PP15, CD23, CP19, CJ24, DOS18]:
+$$    L^{\pi_n}_{\omega}(x):= \sum_{i=0}^{m(n)-1} \underbrace{c_{d} \left(\frac 1 {|x - \omega(t^n_i)|^{d-2}}\, +\, \frac 1 {|x - \omega(t^n_{i+1})|^{d-2}}\right) 1_{Q^n_i}(x)}_{L^{n,i}_\omega(x)}\tag{7}$$
+If $\omega(t_{i+1}^n)=\omega(t_i^n)$, we set
+$L_{\omega}^{n,i}\equiv 0$.
+
+Here, $Q^n_i:=\left\{x\colon \left|x- \frac{\omega(t^n_i)\,+\,\omega(t^n_{i+1})}{2}\right|\leq \frac{|\omega(t^n_{i+1})\,-\,\omega(t^n_i)|}2\right\}$, and the constant $c_d$ is chosen such that
+$$
+c_d
+:=
+\left[
+\int_{B(0,1/2)}
+\left(
+\frac{1}{\left|x-\frac12 e_1\right|^{d-2}} +
+\frac{1}{\left|x+\frac12 e_1\right|^{d-2}}
+\right)\,dx
+\right]^{-1} =
+\frac{2}{|B(0,1)|}.
+$$
+so that by homogeneity $\int_{{\mathbb{R}}^d} L^{n,i}_{\omega}(x) dx=|\omega(t^n_{i+1})\,-\,\omega(t^n_i)|^2$ and $$\int_{{\mathbb{R}}^d} L^{\pi_n}_{\omega}(x) dx= \sum_{i=0}^{m(n)-1} |\omega(t^n_{i+1})\,-\,\omega(t^n_i)|^2.$$
 
 </div>

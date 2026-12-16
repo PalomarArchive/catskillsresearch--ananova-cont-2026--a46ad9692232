@@ -1,5 +1,7 @@
 # Theorem 2.9: proof steps
 
+@import "Theorem29Steps_math.txt" {code_block=false}
+
 @import "Theorem29Steps_aisummary.txt" {code_block=false}
 
 @import "Theorem29Steps_ailean.txt" {code_block=false}

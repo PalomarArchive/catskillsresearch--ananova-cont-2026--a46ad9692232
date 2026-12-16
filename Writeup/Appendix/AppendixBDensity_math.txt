@@ -1,0 +1,19 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the density step (AppendixB.tex ll. 76–88)**
+
+For general $h\in L^r(\mathbb R^d)$, choose $h_j\in C_c^\infty(\mathbb R^d)$ such that $\sum_j\|h-h_j\|_{L^r}<\infty$. Then
+$$
+G:=\sum_j M(|h-h_j|)\in L^r(\mathbb R^d).
+$$
+By Lemma A.1 applied to $G^r$ and Hölder's inequality, $\int_0^T G(B(s))\,ds<\infty$ almost surely outside a polar set. Since $M|h-h_j|\geq |h-h_j|$ almost everywhere, the time integrals of both $M|h-h_j|$ and $|h-h_j|$ along $B$ tend to zero on this event. Here we use the fact that Brownian motion spends zero Lebesgue time in any fixed Lebesgue-null set.
+
+For each $h_j$, convergence of the three partial sums, uniformly in $t$, follows from the quadratic variation identity, the proof of Lemma 4.2 applied to completed increments, and uniform continuity of $h_j$ on compact sets. More explicitly, the discrepancy between the first sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2h_j(b_i^n)$ is bounded by the oscillation of $h_j$ at the largest spatial increment times the terminal quadratic variation sum. The same bound holds for the right endpoint quadratic sum. The latter weighted quadratic sums converge uniformly to $d\int_0^t h_j(B(s))\,ds$: approximate the continuous time integrand uniformly by step functions and use uniform convergence of the cumulative quadratic variation sums. The ordinary right endpoint sums are Riemann sums of a continuous time integrand, and converge uniformly to $\int_0^t h_j(B(s))\,ds$.
+
+By linearity, the supremum in $t$ of the difference between each partial sum for $h$ and for $h_j$ is bounded by the terminal nonnegative sum for $|h-h_j|$. Applying (41) to this difference for every $j$ gives
+$$
+\lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
+$$
+almost surely. The time integral errors also tend to zero uniformly in $t$. Taking a countable union of the exceptional polar sets proves all three convergences for $h\in L^r$. Applying the first convergence to $|h|$ yields (18).
+
+</div>

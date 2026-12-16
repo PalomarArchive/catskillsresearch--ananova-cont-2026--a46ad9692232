@@ -1,0 +1,23 @@
+If an integrand `H` vanishes whenever `C(u) ≤ c`, then its `L²` Itô integral `I` vanishes on `{C(t) ≤ c}`, simultaneously for all `t ∈ [0, T]`, almost surely (`ae_forall_eq_zero_of_clock`). The proof is a discrete stopping argument (`itoIncrement.lintegral_sq_sum_indicator_sub` on dyadic grids), not the optional stopping theorem.
+
+**Alignment notes.** Route note: locality and consistency of stopped integrals are proved by a discrete dyadic stopping argument with the conditional isometry, instead of optional stopping for continuous martingales.
+
+**Theorem** (`itoLocality.aemeasurable_lintegral_Ioc`). $ω ↦ ∫_a^b |H|^{2}$ is a.e. measurable for progressive $H$.
+
+**Definition** (`itoLocality.grid`). Dyadic grid $r_j = \min (j t / 2^k, t)$.
+
+**Theorem** (`itoLocality.grid_mono`). For $t\ge0$, the dyadic grid $j\mapsto r_j = \min(jt/2^k,t)$ is nondecreasing.
+
+**Theorem** (`itoLocality.grid_zero`). For $t\ge0$: $r_0 = 0$.
+
+**Theorem** (`itoLocality.grid_last`). For $t\ge0$: $r_{2^k} = t$.
+
+**Theorem** (`itoLocality.grid_le`). $r_j\le t$ for all $j$.
+
+**Theorem** (`itoLocality.grid_nonneg`). For $t\ge0$: $r_j\ge0$ for all $j$.
+
+**Theorem** (`itoLocality.grid_succ_le`). For $t\ge0$: $r_{j+1}\le r_j+t/2^k$.
+
+**Theorem** (`itoLocality.ae_eq_zero_of_clock_fixed`). **Locality at a fixed time.** Let $I(t) = \int_0^tH\,dB$ be $L^2$ Itô integrals for $t\in[0,T]$, let $C$ be adapted, nondecreasing and left-continuous, and suppose $H(u,ω) = 0$ whenever $C(u,ω)\le c$. Then for each $t\in[0,T]$, almost surely $C(t)\le c$ implies $I(t) = 0$.
+
+**Theorem** (`itoLocality.ae_forall_eq_zero_of_clock`). **Locality along an adapted clock.** If $H(u, ω) = 0$ whenever $C(u, ω) ≤ c$, then a.s. $I(t) = 0$ for every $t ∈ [0, T]$ with $C(t) ≤ c$.

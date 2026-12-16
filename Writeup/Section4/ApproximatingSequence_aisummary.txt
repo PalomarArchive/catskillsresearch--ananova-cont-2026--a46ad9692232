@@ -1,1 +1,1 @@
-An approximating sequence for `F` with weak Hessian `H` along `(ω, π)` (eq.
+An approximating sequence for `F` with weak Hessian `H` along `(ω, π)` (eq. (8)), indexed by `m ≥ 1` (the value at `m = 0` is unconstrained): `F_m ∈ C^2_b ∩ W^{2,1}`, `F_m(ω(t)) → F(ω(t))` for all `t ∈ [0, T]`, and `‖∇²F_m - ∇²F‖_{W^0_{ω,π}} → 0`.

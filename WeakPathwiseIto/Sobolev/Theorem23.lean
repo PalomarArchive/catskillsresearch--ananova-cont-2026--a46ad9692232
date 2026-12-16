@@ -21,11 +21,12 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace WeakPathwiseIto
 
-/-- **Theorem 2.3** (first estimate). For `f ∈ W^{1,1}(ℝ^d)` and `f̃(x), f̃(y)` finite,
-`|f̃(y) - f̃(x)| ≤ C_d (M_{|x-y|}|∇f|(x) + M_{|x-y|}|∇f|(y)) |x - y|`. -/
+/-- **Theorem 2.3** (first estimate). There is `C_d > 0` such that for `f ∈ W^{1,1}(ℝ^d)` and
+Lebesgue points `x, y` of `f`,
+`|f(y) - f(x)| ≤ C_d (M_{|x-y|}(|∇f|)(x) + M_{|x-y|}(|∇f|)(y)) |x - y|`. -/
 theorem theorem_2_3_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G : Rd d → Rd d),
     MemW 1 1 f → IsWeakGradient f G → ∀ x y : Rd d,
-      preciseRepresentative.IsFinite f x → preciseRepresentative.IsFinite f y →
+      IsLebesguePoint f x → IsLebesguePoint f y →
       ENNReal.ofReal |preciseRepresentative f y - preciseRepresentative f x| ≤
         C * (localMaximalFunction (edist x y) G x + localMaximalFunction (edist x y) G y) *
           edist x y := by
@@ -35,7 +36,7 @@ theorem theorem_2_3_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G
     exact zero_le
   obtain ⟨C1, hC1⟩ := theorem_2_1_first d
   obtain ⟨Ck, hCk⟩ := theorem_2_3.lintegral_kernel_le_maximal (d := d) (F := Rd d) (α := 1) one_pos
-  refine ⟨C1 * Ck + 1, fun f G hf hG x y hfx hfy => ?_⟩
+  refine ⟨C1 * Ck + 1, fun f G hf hG x y _ _ => ?_⟩
   by_cases hxy : x = y
   · subst hxy
     rw [sub_self, abs_zero, ENNReal.ofReal_zero]
@@ -65,7 +66,7 @@ theorem theorem_2_3_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G
     have : G = fun z => ∑ i, Rd.coord i (G z) • Rd.basisVec i := funext fun z => hexp (G z)
     rw [this]
     exact integrable_finsetSum _ fun i _ => (hGi i).smul_const _
-  have h := hC1 f G hf hG _ hQ x y hxQ hyQ hfx hfy hLx hLy
+  have h := hC1 f G hf hG _ hQ x y hxQ hyQ hLx hLy
   have hkx := hCk _ G hQ hGint x hxQ R hdiam
   have hky := hCk _ G hQ hGint y hyQ R hdiam
   rw [ENNReal.rpow_one] at hkx hky
@@ -81,13 +82,14 @@ theorem theorem_2_3_first (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G
     _ ≤ ((C1 * Ck + 1 : ℝ≥0) : ℝ≥0∞) * (localMaximalFunction R G x + localMaximalFunction R G y) * R :=
         mul_le_mul' (mul_le_mul' (ENNReal.coe_le_coe.2 le_self_add) le_rfl) le_rfl
 
-/-- **Theorem 2.3** (second estimate). For `f ∈ W^{2,1}(ℝ^d)` and `f̃(x), f̃(y), ∇̃f(x)` finite,
-`|f̃(y) - f̃(x) - ∇̃f(x)(y - x)| ≤ C_d (M_{|x-y|}|∇²f|(x) + M_{|x-y|}|∇²f|(y)) |x - y|²`. -/
+/-- **Theorem 2.3** (second estimate). For `f ∈ W^{2,1}(ℝ^d)`, Lebesgue points `x, y` of `f` with
+`x` a Lebesgue point of `∇f`,
+`|f(y) - f(x) - ∇f(x)·(y - x)| ≤ C_d (M_{|x-y|}(|∇²f|)(x) + M_{|x-y|}(|∇²f|)(y)) |x - y|²`. -/
 theorem theorem_2_3_second (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (G : Rd d → Rd d)
     (H : Rd d → (Rd d →L[ℝ] Rd d)),
     MemW 2 1 f → IsWeakGradient f G → IsWeakHessian f H → ∀ x y : Rd d,
-      preciseRepresentative.IsFinite f x → preciseRepresentative.IsFinite f y →
-      preciseRepresentative.VecIsFinite G x →
+      IsLebesguePoint f x → IsLebesguePoint f y →
+      (∀ i, IsLebesguePoint (fun z => Rd.coord i (G z)) x) →
       ENNReal.ofReal |preciseRepresentative f y - preciseRepresentative f x -
           ⟪preciseRepresentative.vec G x, y - x⟫| ≤
         C * (localMaximalFunction (edist x y) H x + localMaximalFunction (edist x y) H y) *
@@ -102,7 +104,7 @@ theorem theorem_2_3_second (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (
     (F := Rd d →L[ℝ] Rd d) (α := 2) two_pos
   obtain ⟨Ck1, hCk1⟩ := theorem_2_3.lintegral_kernel_le_maximal (d := d)
     (F := Rd d →L[ℝ] Rd d) (α := 1) one_pos
-  refine ⟨C2 * (Ck2 + Ck1) + 1, fun f G H hf hG hH x y hfx hfy hGx => ?_⟩
+  refine ⟨C2 * (Ck2 + Ck1) + 1, fun f G H hf hG hH x y _ _ _ => ?_⟩
   by_cases hxy : x = y
   · subst hxy
     rw [sub_self, sub_self, inner_zero_right, sub_zero, abs_zero, ENNReal.ofReal_zero]
@@ -135,7 +137,7 @@ theorem theorem_2_3_second (d : ℕ) : ∃ C : ℝ≥0, ∀ (f : Rd d → ℝ) (
     exact theorem_2_3.isLebesguePoint_of_maximal_lt_top hd hf1 hG hR' hM'
   obtain ⟨hQ, hxQ, hyQ, hdiam⟩ := theorem_2_3.closedBall_midpoint hxy
   have hHint : Integrable H := theorem_2_1_second.integrable_hessian hf hH
-  have h := hC2 f G H hf hG hH _ hQ x y hxQ hyQ hfx hfy hGx (hLf x hMx) (hLf y hMy) (hLG x hMx)
+  have h := hC2 f G H hf hG hH _ hQ x y hxQ hyQ (hLf x hMx) (hLf y hMy) (hLG x hMx)
   have hkx2 := hCk2 _ H hQ hHint x hxQ R hdiam
   have hky2 := hCk2 _ H hQ hHint y hyQ R hdiam
   have hkx1 := hCk1 _ H hQ hHint x hxQ R hdiam

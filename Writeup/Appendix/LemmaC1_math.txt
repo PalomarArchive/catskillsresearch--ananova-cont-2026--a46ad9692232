@@ -1,0 +1,13 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Lemma C.1 (AppendixC.tex ll. 3–13)**
+
+**Lemma C.1.** Let $1<p<\infty$, let $\pi$ satisfy (16) with $r=\min(p,2)$, and suppose that
+$$
+M_2:=\sup_{n,\,1\leq i<m(n)}\frac{\Delta t_i^n}{\Delta t_{i-1}^n}<\infty.
+$$
+For each fixed nonnegative finite-valued Borel function $g\in L^p(\mathbb R^d)$ there exists a polar set of starting points outside which, almost surely,
+$$\limsup_n\sum_{i\geq1}|\Delta_i^n B|^2\big(g(b_i^n)+g(b_{i+1}^n)\big)
+\leq d(1+M_2)\int_0^T g(B(s))\,ds.\tag{42}$$
+
+</div>

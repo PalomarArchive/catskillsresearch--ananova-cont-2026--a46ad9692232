@@ -30,9 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 LEAN_DIR = ROOT / "WeakPathwiseIto"
 WRITEUP = ROOT / "Writeup"
 GITHUB = "https://github.com/catskillsresearch/ananova-cont-2026/blob/main/"
-SOURCE_LABEL = "Ananova–Cont (arXiv:2608.07365v2)"
+SOURCE_LABEL = "Ananova–Cont (arXiv:2608.07365v3)"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lean_decls import decls_of as lean_decls_of  # noqa: E402
 from writeup_paper_boxes import PAPER_BOXES, MODULE_TITLES, SECTION_BLURBS, ALIGNMENT  # noqa: E402
 
 SECTION_IDS = [
@@ -43,16 +44,18 @@ SECTION_IDS = [
     "Section4",
     "Section5",
     "Appendix",
+    "Stochastic",
 ]
 
 SECTION_TITLES = {
     "Preliminaries": "Preliminaries",
-    "Section21": "Ananova–Cont §2.1 Sobolev spaces",
-    "Section22": "Ananova–Cont §2.2 Bessel potentials, capacity and polar sets",
-    "Section3": "Ananova–Cont §3 Smooth change of variable",
-    "Section4": "Ananova–Cont §4 Occupation measures and the path-dependent Sobolev space",
-    "Section5": "Ananova–Cont §5 Main results",
-    "Appendix": "Appendices A–B",
+    "Section21": "Ananova–Cont §2.1 Pointwise inequalities for Sobolev functions",
+    "Section22": "Ananova–Cont §2.2 Bessel characterization, capacity and polar sets",
+    "Section3": "Ananova–Cont §3 Change of variable for smooth functions",
+    "Section4": "Ananova–Cont §4 Occupation measures and the pathwise Sobolev space",
+    "Section5": "Ananova–Cont §5 Change of variable formulas",
+    "Appendix": "Ananova–Cont Appendices A–C",
+    "Stochastic": "Stochastic integration infrastructure",
 }
 
 FOLDER_SECTION = {
@@ -63,19 +66,31 @@ FOLDER_SECTION = {
     "Occupation": "Section4",
     "Main": "Section5",
     "Appendix": "Appendix",
+    "Stochastic": "Stochastic",
 }
 
 LEAN_IMPORT_RE = re.compile(
     r"^\s*(?:public\s+)?import\s+WeakPathwiseIto(?:\.(\S+))?",
     re.M,
 )
-DECL_RE = re.compile(
-    r"(?P<doc>(?:/--[\s\S]*?--/\s*)?)"
-    r"(?P<mods>(?:(?:private|protected|noncomputable|public|scoped|local)\s+)*)"
-    r"(?P<kind>theorem|lemma|def|structure|class|abbrev|inductive|instance|opaque)\s+"
-    r"(?P<name>[A-Za-z0-9_'.]+)",
-    re.M,
-)
+# Declarations are enumerated by scripts/lean_decls.py (comment-aware; docstrings
+# end in "-/").  Their English renderings are NOT generated here: they are the
+# reviewed translations kept in Writeup/english_translations.json, keyed by module
+# and declaration key.  A declaration without a translation is a hard error.
+TRANSLATIONS_PATH = WRITEUP / "english_translations.json"
+# Sidecar key holding the summary of a module that has no usable module docstring.
+MODULE_SUMMARY_KEY = "__module_summary__"
+MISSING_TRANSLATIONS: list[str] = []
+STALE_TRANSLATIONS: list[str] = []
+
+
+def load_translations() -> dict[str, dict[str, str]]:
+    if not TRANSLATIONS_PATH.is_file():
+        raise SystemExit(f"missing {TRANSLATIONS_PATH.relative_to(ROOT)}")
+    return json.loads(TRANSLATIONS_PATH.read_text(encoding="utf-8"))
+
+
+TRANSLATIONS = load_translations()
 
 GREEN_DIV = (
     '<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; '
@@ -160,7 +175,15 @@ def topo_order(mods: list[str]) -> list[str]:
 def module_doc(text: str) -> str:
     bodies = list(re.finditer(r"/-[-!]?\s*(.*?)-/", text, re.S))
     for i, m in enumerate(bodies):
-        body = re.sub(r"\s+", " ", m.group(1)).strip()
+        raw = m.group(1).strip()
+        # A leading Markdown heading ("# Title") duplicates the leaf title; keep only the prose
+        # after it, so the summary is not rendered as a heading glued to the first sentence.
+        head = re.match(r"#+[ \t]+([^\n]*)\n(.*)", raw, re.S)
+        if head and head.group(2).strip():
+            raw = head.group(2)
+        elif head or raw.startswith("#"):
+            raw = re.sub(r"^#+[ \t]*", "", raw)
+        body = re.sub(r"\s+", " ", raw).strip()
         if body.lower().startswith("copyright"):
             continue
         if body.startswith("**Subgoal**"):
@@ -170,14 +193,7 @@ def module_doc(text: str) -> str:
 
 
 def decls_of(text: str) -> list[dict]:
-    out = []
-    for m in DECL_RE.finditer(text):
-        name = m.group("name")
-        doc = re.sub(
-            r"\s+", " ", (m.group("doc") or "").replace("/--", "").replace("-/", "")
-        ).strip()
-        out.append({"kind": m.group("kind"), "name": name, "doc": doc})
-    return out
+    return lean_decls_of(text)
 
 
 def pretty_title(mod: str) -> str:
@@ -189,7 +205,8 @@ def pretty_title(mod: str) -> str:
 
 
 def undouble_tex(s: str) -> str:
-    """Paper-box raw strings doubled TeX backslashes; Markdown math wants one."""
+    """Blurb raw strings doubled TeX backslashes; Markdown math wants one.
+    Not applied to the paper boxes, which quote the v3 TeX verbatim (row breaks \\\\ included)."""
     return s.replace('\\\\', '\\')
 
 
@@ -205,19 +222,20 @@ def format_math(boxes: list[dict]) -> str:
         else:
             loc = ref or "paper"
         parts.append(
-            f"{GREEN_DIV}\n\n**{SOURCE_LABEL}, {loc} (AI paraphrase)**\n\n"
-            f"{undouble_tex(b['text']).strip()}\n\n</div>\n"
+            f"{GREEN_DIV}\n\n**{SOURCE_LABEL}, {loc}**\n\n"
+            f"{b['text'].strip()}\n\n</div>\n"
         )
     return "\n".join(parts)
 
 
 def english_of(mod: str, text: str) -> str:
-    parts = [
-        "The following is an AI-generated mathematical-English account of "
-        "every declaration in this Lean module, written from the Lean source "
-        "and its docstrings.\n"
-    ]
+    parts: list[str] = []
     doc = module_doc(text)
+    # The first sentence of the module docstring is already shown as the leaf summary
+    # (summary_of); repeat only the remainder here, so the leaf does not say it twice.
+    summ = summary_of(mod, text).strip() if doc else ""
+    if doc and summ and doc.startswith(summ.rstrip(".")):
+        doc = doc[len(summ.rstrip(".")):].lstrip(". ").strip()
     if doc:
         parts.append(doc + "\n")
     note = ALIGNMENT.get(mod)
@@ -240,31 +258,61 @@ def english_of(mod: str, text: str) -> str:
         "instance": "Instance",
         "opaque": "Opaque definition",
     }
+    table = TRANSLATIONS.get(mod, {})
+    keys = set()
     for d in decls:
         kind = kind_map.get(d["kind"], d["kind"].capitalize())
-        if d["doc"]:
-            parts.append(f"**{kind}** (`{d['name']}`). {d['doc']}\n")
-        else:
-            parts.append(
-                f"**{kind}** (`{d['name']}`). Stated and proved in Lean; "
-                "see the source listing below.\n"
-            )
+        keys.add(d["key"])
+        english = (table.get(d["key"]) or "").strip()
+        if not english:
+            MISSING_TRANSLATIONS.append(f"{mod}: {d['key']}")
+            continue
+        label = d["display"] or "anonymous instance"
+        parts.append(f"**{kind}** (`{label}`). {english}\n")
+    STALE_TRANSLATIONS.extend(f"{mod}: {k}" for k in table if k not in keys and k != MODULE_SUMMARY_KEY)
     return "\n".join(parts)
+
+
+ABBREV = {"eq", "eqs", "thm", "ch", "cor", "cf", "e", "g", "i", "resp", "prop", "sec", "def", "lem", "rem", "fig", "vs", "al"}
 
 
 def summary_of(mod: str, text: str) -> str:
     doc = module_doc(text)
     if doc:
-        # First sentence-ish
-        s = re.split(r"(?<=\.)\s", doc, maxsplit=1)[0].strip()
+        # First sentence, but do not stop inside "(eq." / "(eqs." / "(eqs. (17)"-
+        # style citations that the paper docstrings use before a real period.
+        def first_sentence(doc: str) -> str:
+            depth = 0
+            for i, ch in enumerate(doc):
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth = max(0, depth - 1)
+                elif depth == 0 and doc.startswith((": * ", ": - "), i):
+                    # an introductory clause followed by a bulleted list
+                    return doc[:i].strip() + "."
+                elif ch == "." and depth == 0:
+                    # A sentence boundary is a period followed by whitespace or the end,
+                    # not the period of an abbreviation such as "eq." or "Thm.".
+                    if i + 1 == len(doc) or doc[i + 1].isspace():
+                        word = re.search(r"([A-Za-z]+)$", doc[:i])
+                        if word and word.group(1).lower() in ABBREV:
+                            continue
+                        return doc[: i + 1].strip()
+            return doc.strip()
+        s = first_sentence(doc)
         if not s.endswith("."):
             s += "."
         return s + "\n"
-    n = len(decls_of(text))
-    return (
-        f"Lean module `{lean_rel(mod)}` supporting the formalization "
-        f"({n} declarations).\n"
-    )
+    # No usable module docstring: use a reviewed summary from the sidecar instead of a
+    # generic placeholder, and fail loudly if there is none.
+    summ = (TRANSLATIONS.get(mod, {}).get(MODULE_SUMMARY_KEY) or "").strip()
+    if not summ:
+        raise SystemExit(
+            f"{mod}: no module docstring and no {MODULE_SUMMARY_KEY!r} entry in "
+            f"{TRANSLATIONS_PATH.relative_to(ROOT)}"
+        )
+    return summ + "\n"
 
 
 def write_leaf(sec: str, mod: str) -> str:
@@ -418,6 +466,7 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
         "Section3": 1,
         "Section4": 3,
         "Appendix": 4,
+        "Stochastic": 3,
         "Section5": 5,
     }
     raw: set[tuple[str, str]] = set()
@@ -442,7 +491,8 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
         "Section3": "§3 Smooth change of variable",
         "Section4": "§4 Occupation / pathwise Sobolev",
         "Section5": "§5 Main results",
-        "Appendix": "Appendices A–B",
+        "Appendix": "Appendices A–C",
+        "Stochastic": "Stochastic integration",
     }
     lines = [
         "digraph WeakPathwiseIto {",
@@ -470,6 +520,20 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
     print(f"overview: {len(raw)} cross-section edges, {len(edges)} after reduction")
 
 
+def remove_stale_leaves(by_sec: dict[str, list[str]]) -> None:
+    """Delete leaf files of modules that no longer exist (renamed or removed)."""
+    for sec, mods in by_sec.items():
+        d = WRITEUP / sec
+        if not d.is_dir():
+            continue
+        keep = {leaf_name(m) for m in mods}
+        for f in sorted(d.iterdir()):
+            stem = re.sub(r"_(math|aisummary|ailean)$", "", f.stem)
+            if f.suffix in (".md", ".txt") and stem not in keep:
+                f.unlink()
+                print(f"  removed stale leaf {f.relative_to(ROOT)}")
+
+
 def main() -> int:
     WRITEUP.mkdir(parents=True, exist_ok=True)
     mods = all_modules() + ["ROOT"]
@@ -489,7 +553,21 @@ def main() -> int:
         build_section_svg(sec, ordered, titles)
         total += len(ordered)
         print(f"{sec}: {len(ordered)} modules")
+    if STALE_TRANSLATIONS:
+        print(f"warn: {len(STALE_TRANSLATIONS)} translations name no declaration:", file=sys.stderr)
+        for s in STALE_TRANSLATIONS[:50]:
+            print(f"  {s}", file=sys.stderr)
+    if MISSING_TRANSLATIONS:
+        print(
+            f"error: {len(MISSING_TRANSLATIONS)} declarations have no English translation in "
+            f"{TRANSLATIONS_PATH.relative_to(ROOT)}:",
+            file=sys.stderr,
+        )
+        for s in MISSING_TRANSLATIONS[:200]:
+            print(f"  {s}", file=sys.stderr)
+        return 1
     build_overview_svg(by_sec)
+    remove_stale_leaves(by_sec)
     print(f"scaffolded {total} leaves")
     return 0
 

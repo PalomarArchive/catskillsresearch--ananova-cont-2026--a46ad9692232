@@ -1,1 +1,1 @@
-Lean module `WeakPathwiseIto.lean` supporting the formalization (0 declarations).
+The root of the library: it imports every module of the Lean formalization of Ananova–Cont, arXiv:2608.07365v3 (preliminaries, Sections 2–5 and Appendices A–C) and introduces no declarations of its own.

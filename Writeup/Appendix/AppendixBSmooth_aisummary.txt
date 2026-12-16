@@ -1,0 +1,1 @@
+Deterministic tools for the step "for each `h_j`, convergence of the three partial sums, uniformly in `t`" of Appendix B.

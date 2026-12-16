@@ -1,11 +1,7 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Definition** (`IsWeakDerivative.order`). The order $|α| = α_1 + ⋯ + α_d$ of a multi-index $α$.
 
-The order `|α| = α_1 + ⋯ + α_d` of a multi-index `α`.
+**Definition** (`IsWeakDerivative.directions`). The list of directions of a multi-index $α$: $e_1$ repeated $α_1$ times, …, $e_d$ repeated $α_d$ times.
 
-**Definition** (`order`). Stated and proved in Lean; see the source listing below.
+**Definition** (`IsWeakDerivative.testDeriv`). The classical partial derivative $D^{α} φ$ of a smooth test function.
 
-**Definition** (`directions`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`testDeriv`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`IsWeakDerivative`). Stated and proved in Lean; see the source listing below.
+**Definition** (`IsWeakDerivative`). $g$ is the weak derivative $D^{α} f$ of $f$ (Section 2.1): both are locally integrable and $∫ f D^{α} φ = (-1)^{|α|} ∫ g φ$ for all smooth compactly supported test functions $φ$.

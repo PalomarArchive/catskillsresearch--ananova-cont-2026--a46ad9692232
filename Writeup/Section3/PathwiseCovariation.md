@@ -1,5 +1,7 @@
 # Pathwise covariation
 
+@import "PathwiseCovariation_math.txt" {code_block=false}
+
 @import "PathwiseCovariation_aisummary.txt" {code_block=false}
 
 @import "PathwiseCovariation_ailean.txt" {code_block=false}

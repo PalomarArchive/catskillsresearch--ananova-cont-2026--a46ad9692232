@@ -1,0 +1,10 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Section 2.2, the convolution bound (itosobolev.tex ll. 237–240)**
+
+To define the Bessel potential spaces, note that for any function $f\in L^p({\mathbb{R}}^d),$ where $1\leq p \leq \infty$ the convolution $g_{\alpha}\star f$ is well defined as a function in $L^p({\mathbb{R}}^d)$, since
+$$
+\|g_{\alpha}\star f\|_{L^p({\mathbb{R}}^d)} \leq \|g_{\alpha}\|_{L^1({\mathbb{R}}^d)} \|f\|_{L^p({\mathbb{R}}^d)} .
+$$
+
+</div>

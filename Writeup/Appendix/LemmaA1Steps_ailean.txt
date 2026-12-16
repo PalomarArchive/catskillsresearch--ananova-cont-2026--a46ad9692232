@@ -1,0 +1,25 @@
+Following the paper: for `d = 1`, `ν ≡ 1`; for `d ≥ 2`, `ν(|z|) ≤ C_d (1 + g_2(z))` (the asymptotics (4) of `g_2` at the origin), so `∫ |h(x)| ν(|x - x₀|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x₀)`; the set `E = {g_2 ⋆ |h| = ∞}` has `B_{2,1}(E) ≤ B_{2,1}(E_N) ≤ ‖h‖_1 / N` for all `N`, so it is `(2,1)`-null; by [AM71] it is `(1,2)`-null, hence polar ([Fuk93]).
+
+**Theorem** (`lemma_A_1.isBrownianPolar_of_nonpos`). If $T\le0$ (no times in $(0,T]$), every subset of $ℝ^d$ is Brownian-polar.
+
+**Theorem** (`lemma_A_1.lintegral_lt_top_of_le_one`). If $d\le1$ and $h\in L^1(ℝ^d)$, then $\int|h(x)|\,ν(|x-x_0|)\,dx<\infty$ for every $x_0$: for $d=1$, $ν\equiv1$, and $ℝ^0$ is a point; so $E=\emptyset$ works in Lemma A.1.
+
+**Theorem** (`lemma_A_1.besselKernel_two_ge_log`). $g_2(x) ≥ c \log (1/|x|)$ near $0$ for some $c > 0$.
+
+**Theorem** (`lemma_A_1.potentialProfile_le_of_le`). For $d\ge1$ and $ε>0$ there is $C$ with $ν(r)\le C$ for all $r\geε$.
+
+**Theorem** (`lemma_A_1.potentialProfile_le_besselKernel`). For $d\ge2$ there is $C$ with $ν(|z|)\le C(1+g_2(z))$ for all $z\ne0$, from the asymptotics (4) of the Bessel kernel $g_2$ at the origin.
+
+**Theorem** (`lemma_A_1.besselKernel_sub_comm`). The Bessel kernel is even: $g_{α}(x-y) = g_{α}(y-x)$.
+
+**Theorem** (`lemma_A_1.lintegral_le_norm_add_potential`). For $d ≥ 2$ and $h ∈ L^{1}$, $∫ |h(x)| ν(|x - x_{0}|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x_{0})$ (the point $x = x_{0}$ is null).
+
+**Theorem** (`lemma_A_1.nonnegPotential_congr_ae`). For $α\ne0$, if $h = h'$ almost everywhere then $g_{α}\star h = g_{α}\star h'$ everywhere (nonnegative potentials in $[0,\infty]$).
+
+**Theorem** (`lemma_A_1.nonnegPotential_const_mul`). $g_{α} ⋆ (c h) = c (g_{α} ⋆ h)$ for $c ≥ 0$, $α ≠ 0$.
+
+**Theorem** (`lemma_A_1.besselCapacity_le_of_feasible`). If $h\ge0$ is Borel and $g_{α}\star h\ge1$ on $S$, then the Bessel capacity satisfies $B_{α,p}(S)\le\|h\|_p$.
+
+**Theorem** (`lemma_A_1.isNull_potential_eq_top`). $E ⊂ E_N = \{g_2 ⋆ |h| > N\}$ and $h/N$ (a Borel version) is feasible for $E_N$, so $B_{2,1}(E) ≤ ‖h‖_1 / N$ for all $N$.
+
+**Theorem** (`lemma_A_1.proof`). **Proof of Lemma A.1.** For every $T$ and $h\in L^1(ℝ^d)$ there is a Brownian-polar set $E$ with $\int|h(x)|\,ν(|x-x_0|)\,dx<\infty$ for all $x_0\notin E$; one takes $E = \{g_2\star|h| = \infty\}$, which is $(2,1)$-null, hence $(1,2)$-null [AM71], hence polar [Fuk93].

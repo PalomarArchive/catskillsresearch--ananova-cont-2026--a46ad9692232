@@ -1,5 +1,7 @@
 # Progressively measurable integrands
 
+@import "IsProgressive_math.txt" {code_block=false}
+
 @import "IsProgressive_aisummary.txt" {code_block=false}
 
 @import "IsProgressive_ailean.txt" {code_block=false}

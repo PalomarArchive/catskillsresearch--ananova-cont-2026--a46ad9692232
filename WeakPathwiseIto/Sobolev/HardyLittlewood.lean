@@ -27,19 +27,24 @@ namespace hardyLittlewood
 
 variable {d : ℕ}
 
-/-- **Subgoal** (Hardy–Littlewood, `M_1 f ≤ M f` pointwise, with `M` Carleson's uncentred
-`globalMaximalFunction`). -/
-theorem le_globalMaximalFunction (f : Rd d → ℝ) (x : Rd d) :
-    localMaximalFunction 1 f x ≤ globalMaximalFunction volume 1 f x := by
+/-- **Subgoal** (Hardy–Littlewood, `M_1 f ≤ M f` pointwise (any `M_R`, `R ∈ (0, ∞]`), with `M` Carleson's
+uncentred `globalMaximalFunction`). -/
+theorem le_globalMaximalFunction_of (R : ℝ≥0∞) (f : Rd d → ℝ) (x : Rd d) :
+    localMaximalFunction R f x ≤ globalMaximalFunction volume 1 f x := by
   unfold localMaximalFunction
   refine iSup_le fun r => iSup_le fun hr => iSup_le fun _ => ?_
   exact laverage_le_globalMaximalFunction (by simpa using hr)
 
+/-- **Subgoal** (Hardy–Littlewood, `M_1 f ≤ M f` pointwise). -/
+theorem le_globalMaximalFunction (f : Rd d → ℝ) (x : Rd d) :
+    localMaximalFunction 1 f x ≤ globalMaximalFunction volume 1 f x :=
+  le_globalMaximalFunction_of 1 f x
+
 /-- **Subgoal** (Hardy–Littlewood, strong type `(p, p)`, `p > 1`, for measurable `f`), from
 Carleson's `hasStrongType_maximalFunction_one`, whose constant
 `CMB (2^d) p = 2 (p/(p-1) · 4^d)^{1/p}` gives exactly the constant below. -/
-theorem lintegral_rpow_le {f : Rd d → ℝ} (hf : Measurable f) {p : ℝ} (hp : 1 < p) :
-    ∫⁻ x, localMaximalFunction 1 f x ^ p ≤
+theorem lintegral_rpow_le_of (R : ℝ≥0∞) {f : Rd d → ℝ} (hf : Measurable f) {p : ℝ} (hp : 1 < p) :
+    ∫⁻ x, localMaximalFunction R f x ^ p ≤
       ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) *
         ∫⁻ y, ‖f y‖ₑ ^ p := by
   have hp0 : 0 < p := by linarith
@@ -91,7 +96,22 @@ theorem lintegral_rpow_le {f : Rd d → ℝ} (hf : Measurable f) {p : ℝ} (hp :
     one_div_mul_cancel hp0.ne', ENNReal.rpow_one, ENNReal.rpow_one, hK] at h'
   refine le_trans (lintegral_mono fun x => ?_) h'
   rw [enorm_eq_self]
-  exact ENNReal.rpow_le_rpow (le_globalMaximalFunction f x) hp0.le
+  exact ENNReal.rpow_le_rpow (le_globalMaximalFunction_of R f x) hp0.le
+
+/-- **Subgoal** (Hardy–Littlewood, strong type `(p, p)`, `p > 1`, for `M_1`). -/
+theorem lintegral_rpow_le {f : Rd d → ℝ} (hf : Measurable f) {p : ℝ} (hp : 1 < p) :
+    ∫⁻ x, localMaximalFunction 1 f x ^ p ≤
+      ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) *
+        ∫⁻ y, ‖f y‖ₑ ^ p :=
+  lintegral_rpow_le_of 1 hf hp
+
+/-- **Subgoal** (Hardy–Littlewood maximal inequality, strong type `(p, p)`, `p > 1`, for the full
+maximal function `M = M_∞` of Section 2.1, as used with eq. (35)). -/
+theorem lintegral_rpow_le_full {f : Rd d → ℝ} (hf : Measurable f) {p : ℝ} (hp : 1 < p) :
+    ∫⁻ x, localMaximalFunction.full f x ^ p ≤
+      ENNReal.ofReal p * (2 * (2 ^ d) ^ 2) * (2 ^ (p - 1) / ENNReal.ofReal (p - 1)) *
+        ∫⁻ y, ‖f y‖ₑ ^ p :=
+  lintegral_rpow_le_of ⊤ hf hp
 
 end hardyLittlewood
 

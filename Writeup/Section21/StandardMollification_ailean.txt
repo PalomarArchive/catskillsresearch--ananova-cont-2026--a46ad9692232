@@ -1,0 +1,7 @@
+The paper does not fix a particular `η`; we allow any smooth, nonnegative `η` supported in the open unit ball with `∫ η = 1` (this includes the classical bump `C exp(1/(|x|^2 - 1))`).
+
+**Structure** (`IsStandardMollifier`). A standard mollifier: $η ∈ C^{∞}(ℝ^d)$, $η ≥ 0$, $\operatorname{supp} η ⊆ B(0, 1)$ and $∫ η = 1$.
+
+**Definition** (`mollifierScale`). The rescaled mollifier $η_m(x) = m^d η(m x)$.
+
+**Definition** (`standardMollification`). The standard mollification $F_m = η_m * F$, $F_m(x) = ∫ F(y) η_m(x - y) dy$ (used for $m ≥ 1$).

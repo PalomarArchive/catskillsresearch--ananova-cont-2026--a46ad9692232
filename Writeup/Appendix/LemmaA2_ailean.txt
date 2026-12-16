@@ -1,0 +1,47 @@
+The proof follows the paper's estimates without first scaling to `τ = 1`: on the support of `L_{0,u}(z)` one has `|z| ≤ |u|` and `|z - u| ≤ |u|`; the polynomial weight is absorbed into the Gaussian, `|u|^{2β} p_τ(u) ≤ 32 τ^β (2πτ)^{-d/2} e^{-|z|²/(8τ)} e^{-|u|²/(8τ)}`; the resulting integrals are bounded by `C τ^{1-d/2} e^{-|z|²/(8τ)}` (plus `|z|^{2-d} e^{-|z|²/(8τ)}` when `d ≥ 2`), and `∫_0^{16τ} p_s(z) ds` is bounded below on `[8τ, 16τ]` and, near the origin, on `[|z|², 2|z|²]`. Monotonicity in `c` gives `c ≥ 16`.
+
+**Alignment notes.** Stated with lower Lebesgue integrals and the density $p_\tau$ of $N(0,\tau I_d)$. Route: the paper scales to $\tau=1$; the Lean proof bounds $|u|^{2b}p_\tau(u)$ on the support of $L_{0,u}(z)$ directly and uses lower bounds of $\int_0^{16\tau}p_s(z)\,ds$ on two time windows.
+
+**Theorem** (`lemma_A_2.occupationConstant_nonneg`). The occupation constant is nonnegative: $c_d\ge0$.
+
+**Theorem** (`lemma_A_2.norm_le_of_mem`). On $Q(0,u)$, $|z| ≤ |u|$ and $|z - u| ≤ |u|$.
+
+**Theorem** (`lemma_A_2.piece_zero_le`). $L_{0,u}(z)$ vanishes unless $|z| ≤ |u|$ and $|z - u| ≤ |u|$, where it is $c_d (|z|^{2-d} + |z - u|^{2-d})$.
+
+**Theorem** (`lemma_A_2.rpow_mul_exp_le`). For $x ≥ 0$ and $0 ≤ β ≤ 2$, $x^{β} e^{-x/4} ≤ 32$.
+
+**Theorem** (`lemma_A_2.rpow_mul_heatKernel_le`). For $0 ≤ β ≤ 2$ and $|u| ≥ r ≥ 0$, $|u|^{2β} p_{τ}(u) ≤ 32 τ^{β} (2πτ)^{-d/2} e^{-r^{2}/(8τ)} e^{-|u|^{2}/(8τ)}$.
+
+**Theorem** (`lemma_A_2.lintegral_exp_neg`). $∫ e^{-|u|^{2}/(8τ)} du = (8πτ)^{d/2}$.
+
+**Theorem** (`lemma_A_2.integral_ball_rpow`). For $ρ>0$: $\int_{B(0,ρ)}|v|^{2-d}\,dv = ρ^2\int_{B(0,1)}|v|^{2-d}\,dv$.
+
+**Theorem** (`lemma_A_2.lintegral_rpow_mul_exp_le`). $∫ |z - u|^{2-d} e^{-|u|^{2}/(8τ)} du ≤ τ (∫_{B(0,1)} |v|^{2-d} dv + (8π)^{d/2})$.
+
+**Theorem** (`lemma_A_2.lower_far`). $τ (2πτ)^{-d/2} e^{-|z|^{2}/(16τ)} ≤ (16^{d/2}/8) ∫_0^{16τ} p_s(z) ds$.
+
+**Theorem** (`lemma_A_2.lower_near`). For $0 < |z|$, $2|z|^{2} ≤ 16τ$: $|z|^{2-d} ≤ (4π)^{d/2} e^{1/2} ∫_0^{16τ} p_s(z) ds$.
+
+**Theorem** (`lemma_A_2.aux_mul`). If $Y\le m\,I$ (in $[0,\infty]$) and $k\ge0$, then $kY\le km\,I$.
+
+**Theorem** (`lemma_A_2.w4`). $(2πτ)^{-d/2} (8πτ)^{d/2} = 4^{d/2}$.
+
+**Theorem** (`lemma_A_2.lower_far'`). For $τ>0$ and $z\inℝ^d$: $τ(2πτ)^{-d/2}e^{-|z|^2/(8τ)}\le(16^{d/2}/8)\int_0^{16τ}p_s(z)\,ds$.
+
+**Theorem** (`lemma_A_2.lower_rpow`). $|z|^{2-d} e^{-|z|^{2}/(8τ)} ≤ M ∫_0^{16τ} p_s(z) ds$.
+
+**Definition** (`lemma_A_2.majorant`). For $a$ and $z,u\inℝ^d$, the explicit Borel function $M_a(z,u)$ used to dominate $|u|^{2(a-1)}L_{0,u}(z)$.
+
+**Theorem** (`lemma_A_2.le_majorant`). For all $a$, $u$, $z$: $|u|^{2(a-1)}L_{0,u}(z)\le M_a(z,u)$.
+
+**Theorem** (`lemma_A_2.measurable_majorant`). For fixed $a$ and $z$, $u\mapsto M_a(z,u)$ is Borel.
+
+**Theorem** (`lemma_A_2.heat_majorant_le`). For $1\le a\le2$, $τ>0$ and $z,u$: $p_{τ}(u)\,M_a(z,u)\le c_d\cdot32\,τ^{a-1}(2πτ)^{-d/2}e^{-|z|^2/(8τ)}\,(|z|^{2-d}+|z-u|^{2-d})\,e^{-|u|^2/(8τ)}$.
+
+**Theorem** (`lemma_A_2.det_two`). For $d\ge2$ and $1\le a\le2$ there is $C\ge0$ such that for all $τ>0$ and $z\ne0$: $\int p_{τ}(u)\,M_a(z,u)\,du\le Cτ^{a-1}\int_0^{16τ}p_s(z)\,ds$.
+
+**Theorem** (`lemma_A_2.heat_majorant_le_one`). In dimension one, for $1\le a\le2$, $τ>0$: $p_{τ}(u)\,M_a(z,u)\le3c_1\cdot32\,τ^{a-1/2}(2πτ)^{-1/2}e^{-|z|^2/(8τ)}e^{-|u|^2/(8τ)}$, the support condition $|z|+|z-u|\le3|u|$ being absorbed into the polynomial weight.
+
+**Theorem** (`lemma_A_2.det_one`). In dimension one, for $1\le a\le2$ there is $C\ge0$ such that for all $τ>0$ and $z$: $\int p_{τ}(u)\,M_a(z,u)\,du\le Cτ^{a-1}\int_0^{16τ}p_s(z)\,ds$.
+
+**Theorem** (`lemma_A_2`). **Lemma A.2** (eq. (34)). Let $1 ≤ a ≤ 2$. There is a constant $C > 0$ depending only on $a$ and $d$ such that for every $τ > 0$ and every $R_{τ} ~ N(0, τ I_d)$ (law with density $p_{τ}$), every $c ≥ 16$ and almost every $z$, $E[|R_{τ}|^{2(a-1)} L_{0,R_{τ}}(z)] ≤ C τ^{a-1} ∫_0^{cτ} p_s(z) ds$.

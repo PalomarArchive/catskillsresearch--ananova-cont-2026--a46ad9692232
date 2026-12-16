@@ -1,5 +1,7 @@
 # The weak Hessian
 
+@import "IsWeakHessian_math.txt" {code_block=false}
+
 @import "IsWeakHessian_aisummary.txt" {code_block=false}
 
 @import "IsWeakHessian_ailean.txt" {code_block=false}

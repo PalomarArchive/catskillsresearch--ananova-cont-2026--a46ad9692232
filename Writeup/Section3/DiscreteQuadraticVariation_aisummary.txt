@@ -1,1 +1,1 @@
-The discrete quadratic variation of eq.
+The discrete quadratic variation of eq. (5): `∑_{t_{i+1} ≤ t} (x(t_{i+1}) - x(t_i))²` along a partition `π_n`.

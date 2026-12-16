@@ -1,0 +1,7 @@
+**Definition** (`generalLocalIto.energy`). The energy $A(u, ω) = ∫_0^u |θ(s, ω)|^{2} ds$ of an integrand $θ$.
+
+**Definition** (`generalLocalIto.localizingTime`). The localizing times $σ_n = \inf \{t ≥ 0 : ∫_0^t |θ(s)|^{2} ds > n\}$.
+
+**Definition** (`generalLocalIto.localizedIntegrand`). The integrand stopped at $σ_n$: $θ(u) 1_{u ≤ σ_n}$, so that $∫_0^{t ∧ σ_n} θ dB = ∫_0^t θ(u) 1_{u ≤ σ_n} dB(u)$.
+
+**Definition** (`IsGeneralLocalItoIntegral`). $J$ is the (general) local Itô integral $J(t) = ∫_0^t θ(s) \cdot  dB(s)$, $t ∈ [0, T]$, under $ℙ_x$, of a progressively measurable integrand $θ$ with $∫_0^T |θ(s)|^{2} ds < ∞$ almost surely (the stochastic integral of Proposition 5.4, where no integrability of $E ∫ |θ|^{2}$ is available). It is the standard localization at $σ_n = \inf \{t : ∫_0^t |θ|^{2} > n\}$: * the stopped integrals $J^n(t) := ∫_0^{t ∧ σ_n} θ dB = ∫_0^t θ 1_{u ≤ σ_n} dB$ are $L^{2}$ stochastic integrals, taken in versions with continuous paths on $[0, T]$; * $J$ has continuous paths on $[0, T]$ and $J(t) = J^n(t)$ for $t ≤ σ_n$. Since $σ_n ↑ ∞$ a.s., $J$ is determined up to indistinguishability.

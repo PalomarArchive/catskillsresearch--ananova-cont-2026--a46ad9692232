@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 22, Proposition 5.3 proof, Doob's inequality (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, the $L^2$ isometry for stopped martingales (FPSrecovered.tex l. 26)**
 
-The identification of the pathwise integral with the Itô integral uses an $L^2$ maximal inequality for the stopped martingale of stochastic integrals, in the usual way.
+For continuous local martingales starting at zero, uniform convergence in probability to zero implies convergence of the quadratic variation at $T$ to zero in probability. This follows, for example, by stopping when the absolute value first exceeds $\varepsilon$ and applying the $L^2$ isometry to the bounded stopped martingales.
 
 </div>

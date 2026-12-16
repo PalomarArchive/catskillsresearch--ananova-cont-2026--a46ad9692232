@@ -1,5 +1,7 @@
 # Discrete quadratic variation (eq. (5))
 
+@import "DiscreteQuadraticVariation_math.txt" {code_block=false}
+
 @import "DiscreteQuadraticVariation_aisummary.txt" {code_block=false}
 
 @import "DiscreteQuadraticVariation_ailean.txt" {code_block=false}

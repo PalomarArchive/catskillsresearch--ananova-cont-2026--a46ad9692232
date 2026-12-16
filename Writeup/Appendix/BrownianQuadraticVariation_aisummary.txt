@@ -1,0 +1,1 @@
+v3, Section 5.2: if `∑_n |π_n| < ∞` then Brownian paths belong to `Q^π([0,T]; ℝ^d)` with `[B]_π(t) = t I_d`, almost surely for every starting point.

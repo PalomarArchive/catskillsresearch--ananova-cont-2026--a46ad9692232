@@ -7,7 +7,6 @@ digraph Preliminaries {
   edge [color="#64748b", arrowsize=0.6];
 
   "Basic/ContDiffBounded" [label="Bounded $C^k$ functions", URL="Preliminaries/ContDiffBounded.md", tooltip="WeakPathwiseIto/Basic/ContDiffBounded.lean"];
-  "Basic/FunctionOscillation" [label="The oscillation modulus", URL="Preliminaries/FunctionOscillation.md", tooltip="WeakPathwiseIto/Basic/FunctionOscillation.lean"];
   "Basic/Rd" [label="Euclidean space $\\mathbb\nR^d$", URL="Preliminaries/Rd.md", tooltip="WeakPathwiseIto/Basic/Rd.lean"];
   "Basic/IsCubeOrBall" [label="Cubes and balls", URL="Preliminaries/IsCubeOrBall.md", tooltip="WeakPathwiseIto/Basic/IsCubeOrBall.lean"];
   "Basic/Partition" [label="Partitions of $[0,T]$", URL="Preliminaries/Partition.md", tooltip="WeakPathwiseIto/Basic/Partition.lean"];

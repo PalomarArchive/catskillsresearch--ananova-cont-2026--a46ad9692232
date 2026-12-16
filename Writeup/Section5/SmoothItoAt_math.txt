@@ -1,0 +1,10 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, proof of Theorem 5.1, the smooth pathwise Itô formula (itosobolev.tex ll. 882–885)**
+
+Finally, the smooth pathwise Ito formula gives
+$$
+\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s)=F_m(\omega(t))-F_m(\omega(0))-\frac12[\nabla F_m(\omega),\omega]_\pi(t).
+$$
+
+</div>

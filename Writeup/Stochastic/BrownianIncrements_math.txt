@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, Appendix B, increments of $B$ (AppendixB.tex ll. 2–6)**
+
+We first note that $[B]_\pi(t)=tI_d$ almost surely under $\mathbb P_x$ for every $x$. Indeed, for each pair of coordinates $j,k$, the variables
+$$
+\Delta_i^n B^j\Delta_i^n B^k-\delta_{jk}\Delta t_i^n
+$$
+are independent and centred for each $n$, with total variance bounded by $C_d T|\pi_n|$, where $\delta_{jk}$ is the Kronecker symbol. Doob's $L^2$ inequality and Borel--Cantelli, using $\sum_n|\pi_n|<\infty$, give convergence of the partial sums to zero uniformly over partition points. Since $|\pi_n|\to0$, the claimed quadratic variation identity follows uniformly in $t$ for sums over completed partition intervals.
+
+</div>

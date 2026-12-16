@@ -1,0 +1,1 @@
+For the `L²` Itô integral `I` of a progressive integrand `H` (`IsL2ItoIntegral`).

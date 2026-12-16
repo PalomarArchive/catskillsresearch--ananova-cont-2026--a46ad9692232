@@ -1,0 +1,1 @@
+Remark 5.6 of arXiv:2608.07365v3: the proof of Proposition 5.5 uses balancedness of the partition (Assumption 1, eq. (27)) only to control the left endpoint terms in eq. (endpoint-control); it suffices that `M₂ := sup_{n, i ≥ 1} Δt_i^n / Δt_{i-1}^n < ∞`, and no condition on the ratio of successive mesh sizes is imposed.

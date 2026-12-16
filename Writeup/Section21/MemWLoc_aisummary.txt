@@ -1,1 +1,0 @@
-The local Sobolev space `W^{k,p}_loc(ℝ^d)`: `f` and its weak derivatives of order `≤ k` are `L^p` on every compact set.

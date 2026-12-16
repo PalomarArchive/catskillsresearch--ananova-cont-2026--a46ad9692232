@@ -1,7 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 13, Definition 4.3 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Definition 4.3 (itosobolev.tex ll. 484–496)**
 
-The path-dependent Sobolev space $\mathcal W^2_{\omega,\pi}$ consists of functions in $W^{2,1}(\mathbb R^d)$ that admit a smooth approximating sequence whose Hessians are Cauchy in the occupation seminorm (eq. (8)). It is along this sequence that the pathwise integral and covariation of §5 are constructed.
+**Definition 4.3 (Pathwise Sobolev space $W^2_{\omega,\pi}$).** Let $\omega\in Q^\pi([0,T],\mathbb R^d)$ satisfy (6).
+Define $W^2_{\omega,\pi}$ to be the set of $F\in W^{2,1}(\mathbb R^d)$
+for which the precise representative (3) of $F$ exists
+and is finite at every point of $\omega([0,T])$, and for which there
+exists a sequence $(F_m)_{m\geq1}\subset C_b^2(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ satisfying
+$$\begin{aligned}
+F_m(\omega(t))&\longrightarrow F(\omega(t)),\qquad t\in[0,T],\\
+\|\nabla^2F_m-\nabla^2F\|_{W^0_{\omega,\pi}}&\longrightarrow0.
+\end{aligned}\tag{8}$$
 
 </div>

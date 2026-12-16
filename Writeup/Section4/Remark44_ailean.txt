@@ -1,25 +1,91 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+Let `ω ∈ C([0,T]; ℝ^d) ∩ Q_π` with (6) and `𝓛^{π_n}_ω ⇀ ℓ^{ω,π}_T` in `L^r(ℝ^d)`, `r ∈ (1, ∞]` (weak-* for `r = ∞`), `ℓ ≥ 0`. Then `ℓ` is the density of the quadratic-variation occupation measure: `∫ φ ℓ dx = ∫_0^T φ(ω(t)) d tr[ω]_π(t)` for `φ ∈ C_c(ℝ^d)`.
 
-**Remark 4.4** (density of the occupation measure). Let `ω ∈ C([0,T]; ℝ^d) ∩ Q_π` with (6) and `𝓛^{π_n}_ω ⇀ ℓ^{ω,π}_T` in `L^r(ℝ^d)`, `r ∈ (1, ∞]` (weak-* for `r = ∞`), `ℓ ≥ 0`. Then `ℓ` is the density of the quadratic-variation occupation measure: `∫ φ ℓ dx = ∫_0^T φ(ω(t)) d tr[ω]_π(t)` for `φ ∈ C_c(ℝ^d)`.
+**Alignment notes.** Formalized for $r\in(1,\infty]$, with weak-$*$ convergence at $r=\infty$. The v3 last paragraph (Brownian paths under $\sum_n|\pi_n|<\infty$ have a Lebesgue-null range, so no weak $L^r$ limit density exists) is formalized in full. Route note: the paper says in one line that singletons are polar for $d\ge2$; here $B_{1,2}(\{x\})=0$ is proved directly with the truncated-kernel test functions $\min(g_1,n)\mathbf 1_{\text{ball}}/a_n$, $a_n=\|\cdot\|_2^2\to\infty$ (since $|z|^{2-2d}$ is not integrable at $0$ for $d\ge2$), followed by the polar$\iff(1,2)$-polar equivalence; Lebesgue-nullity of the range uses Fubini on the closed set $\{(w,y):y\in w([0,T])\}$.
 
-**Alignment notes.** Formalized for $r\in(1,\infty]$, with weak-$*$ convergence at $r=\infty$. The last paragraph of the remark (that the occupation density does not in general characterise all of $\mathcal W^2_{\omega,\pi}$) is an informal comment and is not formalized.
+**Theorem** (`remark_4_4_density`). **Remark 4.4** (density of the occupation measure). Let $ω ∈ C([0,T]; ℝ^d) ∩ Q_{π}$ with (6) and $𝓛^{π_n}_{ω} ⇀ ℓ^{ω,π}_T$ in $L^r(ℝ^d)$, $r ∈ (1, ∞]$ (weak-* for $r = ∞$), $ℓ ≥ 0$. Then $ℓ$ is the density of the quadratic-variation occupation measure: $∫ φ ℓ dx = ∫_0^T φ(ω(t)) d tr[ω]_{π}(t)$ for $φ ∈ C_c(ℝ^d)$.
 
-**Theorem** (`remark_4_4_density`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.integrable_mul_conj`). For $1 < r$, $g ∈ L^{r'}$ and $f ∈ L^r$, $g f$ is integrable.
 
-**Theorem** (`remark_4_4.integrable_mul_conj`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.lintegral_ofReal_mul_eq`). For nonnegative $f, g$ with $g f$ integrable, $∫⁻ g f = ∫ g f$.
 
-**Theorem** (`remark_4_4.lintegral_ofReal_mul_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4_seminorm`). **Remark 4.4** (explicit seminorm). Under the hypotheses of Remark 4.4 (density of the occupation measure), for every $h ∈ L^{r'}(ℝ^d)$, $‖h‖_{W^0_{ω,π}} = ∫ |h(x)| ℓ^{ω,π}_T(x) dx = ‖h‖_{L^1(μ^{π}_{ω,T})}$.
 
-**Theorem** (`remark_4_4_seminorm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.tendsto_mollify_of_continuousAt`). Mollifications $F ⋆ ψ_n$ of a locally integrable $F$ converge to $F(x)$ at every point of continuity $x$.
 
-**Theorem** (`remark_4_4.tendsto_mollify_of_continuousAt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.lintegral_le_eLpNorm_mul`). For $ℓ ≥ 0$, $∫ |g| ℓ ≤ ‖g‖_{L^{r'}} ‖ℓ‖_{L^r}$.
 
-**Theorem** (`remark_4_4.lintegral_le_eLpNorm_mul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.conjExponent_facts`). For $r>1$ the conjugate exponent $r' = r/(r-1)$ is finite and $r'\ge1$.
 
-**Theorem** (`remark_4_4.conjExponent_facts`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.aestronglyMeasurable_mollify_sub`). $ψ ⋆ H - H$ is a.e. strongly measurable for a continuous compactly supported $ψ$ and a locally integrable $H$.
 
-**Theorem** (`remark_4_4.aestronglyMeasurable_mollify_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.tendsto_seminorm_mollify_sub`). For $H ∈ L^{r'}$ and a mollifier $ψ_n$, $‖ψ_n ⋆ H - H‖_{W^0_{ω,π}} → 0$.
 
-**Theorem** (`remark_4_4.tendsto_seminorm_mollify_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4`). **Remark 4.4** (inclusion). Under the hypotheses of Remark 4.4 (density of the occupation measure), $\{F ∈ W^{2,1}(ℝ^d) ∩ C(ℝ^d) : ∇^{2}F ∈ L^{r'}(ℝ^d)\} ⊆ 𝓦^2_{ω,π}$, $r' = r/(r-1)$.
 
-**Theorem** (`remark_4_4`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`remark_4_4.occupationConstant_pos`). The constant $c_d$ of (7) is positive.
+
+**Theorem** (`remark_4_4.piece_self`). The single-increment density of a degenerate increment vanishes: $𝓛_{a,a} = 0$.
+
+**Theorem** (`remark_4_4.piece_eq_indicator`). For $a\ne b$: $𝓛_{a,b}(x) = c_d\big(|x-a|^{2-d}+|x-b|^{2-d}\big)1_{Q}(x)$, where $Q$ is the increment ball of $a,b$.
+
+**Theorem** (`remark_4_4.measurableSet_incrementBall`). Increment balls are measurable.
+
+**Theorem** (`remark_4_4.incrementBall_subset_ball`). The increment ball of $a,b$ lies in the open ball about the origin of radius $|\tfrac{a+b}2|+\tfrac12|b-a|+1$.
+
+**Theorem** (`remark_4_4.dist_midpoint_half`). The radius of the increment ball: $|\tfrac{a+b}2-a| = \tfrac12|a-b|$.
+
+**Theorem** (`remark_4_4.norm_sub_left_le`). On the increment ball, $|x - a| ≤ |b - a|$.
+
+**Theorem** (`remark_4_4.norm_sub_right_le`). On the increment ball, $|x - b| ≤ |b - a|$.
+
+**Theorem** (`remark_4_4.piece_le`). For $d\le2$ the single-increment density is bounded: $𝓛_{a,b}(x)\le2c_d|a-b|^{2-d}$.
+
+**Theorem** (`remark_4_4.remark_4_4_bounded_hasCompactSupport`). **Remark 4.4**: each discrete density $𝓛^{π_n}_{ω}$ is bounded and has compact support.
+
+**Theorem** (`remark_4_4.integrableOn_norm_sub_rpow_neg`). For $s < d$, $x ↦ |x - y|^{-s}$ is integrable on balls.
+
+**Theorem** (`remark_4_4.memLp_piece`). For $1 ≤ r < d/(d-2)$, a single-increment density is in $L^r$.
+
+**Theorem** (`remark_4_4.not_integrableOn_rpow_closedBall`). For $s ≥ d$ and $m ≠ 0$, $z ↦ |z|^{-s}$ is not integrable on $\bar{B}(m, |m|)$, a ball with $0$ on its boundary (it contains its own image under $z ↦ z/2$, which multiplies the integral by $2^{s-d} ≥ 1$).
+
+**Theorem** (`remark_4_4.not_memLp_piece_of_le`). For $a ≠ b$ and finite $r ≥ d/(d-2)$, the single-increment density is not in $L^r$ (its $|x - a|^{2-d}$ singularity at the endpoint $a$ of the increment ball).
+
+**Theorem** (`remark_4_4.remark_4_4_memLp_piece_iff`). **Remark 4.4** ($d ≥ 3$, single increment): a nonzero single-increment density $𝓛^{n,i}_{ω}$ (an increment from $a$ to $b ≠ a$) belongs to $L^r$, $1 ≤ r ≤ ∞$, iff $r < d/(d-2)$.
+
+**Theorem** (`remark_4_4.remark_4_4_memLp_iff`). **Remark 4.4**: since the densities are nonnegative, every nonzero $𝓛^{π_n}_{ω}$ belongs to $L^r$, $1 ≤ r ≤ ∞$, iff $r < d/(d-2)$.
+
+**Theorem** (`remark_4_4.remark_4_4_not_weakLpTendsto`). **Remark 4.4** (failure of the weak-$L^r$ hypothesis): if the range $ω([0,T])$ is Lebesgue-null and $tr[ω]_{π}$ charges $[0,T]$, then $𝓛^{π_n}_{ω}$ has no weak $L^r$ limit $ℓ ≥ 0$: the weighted occupation measure is singular.
+
+**Theorem** (`remark_4_4.lintegral_besselKernel_sq_eq_top`). $∫_{\bar{B}(0,δ)} g_1^{2} = ∞$ for every $δ > 0$ when $d ≥ 2$.
+
+**Theorem** (`remark_4_4.besselCapacity_le_of_admissible`). Every admissible test function bounds the capacity (Definition 2.7).
+
+**Theorem** (`remark_4_4.measurable_besselKernel_one`). $g_1$ is measurable.
+
+**Definition** (`remark_4_4.truncKernel`). The truncated kernel $v_n = \min (g_1, n) 1_{\bar{B}(0,1)}$.
+
+**Theorem** (`remark_4_4.truncKernel.measurable`). The truncated kernel $v_n$ is measurable.
+
+**Theorem** (`remark_4_4.truncKernel.nonneg`). The truncated kernel is nonnegative: $v_n\ge0$.
+
+**Theorem** (`remark_4_4.truncKernel.le_kernel`). The truncated kernel is dominated by the Bessel kernel: $v_n\le g_1$.
+
+**Theorem** (`remark_4_4.truncKernel.lintegral_sq_lt_top`). $a_n = ‖v_n‖_{2}^{2} < ∞$.
+
+**Theorem** (`remark_4_4.truncKernel.tendsto_lintegral_sq`). $a_n → ∞$ (monotone convergence and $∫_{\bar{B}(0,1)} g_1^{2} = ∞$).
+
+**Theorem** (`remark_4_4.isNull_singleton`). For $d ≥ 2$ every singleton is $(1,2)$-polar, $B_{1,2}(\{x\}) = 0$. Test functions $h_n(y) = a_n^{-1} v_n(x - y)$: $g_1 ⋆ h_n(x) ≥ 1$ and $‖h_n‖_{2}^{2} = a_n^{-1} → 0$.
+
+**Theorem** (`remark_4_4.isBrownianPolar_singleton`). For $d ≥ 2$, $T > 0$, singletons are polar for Brownian motion (Definition 2.8 via [Fuk93, p. 25]).
+
+**Theorem** (`remark_4_4.remark_4_4_brownian_range_null`). **Remark 4.4** (Brownian range): for $d ≥ 2$ and $T > 0$, the Brownian range $B([0,T])$ has Lebesgue measure zero $ℙ_x$-almost surely, for every starting point $x$ (singletons are polar, then Fubini over $(ω, y)$).
+
+**Theorem** (`remark_4_4.remark_4_4_brownian_path_range_null`). **Remark 4.4** (Brownian range, path form): for $d ≥ 2$, $T > 0$, $ℙ_x$-a.s. the path $t ↦ B(t)$ has Lebesgue-null range $B([0,T])$, which is the null-range hypothesis in the failure statement of Remark 4.4.
+
+**Theorem** (`remark_4_4.continuousOn_brownianPath`). Every path $t\mapsto B(t)$ of the canonical Wiener space is continuous on $[0,T]$.
+
+**Theorem** (`remark_4_4.discreteQuadraticVariation_add_self`). $∑ (2Δy)^{2} = 4 ∑ (Δy)^{2}$.
+
+**Theorem** (`remark_4_4.trace_eq_of_covariation`). If $[ω]_{ii}(t) = t$ on $[0,T]$ for all $i$, then $tr[ω]_{π}(t) = d t$ there.
+
+**Theorem** (`remark_4_4.remark_4_4_brownian_not_weakLpTendsto`). **Remark 4.4** (Brownian motion, $d ≥ 2$): for $T > 0$ and $∑_n |π_n| < ∞$, $ℙ_x$-almost surely the Brownian path has Lebesgue-null range and quadratic variation with nonzero trace, so the weak-$L^r$ hypothesis of Remark 4.4 fails: $𝓛^{π_n}_B$ has no weak $L^r$ limit $ℓ ≥ 0$, $1 < r ≤ ∞$.

@@ -1,9 +1,5 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+**Definition** (`IsCubeOrBall.openCube`). The open axis-parallel cube $\{y : |y^i - c^i| < r ∀ i\}$ of centre $c$ and half-side $r$.
 
-The open axis-parallel cube `{y : |y^i - c^i| < r ∀ i}` of centre `c` and half-side `r`.
+**Definition** (`IsCubeOrBall.closedCube`). The closed axis-parallel cube $\{y : |y^i - c^i| ≤ r ∀ i\}$ of centre $c$ and half-side $r$.
 
-**Definition** (`openCube`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`closedCube`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`IsCubeOrBall`). Stated and proved in Lean; see the source listing below.
+**Definition** (`IsCubeOrBall`). $Q ⊂ ℝ^d$ is "either a cube or a ball" (Section 2.1, before Theorem 2.1): an open or closed Euclidean ball, or an open or closed axis-parallel cube, of positive radius (half-side).

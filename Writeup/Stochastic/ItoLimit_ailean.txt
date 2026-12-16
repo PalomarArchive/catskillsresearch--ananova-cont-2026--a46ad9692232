@@ -1,0 +1,19 @@
+Then `∫_0^T |θ_m - θ_k|² → 0` in probability (`energy_cauchy_in_prob`: Doob's weak `L¹` inequality and the discrete-stopping energy bound), hence by Fatou `∫_0^T |θ - θ_m|² → 0` in probability and `∫_0^T |θ|² < ∞` a.s. (`energy_sub_tendsto_in_prob`, `ae_energy_lt_top`). No martingale representation theorem is used.
+
+**Theorem** (`itoLimit.aemeasurable_section`). Time sections of a progressive process are a.e. measurable on $(0, T]$.
+
+**Theorem** (`itoLimit.aemeasurable_iSup_Icc_enorm`). $\sup _{t ≤ T} |X(t)|$ is a.e. measurable for a.e. continuous $X$.
+
+**Theorem** (`itoLimit.measure_eventually_le`). If $P(s_k)\le δ$ for all $k\ge M$, then $P(\liminf_ks_k)\le δ$.
+
+**Theorem** (`itoLimit.energy_cauchy_in_prob`). **Energy of differences is Cauchy in probability** when the terminal values are Cauchy in $L^{1}$.
+
+**Theorem** (`itoLimit.energy_sub_tendsto_in_prob`). **Fatou in probability**: if moreover $θ_m → θ$ for $ds ⊗ dP$-a.e. $(s, ω)$, then $∫_0^T |θ - θ_m|^{2} → 0$ in probability.
+
+**Theorem** (`itoLimit.ae_energy_lt_top`). Let $J_m = \int\theta_m\,dB$ be $L^2$ Itô integrals with continuous paths whose terminal values $J_m(T)$ are Cauchy in $L^1$, and suppose $\theta_m\to\theta$ for $ds\otimes\mathbb P_x$-almost every $(s,\omega)$, with $\theta$ progressive. Then $\int_0^T|\theta|^2\,ds<\infty$ almost surely.
+
+**Theorem** (`itoLimit.energy_sub_comm`). $\int_0^u|a-b|^2 = \int_0^u|b-a|^2$.
+
+**Theorem** (`itoLimit.tendsto_lintegral_min`). Convergence in probability of nonnegative variables gives $E \min (X_m, K) → 0$.
+
+**Theorem** (`itoLimit.exists_isGeneralLocalItoIntegral_limit`). **Limits of $L^{2}$ Itô integrals.** If $J_m = ∫ θ_m dB$ are continuous $L^{2}$ Itô integrals with $J_m(T)$ Cauchy in $L^{1}(P)$ and $θ_m → θ$ for $ds ⊗ dP$-a.e. $(s, ω)$, with $θ$ progressive, then $θ$ has a general local Itô integral $J$ and $J_m → J$ uniformly on $[0, T]$ in probability.

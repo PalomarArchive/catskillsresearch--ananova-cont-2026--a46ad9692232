@@ -1,5 +1,7 @@
 # Basic facts about nonnegative potentials
 
+@import "NonnegPotentialBasic_math.txt" {code_block=false}
+
 @import "NonnegPotentialBasic_aisummary.txt" {code_block=false}
 
 @import "NonnegPotentialBasic_ailean.txt" {code_block=false}
