@@ -184,6 +184,8 @@ VERIFIED: set[str] = {
     "Appendix.AppendixBTimeFluct",
     "Appendix.AppendixBEq41",
     "Appendix.AppendixBEq41Rewards",
+    "Appendix.AppendixBSmooth",
+    "Appendix.AppendixBSmoothSums",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -276,6 +278,8 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.AppendixBTimeFluct": "Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), novel proof (subgoals)",
     "Appendix.AppendixBEq41": "Theorem 5.2 / App. B eq. (41), novel proof",
     "Appendix.AppendixBEq41Rewards": "Theorem 5.2 / App. B eq. (41) for the three rewards, novel proof",
+    "Appendix.AppendixBSmooth": "Theorem 5.2 / App. B weighted right-endpoint sums, uniformly in t (subgoals)",
+    "Appendix.AppendixBSmoothSums": "Theorem 5.2 / App. B the three sums for continuous h, novel proof",
     "Main.Remark54": "Remark 5.4",
 }
 
