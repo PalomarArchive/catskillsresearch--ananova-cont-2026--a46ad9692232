@@ -89,6 +89,7 @@ public import WeakPathwiseIto.Appendix.AppendixBGaussian
 public import WeakPathwiseIto.Appendix.AppendixBMoments
 public import WeakPathwiseIto.Appendix.AppendixBSums
 public import WeakPathwiseIto.Appendix.AppendixBFluctuation
+public import WeakPathwiseIto.Appendix.AppendixBDomination
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Smooth.Corollary32
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation
