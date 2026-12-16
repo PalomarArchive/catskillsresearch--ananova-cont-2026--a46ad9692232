@@ -10,10 +10,10 @@ public import WeakPathwiseIto.Occupation.Lemma42
 public import WeakPathwiseIto.Smooth.Proposition31
 public import WeakPathwiseIto.Smooth.FollmerItoFormula
 
-/-! # The smooth pathwise Itô formula at every `t ∈ [0,T]` (eq. (21) of Theorem 5.1)
+/-! # The smooth pathwise Itô formula at every `t ∈ [0,T]` (eq. (14) of Theorem 5.1 for smooth F; v2 eq. (21))
 
 Corollary 3.2 is stated at `t = T`; the proof of Theorem 5.1 uses it at every `t ∈ [0,T]`
-(eq. (21)). We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment. -/
+(eq. (14); v2 eq. (21)). We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment. -/
 
 @[expose] public section
 
@@ -208,7 +208,7 @@ theorem tendsto_trapezoid {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : 
 
 end ito_at
 
-/-- **Subgoal** (Theorem 5.1 proof, eq. (21)): the smooth pathwise Itô formula at every
+/-- **Subgoal** (Theorem 5.1 proof, eq. (14); v2 eq. (21)): the smooth pathwise Itô formula at every
 `t ∈ [0,T]`: for `f ∈ C²_b` the left Riemann sums converge to
 `f(ω(t)) - f(ω(0)) - ½ [∇f(ω), ω]_π(t)`. -/
 theorem ito_at {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn ω (Icc 0 T))

@@ -233,7 +233,7 @@ namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Subgoal** (Appendix C, `B(0) = x₀`, `ℙ_{x₀}`-almost surely). -/
+/-- **Subgoal** (Corollary 5.3 proof, `B(0) = x₀`, `ℙ_{x₀}`-almost surely). -/
 theorem ae_path_zero (hT : 0 ≤ T) (x₀ : Rd d) :
     ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), CanonicalWienerSpace.path ω 0 = x₀ := by
   obtain ⟨Ω', _, Q, W, hW, hQ, hB, -, hP⟩ := CanonicalWienerSpace.isLaw_P (T := T) x₀
@@ -257,7 +257,7 @@ theorem ae_path_zero (hT : 0 ≤ T) (x₀ : Rd d) :
   filter_upwards [hz] with ω' hω'
   simp [CanonicalWienerSpace.path, CanonicalWienerSpace.B, CanonicalWienerSpace.ofCoords, h0, hω']
 
-/-- **Subgoal** (Appendix C, Brownian paths are continuous on `[0, T]`). -/
+/-- **Subgoal** (Corollary 5.3 proof, Brownian paths are continuous on `[0, T]`). -/
 theorem continuousOn_path (ω : CanonicalWienerSpace d T) :
     ContinuousOn (CanonicalWienerSpace.path ω) (Icc 0 T) := by
   rw [continuousOn_iff_continuous_domRestrict]

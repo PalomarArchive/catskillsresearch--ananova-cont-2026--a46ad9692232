@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 6, Theorem 2.3 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Theorem 2.3 (itosobolev.tex ll. 163–177) (AI paraphrase)**
 
-Pointwise estimates in the same spirit as Theorem 2.1, now with the maximal function $M_1$ on the right-hand side, again after Bojarski–Hajłasz (their Theorem 3).
+Applying Theorem 2.1 and Lemma 2.2 on the ball with endpoints $x,y$: for $f\in W^{1,1}$ and Lebesgue points $x,y$, $|f(y)-f(x)|\le C_d(M_{|x-y|}(|\nabla f|)(x)+M_{|x-y|}(|\nabla f|)(y))|x-y|$; for $f\in W^{2,1}$ with $x$ also a Lebesgue point of $\nabla f$, the first-order Taylor remainder is bounded by $C_d(M_{|x-y|}(|\nabla^2f|)(x)+M_{|x-y|}(|\nabla^2f|)(y))|x-y|^2$.
 
 </div>

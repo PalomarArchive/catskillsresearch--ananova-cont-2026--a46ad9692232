@@ -1,0 +1,1 @@
+# Standard mollifications The sequence of standard mollifications `F_m = η_m * F`, `η_m(x) = m^d η(m x)`, used in Corollary 5.3 of arXiv:2608.07365v3.

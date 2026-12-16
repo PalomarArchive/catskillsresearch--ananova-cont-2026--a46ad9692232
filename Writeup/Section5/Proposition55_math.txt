@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 22, Proposition 5.5 (itosobolev.tex ll. 978–990) (AI paraphrase)**
+
+Under the assumptions of Corollary 5.3 and Assumption 1, choose a finite-valued Borel representative of $\nabla F$ agreeing with its precise representative at Lebesgue points, and set $S_n(t)=\sum_{t_{i+1}\le t}\nabla F(b_i)\cdot\Delta_iB$, $C_n(t)=\sum_{t_{i+1}\le t}(\nabla F(b_{i+1})-\nabla F(b_i))\cdot\Delta_iB$. There is a polar set $E$ such that for $x\notin E$, a.s., $S_n\to\int\nabla F(B)\,d^\pi B$ (28) and $C_n\to[\nabla F(B),B]_\pi$ (29) uniformly on $[0,T]$; the limits do not depend on the representative.
+
+</div>

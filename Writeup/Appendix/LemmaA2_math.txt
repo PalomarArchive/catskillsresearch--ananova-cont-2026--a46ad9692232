@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 25, Lemma A.2 (AppendixA.tex ll. 35–41) (AI paraphrase)**
+
+If $R_\tau\sim N(0,\tau I_d)$ and $1\le a\le2$, there is $C=C(a,d)$ such that for every $c\ge16$ and a.e. $z$, $\mathbb E[|R_\tau|^{2(a-1)}L_{0,R_\tau}(z)]\le C\tau^{a-1}\int_0^{c\tau}p_s(z)\,ds$ (34).
+
+</div>

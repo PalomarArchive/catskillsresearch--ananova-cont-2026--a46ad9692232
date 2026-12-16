@@ -2,7 +2,7 @@ The following is an AI-generated mathematical-English account of every declarati
 
 A partition `π = {0 = t_0 < t_1 < ⋯ < t_m = T}` of `[0, T]` (Section 3).
 
-**Alignment notes.** Section 3 defines the mesh as $\sup\{|t_{i+1}-t_i|:i=1,\dots,m(n)-1\}$ (omitting the first interval), while Assumption 1 uses $\max_i$. We use $\max_i$ throughout.
+**Alignment notes.** Section 3 defines the mesh as a supremum that omits the first interval, while Assumption 1 uses $\max_i$. We use $\max_i$ throughout. Sequences of partitions are indexed by $\mathbb N$ and conditions are imposed for $n\ge1$.
 
 **Structure** (`Partition`). Stated and proved in Lean; see the source listing below.
 

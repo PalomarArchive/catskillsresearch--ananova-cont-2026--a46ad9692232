@@ -1,0 +1,67 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 5.2 (v3), Appendix B, eqs. (39)–(41): the original authors' proof This file follows the martingale argument of Ananova–Cont (v3, Appendix B) for eqs. (39)–(41): * the martingale differences `D_i(h) = Y_i(h) - E_x[Y_i(h) | 𝓕_{t_i}]` (genuine conditional expectations, `condExp`, for the filtration `𝓕_{t_0} ≤ … ≤ 𝓕_{t_m}` of the partition); * eq. (39) (`vonBahrEsseen.eq_39`), conditional Jensen (`vonBahrEsseen.lintegral_rpow_sub_condExp_le`), eq. (38) and Borel–Cantelli give eq. (40) (`appendix_B_original.eq_40`): `max_{k ≤ m(n)} |∑_{i<k} D_i(h)| → 0` almost surely; * the conditional means are identified with the explicit Gaussian integrals `E_x[Y_i | 𝓕_{t_i}] = ∫ p_{Δt_i}(u) Φ_{Δt_i}(b_i, u) du` and `E_x[V_i | 𝓕_{t_i}] = ∫_0^{Δt_i} P_u(Mh)(b_i) du`, bounded by eq. (37) (`a = 1`), `s = cu` and eq. (35): `E_x[Y_i | 𝓕_{t_i}] ≤ C E_x[V_i(h) | 𝓕_{t_i}]`, `V_i(h) = ∫_{t_i}^{t_{i+1}} Mh(B(s)) ds`; * Jensen (Hölder) `∑_i E_x V_i^r ≤ |π_n|^{r-1} E_x ∫_0^T (Mh)^r(B)`, eq. (39) and Borel–Cantelli for the martingale differences of `V_i(h)`, and the combination give eq. (41) (`appendix_B_original.eq_41`). **Route notes.** (i) eq. (39) is proved by von Bahr–Esseen + Doob `L^r` instead of discrete BDG (see `Stochastic/VonBahrEsseen.lean`); (ii) the conditional means are computed explicitly against the Gaussian increment law (Markov property, `lintegral_past_increment` and `lintegral_mul_timeIntegral_eq`) and identified with `condExp` by the defining property.
+
+**Alignment notes.** Original authors' proof. Genuine conditional expectations (Mathlib `condExp`) along the partition filtration; $\mathbb E_x[Y_i|\mathcal F_{t_i}]$ is identified with the explicit Gaussian integral via the Markov property; eq. (40) is stated for a general interval reward; indices beyond $m(n)$ are padded with $0$.
+
+**Theorem** (`ae_tendsto_sup_sum_sub_condExp`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`condExp_toReal_ae_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`enorm_toReal_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`le_one_add_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ne_top_of_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_toReal_of_lintegral_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rpow_setLIntegral_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`partFiltration`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`partFiltration_of_lt`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`partFiltration_succ_of_lt`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`finSeq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sum_range_eq_sum_fin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`finSeq_fin`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`stronglyMeasurable_finSeq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_finSeq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`rewardSeq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`timeSeq`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`rewardMean`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_reward_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_rewardMean`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setLIntegral_reward_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`setLIntegral_timeIntegral_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rewardMean_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_ne_top_of_tsum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_abs_le_iSup`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_40`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`timeIntegral_rpow_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.

@@ -1,0 +1,1 @@
+# Brownian increments and elementary Itô calculus (infrastructure for Proposition 5.4 and Appendix B) Formerly `Main/Proposition53Steps.lean` (v2 Proposition 5.3); namespace `brownianIto` (was `proposition_5_3`).

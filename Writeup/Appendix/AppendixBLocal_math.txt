@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AppendixB.tex) (AI paraphrase)**
+
+For $h\in L^p_{\rm loc}$, apply the $L^r$ case to $h\mathbf 1_{B(0,R)}$; the path stays in a bounded set, and (18) follows from (17).
+
+</div>

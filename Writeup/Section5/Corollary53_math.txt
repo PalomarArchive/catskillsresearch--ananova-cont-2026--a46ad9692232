@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Corollary 5.3 (itosobolev.tex ll. 916–931) (AI paraphrase)**
+
+If $\pi$ satisfies (16) and $F\in W^{2,p}\cap W^{2,1}$, $1<p<\infty$, there is a polar set $E_F$ such that for $x\notin E_F$ there is an event $A_x$ of full $\mathbb P_x$-probability on which the standard mollifications $F_m=\eta_m*F$ satisfy (8), $F$ being evaluated by its precise representative; on $A_x$, $\mathcal T_{B,\pi}(\nabla^2F)=\nabla^2F$ in $L^1(\mu^T_B)$ (21), for any finite-valued Borel representative of the Hessian.
+
+</div>

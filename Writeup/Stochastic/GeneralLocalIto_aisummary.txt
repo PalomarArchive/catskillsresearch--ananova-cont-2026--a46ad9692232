@@ -1,0 +1,1 @@
+# The general local Itô integral (Proposition 5.4) Proposition 5.4 of arXiv:2608.07365v3 drops the assumption `F ∈ W^{1,2}_loc` of v2, so `∇F(B)` need not be square integrable up to the exit times of balls and the exit-time local integral `IsLocalItoIntegral` does not apply.

@@ -1,0 +1,11 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+**Eq. (16)** (mesh summability): for `1 < p < ∞` and `r = min(p, 2)`, `∑_{n ≥ 1} |π_n|^{r-1} < ∞`.
+
+**Alignment notes.** Eq. (16) with $r=\min(p,2)$, as `MeshSummable π (min p 2)`, imposed for $n\ge1$; it implies $\sum_n|\pi_n|<\infty$ (`summable_mesh`). v3 replaces the v2 Assumption 2 (geometric mesh decay) by this condition.
+
+**Definition** (`MeshSummable`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mesh_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`summable_mesh`). Stated and proved in Lean; see the source listing below.

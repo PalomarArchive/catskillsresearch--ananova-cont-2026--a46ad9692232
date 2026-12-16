@@ -1,0 +1,59 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 5.2 (v3), Appendix B: the fluctuation step (novel proof) **Novel proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`. The truncated rewards minus their means given `𝓕_{t_i}` (computed explicitly against the Gaussian increment law) are orthogonal in `L²`, with second moments bounded by `E Y_i^r` (`1 ≤ r ≤ 2`), and the part of `Y_i` above the truncation level has expectation bounded by `E Y_i^r` as well. Summability of `∑_n ∑_i E Y_i^r` (eq. (38) + eq. (16)) and Borel–Cantelli (Tonelli) then give the almost sure vanishing of the fluctuations, for any selection of intervals (e.g. `t_{i+1} ≤ t`).
+
+**Alignment notes.** Novel proof only. Replaces eqs. (39)–(40): with $Y^1=\min(Y,1)$ the centred truncated rewards are orthogonal in $L^2$, $\mathbb E D_i^2\le\mathbb EY_i^r$ and $\mathbb E\sum(Y_i-Y_i^1)\le\sum\mathbb EY_i^r$, so the error is summable by eq. (16) and vanishes a.s. by Tonelli and Borel–Cantelli.
+
+**Abbreviation** (`incLaw`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProbabilityMeasure_incLaw`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_past_increment`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`truncReward`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`reward`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`truncMean`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`fluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`truncReward_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`truncReward_le_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_truncReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`truncMean_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`truncMean_le_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_fluct_le_one`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_truncMean_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_fluct_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_fluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_truncReward_mem`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_fluct_mul_fluct`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_sq_sum_fluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ofReal_sq_integral_truncReward_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_fluct_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`min_one_sq_le_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sub_min_one_le_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_reward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_sum_reward_sub_truncMean`). Stated and proved in Lean; see the source listing below.

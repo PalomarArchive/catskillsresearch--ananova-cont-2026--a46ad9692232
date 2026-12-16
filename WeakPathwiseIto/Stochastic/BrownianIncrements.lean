@@ -11,18 +11,19 @@ public import WeakPathwiseIto.Main.IsItoIntegral
 /-! # Brownian increments and elementary Itô calculus (infrastructure for Proposition 5.4 and Appendix B)
 
 Formerly `Main/Proposition53Steps.lean` (v2 Proposition 5.3); namespace `brownianIto` (was
-`proposition_5_3`). The step labels P53.A–E below refer to the v2 proof.
+`proposition_5_3`). The step labels A–E below are those of the v2 proof of Proposition 5.3;
+v3 Proposition 5.4 and Appendix B use steps A and B.
 
 Route A (approved): a direct `d`-dimensional elementary Itô calculus for the canonical process
 `B` under `ℙ_x` and its natural filtration.
 
-* **P53.A** (this file, first part): `B` under `ℙ_x` has increments independent of the past
+* **Step A** (this file, first part): `B` under `ℙ_x` has increments independent of the past
   `𝓕_s = σ(B(v) : v ≤ s)`, with covariance `(t - s) I`; hence the elementary isometry inputs
   `E⟨ξ, B_t - B_s⟩² = (t - s) E|ξ|²` and the vanishing of cross terms.
-* **P53.B**: elementary isometry (the `L²` construction of the stopped integrals).
-* **P53.C**: `∇F_m(B) → G(B)` in `L²(ds)` in probability, off a polar set.
-* **P53.D**: Riemann sums along `π` converge in probability to the Itô integral.
-* **P53.E**: assembly (`proposition_5_3`). -/
+* **Step B**: elementary isometry (the `L²` construction of the stopped integrals).
+* **Step C**: `∇F_m(B) → G(B)` in `L²(ds)` in probability, off a polar set.
+* **Step D**: Riemann sums along `π` converge in probability to the Itô integral.
+* **Step E**: assembly of the v2 `proposition_5_3` (removed in v3). -/
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Subgoal** (P53.A, helper): a two-member family indexed by `Bool` is mutually independent
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): a two-member family indexed by `Bool` is mutually independent
 as soon as its two members are independent. -/
 theorem iIndepFun_bool {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {β : Type*} [MeasurableSpace β] {f : Bool → Ω → β} (h : IndepFun (f false) (f true) μ) :
@@ -56,7 +57,7 @@ theorem iIndepFun_bool {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsPr
       Finset.prod_singleton]
     exact h.measure_inter_preimage_eq_mul _ _ (hs false (by simp)) (hs true (by simp))
 
-/-- **Subgoal** (P53.A, independent Brownian coordinates: the joint past is independent of the
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, independent Brownian coordinates: the joint past is independent of the
 joint future increments). For independent real Brownian motions `W^1, …, W^d` and `s ≥ 0`, the
 past `(W^i_v)_{i, v ≤ s}` is independent of the shifted increments `(W^i_{s+u} - W^i_s)_{i, u}`. -/
 theorem indepFun_coords_past_shift {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'}
@@ -116,7 +117,7 @@ theorem indepFun_coords_past_shift {Ω' : Type*} [MeasurableSpace Ω'] {Q : Meas
     funext i u
     simp only [Function.comp_apply, X, piece, Bool.cond_true, shiftF, ← hω i]
 
-/-- **Subgoal** (P53.A, helper): independence transfers to an image measure: if `f ∘ G` and
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): independence transfers to an image measure: if `f ∘ G` and
 `g ∘ G` are independent under `Q`, then `f` and `g` are independent under `Q.map G`. -/
 theorem indepFun_map_of_comp {Ω Ω' β β' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     [MeasurableSpace β] [MeasurableSpace β'] {Q : Measure Ω'} {G : Ω' → Ω} (hG : AEMeasurable G Q)
@@ -128,14 +129,14 @@ theorem indepFun_map_of_comp {Ω Ω' β β' : Type*} [MeasurableSpace Ω] [Measu
     Measure.map_apply_of_aemeasurable hG (hf hA), Measure.map_apply_of_aemeasurable hG (hg hC)]
   exact h A C hA hC
 
-/-- **Subgoal** (P53.A, helper): the canonical coordinate `B(t)` is measurable on `Ω`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): the canonical coordinate `B(t)` is measurable on `Ω`. -/
 theorem measurable_B (t : ℝ) : Measurable (CanonicalWienerSpace.B (d := d) (T := T) t) := by
   unfold CanonicalWienerSpace.B
   by_cases h : t ∈ Icc 0 T
   · simp only [h, dite_true]; exact ContinuousMap.measurable_eval _
   · simp only [h, dite_false]; exact measurable_const
 
-/-- **Subgoal** (P53.A, canonical space): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, the past path
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, canonical space): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, the past path
 `(B(v))_{v ≤ s}` is independent of the increment `B(t) - B(s)`. -/
 theorem indepFun_past_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T) :
     IndepFun (fun (ω : CanonicalWienerSpace d T) (v : {v : Icc (0 : ℝ) T // (v : ℝ) ≤ s}) => ω v)
@@ -174,7 +175,7 @@ theorem indepFun_past_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s �
     simp_rw [sub_smul]
     rfl
 
-/-- **Subgoal** (P53.A): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, `B(t) - B(s)` is independent of the
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, `B(t) - B(s)` is independent of the
 natural `σ`-algebra `𝓕_s`. -/
 theorem indep_naturalSigma_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (ht : t ≤ T) :
@@ -184,7 +185,7 @@ theorem indep_naturalSigma_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst 
       (CanonicalWienerSpace.P (T := T) x) :=
   (IndepFun_iff_Indep _ _ _).1 (indepFun_past_increment x hs hst ht)
 
-/-- **Subgoal** (P53.A, helper): a concrete representation of `ℙ_x` as the image `Q.map G` of
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): a concrete representation of `ℙ_x` as the image `Q.map G` of
 independent real Brownian motions `W^i`, under which `B(t) - B(s) = ∑_i (W^i_t - W^i_s) e_i`. -/
 theorem exists_rep_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T) :
     ∃ (Ω' : Type) (_ : MeasurableSpace Ω') (Q : Measure Ω') (W : Fin d → ℝ≥0 → Ω' → ℝ)
@@ -208,16 +209,16 @@ theorem exists_rep_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ 
     rw [add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib]
     simp_rw [sub_smul]
 
-/-- **Subgoal** (P53.A, helper): the `i`-th coordinate of `∑_j a_j e_j` is `a_i`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): the `i`-th coordinate of `∑_j a_j e_j` is `a_i`. -/
 theorem coord_sum_smul_basisVec (a : Fin d → ℝ) (i : Fin d) :
     Rd.coord i (∑ j, a j • Rd.basisVec j) = a i := by
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right, Pi.single_apply]
 
-/-- **Subgoal** (P53.A, helper): each coordinate map `v ↦ v^i` is measurable. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): each coordinate map `v ↦ v^i` is measurable. -/
 theorem measurable_coord (i : Fin d) : Measurable (Rd.coord (d := d) i) :=
   (continuous_id.inner continuous_const).measurable
 
-/-- **Subgoal** (P53.A, increment moments): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, the increment
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, increment moments): under `ℙ_x`, for `0 ≤ s ≤ t ≤ T`, the increment
 `B(t) - B(s)` is square integrable, centred, with covariance `(t - s) I`. -/
 theorem increment_moments (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T) :
     MemLp (fun ω : CanonicalWienerSpace d T =>
@@ -270,19 +271,19 @@ theorem increment_moments (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) 
       simp only [h, Δ] at h0 ⊢
       rw [h0, zero_mul]
 
-/-- **Subgoal** (P53.A, helper): the coordinate `v^i = ⟨v, e_i⟩` is the `i`-th entry of `v`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): the coordinate `v^i = ⟨v, e_i⟩` is the `i`-th entry of `v`. -/
 theorem coord_apply (i : Fin d) (v : Rd d) : Rd.coord i v = v i := by
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
-/-- **Subgoal** (P53.A, helper): `⟨v, w⟩ = ∑_i v^i w^i`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): `⟨v, w⟩ = ∑_i v^i w^i`. -/
 theorem inner_eq_sum_coord (v w : Rd d) : ⟪v, w⟫ = ∑ i, Rd.coord i v * Rd.coord i w := by
   simp [coord_apply, PiLp.inner_apply, mul_comm]
 
-/-- **Subgoal** (P53.A, helper): `|v|² = ∑_i (v^i)²`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): `|v|² = ∑_i (v^i)²`. -/
 theorem norm_sq_eq_sum_coord (v : Rd d) : ‖v‖ ^ 2 = ∑ i, Rd.coord i v ^ 2 := by
   simp [EuclideanSpace.norm_sq_eq, coord_apply]
 
-/-- **Subgoal** (P53.A, helper): an `𝓕_s`-measurable real variable is independent of any
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): an `𝓕_s`-measurable real variable is independent of any
 measurable function of `B(t) - B(s)` under `ℙ_x`. -/
 theorem indepFun_naturalSigma_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (ht : t ≤ T) {f : CanonicalWienerSpace d T → ℝ}
@@ -298,7 +299,7 @@ theorem indepFun_naturalSigma_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (h
     ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono hg.comap_le
 
-/-- **Subgoal** (P53.A, one-step isometry): for `0 ≤ s ≤ t ≤ T` and `ξ ∈ L²(ℙ_x)`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, one-step isometry): for `0 ≤ s ≤ t ≤ T` and `ξ ∈ L²(ℙ_x)`
 `𝓕_s`-measurable, `E⟨ξ, B(t) - B(s)⟩² = (t - s) E|ξ|²`. -/
 theorem integral_inner_increment_sq (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (ht : t ≤ T) {ξ : CanonicalWienerSpace d T → Rd d}
@@ -343,7 +344,7 @@ theorem integral_inner_increment_sq (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst :
   rw [mul_comm]
   simp only [sq]
 
-/-- **Subgoal** (P53.A, helper): for `ξ ∈ L²` `𝓕_s`-measurable, `⟨ξ, B(t) - B(s)⟩ ∈ L²(ℙ_x)`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, helper): for `ξ ∈ L²` `𝓕_s`-measurable, `⟨ξ, B(t) - B(s)⟩ ∈ L²(ℙ_x)`. -/
 theorem memLp_inner_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (ht : t ≤ T) {ξ : CanonicalWienerSpace d T → Rd d}
     (hξ : Measurable[IsItoIntegral.naturalSigma d T s] ξ)
@@ -374,7 +375,7 @@ theorem memLp_inner_increment (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤
   rw [hexp]
   exact integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hint i j
 
-/-- **Subgoal** (P53.A, cross terms): for `0 ≤ s ≤ t ≤ s' ≤ t' ≤ T`, `ξ ∈ L²` `𝓕_s`-measurable
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step A, cross terms): for `0 ≤ s ≤ t ≤ s' ≤ t' ≤ T`, `ξ ∈ L²` `𝓕_s`-measurable
 and `η ∈ L²` `𝓕_{s'}`-measurable, `E[⟨ξ, B(t) - B(s)⟩ ⟨η, B(t') - B(s')⟩] = 0`. -/
 theorem integral_inner_increment_mul_eq_zero (x : Rd d) {s t s' t' : ℝ} (hs : 0 ≤ s)
     (hst : s ≤ t) (hts' : t ≤ s') (hst' : s' ≤ t') (ht' : t' ≤ T)
@@ -442,7 +443,7 @@ theorem integral_inner_increment_mul_eq_zero (x : Rd d) {s t s' t' : ℝ} (hs : 
   refine Finset.sum_eq_zero fun j _ => ?_
   rw [(hind j).integral_fun_mul_eq_mul_integral (hXint j).1 (hYint j).1, hmean j, mul_zero]
 
-/-- **Subgoal** (P53.B, helper): the grid intervals `(s_j, s_{j+1}]` of a monotone grid are
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step B, helper): the grid intervals `(s_j, s_{j+1}]` of a monotone grid are
 pairwise disjoint. -/
 theorem disjoint_Ioc_grid {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s) {j l : Fin k}
     (hjl : j ≠ l) :
@@ -451,7 +452,7 @@ theorem disjoint_Ioc_grid {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s) 
   · exact Ioc_disjoint_Ioc_of_le (hs (Fin.succ_le_castSucc_iff.2 h))
   · exact (Ioc_disjoint_Ioc_of_le (hs (Fin.succ_le_castSucc_iff.2 h))).symm
 
-/-- **Subgoal** (P53.B, helper): `|∑_j ξ_j 1_{(s_j, s_{j+1}]}(u)|² = ∑_j |ξ_j|² 1_{(s_j, s_{j+1}]}(u)`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step B, helper): `|∑_j ξ_j 1_{(s_j, s_{j+1}]}(u)|² = ∑_j |ξ_j|² 1_{(s_j, s_{j+1}]}(u)`. -/
 theorem norm_sq_elementaryValue {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s)
     (ξ : Fin k → CanonicalWienerSpace d T → Rd d) (u : ℝ) (ω : CanonicalWienerSpace d T) :
     ‖IsItoIntegral.elementaryValue s ξ u ω‖ ^ 2 =
@@ -467,7 +468,7 @@ theorem norm_sq_elementaryValue {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monoto
   · push Not at h
     simp [indicator_of_notMem (h _)]
 
-/-- **Subgoal** (P53.B, helper): `E[(∑_j ⟨ξ_j, B(s_{j+1}) - B(s_j)⟩)²] = ∑_j (s_{j+1} - s_j) E|ξ_j|²`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step B, helper): `E[(∑_j ⟨ξ_j, B(s_{j+1}) - B(s_j)⟩)²] = ∑_j (s_{j+1} - s_j) E|ξ_j|²`
 (diagonal terms by the one-step isometry, off-diagonal terms vanish). -/
 theorem integral_sq_elementaryIntegral (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
     (hs : Monotone s) (hs0 : s 0 = 0) (hsT : s (Fin.last k) ≤ T)

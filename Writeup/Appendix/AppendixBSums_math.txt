@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, eqs. (37)–(38) (AppendixB.tex) (AI paraphrase)**
+
+Taking expectations and summing over the partition, $\sum_i\mathbb E_xY_i^a\le C|\pi_n|^{a-1}\int_0^{cT}P_s(h^a)(x)\,ds$, finite off a polar set by Lemma A.1.
+
+</div>

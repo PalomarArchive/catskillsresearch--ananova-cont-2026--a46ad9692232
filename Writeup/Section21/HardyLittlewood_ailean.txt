@@ -1,9 +1,15 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-**Alignment notes.** The uncentred maximal theorem is imported from the Carleson project, not from Mathlib at our pin. Carleson's maximal function averages over all balls containing $x$; the paper's $M_1$ uses centred balls of radius $<1$. A two-lemma bridge gives $M_1 f\le Mf$ and the $L^p$ bound used in Appendix C.
+**Alignment notes.** The uncentred maximal theorem is imported from the Carleson project, not from Mathlib at our pin. A short bridge relates Carleson's maximal function (all balls containing $x$) to the paper's centred $M_R$ and $M$ and gives the $L^p$ bounds used in Theorem 5.2, Corollary 5.3, Proposition 5.5 and Lemma C.1.
+
+**Theorem** (`le_globalMaximalFunction_of`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`le_globalMaximalFunction`). Stated and proved in Lean; see the source listing below.
 
-**Theorem** (`lintegral_rpow_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`lintegral_rpow_le_of`). Stated and proved in Lean; see the source listing below.
 
 **Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_rpow_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_rpow_le_full`). Stated and proved in Lean; see the source listing below.

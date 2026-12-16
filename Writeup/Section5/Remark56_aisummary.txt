@@ -1,0 +1,1 @@
+# Remark 5.6 Remark 5.6 of arXiv:2608.07365v3: the proof of Proposition 5.5 uses balancedness of the partition (Assumption 1, eq.

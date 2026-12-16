@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Stochastic.BrownianIncrements
 public import WeakPathwiseIto.Main.IsL2ItoIntegral
 public import WeakPathwiseIto.Main.DoobL2
 public import WeakPathwiseIto.Stochastic.BrownianLaw
-/-! # The standard `L²` Itô integral used in the proof of Proposition 5.3
+/-! # The standard `L²` Itô integral used in the proof of Proposition 5.4 (v2 Proposition 5.3)
 
 The paper invokes the standard `L²` stochastic integral (for the stopped integrals `J^R`, for
 `J_m`, and for `D_m^R`) and the Burkholder–Davis–Gundy inequality. Neither is in Mathlib or the
@@ -582,7 +582,7 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
 
 The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô
 theory is only ever applied to random variables, namely elementary integrals of
-"a predictable step process" (paper, proof of Proposition 5.3: "Since the integrand is a
+"a predictable step process" (v2 paper, proof of Proposition 5.3: "Since the integrand is a
 predictable step process") and the stochastic integrals of the Borel integrand
 `∇F(B(s))` ("Choose a finite-valued Borel representative of ∇F"; "Therefore the stopped
 stochastic integral ... is well defined"). Correspondingly `IsL2ItoIntegral` requires

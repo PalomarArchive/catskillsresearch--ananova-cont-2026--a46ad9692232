@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, Proposition 5.4 (itosobolev.tex ll. 949–964) (AI paraphrase)**
+
+$\Delta F$ denotes the weak Laplacian, evaluated through any finite-valued Borel representative.
+
+</div>

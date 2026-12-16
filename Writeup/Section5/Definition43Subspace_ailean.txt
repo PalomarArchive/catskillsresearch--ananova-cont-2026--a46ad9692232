@@ -1,0 +1,41 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Definition 4.3: `W^2_{ω,π}` is a vector subspace of `W^{2,1}` with finite Hessian seminorm The prose after Definition 4.3 of the v3 text: the finite-limit convention (3) is linear on its domain of existence; together with the triangle inequality for the Hessian seminorm this shows that `W^2_{ω,π}` is a vector subspace of `W^{2,1}(ℝ^d)`, and the Hessian of any member has finite `W^0_{ω,π}` seminorm.
+
+**Alignment notes.** Placed in `Main/` rather than next to Definition 4.3 because it imports Theorem 5.1 (merging it into `Occupation/PathwiseSobolevSpace.lean` would create an import cycle).
+
+**Theorem** (`isWeakDerivative_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakDerivative_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memW_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakHessian_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isWeakHessian_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`average_ball_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`preciseRepresentative_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`preciseRepresentative_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`contDiffBounded_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`contDiffBounded_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`gradient_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`gradient_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`smoothHessian_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`smoothHessian_smul`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`zero_mem`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`definition_4_3_subspace`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`definition_4_3_hessian_finite`). Stated and proved in Lean; see the source listing below.

@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 13, Remark 4.4 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4, pp. 13–15 (itosobolev.tex ll. 517–662) (AI paraphrase)**
 
-If the discrete occupation densities converge weakly in $L^r$ ($r\in(1,\infty]$, weak-$*$ at infinity) to a density $\ell_\omega$, then the occupation seminorm becomes the $L^1(\ell_\omega\,dx)$ norm, and $W^{2,p}\subset\mathcal W^2_{\omega,\pi}$ for a conjugate $p$.
+If $L^{\pi_n}_\omega$ converges weakly in $L^r$ ($r\in(1,\infty]$, weak-$*$ at $\infty$) to $\ell^{\omega,\pi}_T\ge0$, then $\ell$ is the density of $\mu^T_\omega$, the seminorm is the $L^1(\ell\,dx)$ norm on the relevant functions, and $W^{2,p}\cap W^{2,1}\subset W^2_{\omega,\pi}$ for the conjugate exponent. Such a density need not exist: for $d\ge2$ singletons are polar, Brownian paths have Lebesgue-null range, and under $\sum_n|\pi_n|<\infty$ the measure $\mu^T_B$ charges that null range, so no weak $L^r$ limit exists.
 
 </div>

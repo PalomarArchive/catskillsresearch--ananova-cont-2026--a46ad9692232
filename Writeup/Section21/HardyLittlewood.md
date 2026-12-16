@@ -1,4 +1,4 @@
-# The Hardy–Littlewood bound for $M_1$
+# The Hardy–Littlewood maximal inequality
 
 @import "HardyLittlewood_aisummary.txt" {code_block=false}
 

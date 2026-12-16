@@ -1,0 +1,11 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+The energy `A(u, ω) = ∫_0^u |θ(s, ω)|² ds` of an integrand `θ`.
+
+**Definition** (`energy`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`localizingTime`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`localizedIntegrand`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`IsGeneralLocalItoIntegral`). Stated and proved in Lean; see the source listing below.

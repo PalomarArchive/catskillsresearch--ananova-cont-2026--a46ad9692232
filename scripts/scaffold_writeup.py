@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEAN_DIR = ROOT / "WeakPathwiseIto"
 WRITEUP = ROOT / "Writeup"
 GITHUB = "https://github.com/catskillsresearch/ananova-cont-2026/blob/main/"
-SOURCE_LABEL = "Ananova–Cont (arXiv:2608.07365v2)"
+SOURCE_LABEL = "Ananova–Cont (arXiv:2608.07365v3)"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from writeup_paper_boxes import PAPER_BOXES, MODULE_TITLES, SECTION_BLURBS, ALIGNMENT  # noqa: E402
@@ -43,16 +43,18 @@ SECTION_IDS = [
     "Section4",
     "Section5",
     "Appendix",
+    "Stochastic",
 ]
 
 SECTION_TITLES = {
     "Preliminaries": "Preliminaries",
-    "Section21": "Ananova–Cont §2.1 Sobolev spaces",
-    "Section22": "Ananova–Cont §2.2 Bessel potentials, capacity and polar sets",
-    "Section3": "Ananova–Cont §3 Smooth change of variable",
-    "Section4": "Ananova–Cont §4 Occupation measures and the path-dependent Sobolev space",
-    "Section5": "Ananova–Cont §5 Main results",
-    "Appendix": "Appendices A–B",
+    "Section21": "Ananova–Cont §2.1 Pointwise inequalities for Sobolev functions",
+    "Section22": "Ananova–Cont §2.2 Bessel characterization, capacity and polar sets",
+    "Section3": "Ananova–Cont §3 Change of variable for smooth functions",
+    "Section4": "Ananova–Cont §4 Occupation measures and the pathwise Sobolev space",
+    "Section5": "Ananova–Cont §5 Change of variable formulas",
+    "Appendix": "Ananova–Cont Appendices A–C",
+    "Stochastic": "Stochastic integration infrastructure",
 }
 
 FOLDER_SECTION = {
@@ -63,6 +65,7 @@ FOLDER_SECTION = {
     "Occupation": "Section4",
     "Main": "Section5",
     "Appendix": "Appendix",
+    "Stochastic": "Stochastic",
 }
 
 LEAN_IMPORT_RE = re.compile(
@@ -418,6 +421,7 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
         "Section3": 1,
         "Section4": 3,
         "Appendix": 4,
+        "Stochastic": 3,
         "Section5": 5,
     }
     raw: set[tuple[str, str]] = set()
@@ -442,7 +446,8 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
         "Section3": "§3 Smooth change of variable",
         "Section4": "§4 Occupation / pathwise Sobolev",
         "Section5": "§5 Main results",
-        "Appendix": "Appendices A–B",
+        "Appendix": "Appendices A–C",
+        "Stochastic": "Stochastic integration",
     }
     lines = [
         "digraph WeakPathwiseIto {",
@@ -470,6 +475,20 @@ def build_overview_svg(by_sec: dict[str, list[str]]) -> None:
     print(f"overview: {len(raw)} cross-section edges, {len(edges)} after reduction")
 
 
+def remove_stale_leaves(by_sec: dict[str, list[str]]) -> None:
+    """Delete leaf files of modules that no longer exist (renamed or removed)."""
+    for sec, mods in by_sec.items():
+        d = WRITEUP / sec
+        if not d.is_dir():
+            continue
+        keep = {leaf_name(m) for m in mods}
+        for f in sorted(d.iterdir()):
+            stem = re.sub(r"_(math|aisummary|ailean)$", "", f.stem)
+            if f.suffix in (".md", ".txt") and stem not in keep:
+                f.unlink()
+                print(f"  removed stale leaf {f.relative_to(ROOT)}")
+
+
 def main() -> int:
     WRITEUP.mkdir(parents=True, exist_ok=True)
     mods = all_modules() + ["ROOT"]
@@ -490,6 +509,7 @@ def main() -> int:
         total += len(ordered)
         print(f"{sec}: {len(ordered)} modules")
     build_overview_svg(by_sec)
+    remove_stale_leaves(by_sec)
     print(f"scaffolded {total} leaves")
     return 0
 

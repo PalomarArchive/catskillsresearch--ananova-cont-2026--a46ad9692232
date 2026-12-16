@@ -1,0 +1,1 @@
+# Lemma C.1 (v3, Appendix C): endpoint estimates for Brownian paths Under eq.

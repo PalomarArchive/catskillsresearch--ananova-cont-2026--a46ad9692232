@@ -1,0 +1,53 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 5.2 (v3), Appendix B: fluctuation of time integrals (novel proof, toward eq. (41)) For a Borel `G` with `0 ≤ G ≤ K` the differences `D_i = k_i(G) - V_i(G)` of the conditional means `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du` and the time integrals `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` are orthogonal in `L²(P_x)`, with `E D_i² ≤ E V_i²`. The paper (before eq. (41)) treats the martingale `∑_i (V_i - k_i)` with a martingale moment inequality; here, after truncating `G` at level `K_n = |π_n|^{-1}`, plain `L²` orthogonality, Cauchy–Schwarz and Borel–Cantelli suffice.
+
+**Theorem** (`measurable_timeIntegral_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_timeIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_heatMean_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_heatMean`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatSemigroup_le_const`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`timeIntegral_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatMean_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`timeFluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`toReal_timeIntegral_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`toReal_heatMean_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_timeFluct_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_timeIntegral_eq_of_nonneg`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_mul_timeIntegral_eq_real`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_timeFluct_naturalSigma`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_timeFluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_timeFluct_mul_timeFluct`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_timeFluct_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`sq_setLIntegral_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_timeIntegral_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sq_sum_timeFluct_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`min_sq_le_rpow`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_tendsto_sum_timeFluct_min`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatMean_add`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatMean_mono`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_limsup_sum_heatMean_le`). Stated and proved in Lean; see the source listing below.

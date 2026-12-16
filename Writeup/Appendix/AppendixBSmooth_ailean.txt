@@ -1,0 +1,17 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 5.2 (v3), Appendix B: weighted right-endpoint sums for continuous integrands Deterministic tools for the step "for each `h_j`, convergence of the three partial sums, uniformly in `t`" of Appendix B. If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative sums `W_n(s) = ∑_{t_{i+1} ≤ s} w_i → c s` for every `s ∈ [0, T]`, then for every `g` continuous on `[0, T]`, `∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g` uniformly in `t ∈ [0, T]`. With `w_i = Δt_i` (`c = 1`) these are the Riemann sums of the paper; with `w_i = |Δ_i B|^2` (`c = d`, Brownian quadratic variation) they are the weighted quadratic sums. Uniformity in `t` comes from monotonicity in `t` for `g ≥ 0` (Pólya's theorem, `tendstoUniformlyOn_of_monotoneOn`) instead of the paper's step-function approximation.
+
+**Theorem** (`tendstoUniformlyOn_of_monotoneOn`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`abs_grid_sub_integral_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_sum_weighted`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendstoUniformlyOn_sum_weighted`). Stated and proved in Lean; see the source listing below.

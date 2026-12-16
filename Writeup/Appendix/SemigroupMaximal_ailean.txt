@@ -1,0 +1,17 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Appendix A, eq. (35): the semigroup–maximal estimate For `h ≥ 0`, `c ≥ 1` and `u > 0`, `P_{cu} h(x) ≤ C_{c,d} P_u(Mh)(x)`.
+
+**Theorem** (`setLIntegral_ball_le`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`rpow_mul_pow_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`heatKernel_le_tsum`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`summable_weights`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`semigroup_maximal`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.

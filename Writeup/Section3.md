@@ -1,8 +1,8 @@
-# Ananova–Cont §3 Smooth change of variable
+# Ananova–Cont §3 Change of variable for smooth functions
 
-Paper §3 (arXiv pp. 9–10) treats continuous paths of finite quadratic variation along a sequence of partitions, the Föllmer integral, pathwise covariation, and the $C^2$ change-of-variable formula (Proposition 3.1, Corollary 3.2).
+Paper §3 (v3 pp. 9–10) treats continuous paths of finite quadratic variation along a sequence of partitions, the Föllmer integral, pathwise covariation, and the $C^2$ change-of-variable formula (Proposition 3.1, Corollary 3.2).
 
-@import "Section3.svg" {code_block=false, caption="Module dependencies within Ananova–Cont §3 Smooth change of variable"}
+@import "Section3.svg" {code_block=false, caption="Module dependencies within Ananova–Cont §3 Change of variable for smooth functions"}
 
 Subsections follow Lean import order; labels are mathematical English.
 

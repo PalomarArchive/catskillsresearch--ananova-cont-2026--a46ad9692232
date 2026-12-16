@@ -2,7 +2,7 @@ The following is an AI-generated mathematical-English account of every declarati
 
 A polar set for Brownian motion (Definition 2.8), on the canonical space `Ω = C([0, T], ℝ^d)`: `ℙ_x(B(t) ∈ E for some t > 0) = 0` for all `x ∈ ℝ^d`.
 
-**Alignment notes.** Definition 2.8 and the equivalence “polar iff $(1,2)$-polar” are attributed by the paper to [Fuk93, p. 25], which contains neither. We keep the paper's definition and give a new mechanically checked proof of the equivalence for arbitrary $E\subset\mathbb R^d$ (`iff_isNull`), via a Borel hull, Choquet capacitability, a finite-energy equilibrium measure, and a second-moment hitting bound.
+**Alignment notes.** v3 attributes Definition 2.8 to [Fuk93] and now justifies “polar iff $(1,2)$-polar” for Borel sets through the Dirichlet-form capacity of [FOT11, Thm. 4.2.1] and the dual characterisation of Bessel capacity [AH96, §§2.5–2.6] (v2 cited only [Fuk93, p. 25], which does not contain it). The formalization proves the equivalence for arbitrary $E\subset\mathbb R^d$ by its own route (`iff_isNull`): a Borel hull, Choquet capacitability, a finite-energy equilibrium measure and a second-moment hitting bound, with the fixed horizon $T$.
 
 **Definition** (`IsBrownianPolar`). Stated and proved in Lean; see the source listing below.
 

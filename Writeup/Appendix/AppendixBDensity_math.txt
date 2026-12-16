@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the density step (AppendixB.tex) (AI paraphrase)**
+
+For general $h\in L^r$, choose $h_j$ with $\sum_j\|h-h_j\|_{L^r}<\infty$; by (41) and Lemma A.1 applied to $G=\sum_jM|h-h_j|$, the time integrals of $M|h-h_j|$ and $|h-h_j|$ along $B$ tend to zero, which transfers the convergence from $h_j$ to $h$.
+
+</div>

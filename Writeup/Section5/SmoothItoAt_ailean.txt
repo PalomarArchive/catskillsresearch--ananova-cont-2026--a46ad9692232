@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# The smooth pathwise Itô formula at every `t ∈ [0,T]` (eq. (21) of Theorem 5.1) Corollary 3.2 is stated at `t = T`; the proof of Theorem 5.1 uses it at every `t ∈ [0,T]` (eq. (21)). We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment.
+# The smooth pathwise Itô formula at every `t ∈ [0,T]` (eq. (14) of Theorem 5.1 for smooth F; v2 eq. (21)) Corollary 3.2 is stated at `t = T`; the proof of Theorem 5.1 uses it at every `t ∈ [0,T]` (eq. (14); v2 eq. (21)). We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment.
 
 **Theorem** (`abs_trapezoid_le`). Stated and proved in Lean; see the source listing below.
 

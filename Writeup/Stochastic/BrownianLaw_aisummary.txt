@@ -1,0 +1,1 @@
+# Law of Brownian increments and Brownian path facts (infrastructure) Formerly the v2-only parts of `Appendix/NormalizedQuadraticDensity.lean` (Gaussian law of increments, independence of increments over a partition, coordinates of `B`) and `Main/Theorem52PathSteps.lean` (`B(0) = x₀`, continuity).

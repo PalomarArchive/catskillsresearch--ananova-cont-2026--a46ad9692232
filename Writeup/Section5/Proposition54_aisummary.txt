@@ -1,0 +1,1 @@
+# Proposition 5.4 (relation with the Föllmer–Protter formula) Proposition 5.4 of arXiv:2608.07365v3: under the assumptions of Corollary 5.3, outside a polar set of starting points, almost surely the weak gradient is square integrable along the Brownian path (eq.

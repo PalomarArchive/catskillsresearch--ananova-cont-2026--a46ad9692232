@@ -249,7 +249,7 @@ theorem abs_riemannSum_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
 
 end covBound
 
-/-- **Subgoal** (Theorem 5.1 proof, eq. (18)): for `H ∈ C²_b(ℝ^d)`,
+/-- **Subgoal** (Theorem 5.1 proof, covariation bound, v2 eq. (18)): for `H ∈ C²_b(ℝ^d)`,
 `|[∇H(ω), ω]_π(t)| ≤ C_d ‖∇²H‖_{W^0_{ω,π}}` (proved directly; see `covariation_bound`). -/
 theorem covariation_bound {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn ω (Icc 0 T))
     (hQV : HasQuadraticVariation π ω) (hosc : pathOscillation.Vanishes ω π) :

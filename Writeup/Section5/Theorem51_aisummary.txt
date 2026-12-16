@@ -1,1 +1,1 @@
-**Theorem 5.1** (existence of the limits (14) and (15)).
+# Theorem 5.1 (pathwise integration and weak change-of-variable formula) The statement is split into its parts: the trace of the weak Hessian (eqs.

@@ -1,0 +1,1 @@
+# Doob's `L^r` maximal inequality (discrete time, `r > 1`) Infrastructure for the **original authors' proof** of Theorem 5.2 (arXiv:2608.07365v3, Appendix B, eq.

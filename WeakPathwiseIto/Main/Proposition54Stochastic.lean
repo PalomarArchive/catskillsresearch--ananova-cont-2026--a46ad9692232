@@ -42,7 +42,7 @@ variable {d : ℕ} {T : ℝ}
 
 /-- **Subgoal** (Proposition 5.4, smooth integrals `J_m` along `π`): if `∑_n |π_n| < ∞`, the Itô
 Riemann sums of a Lipschitz `g` along `π_n` converge to the `L²` integral `∫ g(B) dB` uniformly on
-`[0, T]`, almost surely (BDG bound + Tonelli; same proof as the v2 lemma under Assumption 2). -/
+`[0, T]`, almost surely (BDG bound + Tonelli; same proof as the v2 lemma under v2 Assumption 2; v3 uses eq. (16)). -/
 theorem ae_tendsto_sup_itoRiemannSum_sub_of_summable (hT : 0 < T) {π : ℕ → Partition T}
     (hs0 : Summable fun n => (π n).mesh) (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
     (hg : LipschitzWith K g)

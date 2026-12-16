@@ -1,0 +1,51 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Theorem 5.2 (v3), Appendix B, eq. (41) for the three interval rewards (novel proof) The general `appendix_B.eq_41` is specialised to the three rewards of eq. (36), `Y_i(h) = ∫ h L^{n,i}`, `Δt_i h(b_{i+1})` and `|Δ_i B|^2 h(b_{i+1})` (for `h ≥ 0`; for a real `h` we use `|h|`). For `h ∈ L^r`, `1 < r ≤ 2`, and partitions with eq. (16), there is a polar set `E_h` such that for `x ∉ E_h`, `P_x`-a.s., `limsup_n ∑_i Y_i(h) ≤ C ∫_0^T Mh(B(s)) ds`, with `C` depending only on `d` (independent of `h`, `r` and `π`). The hypotheses of `eq_41` (summed `r`-th moments, eq. (38); finiteness of the potential of `(Mh)^r`) are discharged here: eq. (38) via `sum_lintegral_reward_le` and eq. (16), the potentials by Lemma A.1 off a polar set, and the truncation levels are `K_n = |π_n|^{-1}`.
+
+**Definition** (`occReward`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`timeReward`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`qvReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`reward_occReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`reward_timeReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`reward_qvReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`piece_eq_zero_sub`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_occReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_timeReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_qvReward`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isBrownianPolar_union`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_polar_setLIntegral_heatSemigroup_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`mesh_pos`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tsum_ofReal_mesh_rpow_ne_top`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`Eq41Statement`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_statement`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_of_moments_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_of_moments`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_occupation_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_occupation`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_time_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_time`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_qv_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`eq_41_qv`). Stated and proved in Lean; see the source listing below.

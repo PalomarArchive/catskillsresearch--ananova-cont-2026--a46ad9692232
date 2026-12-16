@@ -2,43 +2,39 @@
 
 This is a Lean 4 / Mathlib formalization of Anna Ananova and Rama Cont,
 *A pathwise Ito formula for weakly differentiable functions*,
-arXiv:2608.07365v2.
+**revised to arXiv:2608.07365v3** (<https://arxiv.org/abs/2608.07365v3>).
+Rama Cont audited and corrected the paper using an earlier version of this
+formalization, which covered v2; v3 acknowledges it. This report formalizes v3.
 
-The formalization proves, sorry-free and with no added axioms beyond Lean's
-standard `propext`, `Classical.choice` and `Quot.sound`, every numbered result
-of the paper: the Sobolev pointwise estimates (Theorems 2.1 and 2.3, Lemma 2.2);
-the Bessel identification of Sobolev spaces (Theorem 2.6) and the Bessel-potential
-maximal inequality (Theorem 2.9); Föllmer's pathwise change of variable for
-$C^2$ functions (Proposition 3.1, Corollary 3.2); the occupation-measure
-comparison (Lemma 4.2) and the $d=1$ and occupation-density remarks (Remarks 4.4
-and 4.5); the pathwise Itô formula in the path-dependent Sobolev space
-$\mathcal W^2_{\omega,\pi}$ (Theorem 5.1); Sobolev traces along Brownian paths
-outside a polar set of starting points (Theorem 5.2); the identification of the
-pathwise integral with the Itô integral (Proposition 5.3); the sufficient Sobolev
-embedding in Remark 5.4; and the appendices (Lemmas A.1, B.1 and B.2). All 101
-paper goals and all 1302 labelled subgoals on the holes board are complete.
+The formalization proves, sorry-free and with no axioms beyond Lean's
+standard `propext`, `Classical.choice` and `Quot.sound`, every numbered
+result of v3: the Sobolev pointwise estimates (Theorems 2.1 and 2.3, Lemma
+2.2, with the corrected second estimate of Theorem 2.1); Theorems 2.6 and 2.9;
+Föllmer's change of variable for $C^2$ functions (Proposition 3.1, Corollary
+3.2); Lemma 4.2, Definition 4.3 and Remarks 4.4 and 4.5; the pathwise Itô
+formula with the trace of the weak Hessian (Theorem 5.1); convergence of
+weighted occupation measures along Brownian paths under mesh summability
+(Theorem 5.2); the Sobolev trace along Brownian paths (Corollary 5.3); the
+Föllmer–Protter formula with a general local Itô integral (Proposition 5.4);
+convergence of pathwise Riemann sums (Proposition 5.5) and Remark 5.6; and
+Lemmas A.1, A.2 and C.1 with Appendix B.
 
-No counterexample to a theorem of the paper, read with the conventions the
-authors use, was found. In two places a strictly literal reading would fail
-(the second estimate of Theorem 2.1 as printed, and pointwise evaluation of a
-Sobolev class representative in Theorem 5.2 and Proposition 5.3). We record both,
-and we formalize the statements the paper actually uses: the Bojarski–Hajłasz
-form of the second estimate, and the hypothesis that $F$ coincides with its
-precise representative at Lebesgue points. Those modelling choices, and every
-other divergence or added hypothesis, are listed in the Introduction and in the
-module notes below; none is smoothed over.
+Theorem 5.2 is proved twice. The **novel proof** (`theorem_5_2`), developed
+for this formalization, uses truncation, $L^2$ orthogonality, Chebyshev and
+Borel–Cantelli, and verifies the statement. The **original authors' proof**
+(`theorem_5_2_original`, with the identical statement) follows Appendix B's
+martingale $L^r$ argument with Doob's $L^r$ inequality, and verifies the
+authors' argument. Where any other Lean proof takes a different route from
+the paper (martingale representation replaced by a direct limit of Itô
+integrals in Proposition 5.4, a trapezoid decomposition in Proposition 5.5,
+von Bahr–Esseen instead of discrete BDG, Pólya's theorem for uniformity in
+$t$, continuous rather than smooth approximants), the route verifies the v3
+statement, and the difference is recorded in the Introduction and in the
+module notes.
 
-The paper attributes Definition 2.8 (polar = almost surely never hit by Brownian
-motion, from every starting point) and the equivalence "polar iff $(1,2)$-polar"
-to Fukushima [@Fuk93, p. 25]; that reference defines only $(r,p)$-polar sets
-$C_{r,p}(N)=0$. We keep Definition 2.8 and prove the equivalence for arbitrary
-$E\subset\mathbb R^d$ (Borel hull, Choquet capacitability of $B_{1,2}$,
-equilibrium measure, Mörters–Peres-style second-moment hitting). Remark 5.4 is
-stated without proof; we prove it via Hölder ($p\ge 2$) and, for $1<p<2$, the
-Di Nezza–Palatucci–Valdinoci fractional Sobolev embedding with
-Gagliardo–Nirenberg–Sobolev.
+No counterexample to a theorem of v3, read with the conventions the authors
+use, was found. Modelling choices and readings (representatives,
+measurability, $L^p_{\rm loc}$, indexing) are listed in the Introduction.
 
 Library, writeup and holes board:
 <https://github.com/catskillsresearch/ananova-cont-2026>.
-Anna Ananova and Rama Cont did not participate in, review or endorse this
-formalization.

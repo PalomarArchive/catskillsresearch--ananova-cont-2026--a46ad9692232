@@ -1,0 +1,1 @@
+# Itô Riemann sums and L² Itô integrals (infrastructure for Proposition 5.4) Formerly `Main/Proposition53Proof.lean` (v2 Proposition 5.3); namespace `brownianIto`.

@@ -13,7 +13,7 @@ Formerly `Main/Remark54DimOne.lean` (v2 Remark 5.4, dimension one). Only the tra
 Remark 4.5's left-sum proof needs are kept (v3 dead-code step); namespace `dimOne` (was
 `remark_5_4.dim_one`). The v2 route description follows.
 
-Paper (Remark 5.4): "In dimension one, this corresponds to requiring that `F` be locally
+v2 paper (Remark 5.4, removed in v3): "In dimension one, this corresponds to requiring that `F` be locally
 absolutely continuous with `F' ∈ L²_loc(ℝ)`."
 
 Route. `Rd 1 ≅ ℝ` through `v ↦ v⁰ = Rd.coord 0 v` (measure preserving, test functions and
@@ -38,31 +38,31 @@ namespace dimOne
 
 /-! ### D1. The identification `Rd 1 ≅ ℝ` -/
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0`). -/
+/-- **Subgoal** (dimension one, D1.1: the coordinate `v⁰ = ⟨v, e_0⟩` is `v 0`). -/
 theorem coord_zero_apply (v : Rd 1) : Rd.coord 0 v = v 0 := by
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.2: `(t e_0)⁰ = t`). -/
+/-- **Subgoal** (dimension one, D1.2: `(t e_0)⁰ = t`). -/
 theorem coord_zero_single (t : ℝ) : Rd.coord 0 (EuclideanSpace.single (0 : Fin 1) t) = t := by
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.3: `v = v⁰ e_0` in `ℝ¹`). -/
+/-- **Subgoal** (dimension one, D1.3: `v = v⁰ e_0` in `ℝ¹`). -/
 theorem single_coord_zero (v : Rd 1) : EuclideanSpace.single (0 : Fin 1) (Rd.coord 0 v) = v := by
   ext i
   fin_cases i
   simp [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.3a: `v ↦ v⁰` is continuous). -/
+/-- **Subgoal** (dimension one, D1.3a: `v ↦ v⁰` is continuous). -/
 theorem continuous_coord_zero : Continuous (Rd.coord (d := 1) 0) := by
   unfold Rd.coord
   exact continuous_id.inner continuous_const
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.3b: `t ↦ t e_0` is continuous). -/
+/-- **Subgoal** (dimension one, D1.3b: `t ↦ t e_0` is continuous). -/
 theorem continuous_single_zero : Continuous fun t : ℝ => EuclideanSpace.single (0 : Fin 1) t :=
   (PiLp.continuous_toLp 2 (fun _ : Fin 1 => ℝ)).comp
     (continuous_pi fun j => by rw [Fin.eq_zero j]; simpa using continuous_id')
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite
+/-- **Subgoal** (dimension one, D1.3c: `v ↦ v⁰` is a measurable embedding, as the composite
 of the measurable equivalences `ℝ¹ ≃ (Fin 1 → ℝ) ≃ ℝ`). -/
 theorem measurableEmbedding_coord_zero : MeasurableEmbedding (Rd.coord (d := 1) 0) := by
   convert ((MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans
@@ -70,11 +70,11 @@ theorem measurableEmbedding_coord_zero : MeasurableEmbedding (Rd.coord (d := 1) 
   funext v
   simp [coord_zero_apply, MeasurableEquiv.funUnique]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.4: `v ↦ v⁰` is measurable). -/
+/-- **Subgoal** (dimension one, D1.4: `v ↦ v⁰` is measurable). -/
 theorem measurable_coord_zero : Measurable (Rd.coord (d := 1) 0) :=
   continuous_coord_zero.measurable
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue
+/-- **Subgoal** (dimension one, D1.5: `v ↦ v⁰` maps Lebesgue measure on `ℝ¹` to Lebesgue
 measure on `ℝ`). -/
 theorem measurePreserving_coord_zero :
     MeasurePreserving (Rd.coord (d := 1) 0) (volume : Measure (Rd 1)) (volume : Measure ℝ) := by
@@ -86,14 +86,14 @@ theorem measurePreserving_coord_zero :
   funext v
   simp [coord_zero_apply]
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.6: change of variables `∫_{ℝ¹} f(v⁰) dv = ∫_ℝ f`). -/
+/-- **Subgoal** (dimension one, D1.6: change of variables `∫_{ℝ¹} f(v⁰) dv = ∫_ℝ f`). -/
 theorem integral_comp_coord_zero (f : ℝ → ℝ) :
     ∫ v : Rd 1, f (Rd.coord 0 v) = ∫ t, f t := by
   have := @measurePreserving_coord_zero
   have hemb := measurableEmbedding_coord_zero
   exact measurePreserving_coord_zero.integral_comp hemb f
 
-/-- **Subgoal** (Remark 5.4 dim one, D1.8: local integrability transfers along `v ↦ v⁰`). -/
+/-- **Subgoal** (dimension one, D1.8: local integrability transfers along `v ↦ v⁰`). -/
 theorem locallyIntegrable_comp_coord_zero_iff {u : ℝ → ℝ} :
     LocallyIntegrable (fun v : Rd 1 => u (Rd.coord 0 v)) ↔ LocallyIntegrable u := by
   have := @measurePreserving_coord_zero
@@ -113,7 +113,7 @@ theorem locallyIntegrable_comp_coord_zero_iff {u : ℝ → ℝ} :
 
 /-! ### D2. Test functions and multi-indices in dimension one -/
 
-/-- **Subgoal** (Remark 5.4 dim one, D2.1: a test function on `ℝ¹` restricts to a test function
+/-- **Subgoal** (dimension one, D2.1: a test function on `ℝ¹` restricts to a test function
 on `ℝ`). -/
 theorem test_comp_single {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) :
@@ -129,7 +129,7 @@ theorem test_comp_single {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞)
       ((id : ℝ → ℝ) • fun _ : ℝ => Rd.basisVec (d := 1) 0) := by funext t; exact congrFun hs t
   rw [e]; exact contDiff_id.smul contDiff_const
 
-/-- **Subgoal** (Remark 5.4 dim one, D2.2: a test function on `ℝ` lifts to a test function on
+/-- **Subgoal** (dimension one, D2.2: a test function on `ℝ` lifts to a test function on
 `ℝ¹`). -/
 theorem test_comp_coord_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
     (hφc : HasCompactSupport φ) :
@@ -142,7 +142,7 @@ theorem test_comp_coord_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ�
   · refine HasCompactSupport.intro (hφc.image continuous_single_zero) fun v hv => ?_
     exact image_eq_zero_of_notMem_tsupport fun hmem => hv ⟨_, hmem, single_coord_zero v⟩
 
-/-- **Subgoal** (Remark 5.4 dim one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary
+/-- **Subgoal** (dimension one, D2.3: the test derivative `D^{e_0} ψ` is the ordinary
 derivative along `ℝ`). -/
 theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) (v : Rd 1) :
     IsWeakDerivative.testDeriv (Pi.single 0 1) ψ v =
@@ -174,11 +174,11 @@ theorem testDeriv_single_eq_deriv {ψ : Rd 1 → ℝ} (hψ : ContDiff ℝ 1 ψ) 
       ψ ∘ EuclideanSpace.single 0 from rfl,
     this.deriv, single_coord_zero]
 
-/-- **Subgoal** (Remark 5.4 dim one, D2.5: `|α| = α_0` for `α ∈ ℕ¹`). -/
+/-- **Subgoal** (dimension one, D2.5: `|α| = α_0` for `α ∈ ℕ¹`). -/
 theorem order_eq_apply_zero (α : Fin 1 → ℕ) : IsWeakDerivative.order α = α 0 := by
   simp [IsWeakDerivative.order]
 
-/-- **Subgoal** (Remark 5.4 dim one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the
+/-- **Subgoal** (dimension one, D2.9: the weak derivative `D^{e_0}` on `ℝ¹` is the
 one-variable weak derivative on `ℝ`). -/
 theorem isWeakDerivative_single_iff {u w : ℝ → ℝ} :
     IsWeakDerivative (Pi.single 0 1) (fun v : Rd 1 => u (Rd.coord 0 v))

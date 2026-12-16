@@ -60,7 +60,7 @@ theorem mesh_nonneg : 0 ≤ π.mesh := Real.iSup_nonneg fun i => (sub_pos.2 (π.
 theorem gap_le_mesh (i : Fin π.m) : π.right i - π.left i ≤ π.mesh :=
   le_ciSup (f := fun i => π.right i - π.left i) (Set.finite_range _).bddAbove i
 
-/-- **Subgoal** (Lemma B.2 proof, eq. (35), ratio step): for `t_i > 0`,
+/-- **Subgoal** (balanced partitions, ratio step; formerly used in the v2 Lemma B.2 proof): for `t_i > 0`,
 `t_{i+1} ≤ (1 + |π| / |π|_) t_i`, since `t_{i+1} - t_i ≤ |π|` and `t_i ≥ t_i - t_{i-1} ≥ |π|_`. -/
 theorem right_le_mul_left (i : Fin π.m) (hi : 0 < π.left i) :
     π.right i ≤ (1 + π.mesh / π.minGap) * π.left i := by

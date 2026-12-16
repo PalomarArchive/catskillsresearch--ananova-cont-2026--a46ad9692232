@@ -1,0 +1,119 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Itô Riemann sums and L² Itô integrals (infrastructure for Proposition 5.4) Formerly `Main/Proposition53Proof.lean` (v2 Proposition 5.3); namespace `brownianIto`. The step labels A–E below are those of the v2 proof of Proposition 5.3; v3 Proposition 5.4 uses the Riemann-sum / BDG / Lipschitz-integrand parts (steps D and E). * **Step C** (subsequence and polar set): the deterministic subsequence with `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`, `E_R^2` from v3 Lemma A.1 (v2 Lemma B.1); `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`. * **Step D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`); `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (v3: implied by eq. (16); v2: Assumption 2); Tonelli; `sup|D_m^R| → 0` a.s. via `H_R`; `τ_R > T` for some `R`. * **Step E**: assembly of the v2 `proposition_5_3` (removed in v3; the Lipschitz-gradient lemma below is kept).
+
+**Alignment notes.** Relocated from the v2 Proposition 5.3 files; v3 Proposition 5.4 uses the Riemann-sum/BDG part to identify the pathwise integral of the smooth approximants with $J_m$.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Lemma** (`below`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`bdg_two`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`path_eq_ite`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_projIcc_eval_prod`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_path_prod`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_path_of_measurable`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`elementaryValue_eta_ae_eq`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_eta`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`itoRiemannSum_eq_elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_congr_integrand`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_B_zero_eq`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`memLp_comp_path_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_increment_sq`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_eta_sub_sq_le`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`measurable_sq_sub_proj`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_path_eta_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isProgressive_comp_path`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_comp_path_sq_lt_top`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`exists_isL2ItoIntegral_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`isL2ItoIntegral_itoRiemannSum_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`continuousOn_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_lipschitz_comp_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_itoRiemannSum_sub_le`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`tendsto_iSup_of_tendsto_iSup_sq`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`aemeasurable_iSup_Icc`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`riemannSum_path_eq_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_follmerIntegral_eq`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lipschitz_gradient_of_contDiffBounded`). Stated and proved in Lean; see the source listing below.

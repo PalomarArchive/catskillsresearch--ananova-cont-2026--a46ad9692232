@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, eq. (41) (AppendixB.tex) (AI paraphrase)**
+
+Almost surely, $\limsup_n\sum_iY_i(h)\le C\int_0^TMh(B(s))\,ds$.
+
+</div>

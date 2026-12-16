@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, after Definition 4.3 (itosobolev.tex ll. 497–515) (AI paraphrase)**
+
+The finite-limit convention in (3) is linear, so with the triangle inequality $W^2_{\omega,\pi}$ is a vector subspace of $W^{2,1}$; the Hessian of any member has finite seminorm; and $C^2_b\cap W^{2,1}\subset W^2_{\omega,\pi}$.
+
+</div>

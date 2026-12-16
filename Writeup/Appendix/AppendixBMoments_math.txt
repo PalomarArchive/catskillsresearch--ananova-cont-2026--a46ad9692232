@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, eq. (36) (AppendixB.tex) (AI paraphrase)**
+
+For the three interval rewards $Y_i(h)=\int hL^{n,i}_B$, $\Delta t_ih(b_{i+1})$ or $|\Delta_iB|^2h(b_{i+1})$ and $1\le a\le2$, the conditional moment $\mathbb E_x[Y_i^a|\mathcal F_{t_i}]$ is bounded by $C\Delta t_i^{a-1}\int_0^{c\Delta t_i}P_s(h^a)(b_i)\,ds$ (by Lemma A.2 for the first reward).
+
+</div>

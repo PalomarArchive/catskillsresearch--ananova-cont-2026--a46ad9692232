@@ -1,9 +1,13 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-**Theorem 5.1** (existence of the limits (14) and (15)).
+# Theorem 5.1 (pathwise integration and weak change-of-variable formula) The statement is split into its parts: the trace of the weak Hessian (eqs. (9), (10)), the limits (11) and (12), their independence of the approximating sequence, the total-variation convergence in (12) with the trace representation (13), and the change of variable formula (14). Throughout, `F ∈ W^2_{ω,π}` (Definition 4.3), `H` is a weak Hessian of `F`, and `(F_m)` is a sequence satisfying Definition 4.3, i.e. an `ApproximatingSequence` for the precise representative `F̃` of `F` (eq. (3)) and `H`. An element of `L^1(μ^T_ω; 𝕊^d)` is represented by a `μ^T_ω`-integrable matrix field that is symmetric `μ^T_ω`-almost everywhere; uniqueness is up to `μ^T_ω`-a.e. equality, and `L^1(μ^T_ω)` convergence is convergence of `∫ |∇²F_m - 𝒯| dμ^T_ω` to `0`.
+
+**Theorem** (`theorem_5_1_trace`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`theorem_5_1_tendsto`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`theorem_5_1_unique`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`theorem_5_1_covariation`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`theorem_5_1`). Stated and proved in Lean; see the source listing below.

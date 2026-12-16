@@ -1,0 +1,1 @@
+# Theorem 5.2 (v3), Appendix B: weighted right-endpoint sums for continuous integrands Deterministic tools for the step "for each `h_j`, convergence of the three partial sums, uniformly in `t`" of Appendix B.

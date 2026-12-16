@@ -1,0 +1,17 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Proposition 5.4: steps Helper results for Proposition 5.4 of arXiv:2608.07365v3 (relation with the Föllmer-Protter formula). This file holds the pathwise part, eq. (24): along Brownian paths the generalized covariation of Theorem 5.1 is the time integral of the weak Laplacian, `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22) (Corollary 5.3) and `[B]_π(t) = t I_d`.
+
+**Theorem** (`stieltjesMeasure_restrict`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`integral_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`norm_basisVec_add_sq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`matrixIntegral_eq`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`weakCovariation_eq_of`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`ae_weakCovariation_eq`). Stated and proved in Lean; see the source listing below.

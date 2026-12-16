@@ -1,4 +1,4 @@
-# The profile $\nu$ (eq. (33))
+# The profile $\nu$ (eq. (32))
 
 @import "PotentialProfile_math.txt" {code_block=false}
 

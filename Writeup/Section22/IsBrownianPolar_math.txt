@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 8, Definition 2.8 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.8 and the following paragraph (itosobolev.tex ll. 275–294) (AI paraphrase)**
 
-A set $E\subset\mathbb R^d$ is called polar if, for every starting point $x$, Brownian motion starting at $x$ almost surely never visits $E$ at a positive time. The paper asserts that this is equivalent to $E$ being $(1,2)$-polar, citing [Fuk93, p. 25].
+A set $E\subset\mathbb R^d$ is polar if $\mathbb P_x(B(t)\in E$ for some $t>0)=0$ for every $x$. For Borel sets, polarity is equivalent to vanishing capacity of the Brownian Dirichlet form [FOT11, Thm. 4.2.1], hence, by comparison of kernels and the dual characterisation of Bessel capacity [AH96], to $(1,2)$-polarity. A fixed positive horizon or the infinite horizon gives the same polar sets.
 
 </div>

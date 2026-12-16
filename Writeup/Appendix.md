@@ -1,16 +1,30 @@
-# Appendices A–B
+# Ananova–Cont Appendices A–C
 
-Appendices A and B (arXiv pp. 25–36) give $L^q$ estimates for quadratic Brownian sums (Lemma A.1) and the technical lemmas B.1 and B.2 on potentials and occupation integrals along Brownian paths, together with the heat-kernel and profile estimates (32)–(35).
+Appendices A–C of v3 (pp. 24–29): Brownian potentials and Gaussian estimates (eqs. (31)–(35), Lemmas A.1 and A.2), the proof of Theorem 5.2 (eqs. (36)–(41)), and endpoint estimates for Brownian paths (Lemma C.1). Appendix B is formalized along two routes: the novel proof (truncation, $L^2$ orthogonality and Borel–Cantelli) and the original authors' proof (martingale $L^r$ moments and Doob's $L^r$ inequality).
 
-@import "Appendix.svg" {code_block=false, caption="Module dependencies within Appendices A–B"}
+@import "Appendix.svg" {code_block=false, caption="Module dependencies within Ananova–Cont Appendices A–C"}
 
 Subsections follow Lean import order; labels are mathematical English.
 
-- [The Gaussian moment $c_{q,d}$](Appendix/GaussianMoment.md)
-- [The profile $\nu$ (eq. (33))](Appendix/PotentialProfile.md)
-- [The heat kernel and estimates (32), (34), (35)](Appendix/HeatKernel.md)
+- [Gaussian increments and independence of the past](Appendix/AppendixBGaussian.md)
+- [The profile $\nu$ (eq. (32))](Appendix/PotentialProfile.md)
+- [The heat kernel and the bound (31)](Appendix/HeatKernel.md)
+- [Lemma A.2 (the Gaussian majorant (34))](Appendix/LemmaA2.md)
+- [One-step moment bounds (eq. (36))](Appendix/AppendixBMoments.md)
+- [Summed moment bounds (eqs. (37)–(38))](Appendix/AppendixBSums.md)
+- [Brownian quadratic variation under summable meshes](Appendix/BrownianQuadraticVariation.md)
+- [Novel proof: the fluctuation step (in place of (39)–(40))](Appendix/AppendixBFluctuation.md)
+- [Novel proof: time integrals along the partition](Appendix/AppendixBDomination.md)
+- [Novel proof: fluctuation of time integrals](Appendix/AppendixBTimeFluct.md)
+- [The semigroup–maximal estimate (35)](Appendix/SemigroupMaximal.md)
+- [Novel proof: the domination (41)](Appendix/AppendixBEq41.md)
+- [Lemma A.1: proof steps](Appendix/LemmaA1Steps.md)
 - [Lemma A.1](Appendix/LemmaA1.md)
-- [Lemma B.1: proof steps](Appendix/LemmaB1Steps.md)
-- [Lemma B.1](Appendix/LemmaB1.md)
-- [Lemma B.2: proof steps](Appendix/LemmaB2Steps.md)
-- [Lemma B.2](Appendix/LemmaB2.md)
+- [The domination (41) for the three interval rewards](Appendix/AppendixBEq41Rewards.md)
+- [Weighted right-endpoint sums for continuous integrands](Appendix/AppendixBSmooth.md)
+- [The three sums for a continuous integrand](Appendix/AppendixBSmoothSums.md)
+- [The density step](Appendix/AppendixBDensity.md)
+- [The three convergences for $h\in L^r$](Appendix/AppendixBLr.md)
+- [Localization to $L^p_{\mathrm{loc}}$ and eq. (18)](Appendix/AppendixBLocal.md)
+- [Original authors' proof: eqs. (39)–(41)](Appendix/AppendixBOriginal.md)
+- [Lemma C.1 (endpoint estimates)](Appendix/LemmaC1.md)

@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, Appendix B, first paragraph (AppendixB.tex ll. 2–6) (AI paraphrase)**
+
+Under $\sum_n|\pi_n|<\infty$, $[B]_\pi(t)=tI_d$ a.s. under every $\mathbb P_x$: the centred products of increments are independent with total variance $\le C_dT|\pi_n|$; Doob's $L^2$ inequality and Borel–Cantelli give uniform convergence.
+
+</div>

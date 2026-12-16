@@ -399,13 +399,10 @@ end WeakPathwiseIto
 
 /-! ### Lebesgue points of mollifications and polar sets avoided by paths (formerly v2 Theorem 5.2 steps; used by Corollary 5.3)
 
-Appendix C: mollify `F_m := η_m ⋆ F`; the non-Lebesgue points `E₁` of `F` are polar
-(Theorem 2.9, [AM71], [Fuk93]); `u_m := ‖∇²F_m - ∇²F‖ → 0` in `L^p` and `W^{s,p}`; the truncated
-maximal operator `M_1` is bounded on `L^p` and `W^{s,p}`; `h_m := (M_1 u_m)^p` satisfies the
-hypotheses of Lemma B.2; Brownian motion avoids Lebesgue-null sets at the (countably many)
-positive partition times; the first partition interval is treated with Lemma B.1; then (10),
-Hölder and Lemma A.1 give `‖u_m‖_{W⁰_{B,π}} ≤ C limsup_n ‖h_m‖_{n,1,B}^{1/p}`. Only the first
-steps are stubbed here; the path-side steps are stubbed after the plan is approved. -/
+Proof of Corollary 5.3 (v3): mollify `F_m := η_m ⋆ F`; the non-Lebesgue points `E₁` of `F` are
+polar (Theorem 2.9, [AM]); Brownian paths started off a polar set avoid them, so `F_m(B(t)) → F(B(t))`
+for all `t`. These helpers were written for the v2 Theorem 5.2 (whose proof used the v2 Lemmas
+B.1 and B.2 and the space `W^{2+s,p}`); only the parts used by v3 Corollary 5.3 are kept. -/
 
 @[expose] public section
 
@@ -420,7 +417,7 @@ namespace corollary_5_3
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Subgoal** (Appendix C, mollification at Lebesgue points: `|⨍_s f - c| ≤ ⨍_s |f - c|`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification at Lebesgue points: `|⨍_s f - c| ≤ ⨍_s |f - c|`). -/
 theorem abs_setAverage_sub_le {f : Rd d → ℝ} {s : Set (Rd d)} (hf : IntegrableOn f s)
     (hs0 : volume s ≠ 0) (hst : volume s ≠ ∞) (c : ℝ) :
     |(⨍ y in s, f y) - c| ≤ ⨍ y in s, |f y - c| := by
@@ -434,7 +431,7 @@ theorem abs_setAverage_sub_le {f : Rd d → ℝ} {s : Set (Rd d)} (hf : Integrab
   gcongr
   exact abs_integral_le_integral_abs
 
-/-- **Subgoal** (Appendix C, mollification at Lebesgue points: at a Lebesgue point with value `c`, `F̃(x) = c`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification at Lebesgue points: at a Lebesgue point with value `c`, `F̃(x) = c`). -/
 theorem preciseRepresentative_eq_of_tendsto {F : Rd d → ℝ} (hF : LocallyIntegrable F)
     {x : Rd d} {c : ℝ}
     (hc : Tendsto (fun r : ℝ => ⨍ y in Metric.ball x r, |F y - c|) (𝓝[>] 0) (𝓝 0)) :
@@ -448,7 +445,7 @@ theorem preciseRepresentative_eq_of_tendsto {F : Rd d → ℝ} (hF : LocallyInte
   exact abs_setAverage_sub_le ((hF.integrableOn_isCompact (isCompact_closedBall x r)).mono_set
     Metric.ball_subset_closedBall) (Metric.measure_ball_pos _ _ hr).ne' measure_ball_lt_top.ne c
 
-/-- **Subgoal** (Appendix C, mollification at Lebesgue points: `|F * ψ(x) - c| ≤ K ∫_{B(x,r)} |F - c|` for a mollifier `0 ≤ ψ ≤ K`, `∫ ψ = 1`, `supp ψ ⊆ B(0,r)`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification at Lebesgue points: `|F * ψ(x) - c| ≤ K ∫_{B(x,r)} |F - c|` for a mollifier `0 ≤ ψ ≤ K`, `∫ ψ = 1`, `supp ψ ⊆ B(0,r)`). -/
 theorem abs_mollify_sub_le {F : Rd d → ℝ} (hF : LocallyIntegrable F) {ψ : Rd d → ℝ}
     (hψ0 : ∀ x, 0 ≤ ψ x) (hψ1 : ∫ x, ψ x = 1) {r K : ℝ}
     (hψs : Function.support ψ ⊆ Metric.ball 0 r) (hψb : ∀ x, ψ x ≤ K) (x : Rd d) (c : ℝ) :
@@ -490,7 +487,7 @@ theorem abs_mollify_sub_le {F : Rd d → ℝ} (hF : LocallyIntegrable F) {ψ : R
     (le_of_eq ?_)
   rw [integral_const_mul, integral_indicator measurableSet_ball]
 
-/-- **Subgoal** (Appendix C, mollification: `F_m(x) → F̃(x)` at every Lebesgue point). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `F_m(x) → F̃(x)` at every Lebesgue point). -/
 theorem tendsto_mollify_of_isLebesguePoint {F : Rd d → ℝ} (hF : LocallyIntegrable F)
     {ψ : ℕ → Rd d → ℝ} (hψ0 : ∀ n x, 0 ≤ ψ n x) (hψ1 : ∀ n, ∫ x, ψ n x = 1)
     (hψs : ∀ n, Function.support (ψ n) ⊆ Metric.ball 0 (1 / ((n : ℝ) + 1)))
@@ -530,7 +527,7 @@ theorem tendsto_mollify_of_isLebesguePoint {F : Rd d → ℝ} (hF : LocallyInteg
         ⨍ y in Metric.ball x (1 / ((n : ℝ) + 1)), |F y - c| := by ring
     _ = _ := by rw [h1, mul_one]
 
-/-- **Subgoal** (Appendix C, Brownian motion does not enter a polar set at positive times). -/
+/-- **Subgoal** (Corollary 5.3 proof, Brownian motion does not enter a polar set at positive times). -/
 theorem ae_forall_path_not_mem {E : Set (Rd d)} (hE : IsBrownianPolar d T E) (x₀ : Rd d) :
     ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀), ∀ t ∈ Ioc 0 T,
       CanonicalWienerSpace.path ω t ∉ E := by

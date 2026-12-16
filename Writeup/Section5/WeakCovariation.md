@@ -1,4 +1,4 @@
-# Weak pathwise covariation (eq. (15))
+# Weak pathwise covariation (eq. (12))
 
 @import "WeakCovariation_math.txt" {code_block=false}
 

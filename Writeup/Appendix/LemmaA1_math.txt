@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 25, Lemma A.1 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Lemma A.1 (AppendixA.tex ll. 16–25) (AI paraphrase)**
 
-If $\sum_n|\pi_n|<\infty$, then along Brownian motion the $L^q$ norm of the normalised quadratic density $\rho_{n,B}$ converges almost surely to $c_{q,d}T$, where $c_{q,d}=\mathbb E|Z|^{2q}$ for $Z\sim N(0,I_d)$. In particular the norms remain bounded. The proof is a Chebyshev–Borel–Cantelli argument on the independent Gaussian increments.
+For every $h\in L^1(\mathbb R^d)$ there is a polar set $E$ with $\int|h(z)|\nu(|z-x|)\,dz<\infty$ for $x\notin E$; consequently $\int_0^UP_s|h|(x)\,ds<\infty$ for $x\notin E$ (33). Proof: $\nu\le C_d(1+g_2)$, $\{g_2*|h|=\infty\}$ has zero $(2,1)$-capacity, hence zero $(1,2)$-capacity by [AM71, Thm. 1].
 
 </div>

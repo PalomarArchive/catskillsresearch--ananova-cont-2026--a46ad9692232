@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v2), arXiv p. 19, Theorem 5.2 (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, Theorem 5.2 (itosobolev.tex ll. 898–913) (AI paraphrase)**
 
-Let $F\in W^{2+,p}(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ with $p>1$. There is a polar set $E$ of starting points such that, for every $x\notin E$, for almost every Brownian path starting at $x$, and for partitions satisfying Assumptions 1 and 2, one has $F\in\mathcal W^2_{B,\pi}$.
+Let $1<p<\infty$ and let $\pi$ satisfy (16). For each finite-valued $h\in L^p_{\rm loc}(\mathbb R^d)$ there is a polar set $E_h$ such that for $x\notin E_h$, a.s., $\sup_{t\le T}|\sum_{t_{i+1}\le t}\int h\,L^{n,i}_B\,dz-d\int_0^th(B(s))\,ds|\to0$ (17); in particular $\|h\|_{W^0_{B,\pi}}=d\int_0^T|h(B(s))|\,ds<\infty$ (18); and $\sum_{t_{i+1}\le t}\Delta t_ih(b_{i+1})\to\int_0^th(B)$ (19), $\sum_{t_{i+1}\le t}|\Delta_iB|^2h(b_{i+1})\to d\int_0^th(B)$ (20), uniformly in $t\in[0,T]$. The proof is in Appendix B.
 
 </div>

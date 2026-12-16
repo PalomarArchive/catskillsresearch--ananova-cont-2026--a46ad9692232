@@ -1,0 +1,1 @@
+The energy `A(u, ω) = ∫_0^u |θ(s, ω)|² ds` of an integrand `θ`.

@@ -17,7 +17,7 @@ public import WeakPathwiseIto.Main.Theorem51Steps
 
 Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`).
 
-The purely analytic mollification lemmas of Appendix C (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`,
+The purely analytic mollification lemmas of the proof of Corollary 5.3 (v2 Appendix C) (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`,
 `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of
 `Main.Theorem52Steps` unchanged so that they do not depend on the probabilistic steps. -/
 
@@ -34,7 +34,7 @@ namespace corollary_5_3
 
 variable {d : ℕ}
 
-/-- **Subgoal** (Appendix C, mollification: a `W^{1,1}` function has a weak gradient, assembled
+/-- **Subgoal** (Corollary 5.3 proof, mollification: a `W^{1,1}` function has a weak gradient, assembled
 from its first-order weak derivatives). -/
 theorem exists_isWeakGradient {k : ℕ} (hk : 1 ≤ k) {F : Rd d → ℝ} (hF : MemW k 1 F) :
     ∃ G : Rd d → Rd d, IsWeakGradient F G := by
@@ -48,7 +48,7 @@ theorem exists_isWeakGradient {k : ℕ} (hk : 1 ≤ k) {F : Rd d → ℝ} (hF : 
   refine ⟨fun x => WithLp.toLp 2 (fun i => g i x), fun i => ?_⟩
   simpa [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right] using hg i
 
-/-- **Subgoal** (Appendix C, mollification: the `(i, j)` entry of the linear map of a matrix `M` is
+/-- **Subgoal** (Corollary 5.3 proof, mollification: the `(i, j)` entry of the linear map of a matrix `M` is
 `M i j`). -/
 theorem coord_toEuclideanCLM (M : Matrix (Fin d) (Fin d) ℝ) (i j : Fin d) :
     Rd.coord i (Matrix.toEuclideanCLM (𝕜 := ℝ) M (Rd.basisVec j)) = M i j := by
@@ -59,7 +59,7 @@ theorem coord_toEuclideanCLM (M : Matrix (Fin d) (Fin d) ℝ) (i j : Fin d) :
   erw [Matrix.toLin_self]
   simp [Pi.single_apply]
 
-/-- **Subgoal** (Appendix C, mollification: a `W^{2,1}` function has a weak Hessian, assembled
+/-- **Subgoal** (Corollary 5.3 proof, mollification: a `W^{2,1}` function has a weak Hessian, assembled
 from its second-order weak derivatives). -/
 theorem exists_isWeakHessian {F : Rd d → ℝ} (hF : MemW 2 1 F) :
     ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H := by
@@ -74,7 +74,7 @@ theorem exists_isWeakHessian {F : Rd d → ℝ} (hF : MemW 2 1 F) :
   simp only [coord_toEuclideanCLM, Matrix.of_apply]
   exact hg i j
 
-/-- **Subgoal** (Appendix C, mollification: `‖(F ⋆[L] g)(x)‖ ≤ ‖L‖ ‖g‖_∞ ‖F‖_1`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `‖(F ⋆[L] g)(x)‖ ≤ ‖L‖ ‖g‖_∞ ‖F‖_1`). -/
 theorem norm_convolution_le_of_bound {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] (L : ℝ →L[ℝ] E →L[ℝ] E') {F : Rd d → ℝ}
     (hF : Integrable F) {g : Rd d → E} {C : ℝ} (hC : ∀ x, ‖g x‖ ≤ C) (x : Rd d) :
@@ -86,7 +86,7 @@ theorem norm_convolution_le_of_bound {E E' : Type*} [NormedAddCommGroup E] [Norm
     _ ≤ ‖L‖ * ‖F y‖ * C := by gcongr; exact hC _
     _ = ‖L‖ * C * |F y| := by rw [Real.norm_eq_abs]; ring
 
-/-- **Subgoal** (Appendix C, mollification: `F * ψ ∈ C²_b` for `F ∈ W^{2,1}`: its derivatives of
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `F * ψ ∈ C²_b` for `F ∈ W^{2,1}`: its derivatives of
 order `≤ 2` are `F * ψ`, `F * Dψ`, `F * D²ψ`, bounded by `‖F‖_1 ‖D^k ψ‖_∞`). -/
 theorem contDiffBounded_convolution {F : Rd d → ℝ} (hF : MemW 2 1 F)
     {ψ : Rd d → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) :
@@ -121,7 +121,7 @@ theorem contDiffBounded_convolution {F : Rd d → ℝ} (hF : MemW 2 1 F)
         (hψ'c.hasFDerivAt_convolution_right L1 hFl hψ'1 x).fderiv]
       exact norm_convolution_le_of_bound _ hF1 hC2 x⟩
 
-/-- **Subgoal** (Appendix C, mollification: `D^0 f = f` weakly). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `D^0 f = f` weakly). -/
 theorem isWeakDerivative_zero {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
     IsWeakDerivative 0 f f := by
   refine ⟨hf, hf, fun φ hφ hφc => ?_⟩
@@ -134,7 +134,7 @@ theorem isWeakDerivative_zero {f : Rd d → ℝ} (hf : LocallyIntegrable f) :
   have ht : ∀ x, IsWeakDerivative.testDeriv 0 φ x = φ x := fun x => key _ x hdir
   simp [ht, IsWeakDerivative.order]
 
-/-- **Subgoal** (Appendix C, mollification: the classical partial derivative of a `C¹` function
+/-- **Subgoal** (Corollary 5.3 proof, mollification: the classical partial derivative of a `C¹` function
 is its weak derivative, by integration by parts). -/
 theorem isWeakDerivative_single_of_contDiff {f : Rd d → ℝ} (hf : ContDiff ℝ 1 f) (i : Fin d) :
     IsWeakDerivative (Pi.single i 1) f (fun x => fderiv ℝ f x (Rd.basisVec i)) := by
@@ -158,7 +158,7 @@ theorem isWeakDerivative_single_of_contDiff {f : Rd d → ℝ} (hf : ContDiff �
     (fun x _ => (hf.differentiable one_ne_zero).differentiableAt)
     (fun x _ => (hφ1.differentiable one_ne_zero).differentiableAt)
 
-/-- **Subgoal** (Appendix C, mollification: the multi-indices of order `≤ 1` are `0` and `e_i`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: the multi-indices of order `≤ 1` are `0` and `e_i`). -/
 theorem le_one_cases {α : Fin d → ℕ} (hα : ∑ k, α k ≤ 1) :
     α = 0 ∨ ∃ i, α = Pi.single i 1 := by
   by_cases h : ∀ i, α i = 0
@@ -177,7 +177,7 @@ theorem le_one_cases {α : Fin d → ℕ} (hα : ∑ k, α k ≤ 1) :
     rw [Pi.single_eq_of_ne hj]
     omega
 
-/-- **Subgoal** (Appendix C, mollification: the multi-indices of order `≤ 2` are `0`, `e_i` and
+/-- **Subgoal** (Corollary 5.3 proof, mollification: the multi-indices of order `≤ 2` are `0`, `e_i` and
 `e_i + e_j`). -/
 theorem order_le_two_cases {α : Fin d → ℕ} (hα : IsWeakDerivative.order α ≤ 2) :
     α = 0 ∨ (∃ i, α = Pi.single i 1) ∨ ∃ i j, α = Pi.single i 1 + Pi.single j 1 := by
@@ -201,7 +201,7 @@ theorem order_le_two_cases {α : Fin d → ℕ} (hα : IsWeakDerivative.order α
   · exact Or.inr (Or.inl ⟨i, by rw [hαβ, h0, add_zero]⟩)
   · exact Or.inr (Or.inr ⟨i, j, by rw [hαβ, hj]⟩)
 
-/-- **Subgoal** (Appendix C, mollification: `∂_v (F * g) = F * ∂_v g` for `g ∈ C¹_c`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `∂_v (F * g) = F * ∂_v g` for `g ∈ C¹_c`). -/
 theorem fderiv_convolution_apply {F : Rd d → ℝ} (hF : LocallyIntegrable F) {g : Rd d → ℝ}
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) (v : Rd d) :
     (fun x => fderiv ℝ (F ⋆[ContinuousLinearMap.mul ℝ ℝ, volume] g) x v) =
@@ -215,7 +215,7 @@ theorem fderiv_convolution_apply {F : Rd d → ℝ} (hF : LocallyIntegrable F) {
         (hg.continuous_fderiv one_ne_zero) x)]
   rfl
 
-/-- **Subgoal** (Appendix C, mollification: `F * ψ ∈ W^{2,1}` for `F ∈ W^{2,1}`: its classical, hence
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `F * ψ ∈ W^{2,1}` for `F ∈ W^{2,1}`: its classical, hence
 weak, derivatives of order `≤ 2` are `F * D^α ψ`, integrable by Young's inequality). -/
 theorem memW_convolution {F : Rd d → ℝ} (hF : MemW 2 1 F)
     {ψ : Rd d → ℝ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) :
@@ -248,14 +248,14 @@ theorem memW_convolution {F : Rd d → ℝ} (hF : MemW 2 1 F)
     exact hI _ (((hψi i).continuous_fderiv (by simp)).clm_apply continuous_const)
       ((hψic i).fderiv_apply (𝕜 := ℝ) (Rd.basisVec j))
 
-/-- **Subgoal** (Appendix C, mollification: `F_m ∈ C²_b ∩ W^{2,1}`). -/
+/-- **Subgoal** (Corollary 5.3 proof, mollification: `F_m ∈ C²_b ∩ W^{2,1}`). -/
 theorem mollify_mem {F : Rd d → ℝ} (hF : MemW 2 1 F) {ψ : Rd d → ℝ}
     (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ) (hψc : HasCompactSupport ψ) :
     ContDiffBounded 2 (fun x => ∫ y, F y * ψ (x - y)) ∧
       MemW 2 1 (fun x => ∫ y, F y * ψ (x - y)) := by
   exact ⟨contDiffBounded_convolution hF hψ hψc, memW_convolution hF hψ hψc⟩
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`
 for continuous compactly supported functions). -/
 theorem tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E]
@@ -301,7 +301,7 @@ theorem tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport {E : Type*} [NormedAdd
   obtain ⟨η, hηε, hη0⟩ := (hev.and self_mem_nhdsWithin).exists
   filter_upwards [hbound η hη0] with z hz using hz.trans hηε.le
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`,
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 2: translation is continuous in `L^p`,
 `‖f(· - z) - f‖_p → 0` as `z → 0`, by density of `C_c` in `L^p`). -/
 theorem tendsto_eLpNorm_comp_sub_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E]
@@ -336,7 +336,7 @@ theorem tendsto_eLpNorm_comp_sub_sub {E : Type*} [NormedAddCommGroup E] [NormedS
     _ ≤ ε / 3 + ε / 3 + ε / 3 := by rw [hshift]; gcongr
     _ = ε := ENNReal.add_thirds ε
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 3: `(ψ ⋆ f)(x) - f(x)` as an average
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: `(ψ ⋆ f)(x) - f(x)` as an average
 of the translation differences, `∫ ψ(z) (f(x - z) - f(x)) dz`, for `∫ ψ = 1`). -/
 theorem mollify_sub_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {p : ℝ} (hp : 1 ≤ p) {f : Rd d → E} (hf : MemLp f (ENNReal.ofReal p)) {ψ : Rd d → ℝ}
@@ -358,7 +358,7 @@ theorem mollify_sub_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [C
   simp_rw [smul_sub]
   rw [integral_sub hI' (hψi.smul_const _), h1, ← h2]
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 3: Minkowski's integral inequality,
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: Minkowski's integral inequality,
 `‖ψ ⋆ f - f‖_p ≤ sup_{|z| < r} ‖f(· - z) - f‖_p` for a mollifier `ψ ≥ 0`, `∫ ψ = 1`,
 supported in `B(0, r)`). -/
 theorem eLpNorm_mollify_sub_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -434,7 +434,7 @@ theorem eLpNorm_mollify_sub_le {E : Type*} [NormedAddCommGroup E] [NormedSpace �
         rw [lintegral_mul_const S (f := fun z => ENNReal.ofReal (ψ z))
           (ENNReal.continuous_ofReal.comp hψc).measurable, hψl, one_mul]
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 3: mollification converges in `L^p`,
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: mollification converges in `L^p`,
 `‖ψ_n ⋆ f - f‖_p → 0`). -/
 theorem tendsto_eLpNorm_mollify_sub {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {p : ℝ} (hp : 1 ≤ p) {f : Rd d → E} (hf : MemLp f (ENNReal.ofReal p))
@@ -455,7 +455,7 @@ theorem tendsto_eLpNorm_mollify_sub {E : Type*} [NormedAddCommGroup E] [NormedSp
   refine le_trans ?_ hN.le
   gcongr
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 1: a `W^{k,q}` function, `k ≥ 1`, has
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 1: a `W^{k,q}` function, `k ≥ 1`, has
 a weak gradient, assembled from its first-order weak derivatives). -/
 theorem exists_isWeakGradient_of_memW {k : ℕ} (hk : 1 ≤ k) {q : ℝ≥0∞} {F : Rd d → ℝ}
     (hF : MemW k q F) : ∃ G : Rd d → Rd d, IsWeakGradient F G := by
@@ -469,7 +469,7 @@ theorem exists_isWeakGradient_of_memW {k : ℕ} (hk : 1 ≤ k) {q : ℝ≥0∞} 
   refine ⟨fun x => WithLp.toLp 2 (fun i => g i x), fun i => ?_⟩
   simpa [Rd.coord, Rd.basisVec, EuclideanSpace.inner_single_right] using hg i
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 1: the Hessian of the mollification is
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 1: the Hessian of the mollification is
 the mollified weak Hessian, `∇²(F ⋆ ψ) = H ⋆ ψ`). -/
 theorem smoothHessian_convolution {F : Rd d → ℝ} {G : Rd d → Rd d}
     {H : Rd d → (Rd d →L[ℝ] Rd d)} (hG : IsWeakGradient F G) (hH : IsWeakHessian F H)
@@ -529,7 +529,7 @@ theorem smoothHessian_convolution {F : Rd d → ℝ} {G : Rd d → Rd d}
     simp [real_inner_comm, real_inner_smul_right, mul_comm]
   rw [hL, hR]
 
-/-- **Subgoal** (Appendix C, `tendsto_mollify_hessian`, step 4: the weak Hessian of a `W^{2,p}`
+/-- **Subgoal** (Corollary 5.3 proof, `tendsto_mollify_hessian`, step 4: the weak Hessian of a `W^{2,p}`
 function is in `L^p`, by uniqueness of weak derivatives). -/
 theorem memLp_of_isWeakHessian {p : ℝ} {F : Rd d → ℝ} (hF : MemW 2 (ENNReal.ofReal p) F)
     {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) : MemLp H (ENNReal.ofReal p) := by

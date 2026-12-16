@@ -1,4 +1,4 @@
-# Assumption 1 (balanced partitions)
+# Assumption 1 (balanced partitions, eq. (27))
 
 @import "BalancedPartitions_math.txt" {code_block=false}
 

@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, eqs. (39)–(40) (AppendixB.tex), replaced in the novel proof (AI paraphrase)**
+
+The paper bounds the martingale differences $D_i=Y_i-\mathbb E_x[Y_i|\mathcal F_{t_i}]$ by a discrete martingale moment inequality, $\mathbb E\max_k|\sum_{i<k}D_i|^r\le C\sum_i\mathbb E|D_i|^r$ (39), and deduces that the fluctuations vanish a.s. (40).
+
+</div>

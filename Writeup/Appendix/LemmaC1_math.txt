@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Lemma C.1 (AppendixC.tex ll. 3–13) (AI paraphrase)**
+
+Let $1<p<\infty$, let $\pi$ satisfy (16) and $M_2<\infty$. For each nonnegative finite-valued Borel $g\in L^p$ there is a polar set outside which, a.s., $\limsup_n\sum_{i\ge1}|\Delta_iB|^2(g(b_i)+g(b_{i+1}))\le d(1+M_2)\int_0^Tg(B(s))\,ds$ (42).
+
+</div>

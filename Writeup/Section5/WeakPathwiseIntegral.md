@@ -1,4 +1,4 @@
-# The weak pathwise integral (eq. (16))
+# The weak pathwise integral (eq. (11))
 
 @import "WeakPathwiseIntegral_math.txt" {code_block=false}
 

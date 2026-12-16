@@ -1,0 +1,13 @@
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+
+# Doob's `L^r` maximal inequality (discrete time, `r > 1`) Infrastructure for the **original authors' proof** of Theorem 5.2 (arXiv:2608.07365v3, Appendix B, eq. (martingale-moments)): Mathlib has Doob's weak-type maximal inequality (`MeasureTheory.maximal_ineq`) but no strong-type `L^r` version. Derived by the layer-cake formula and Hölder's inequality: * `doobLr.lintegral_rpow_le_of_weak_type`: if `t μ(Y ≥ t) ≤ ∫_{Y ≥ t} X` for all `t > 0` and `E Y^r < ∞`, then `E Y^r ≤ (r/(r-1))^r E X^r`; * `doobLr.lintegral_sup_rpow_le`: for a real martingale with `M_k ∈ L^r`, `E (max_{k ≤ n} |M_k|)^r ≤ (r/(r-1))^r E |M_n|^r`.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_rpow_Ioc`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_rpow_le_of_weak_type`). Stated and proved in Lean; see the source listing below.
+
+**Theorem** (`lintegral_sup_rpow_le`). Stated and proved in Lean; see the source listing below.
+
+**Definition** (`have`). Stated and proved in Lean; see the source listing below.

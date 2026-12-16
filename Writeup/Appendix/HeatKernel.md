@@ -1,4 +1,4 @@
-# The heat kernel and estimates (32), (34), (35)
+# The heat kernel and the bound (31)
 
 @import "HeatKernel_math.txt" {code_block=false}
 

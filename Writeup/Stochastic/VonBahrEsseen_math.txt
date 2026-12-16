@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, eq. (39) (AppendixB.tex) (AI paraphrase)**
+
+A discrete martingale moment inequality for $1<r\le2$: $\mathbb E\max_{k\le m}|\sum_{i<k}D_i|^r\le C_r\sum_{i<m}\mathbb E|D_i|^r$.
+
+</div>

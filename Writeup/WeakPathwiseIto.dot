@@ -12,15 +12,18 @@ digraph WeakPathwiseIto {
   "Section3" [label="§3 Smooth change of\nvariable", URL="Section3.md"];
   "Section4" [label="§4 Occupation / pathwise\nSobolev", URL="Section4.md"];
   "Section5" [label="§5 Main results", URL="Section5.md"];
-  "Appendix" [label="Appendices A–B", URL="Appendix.md"];
+  "Appendix" [label="Appendices A–C", URL="Appendix.md"];
+  "Stochastic" [label="Stochastic integration", URL="Stochastic.md"];
 
   "Appendix" -> "Section5";
   "Preliminaries" -> "Section21";
   "Preliminaries" -> "Section3";
   "Section21" -> "Section22";
-  "Section21" -> "Section4";
-  "Section22" -> "Appendix";
+  "Section22" -> "Section4";
+  "Section22" -> "Stochastic";
   "Section3" -> "Section4";
+  "Section3" -> "Stochastic";
   "Section4" -> "Appendix";
   "Section4" -> "Section5";
+  "Stochastic" -> "Appendix";
 }

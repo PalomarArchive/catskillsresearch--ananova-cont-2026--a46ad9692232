@@ -1,4 +1,4 @@
-# The path-dependent space (Definition 4.3)
+# The pathwise Sobolev space (Definition 4.3)
 
 @import "PathwiseSobolevSpace_math.txt" {code_block=false}
 

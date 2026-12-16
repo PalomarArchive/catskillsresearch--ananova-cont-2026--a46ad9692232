@@ -25,17 +25,16 @@ public import WeakPathwiseIto.Sobolev.IsLebesguePoint
 /-! # Itô Riemann sums and L² Itô integrals (infrastructure for Proposition 5.4)
 
 Formerly `Main/Proposition53Proof.lean` (v2 Proposition 5.3); namespace `brownianIto`. The step labels
-below refer to the v2 proof; v3 Proposition 5.4 uses the Riemann-sum / BDG / Lipschitz-integrand parts.
+A–E below are those of the v2 proof of Proposition 5.3; v3 Proposition 5.4 uses the Riemann-sum / BDG /
+Lipschitz-integrand parts (steps D and E).
 
-* **P53.C** (subsequence and polar set): the deterministic subsequence with
+* **Step C** (subsequence and polar set): the deterministic subsequence with
   `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`,
-  `E_R^2` from Lemma B.1; `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`.
-* **P53.D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`);
-  `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (Assumption 2); Tonelli;
+  `E_R^2` from v3 Lemma A.1 (v2 Lemma B.1); `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`.
+* **Step D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`);
+  `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (v3: implied by eq. (16); v2: Assumption 2); Tonelli;
   `sup|D_m^R| → 0` a.s. via `H_R`; `τ_R > T` for some `R`.
-* **P53.E**: assembly (`proposition_5_3`).
-
-Further stubs of C and D are added as their statements are fixed. -/
+* **Step E**: assembly of the v2 `proposition_5_3` (removed in v3; the Lipschitz-gradient lemma below is kept). -/
 
 @[expose] public section
 
@@ -50,7 +49,7 @@ namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Subgoal** (P53.D, Burkholder–Davis–Gundy inequality, `p = 2`): there is a universal constant
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, Burkholder–Davis–Gundy inequality, `p = 2`): there is a universal constant
 `C` such that for every `L²` stochastic integral process `I(t) = ∫_0^t H dB`, `t ∈ [0, T]`, with
 continuous paths, `E sup_{t ≤ T} |I(t)|² ≤ C E ∫_0^T |H(s)|² ds`. -/
 theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSpace d T → Rd d)
@@ -62,7 +61,7 @@ theorem bdg_two : ∃ C : ℝ≥0, ∀ (x : Rd d) (H : ℝ → CanonicalWienerSp
   refine ⟨4, fun x H I hI hc => ?_⟩
   simpa using itoL2.lintegral_sup_sq_le x hI hc
 
-/-- **Subgoal** (P53.C, the path through the clamp to `[0, T]`): for `u ≥ 0`,
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step C, the path through the clamp to `[0, T]`): for `u ≥ 0`,
 `B(u) = ω(proj_{[0,T]} u)` when `u ≤ T`, and `B(u) = 0` otherwise. -/
 theorem path_eq_ite (hT : 0 ≤ T) {u : ℝ} (hu : 0 ≤ u) (ω : CanonicalWienerSpace d T) :
     CanonicalWienerSpace.path ω u = if u ≤ T then ω (Set.projIcc 0 T hT u) else 0 := by
@@ -71,7 +70,7 @@ theorem path_eq_ite (hT : 0 ≤ T) {u : ℝ} (hu : 0 ≤ u) (ω : CanonicalWiene
   · rw [dite_eq_left ⟨hu, h⟩, ite_eq_left h, Set.projIcc_of_mem hT ⟨hu, h⟩]
   · rw [dite_eq_right fun h' => h h'.2, ite_eq_right h]
 
-/-- **Subgoal** (P53.C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`,
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step C, joint measurability of the clamped path, Carathéodory): for `r ≥ 0`,
 `(u, ω) ↦ ω(proj_{[0,T]} u)` on `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: it is continuous in
 `u` and `𝓕_r`-measurable in `ω` (`measurable_uncurry_of_continuous_of_measurable`). -/
 theorem measurable_projIcc_eval_prod (hT : 0 ≤ T) {r : ℝ} (hr : 0 ≤ r) :
@@ -98,7 +97,7 @@ theorem measurable_projIcc_eval_prod (hT : 0 ≤ T) {r : ℝ} (hr : 0 ≤ r) :
     (fun (i : Icc (0 : ℝ) r) (ω : CanonicalWienerSpace d T) => ω (Set.projIcc 0 T hT (i : ℝ)))
     (fun ω => ω.continuous.comp (continuous_projIcc.comp continuous_subtype_val)) hmeas
 
-/-- **Subgoal** (P53.C, joint measurability of `B`, piecewise): for `r ≥ 0`, `(u, ω) ↦ B(u)(ω)` on
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step C, joint measurability of `B`, piecewise): for `r ≥ 0`, `(u, ω) ↦ B(u)(ω)` on
 `[0, r] × Ω` is `𝔅([0, r]) ⊗ 𝓕_r`-measurable: glue `ω(proj u)` on `{u ≤ T}` with `0` on
 `{u > T}` (and `B ≡ 0` when `T < 0`). -/
 theorem measurable_path_prod {r : ℝ} (hr : 0 ≤ r) :
@@ -125,13 +124,13 @@ theorem measurable_path_prod {r : ℝ} (hr : 0 ≤ r) :
   refine Measurable.ite ?_ (measurable_projIcc_eval_prod hT hr) measurable_const
   exact measurableSet_le (measurable_subtype_coe.comp measurable_fst) measurable_const
 
-/-- **Subgoal** (P53.C, `G(B)` is progressive): for Borel `G`, `(u, ω) ↦ G(B(u)(ω))` is
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step C, `G(B)` is progressive): for Borel `G`, `(u, ω) ↦ G(B(u)(ω))` is
 progressive (compose the jointly measurable `measurable_path_prod` with `G`). -/
 theorem isProgressive_comp_path_of_measurable {G : Rd d → Rd d} (hG : Measurable G) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => G (CanonicalWienerSpace.path ω u)) := by
   exact fun _ hr => hG.comp (measurable_path_prod hr)
 
-/-- **Subgoal** (P53.D, the integrand `g(B(η(u)))` is the elementary integrand on the grid of
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, the integrand `g(B(η(u)))` is the elementary integrand on the grid of
 `π`): for each path, `elementaryValue π.t (g(B(t_j)))` agrees with `g(B(η(u)))` for a.e.
 `u ∈ (0, T]` (they differ only at grid points). -/
 theorem elementaryValue_eta_ae_eq (π : Partition T) (g : Rd d → Rd d)
@@ -156,7 +155,7 @@ theorem elementaryValue_eta_ae_eq (π : Partition T) (g : Rd d → Rd d)
     exact ⟨hj.1.le, lt_of_le_of_ne hj.2 fun h => hu ⟨_, h.symm⟩⟩
   · simp
 
-/-- **Subgoal** (P53.D, `g(B(η(u)))` is progressive) for continuous `g` (`η(u) ≤ u`). -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `g(B(η(u)))` is progressive) for continuous `g` (`η(u) ≤ u`). -/
 theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) =>
       g (CanonicalWienerSpace.path ω (π.eta u))) := by
@@ -210,7 +209,7 @@ theorem isProgressive_comp_eta (π : Partition T) {g : Rd d → Rd d} (hg : Cont
       exact hvr (h ▸ (hle _ p.1.2.1).trans p.1.2.2)
     rw [h0]; exact measurable_const
 
-/-- **Subgoal** (P53.D, `S` as an elementary integral): the Itô Riemann sum is the elementary
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `S` as an elementary integral): the Itô Riemann sum is the elementary
 integral on the grid `min(t_j, t)` with coefficients `g(B(t_j))`. -/
 theorem itoRiemannSum_eq_elementaryIntegral (π : Partition T) (g : Rd d → Rd d) (t : ℝ)
     (ω : CanonicalWienerSpace d T) :
@@ -218,7 +217,7 @@ theorem itoRiemannSum_eq_elementaryIntegral (π : Partition T) (g : Rd d → Rd 
       (fun j ω => g (CanonicalWienerSpace.path ω (π.t j.castSucc))) ω := by
   rfl
 
-/-- **Subgoal** (P53.D, the `L²` integral only sees the integrand a.e. in time): if `H = H'` for
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, the `L²` integral only sees the integrand a.e. in time): if `H = H'` for
 a.e. `u ∈ (0, t]` on every path and `H'` is progressive, an integral of `H` is one of `H'`. -/
 theorem isL2ItoIntegral_congr_integrand (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T → Rd d}
     {t : ℝ} {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H t I)
@@ -231,7 +230,7 @@ theorem isL2ItoIntegral_congr_integrand (x : Rd d) {H H' : ℝ → CanonicalWien
   · refine hconv.congr fun n => lintegral_congr fun ω => ?_
     exact lintegral_congr_ae ((h ω).mono fun u hu => by simp only [hu])
 
-/-- **Subgoal** (P53.D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): under `ℙ_x` the path starts at `x`: `B(0) = x` a.s. (each
 `W^i_0 = 0` a.s.). -/
 theorem ae_B_zero_eq (x : Rd d) (hT : 0 ≤ T) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, CanonicalWienerSpace.B 0 ω = x := by
@@ -249,7 +248,7 @@ theorem ae_B_zero_eq (x : Rd d) (hT : 0 ≤ T) :
   have h0I : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT⟩
   simp [CanonicalWienerSpace.B, h0I, CanonicalWienerSpace.ofCoords, hω']
 
-/-- **Subgoal** (P53.D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, the coefficients `g(B(t_j))` are adapted and in `L²` for Lipschitz `g`
 (Gaussian moments)). -/
 theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
     (hg : LipschitzWith K g) {s : ℝ} (hs : s ∈ Icc 0 T) :
@@ -271,7 +270,7 @@ theorem memLp_comp_path_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0
   convert hf.add (memLp_const (g x)) using 1
   funext ω; simp
 
-/-- **Subgoal** (P53.D, helper): `E |B(t) - B(s)|² = d (t - s)` for `0 ≤ s ≤ t ≤ T`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): `E |B(t) - B(s)|² = d (t - s)` for `0 ≤ s ≤ t ≤ T`
 (`∫⁻` form; the second moment of a Brownian increment). -/
 theorem lintegral_increment_sq (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ T) :
     ∫⁻ ω, ‖CanonicalWienerSpace.B t ω - CanonicalWienerSpace.B s ω‖ₑ ^ 2
@@ -299,7 +298,7 @@ theorem lintegral_increment_sq (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s �
   show _ = ENNReal.ofReal (‖D ω‖ ^ 2)
   rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- **Subgoal** (P53.D, helper): the pathwise bound `E |B(η(u)) - B(u)|² ≤ d |π|` for
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): the pathwise bound `E |B(η(u)) - B(u)|² ≤ d |π|` for
 `u ∈ [0, T)`. -/
 theorem lintegral_eta_sub_sq_le (x : Rd d) (π : Partition T) {u : ℝ} (hu : u ∈ Ico 0 T) :
     ∫⁻ ω, ‖CanonicalWienerSpace.path ω (π.eta u) - CanonicalWienerSpace.path ω u‖ₑ ^ 2
@@ -320,7 +319,7 @@ theorem lintegral_eta_sub_sq_le (x : Rd d) (π : Partition T) {u : ℝ} (hu : u 
     have : (0 : ℝ) ≤ d := Nat.cast_nonneg d
     exact mul_le_mul_of_nonneg_left h2 this)
 
-/-- **Subgoal** (P53.D, helper): for measurable `η : ℝ → ℝ`, the process
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, helper): for measurable `η : ℝ → ℝ`, the process
 `(u, ω) ↦ |ω(proj η(u)) - ω(proj u)|²` is jointly measurable on `ℝ × Ω` (`ω(proj u)` is
 continuous in `u` and measurable in `ω`; `proj` is the projection onto `[0, T]`, which agrees
 with `B(u)` on `[0, T]`). -/
@@ -336,7 +335,7 @@ theorem measurable_sq_sub_proj {d : ℕ} (hT : 0 ≤ T) {η : ℝ → ℝ} (hη 
     hE.comp ((hη.comp measurable_fst).prodMk measurable_snd)
   exact (h1.sub hE).enorm.pow_const 2
 
-/-- **Subgoal** (P53.D, the last step of the BDG bound):
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, the last step of the BDG bound):
 `E ∫_0^T |B(η(s)) - B(s)|² ds ≤ d T |π|` (the source of `C_{d,T} |π_n|`). -/
 theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
     ∫⁻ ω, (∫⁻ u in Ioc 0 T,
@@ -379,13 +378,13 @@ theorem lintegral_path_eta_sub_le (x : Rd d) (π : Partition T) :
         congr 1
         ring
 
-/-- **Subgoal** (P53.D, `g(B(u))` is progressive) for continuous `g` (a special case of
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `g(B(u))` is progressive) for continuous `g` (a special case of
 `isProgressive_comp_path_of_measurable`). -/
 theorem isProgressive_comp_path {g : Rd d → Rd d} (hg : Continuous g) :
     IsProgressive (fun u (ω : CanonicalWienerSpace d T) => g (CanonicalWienerSpace.path ω u)) := by
   exact isProgressive_comp_path_of_measurable hg.measurable
 
-/-- **Subgoal** (P53.D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, finite energy of `g(B)` for Lipschitz `g`): `|g(y)| ≤ |g(0)| + K|y|` and
 `E|B(u)|² = |x|² + d u` give `E ∫_0^T |g(B(u))|² du < ∞`. -/
 theorem lintegral_comp_path_sq_lt_top (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
     (hg : LipschitzWith K g) :
@@ -471,7 +470,7 @@ theorem lintegral_comp_path_sq_lt_top (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥
             (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ?_))⟩ <;>
         simp
 
-/-- **Subgoal** (P53.D, existence of `J_m`): for globally Lipschitz `g` (the paper's `∇F_m`,
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, existence of `J_m`): for globally Lipschitz `g` (the paper's `∇F_m`,
 `F_m ∈ C^2_b`), `J_m(t) = ∫_0^t g(B(s)) dB(s)` exists as an `L²` stochastic integral with
 continuous paths on `[0, T]`. -/
 theorem exists_isL2ItoIntegral_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : ℝ≥0}
@@ -482,7 +481,7 @@ theorem exists_isL2ItoIntegral_of_lipschitz (x : Rd d) {g : Rd d → Rd d} {K : 
   exact itoL2.exists_continuous_isL2ItoIntegral x (isProgressive_comp_path hg.continuous)
     (lintegral_comp_path_sq_lt_top x hg)
 
-/-- **Subgoal** (P53.D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `S` is an `L²` integral also for unbounded Lipschitz `g`, the case
 needed in the BDG bound for `S_n^m - J_m`). -/
 theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
     {g : Rd d → Rd d} {K : ℝ≥0} (hg : LipschitzWith K g) {t : ℝ} (ht : t ∈ Icc 0 T) :
@@ -506,7 +505,7 @@ theorem isL2ItoIntegral_itoRiemannSum_of_lipschitz (x : Rd d) (π : Partition T)
     ae_restrict_of_ae_restrict_of_subset (Ioc_subset_Ioc_right ht.2)
       (elementaryValue_eta_ae_eq π g ω)
 
-/-- **Subgoal** (P53.D, `S` has continuous paths on `[0, T]`). -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `S` has continuous paths on `[0, T]`). -/
 theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
     (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => itoRiemannSum π g t ω) (Icc 0 T) := by
@@ -520,7 +519,7 @@ theorem continuousOn_itoRiemannSum (π : Partition T) (g : Rd d → Rd d)
   refine continuousOn_finsetSum _ fun i _ => continuousOn_const.inner ?_
   exact (hmin _ (π.t_mem _)).sub (hmin _ (π.t_mem _))
 
-/-- **Subgoal** (P53.D, Lipschitz step of the BDG bound):
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, Lipschitz step of the BDG bound):
 `E ∫_0^T |g(B(η(u))) - g(B(u))|² du ≤ K² d T |π|`. -/
 theorem lintegral_lipschitz_comp_sub_le (x : Rd d) (π : Partition T) {g : Rd d → Rd d}
     {K : ℝ≥0} (hg : LipschitzWith K g) :
@@ -544,7 +543,7 @@ theorem lintegral_lipschitz_comp_sub_le (x : Rd d) (π : Partition T) {g : Rd d 
           ∂CanonicalWienerSpace.P (T := T) x := lintegral_const_mul' _ _ hK
     _ ≤ _ := by gcongr; exact lintegral_path_eta_sub_le x π
 
-/-- **Subgoal** (P53.D, BDG bound for `S_n^m - J_m`): with `∇F_m` globally Lipschitz
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, BDG bound for `S_n^m - J_m`): with `∇F_m` globally Lipschitz
 (constant `K`, the paper's `‖∇²F_m‖_∞`),
 `E sup_{t ≤ T} |S_n^m(t) - J_m(t)|² ≤ C E ∫_0^T |∇F_m(B(η_n(s))) - ∇F_m(B(s))|² ds
 ≤ C K² E ∫_0^T |B(η_n(s)) - B(s)|² ds ≤ C K² d T |π_n|`. -/
@@ -574,7 +573,7 @@ theorem lintegral_sup_itoRiemannSum_sub_le : ∃ C : ℝ≥0, ∀ (x : Rd d) (π
         gcongr; exact lintegral_lipschitz_comp_sub_le x π hg
     _ = _ := (mul_assoc _ _ _).symm
 
-/-- **Subgoal** (P53.D, `sup |·|² → 0` gives `sup |·| → 0`): `(⨆ a)² = ⨆ a²` in `ℝ≥0∞`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `sup |·|² → 0` gives `sup |·| → 0`): `(⨆ a)² = ⨆ a²` in `ℝ≥0∞`. -/
 theorem tendsto_iSup_of_tendsto_iSup_sq {f : ℕ → ℝ → ℝ} {S : Set ℝ}
     (h : Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ ^ 2) atTop (𝓝 0)) :
     Tendsto (fun n => ⨆ t ∈ S, ‖f n t‖ₑ) atTop (𝓝 0) := by
@@ -587,7 +586,7 @@ theorem tendsto_iSup_of_tendsto_iSup_sq {f : ℕ → ℝ → ℝ} {S : Set ℝ}
   simp only [Function.comp, ← hsq]
   exact ENNReal.pow_rpow_inv_natCast two_ne_zero _
 
-/-- **Subgoal** (P53.D, measurability of the running supremum): for a.s. continuous processes
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, measurability of the running supremum): for a.s. continuous processes
 with measurable time slices, `sup_{t ∈ [0, T]} |X(t)|²` is a.e.-measurable (a countable supremum
 over rational times a.s.). -/
 theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℝ → Ω → ℝ}
@@ -612,7 +611,7 @@ theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
       (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
     exact this
 
-/-- **Subgoal** (P53.D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, `S_n^m` is the Föllmer Riemann sum along `B`): the left Riemann sum of
 the pathwise integral (Theorem 5.1) along `B` equals the paper's `S_n^m(t)`; for `t_i > t` both
 increments vanish. -/
 theorem riemannSum_path_eq_itoRiemannSum (π : Partition T) (g : Rd d → Rd d) (t : ℝ)
@@ -625,7 +624,7 @@ theorem riemannSum_path_eq_itoRiemannSum (π : Partition T) (g : Rd d → Rd d) 
   · rw [min_eq_right h, min_eq_right (h.trans (π.left_lt_right i).le)]
     simp
 
-/-- **Subgoal** (P53.D, pathwise integral of `∇F_m` is `J_m`): if for every `m`,
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step D, pathwise integral of `∇F_m` is `J_m`): if for every `m`,
 `sup_{t ≤ T} |S_n^m(t) - J_m(t)| → 0` almost surely, then outside one null set (countably many
 `m`), `∫_0^t ∇F_m(B(s)) d^π B(s) = J_m(t)` for every `m` and every `t ∈ [0, T]`. -/
 theorem ae_follmerIntegral_eq {π : ℕ → Partition T} (x : Rd d) (g : ℕ → Rd d → Rd d)
@@ -656,14 +655,14 @@ end WeakPathwiseIto
 -- Merged from Main/Proposition53Assembly.lean (v3 dead-code step: only declarations used by v3 results kept)
 -- ======================================================================
 
-/-! ### Lipschitz gradients of `C²_b` functions (formerly v2 Proposition 5.3 assembly; used by Proposition 5.4)
+/-! ### Lipschitz gradients of `C²_b` functions (formerly v2 Proposition 5.3 assembly; used by v3 Proposition 5.4)
 
-Steps of the paper's proof of Proposition 5.3 that combine Theorem 5.2's smooth sequence, the
+Steps of the v2 proof of Proposition 5.3 (v3 Proposition 5.4) that combine Corollary 5.3's (v2 Theorem 5.2's) smooth sequence, the
 `L²_loc` convergence of the gradients, the stopped integrals and Theorem 5.1:
 
 * the gradients of the mollifications converge in `L²_loc` (`F ∈ W^{1,2}_loc`);
-* Theorem 5.2's construction, keeping track of `∇F_m → ∇F` in `L²_loc`;
-* subsequences keep Theorem 5.2's two conclusions;
+* Corollary 5.3's construction, keeping track of `∇F_m → ∇F` in `L²_loc`;
+* subsequences keep Corollary 5.3's two conclusions;
 * `∇F_m` is Lipschitz (`F_m ∈ C²_b`);
 * the stopped energies are finite and summable (via `H_R`, `G_R` and the potential bound);
 * Brownian paths have quadratic variation along `π` almost surely;
@@ -684,7 +683,7 @@ namespace brownianIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Subgoal** (P53.E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, step E, `∇F_m` is globally Lipschitz with constant `‖∇²F_m‖_∞` for
 `F_m ∈ C²_b`). -/
 theorem lipschitz_gradient_of_contDiffBounded {f : Rd d → ℝ} (hf : ContDiffBounded 2 f) :
     ∃ K : ℝ≥0, LipschitzWith K (gradient f) := by

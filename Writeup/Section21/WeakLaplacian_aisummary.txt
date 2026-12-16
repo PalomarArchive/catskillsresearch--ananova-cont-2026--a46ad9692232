@@ -1,0 +1,1 @@
+# The weak Laplacian The weak Laplacian `ΔF = tr ∇²F = ∑_i ∂_i∂_i F` of a function with weak Hessian `H`, evaluated through a chosen representative `H` (Proposition 5.4 of arXiv:2608.07365v3).

@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Remark 5.6 (itosobolev.tex ll. 1034–1036) (AI paraphrase)**
+
+Balancedness is used only to control the left endpoint terms in (30); $\sup_{n,i\ge1}\Delta t_i/\Delta t_{i-1}<\infty$ suffices. No condition on successive mesh sizes is needed, and for the right endpoint sums and Proposition 5.4 neither restriction is needed.
+
+</div>

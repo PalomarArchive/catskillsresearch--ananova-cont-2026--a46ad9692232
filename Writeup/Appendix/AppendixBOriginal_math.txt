@@ -1,0 +1,7 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, eqs. (39)–(41) (AppendixB.tex) (AI paraphrase)**
+
+With $D_i=Y_i-\mathbb E_x[Y_i|\mathcal F_{t_i}]$, the discrete BDG inequality and conditional Jensen give (39); by (37)–(38) and (16), Borel–Cantelli gives (40); the conditional means are dominated by the time integrals of $Mh$ along the path, giving (41).
+
+</div>
