@@ -96,7 +96,7 @@ theorem exists_polar_ae_tendsto_timeIntegral_zero (hT : 0 < T) {r : ℝ} (hr : 1
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
         Tendsto (fun j => ∫⁻ s in Ioc 0 T, f j (CanonicalWienerSpace.B s ω)) atTop (𝓝 0) := by
   set F : Rd d → ℝ≥0∞ := fun z => ∑' j, f j z ^ r with hFdef
-  have hFm : Measurable F := Measurable.ennreal_tsum fun j => (hf j).pow_const r
+  have hFm : Measurable F := Measurable.tsum fun j => (hf j).pow_const r
   have hFi : ∫⁻ z, F z ≠ ∞ := by
     rw [hFdef, lintegral_tsum fun j => ((hf j).pow_const r).aemeasurable]
     exact hsum

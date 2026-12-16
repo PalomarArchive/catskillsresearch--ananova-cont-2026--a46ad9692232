@@ -120,12 +120,12 @@ theorem matrixIntegral_eq {ω : CanonicalWienerSpace d T}
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single i]
   · rw [integral_eq (hQV.pair i i) (c := 4) (by norm_num)
-        (fun s hs => by rw [hpair i i s hs, norm_basisVec_add_sq, if_pos rfl]) _ ht,
+        (fun s hs => by rw [hpair i i s hs, norm_basisVec_add_sq, ite_eq_left rfl]) _ ht,
       integral_eq (hQV.coord i) (c := 1) zero_le_one (hcoord i) _ ht]
     ring
   · intro j _ hji
     rw [integral_eq (hQV.pair i j) (c := 2) (by norm_num)
-        (fun s hs => by rw [hpair i j s hs, norm_basisVec_add_sq, if_neg (fun h => hji h.symm)]) _ ht,
+        (fun s hs => by rw [hpair i j s hs, norm_basisVec_add_sq, ite_eq_right (fun h => hji h.symm)]) _ ht,
       integral_eq (hQV.coord i) (c := 1) zero_le_one (hcoord i) _ ht,
       integral_eq (hQV.coord j) (c := 1) zero_le_one (hcoord j) _ ht]
     ring

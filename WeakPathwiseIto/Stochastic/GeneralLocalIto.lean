@@ -360,7 +360,7 @@ theorem ae_eq_of_clock (x : Rd d) (hT : 0 ≤ T) {θ : ℝ → CanonicalWienerSp
     (fun t ht => isL2ItoIntegral_sub x (hJn n t ht) (hI t ht))
     (by filter_upwards [hJnc n, hIc] with ω h1 h2 using h1.sub h2) (c := c) (by
       intro u ω hu
-      rw [localizedIntegrand_eq, if_pos ((hCθ u ω).trans (hu.trans hn.le))]
+      rw [localizedIntegrand_eq, ite_eq_left ((hCθ u ω).trans (hu.trans hn.le))]
       simp [clockCut, hu])
   filter_upwards [hloc, hJJ n] with ω h1 h2 t ht hct
   rw [h2 t ht ((le_localizingTime_iff θ n t ω).2 ((hCθ t ω).trans (hct.trans hn.le)))]
@@ -391,8 +391,8 @@ theorem exists_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
         (fun t ht => isL2ItoIntegral_sub x (hJn m t ht) (hJn n t ht))
         (by filter_upwards [hJnc m, hJnc n] with ω h1 h2 using h1.sub h2) (c := n) (by
           intro u ω hu
-          rw [localizedIntegrand_eq, localizedIntegrand_eq, if_pos hu,
-            if_pos (hu.trans (by exact_mod_cast hnm)), sub_self])
+          rw [localizedIntegrand_eq, localizedIntegrand_eq, ite_eq_left hu,
+            ite_eq_left (hu.trans (by exact_mod_cast hnm)), sub_self])
       filter_upwards [hloc] with ω h _ t ht hct
       exact (sub_eq_zero.1 (h t ht hct)).symm
     · exact Eventually.of_forall fun ω h => absurd h hnm
@@ -407,13 +407,13 @@ theorem exists_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
   · filter_upwards [hfin, ae_all_iff.2 hJnc] with ω hω hc
     have h := hex ω hω
     have : (fun t => J t ω) = fun t => Jn (Nat.find h) t ω := by
-      funext t; simp only [J, dif_pos h]
+      funext t; simp only [J, dite_eq_left h]
     rw [this]; exact hc _
   · filter_upwards [hfin, hcons'] with ω hω hc t ht hσ
     rw [le_localizingTime_iff] at hσ
     have h := hex ω hω
     have hN := Nat.find_spec h
-    simp only [J, dif_pos h]
+    simp only [J, dite_eq_left h]
     rcases le_total (Nat.find h) n with hle | hle
     · exact hc _ _ hle t ht ((energy_mono θ ω ht.2).trans hN)
     · exact (hc _ _ hle t ht hσ).symm
@@ -454,7 +454,7 @@ theorem isGeneralLocalItoIntegral_of_isL2 (x : Rd d) (hT : 0 ≤ T)
     (fun t ht => isL2ItoIntegral_sub x (hI t ht) (hJn n t ht))
     (by filter_upwards [hIc, hJnc n] with ω h1 h2 using h1.sub h2) (c := n) (by
       intro u ω hu
-      rw [localizedIntegrand_eq, if_pos hu, sub_self])
+      rw [localizedIntegrand_eq, ite_eq_left hu, sub_self])
   filter_upwards [hloc] with ω h t ht hσ
   exact sub_eq_zero.1 (h t ht ((le_localizingTime_iff θ n t ω).1 hσ))
 

@@ -65,13 +65,13 @@ theorem hasDerivAt_abs_rpow' (x : ℝ) {r : ℝ} (hr : 1 < r) :
   congr 1
   unfold signedPow
   rcases lt_trichotomy x 0 with hx | rfl | hx
-  · rw [if_neg (not_le.2 hx), abs_of_neg hx]
+  · rw [ite_eq_right (not_le.2 hx), abs_of_neg hx]
     have hx' : -x ≠ 0 := by linarith
     rw [show r - 1 = (r - 2) + 1 by ring, Real.rpow_add_one hx']
     ring
-  · simp only [le_refl, if_true, abs_zero, mul_zero]
+  · simp only [le_refl, ite_true, abs_zero, mul_zero]
     exact Real.zero_rpow (by linarith)
-  · rw [if_pos hx.le, abs_of_pos hx, show r - 1 = (r - 2) + 1 by ring,
+  · rw [ite_eq_left hx.le, abs_of_pos hx, show r - 1 = (r - 2) + 1 by ring,
       Real.rpow_add_one hx.ne']
 
 /-- **Subgoal** (eq. (39)): `|x^α - y^α| ≤ |x - y|^α` for `x, y ≥ 0`, `0 ≤ α ≤ 1`. -/

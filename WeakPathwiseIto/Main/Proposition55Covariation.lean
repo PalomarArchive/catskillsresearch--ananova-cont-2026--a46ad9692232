@@ -953,7 +953,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
     simpa using this
   have hfirstF : Tendsto (fun n => ⟪G (y n) - G x, y n - x⟫) atTop (𝓝 0) := by
     have h := (hR2.add (hFy.sub_const (preciseRepresentative F x))).sub hGx
-    simp only [sub_self, add_zero, sub_zero] at h
+    simp only [sub_self, add_zero] at h
     refine h.congr fun n => ?_
     rw [hLebG _ (hyN n), inner_sub_left, ← neg_sub (y n) x, inner_neg_right]
     ring
@@ -981,7 +981,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
     refine (integral_eq_lintegral_of_nonneg_ae (f := fun s => maxFn (Hd j) (CanonicalWienerSpace.B s ω))
       (ae_of_all _ fun s => ENNReal.toReal_nonneg) hmeas).trans_le ?_
     refine ENNReal.toReal_mono hj.ne (lintegral_mono fun s => ?_)
-    simp only [maxFn, full_norm, Function.comp_apply]
+    simp only [maxFn, full_norm]
     exact ENNReal.ofReal_toReal_le
   have he : Tendsto e atTop (𝓝 0) := by
     have := (hI.const_mul ((d : ℝ) * (1 + successiveRatioBound π))).const_mul Cc

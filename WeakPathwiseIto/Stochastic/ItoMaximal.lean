@@ -169,12 +169,12 @@ theorem stopped_sum_bound (f : ℕ → ℝ) (ε : ℝ≥0∞) (h0 : f 0 = 0) (N 
     rw [Finset.sum_range_succ]
     by_cases ha : ∀ i ≤ N, ‖f i‖ₑ ≤ ε
     · have he : f N + (f (N + 1) - f N) = f (N + 1) := by ring
-      rw [if_pos ha, ih1 ha, he]
+      rw [ite_eq_left ha, ih1 ha, he]
       refine ⟨fun _ => rfl, ?_⟩
       calc ‖f (N + 1)‖ₑ = ‖f N + (f (N + 1) - f N)‖ₑ := by rw [he]
         _ ≤ ‖f N‖ₑ + ‖f (N + 1) - f N‖ₑ := enorm_add_le _ _
         _ ≤ ε + _ := add_le_add (ha N le_rfl) hΔ
-    · rw [if_neg ha, add_zero]
+    · rw [ite_eq_right ha, add_zero]
       exact ⟨fun h => absurd (fun i hi => h i (hi.trans N.le_succ)) ha,
         ih2.trans (add_le_add le_rfl hosc)⟩
 
