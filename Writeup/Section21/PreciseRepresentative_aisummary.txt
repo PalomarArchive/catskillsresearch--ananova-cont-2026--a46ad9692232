@@ -1,1 +1,1 @@
-The precise representative of eq.
+The precise representative of eq. (3): `g(x) = lim_{r ↓ 0} ⨍_{B(x,r)} g(y) dy`, wherever this limit exists and is finite (`preciseRepresentative.Exists`).

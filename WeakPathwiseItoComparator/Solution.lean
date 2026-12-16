@@ -14,8 +14,13 @@ declarations named in `WeakPathwiseItoComparator/Challenge.lean` / `comparator.j
 against these proved theorems:
 
 * Theorem 5.1: `theorem_5_1`, `theorem_5_1_tendsto`, `theorem_5_1_unique`
-* Theorem 5.2: `theorem_5_2`, `theorem_5_2_deterministic`
-* Proposition 5.3: `proposition_5_3`
+* Theorem 5.2: `theorem_5_2` (novel proof) and `theorem_5_2_original` (the original authors' proof,
+  Appendix B), with the same statement
+* Corollary 5.3: `corollary_5_3`
+* Proposition 5.4: `proposition_5_4`
+* Proposition 5.5: `proposition_5_5`
+
+The statements follow arXiv:2608.07365v3.
 
 The `WeakPathwiseIto/` library is sorry-free and declares no Lean `axiom`; every
 listed theorem depends only on propext, Classical.choice and Quot.sound.

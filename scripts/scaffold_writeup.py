@@ -255,11 +255,34 @@ def english_of(mod: str, text: str) -> str:
     return "\n".join(parts)
 
 
+ABBREV = {"eq", "eqs", "thm", "ch", "cor", "cf", "e", "g", "i", "resp", "prop", "sec", "def", "lem", "rem", "fig", "vs", "al"}
+
+
 def summary_of(mod: str, text: str) -> str:
     doc = module_doc(text)
     if doc:
-        # First sentence-ish
-        s = re.split(r"(?<=\.)\s", doc, maxsplit=1)[0].strip()
+        # First sentence, but do not stop inside "(eq." / "(eqs." / "(eqs. (17)"-
+        # style citations that the paper docstrings use before a real period.
+        def first_sentence(doc: str) -> str:
+            depth = 0
+            for i, ch in enumerate(doc):
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth = max(0, depth - 1)
+                elif depth == 0 and doc.startswith((": * ", ": - "), i):
+                    # an introductory clause followed by a bulleted list
+                    return doc[:i].strip() + "."
+                elif ch == "." and depth == 0:
+                    # A sentence boundary is a period followed by whitespace or the end,
+                    # not the period of an abbreviation such as "eq." or "Thm.".
+                    if i + 1 == len(doc) or doc[i + 1].isspace():
+                        word = re.search(r"([A-Za-z]+)$", doc[:i])
+                        if word and word.group(1).lower() in ABBREV:
+                            continue
+                        return doc[: i + 1].strip()
+            return doc.strip()
+        s = first_sentence(doc)
         if not s.endswith("."):
             s += "."
         return s + "\n"

@@ -1,1 +1,1 @@
-The oscillation of `ω` along `π_n` (eq.
+The oscillation of `ω` along `π_n` (eq. (6)): `osc(ω, π_n) := max_i sup_{t ∈ [t_i, t_{i+1}]} |ω(t) - ω(t_i)|`.

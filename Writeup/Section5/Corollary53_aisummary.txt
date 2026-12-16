@@ -1,1 +1,1 @@
-# Corollary 5.3 (v3): Sobolev trace along Brownian paths arXiv:2608.07365v3, Section 5.2, Corollary 5.3 (eqs.
+# Corollary 5.3 (v3): Sobolev trace along Brownian paths arXiv:2608.07365v3, Section 5.2, Corollary 5.3 (eqs. (21) and (22)).

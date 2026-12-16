@@ -1,1 +1,1 @@
-**Theorem 2.1** (first estimate; a special case of [BH93, Thm.
+**Theorem 2.1** (first estimate; a special case of [BH93, Thm. 2]).

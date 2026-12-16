@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B, eqs.
+# Theorem 5.2 (v3), Appendix B, eqs. (39)–(41): the original authors' proof This file follows the martingale argument of Ananova–Cont (v3, Appendix B) for eqs. (39)–(41).

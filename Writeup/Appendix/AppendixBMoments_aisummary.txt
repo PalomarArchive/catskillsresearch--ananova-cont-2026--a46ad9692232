@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B: one-step moment bounds, eq.
+# Theorem 5.2 (v3), Appendix B: one-step moment bounds, eq. (36) For each of the three rewards `Y_i(h)` of eq. (35) of Appendix B (the weighted occupation integral, `Δt_i h(b_{i+1})` and `|Δ_i B|^2 h(b_{i+1})`), the Gaussian average over the increment is bounded by `C τ^{a-1} ∫_0^{cτ} P_s(h^a)(y) ds` (eq. (36), with `c = 16`), uniformly in the starting point `y`.

@@ -6,8 +6,10 @@
     "WeakPathwiseIto.theorem_5_1_tendsto",
     "WeakPathwiseIto.theorem_5_1_unique",
     "WeakPathwiseIto.theorem_5_2",
-    "WeakPathwiseIto.theorem_5_2_deterministic",
-    "WeakPathwiseIto.proposition_5_3"
+    "WeakPathwiseIto.theorem_5_2_original",
+    "WeakPathwiseIto.corollary_5_3",
+    "WeakPathwiseIto.proposition_5_4",
+    "WeakPathwiseIto.proposition_5_5"
   ],
   "definition_names": [],
   "permitted_axioms": [

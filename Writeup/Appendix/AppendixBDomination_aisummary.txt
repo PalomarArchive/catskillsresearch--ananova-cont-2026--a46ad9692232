@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B: time integrals along the partition (novel proof, toward eq.
+# Theorem 5.2 (v3), Appendix B: time integrals along the partition (novel proof, toward eq. (41)) For a Borel `G ≥ 0` let `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` and `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du`.

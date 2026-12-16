@@ -1,1 +1,1 @@
-# Limits of `L²` Itô integrals Let `J_m = ∫ θ_m dB` be continuous `L²` Itô integrals whose terminal values are Cauchy in `L¹(P)`, and suppose `θ_m → θ` for `ds ⊗ dP`-a.e.
+# Limits of `L²` Itô integrals Let `J_m = ∫ θ_m dB` be continuous `L²` Itô integrals whose terminal values are Cauchy in `L¹(P)`, and suppose `θ_m → θ` for `ds ⊗ dP`-a.e. `(s, ω)`.

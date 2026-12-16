@@ -1,9 +1,14 @@
+section
+
 variable {T : ℝ} {d : ℕ} {π : ℕ → Partition T} {ω : ℝ → Rd d}
 
-/-- **Theorem 5.1** (existence of the limits (14) and (15)). -/
+/-- **Theorem 5.1** (existence of the limits (11) and (12)). For every `t ∈ [0, T]` the limits
+`∫_0^t ∇F(ω(s)) d^π ω(s) := lim_m ∫_0^t ∇F_m(ω(s)) d^π ω(s)` and
+`[∇F(ω), ω]_π(t) := lim_m [∇F_m(ω), ω]_π(t)` exist. -/
 theorem theorem_5_1_tendsto (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : MemW 2 1 F)
-    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) :
+    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : F ∈ PathwiseSobolevSpace π ω)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H)
+    (A : ApproximatingSequence π ω (preciseRepresentative F) H) :
     ∀ t ∈ Icc 0 T,
       Tendsto (fun m => follmerIntegral π (gradient (A.seq m)) ω t) atTop
           (𝓝 (weakPathwiseIntegral A t)) ∧
@@ -11,83 +16,221 @@ theorem theorem_5_1_tendsto (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadrati
           (𝓝 (weakCovariation A t)) := by
   sorry
 
-/-- **Theorem 5.1** (independence of the approximating sequence). -/
+/-- **Theorem 5.1** (independence of the approximating sequence): the limits (11) and (12) do
+not depend on the sequence `(F_m)` satisfying Definition 4.3 (nor on the version of the weak
+Hessian). -/
 theorem theorem_5_1_unique (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : MemW 2 1 F)
+    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : F ∈ PathwiseSobolevSpace π ω)
     {H H' : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (hH' : IsWeakHessian F H')
-    (A : ApproximatingSequence π ω F H) (A' : ApproximatingSequence π ω F H') :
+    (A : ApproximatingSequence π ω (preciseRepresentative F) H)
+    (A' : ApproximatingSequence π ω (preciseRepresentative F) H') :
     ∀ t ∈ Icc 0 T, weakPathwiseIntegral A' t = weakPathwiseIntegral A t ∧
       weakCovariation A' t = weakCovariation A t := by
   sorry
 
-/-- **Theorem 5.1** (pathwise integration and weak change-of-variable formula). Let
-`ω ∈ C([0,T]; ℝ^d) ∩ Q_π([0,T]; ℝ^d)` satisfy (6), `F ∈ 𝓦^2_{ω,π}` and `(F_m)` satisfy (12),
-(13). Then for all `t ∈ [0, T]`, eq. (17):
+/-- **Theorem 5.1** (pathwise integration and weak change-of-variable formula, eq. (14)). Let
+`ω ∈ Q^π([0,T]; ℝ^d)` satisfy (6), `F ∈ W^2_{ω,π}` and `(F_m)` satisfy Definition 4.3. Then for
+all `t ∈ [0, T]`, with `F` evaluated through its precise representative (3),
 `F(ω(t)) - F(ω(0)) = ∫_0^t ∇F(ω(s)) d^π ω(s) + ½ [∇F(ω), ω]_π(t)`. -/
 theorem theorem_5_1 (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
-    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : MemW 2 1 F)
-    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (A : ApproximatingSequence π ω F H) :
-    ∀ t ∈ Icc 0 T, F (ω t) - F (ω 0) = weakPathwiseIntegral A t + 1 / 2 * weakCovariation A t := by
+    (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (_hF : F ∈ PathwiseSobolevSpace π ω)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H)
+    (A : ApproximatingSequence π ω (preciseRepresentative F) H) :
+    ∀ t ∈ Icc 0 T, preciseRepresentative F (ω t) - preciseRepresentative F (ω 0) =
+      weakPathwiseIntegral A t + 1 / 2 * weakCovariation A t := by
   sorry
 
-/-- **Theorem 5.2** (equivalent form, as constructed in the paper's proof): there are a weak
-Hessian `H` and a single deterministic sequence `F_m ∈ C^2_b ∩ W^{2,1}`, chosen before the
-starting point, and a polar set `E` such that for every `x₀ ∉ E` the sequence `F_m` works
-`ℙ_{x₀}`-almost surely. -/
-theorem theorem_5_2_deterministic {π : ℕ → Partition T}
-    (hT : 0 < T) (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
-    {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F)
-    (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
-    ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧ ∃ Fm : ℕ → Rd d → ℝ,
-      (∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m)) ∧
-      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
-        ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
-          (∀ t ∈ Icc 0 T, Tendsto (fun m => Fm m (CanonicalWienerSpace.path ω t)) atTop
-            (𝓝 (F (CanonicalWienerSpace.path ω t)))) ∧
-          Tendsto (fun m => occupationSeminorm π (CanonicalWienerSpace.path ω)
-            (fun x => smoothHessian (Fm m) x - H x)) atTop (𝓝 0) := by
+end
+
+section
+
+open WeakPathwiseIto.discreteOccupationDensity
+-- Same instance priority as Bessel/Theorem26Steps.lean, so volume on R elaborates identically.
+attribute [local instance high] measureSpaceOfInnerProductSpace
+variable {d : ℕ} {T : ℝ}
+
+/-- **Theorem 5.2** (Convergence of weighted occupation measures). Let 1 < p < infinity and let pi
+satisfy eq. (16) with r = min(p, 2). For each finite-valued (Borel) function h in L^p_loc(R^d)
+there exists a polar set E_h such that, for every x not in E_h, almost surely:
+(17) sup_{0 <= t <= T} |sum_{t_{i+1} <= t} int h(z) L_B^{n,i}(z) dz - d int_0^t h(B(s)) ds| -> 0;
+(18) ||h||_{W^0_{B,pi}} = d int_0^T |h(B(s))| ds < infinity;
+(19) sum_{t_{i+1} <= t} Delta t_i h(b_{i+1}) -> int_0^t h(B(s)) ds and
+(20) sum_{t_{i+1} <= t} |Delta_i B|^2 h(b_{i+1}) -> d int_0^t h(B(s)) ds, uniformly in t in [0, T].
+
+Proof: the **novel proof** developed for this formalization (truncation / L^2 / Borel-Cantelli),
+not the paper's Appendix B argument; see the module docstring. -/
+theorem theorem_5_2 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
+    (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
+    (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ∫ z, h z * piece (CanonicalWienerSpace.B ((π n).left i) ω) (CanonicalWienerSpace.B ((π n).right i) ω) z)
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        (IntegrableOn (fun s => h (CanonicalWienerSpace.B s ω)) (Icc 0 T) ∧
+          occupationSeminorm π (CanonicalWienerSpace.path ω) h =
+            ENNReal.ofReal (d * ∫ s in (0 : ℝ)..T, |h (CanonicalWienerSpace.B s ω)|)) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ((π n).right i - (π n).left i) * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ‖CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2 * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) := by
   sorry
 
-/-- **Theorem 5.2.** Let `π` satisfy Assumptions 1 and 2 and
-`F ∈ W^{2+,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`, with `F` equal to its precise
-representative `F̃` at every Lebesgue point (the paper's implicit convention; see
-`WeakPathwiseIto.md`, "Theorem 5.2 and Proposition 5.3: representative of F").
-Then there is a polar set `E` such that for
-every starting point `x₀ ∉ E`, `ℙ_{x₀}(F ∈ 𝓦^2_{B,π}) = 1`. -/
-theorem theorem_5_2 {π : ℕ → Partition T} (hT : 0 < T)
-    (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
-    {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F)
-    (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
-    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
-      ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
-        F ∈ PathwiseSobolevSpace π (CanonicalWienerSpace.path ω) := by
+/-- **Theorem 5.2** (Convergence of weighted occupation measures), **original authors' proof**
+(Ananova–Cont v3, Appendix B). Same statement as `theorem_5_2`: let 1 < p < ∞ and let π satisfy
+eq. (16) with r = min(p, 2). For each finite-valued (Borel) function h in L^p_loc(R^d) there exists a
+polar set E_h such that, for every x ∉ E_h, almost surely (17), (18), (19), (20) hold. -/
+theorem theorem_5_2_original (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
+    (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
+    (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ∫ z, h z * piece (CanonicalWienerSpace.B ((π n).left i) ω) (CanonicalWienerSpace.B ((π n).right i) ω) z)
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        (IntegrableOn (fun s => h (CanonicalWienerSpace.B s ω)) (Icc 0 T) ∧
+          occupationSeminorm π (CanonicalWienerSpace.path ω) h =
+            ENNReal.ofReal (d * ∫ s in (0 : ℝ)..T, |h (CanonicalWienerSpace.B s ω)|)) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ((π n).right i - (π n).left i) * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ‖CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2 * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) := by
   sorry
 
-/-- **Proposition 5.3** (pathwise Föllmer–Protter formula). Let `π` satisfy Assumptions 1 and 2
-and `F ∈ W^{2+,p} ∩ W^{2,1} ∩ W^{1,2}_loc`, `1 < p < ∞`, with weak gradient `∇F`, and `F` equal to
-its precise representative `F̃` at every Lebesgue point (as in Theorem 5.2). Then, outside a
-polar set `E` of starting points (with the weak Hessian `H` and the deterministic smooth
-sequence `F_m` of Theorem 5.2's proof fixed beforehand, as in the paper), the pathwise integral
-constructed in Theorem 5.1 agrees
-`ℙ_x`-almost surely with the stochastic Itô integral `J(t) = ∫_0^t ∇F(B(s)) dB(s)` (the local Itô
-integral, `IsLocalItoIntegral`), and
-`ℙ_x(F(B(t)) - F(B(0)) = ∫_0^t ∇F(B(s)) dB(s) + ½ [∇F(B), B]_π(t) for every t ∈ [0, T]) = 1`.
-The representative `G` of `∇F` is Borel (`hGm`), as in the paper's proof: "Choose a
-finite-valued Borel representative of ∇F." (`Rd d`-valued, so finite-valued). Without it,
-`G ∘ B` need not be progressively measurable and the statement is false. -/
-theorem proposition_5_3 {π : ℕ → Partition T} (hT : 0 < T)
-    (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
-    {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F) (hFloc : MemWLoc 1 2 F)
-    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
-    (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
-    ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧ ∃ Fm : ℕ → Rd d → ℝ,
-      (∀ m, 1 ≤ m → ContDiffBounded 2 (Fm m) ∧ MemW 2 1 (Fm m)) ∧
-      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x₀ ∉ E,
+end
+
+section
+
+variable {d : ℕ} {T : ℝ}
+
+/-- **Corollary 5.3** (Sobolev trace along Brownian paths). Let `π` satisfy eq. (16) and let
+`F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`. Then there exists a polar set `E_F` such that for
+every `x ∉ E_F`, `F ∈ W^2_{B,π}` almost surely under `ℙ_x`. More precisely, for every `x ∉ E_F`
+there exists `A_x ∈ 𝓑(Ω)` with `ℙ_x(A_x) = 1` such that the sequence of standard mollifications
+`F_m = η_m * F` satisfies (8) on `A_x` (for every version `∇²F` of the weak Hessian), with `F`
+evaluated using its precise representative (3). We have
+`𝒯_{B,π}(∇²F) = ∇²F` in `L^1(μ_B^T)` (22) on `A_x`, where any finite-valued Borel representative
+of the weak Hessian may be used on the right-hand side (for each fixed representative, on
+`A_x` up to a `ℙ_x`-null set): `∇²F` is `μ_B^T`-integrable, `∇²F_m → ∇²F` in `L^1(μ_B^T)`, and so
+every `L^1(μ_B^T)`-limit of `∇²F_m` (in particular the trace of Theorem 5.1) equals `∇²F`
+`μ_B^T`-a.e. -/
+theorem corollary_5_3 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
+    (hπ : MeshSummable π (min p 2)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
+    {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∃ A : Set (CanonicalWienerSpace d T), MeasurableSet A ∧
+        CanonicalWienerSpace.P (T := T) x A = 1 ∧
+        (∀ ω ∈ A, F ∈ PathwiseSobolevSpace π (CanonicalWienerSpace.path ω) ∧
+          ∀ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H →
+            ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω)
+              (preciseRepresentative F) H, S.seq = standardMollification η F) ∧
+        ∀ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H → StronglyMeasurable H →
+          ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ω ∈ A →
+            ∀ hQV : HasQuadraticVariation π (CanonicalWienerSpace.path ω),
+              Integrable H (weightedOccupationMeasure hQV) ∧
+              Tendsto (fun m => ∫⁻ z, ‖smoothHessian (standardMollification η F m) z - H z‖ₑ
+                ∂weightedOccupationMeasure hQV) atTop (𝓝 0) ∧
+              ∀ Tr : Rd d → (Rd d →L[ℝ] Rd d),
+                AEStronglyMeasurable Tr (weightedOccupationMeasure hQV) →
+                Tendsto (fun m => ∫⁻ z, ‖smoothHessian (standardMollification η F m) z - Tr z‖ₑ
+                  ∂weightedOccupationMeasure hQV) atTop (𝓝 0) →
+                Tr =ᵐ[weightedOccupationMeasure hQV] H := by
+  sorry
+
+end
+
+section
+
+-- Same instance priority as Bessel/Theorem26Steps.lean, so volume on R elaborates identically.
+attribute [local instance high] measureSpaceOfInnerProductSpace
+variable {d : ℕ} {T : ℝ}
+
+/-- **Proposition 5.4** (relation with the Föllmer–Protter formula). Under the assumptions of
+Corollary 5.3 (`π` satisfies eq. (16), `F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`), there
+exists a polar set `E` such that for every `x ∉ E`, almost surely under `ℙ_x`,
+* eq. (gradient-integrability): `∫_0^T |∇F(B(s))|² ds < ∞`;
+
+and, simultaneously for all `t ∈ [0, T]`,
+* eq. (stochastic-identification): `∫_0^t ∇F(B(s)) d^π B(s) = ∫_0^t ∇F(B(s)) dB(s)`;
+* eq. (Laplacian-identification): `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`;
+* eq. (weak-Brownian-Ito): `F(B(t)) - F(B(0)) = ∫_0^t ∇F(B(s)) dB(s) + ½ ∫_0^t ΔF(B(s)) ds`.
+
+The gradient `G` and the Laplacian `L` may be any finite-valued Borel representatives (`L = tr H`
+a.e. for a Borel version `H` of the weak Hessian), and `F` is evaluated through its precise
+representative (eq. (3)). The pathwise integral and covariation are those of Theorem 5.1 along the
+standard mollifications `F_m = η_m * F` (Corollary 5.3); `∫_0^t ∇F(B(s)) dB(s) = J(t)` is the
+(general local) stochastic Itô integral of `∇F(B)`, which exists because of
+eq. (gradient-integrability). -/
+theorem proposition_5_4 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
+    (hπ : MeshSummable π (min p 2)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
+    {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ G : Rd d → Rd d, IsWeakGradient F G → Measurable G →
+        (∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+          ∫⁻ s in Ioc 0 T, ‖G (CanonicalWienerSpace.B s ω)‖ₑ ^ 2 < ∞) ∧
         ∃ J : ℝ → CanonicalWienerSpace d T → ℝ,
-          IsLocalItoIntegral x₀ (fun u ω => G (CanonicalWienerSpace.path ω u)) J ∧
-          ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
-            ∃ A : ApproximatingSequence π (CanonicalWienerSpace.path ω) F H, A.seq = Fm ∧
-              ∀ t ∈ Icc 0 T, weakPathwiseIntegral A t = J t ω ∧
-                F (CanonicalWienerSpace.path ω t) - F (CanonicalWienerSpace.path ω 0) =
-                  J t ω + 1 / 2 * weakCovariation A t := by
+          IsGeneralLocalItoIntegral x (fun s ω => G (CanonicalWienerSpace.path ω s)) J ∧
+          ∀ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H → StronglyMeasurable H →
+          ∀ L : Rd d → ℝ, Measurable L → L =ᵐ[volume] weakLaplacian H →
+            ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+              ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω)
+                  (preciseRepresentative F) H,
+                S.seq = standardMollification η F ∧ ∀ t ∈ Icc 0 T,
+                  weakPathwiseIntegral S t = J t ω ∧
+                  weakCovariation S t = ∫ s in (0 : ℝ)..t, L (CanonicalWienerSpace.B s ω) ∧
+                  preciseRepresentative F (CanonicalWienerSpace.B t ω) -
+                      preciseRepresentative F (CanonicalWienerSpace.B 0 ω) =
+                    J t ω + 1 / 2 * ∫ s in (0 : ℝ)..t, L (CanonicalWienerSpace.B s ω) := by
   sorry
+
+end
+
+section
+
+variable {d : ℕ} {T : ℝ}
+
+/-- **Proposition 5.5** (arXiv:2608.07365v3, `prop:direct-sums`). Under the assumptions of
+Corollary 5.3 (`0 < d`, `0 < T`, `1 < p`, the mesh summability (16) with `r = min(p, 2)`, a standard
+mollifier `η`, `F ∈ W^{2,p} ∩ W^{2,1}`), suppose in addition that `π` satisfies Assumption 1
+(balanced partitions, eq. (27)). Let `G` be a finite-valued Borel representative of `∇F` agreeing
+with its precise representative at Lebesgue points, and define
+`S_n(t) = ∑_{t_{i+1} ≤ t} G(b_i)·Δ_i B` and `C_n(t) = ∑_{t_{i+1} ≤ t} (G(b_{i+1}) - G(b_i))·Δ_i B`
+(completed partition intervals). Then there is a polar set `E` such that, for every `x ∉ E`,
+almost surely (with `∫_0^· ∇F(B) d^π B` and `[∇F(B), B]_π` the limits of Theorem 5.1 along the
+standard mollifications `S` of `F`, as in Corollary 5.3)
+
+* eq. (direct-integral): `sup_{0 ≤ t ≤ T} |S_n(t) - ∫_0^t ∇F(B(s)) d^π B(s)| → 0`;
+* eq. (direct-covariation): `sup_{0 ≤ t ≤ T} |C_n(t) - [∇F(B), B]_π(t)| → 0`.
+
+The weak Hessian `H` (any strongly measurable one) only fixes the type of the approximating
+sequence. -/
+theorem proposition_5_5 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
+    {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
+    (hbal : BalancedPartitions π) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
+    {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
+    (hGv : ∀ z, (∀ i, IsLebesguePoint (fun w => Rd.coord i (G w)) z) →
+      G z = preciseRepresentative.vec G z)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (hHs : StronglyMeasurable H) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+        ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω) (preciseRepresentative F) H,
+          S.seq = standardMollification η F ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakPathwiseIntegral S) atTop (Icc 0 T) ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+                  G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakCovariation S) atTop (Icc 0 T) := by
+  sorry
+
+end

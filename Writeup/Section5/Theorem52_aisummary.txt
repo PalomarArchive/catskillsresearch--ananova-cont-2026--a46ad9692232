@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3): convergence of weighted occupation measures arXiv:2608.07365v3, Section 5.2, Theorem 5.2 (eqs.
+# Theorem 5.2 (v3): convergence of weighted occupation measures arXiv:2608.07365v3, Section 5.2, Theorem 5.2 (eqs. (17)-(20)), proved in Appendix B.

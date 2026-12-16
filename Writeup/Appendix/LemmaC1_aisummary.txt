@@ -1,1 +1,1 @@
-# Lemma C.1 (v3, Appendix C): endpoint estimates for Brownian paths Under eq.
+# Lemma C.1 (v3, Appendix C): endpoint estimates for Brownian paths Under eq. (16) with `r = min(p, 2)` and `M₂ < ∞`, for nonnegative Borel `g ∈ L^p`, outside a polar set, almost surely `limsup_n ∑_{i ≥ 1} |Δ_i^n B|² (g(b_i^n) + g(b_{i+1}^n)) ≤ d (1 + M₂) ∫_0^T g(B(s)) ds` (eq. (42)).

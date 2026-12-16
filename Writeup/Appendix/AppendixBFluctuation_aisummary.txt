@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B: the fluctuation step (novel proof) **Novel proof** step of Theorem 5.2 replacing eqs.
+# Theorem 5.2 (v3), Appendix B: the fluctuation step (novel proof) **Novel proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`.

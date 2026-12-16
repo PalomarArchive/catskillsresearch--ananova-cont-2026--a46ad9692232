@@ -1,1 +1,1 @@
-# Theorem 5.1 (pathwise integration and weak change-of-variable formula) The statement is split into its parts: the trace of the weak Hessian (eqs.
+# Theorem 5.1 (pathwise integration and weak change-of-variable formula) The statement is split into its parts: the trace of the weak Hessian (eqs. (9), (10)), the limits (11) and (12), their independence of the approximating sequence, the total-variation convergence in (12) with the trace representation (13), and the change of variable formula (14).
