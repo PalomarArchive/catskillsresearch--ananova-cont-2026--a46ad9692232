@@ -140,6 +140,112 @@ theorem lintegral_mul_timeIntegral_eq (x : Rd d) (π : Partition T) (i : Fin π.
   simp only [add_sub_cancel] at h
   exact h
 
+/-- **Subgoal** (Theorem 5.2, Appendix B): the intervals of a partition are disjoint subsets of
+`(0, T]`, so `∑_i V_i(G) ≤ ∫_0^T G(B(s)) ds`. -/
+theorem sum_timeIntegral_le (G : Rd d → ℝ≥0∞) (π : Partition T) (ω : CanonicalWienerSpace d T) :
+    ∑ i, timeIntegral G π i ω ≤ ∫⁻ r in Ioc 0 T, G (CanonicalWienerSpace.B r ω) := by
+  show ∑ i : Fin π.m, ∫⁻ r in Ioc (π.t i.castSucc) (π.t i.succ), G (CanonicalWienerSpace.B r ω) ≤ _
+  rw [← lintegral_biUnion_finset (fun i _ j _ hij =>
+    proposition_5_3.disjoint_Ioc_grid π.strictMono.monotone hij) (fun _ _ => measurableSet_Ioc)]
+  exact lintegral_mono_set (iUnion₂_subset fun i _ =>
+    Ioc_subset_Ioc (π.t_mem _).1 (π.t_mem _).2)
+
+/-- **Subgoal** (Theorem 5.2, Appendix B: Tonelli and the Markov property),
+`E_x ∫_0^T g(B(s)) ds = ∫_0^T P_s g(x) ds`. -/
+theorem lintegral_timeIntegral_eq (x : Rd d) (hT : 0 ≤ T) {g : Rd d → ℝ≥0∞} (hg : Measurable g) :
+    ∫⁻ ω, (∫⁻ r in Ioc 0 T, g (CanonicalWienerSpace.B r ω)) ∂CanonicalWienerSpace.P (T := T) x =
+      ∫⁻ r in Ioc 0 T, brownianHitting.heatSemigroup d r g x := by
+  have hP := CanonicalWienerSpace.isProbabilityMeasure_P (T := T) x
+  have hBu := brownianHitting.measurable_B_uncurry (d := d) hT
+  have hm : Measurable fun q : CanonicalWienerSpace d T × ℝ => g (CanonicalWienerSpace.B q.2 q.1) :=
+    hg.comp (hBu.comp (measurable_snd.prodMk measurable_fst))
+  rw [lintegral_lintegral_swap hm.aemeasurable]
+  exact setLIntegral_congr_fun measurableSet_Ioc fun r hr =>
+    brownianHitting.lintegral_B_eq_heatSemigroup hr.1 hr.2 hg x
+
+/-- **Subgoal** (Theorem 5.2, novel proof, truncation of large values):
+`(y - K)^+ ≤ K^{1-r} y^r` for `0 < K < ∞`, `r ≥ 1`. -/
+theorem tsub_le_rpow_mul_rpow {K : ℝ≥0∞} (hK0 : K ≠ 0) (hKt : K ≠ ⊤) {r : ℝ} (hr : 1 ≤ r)
+    (y : ℝ≥0∞) : y - K ≤ K ^ (1 - r) * y ^ r := by
+  rcases le_or_gt y K with hy | hy
+  · rw [tsub_eq_zero_of_le hy]; exact zero_le
+  have hy0 : y ≠ 0 := (lt_of_le_of_lt zero_le hy).ne'
+  rcases eq_or_ne y ⊤ with rfl | hyt
+  · rw [ENNReal.top_rpow_of_pos (by linarith), ENNReal.mul_top
+      (ENNReal.rpow_pos (pos_iff_ne_zero.2 hK0) hKt).ne']
+    exact le_top
+  calc y - K ≤ y := tsub_le_self
+    _ = y ^ (1 - r) * y ^ r := by
+        rw [← ENNReal.rpow_add _ _ hy0 hyt, sub_add_cancel, ENNReal.rpow_one]
+    _ ≤ K ^ (1 - r) * y ^ r :=
+        mul_le_mul' (ENNReal.rpow_le_rpow_of_nonpos (by linarith) hy.le) le_rfl
+
+/-- **Subgoal** (Theorem 5.2, novel proof, large values): for levels `K_n ∈ (0, ∞)` with
+`∑_n K_n^{1-r} < ∞` and `∫_0^T P_s(G^r)(x) ds < ∞`, almost surely
+`∑_i k_i((G - K_n)^+) → 0`. -/
+theorem ae_tendsto_sum_heatMean_tsub (x : Rd d) (hT : 0 ≤ T) (π : ℕ → Partition T) {r : ℝ}
+    (hr : 1 ≤ r) {K : ℕ → ℝ≥0∞} (hK0 : ∀ n, K n ≠ 0) (hKt : ∀ n, K n ≠ ⊤)
+    (hK : ∑' n, K n ^ (1 - r) ≠ ∞) {G : Rd d → ℝ≥0∞} (hG : Measurable G)
+    (hU : ∫⁻ s in Ioc 0 T, brownianHitting.heatSemigroup d s (fun z => G z ^ r) x ≠ ∞) :
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      Tendsto (fun n => ∑ i, heatMean (fun z => G z - K n) (π n) i ω) atTop (𝓝 0) := by
+  set P := CanonicalWienerSpace.P (T := T) x
+  have hGK : ∀ n, Measurable fun z => G z - K n := fun n => hG.sub measurable_const
+  have hmeas : ∀ n (i : Fin (π n).m), Measurable (heatMean (fun z => G z - K n) (π n) i) := by
+    intro n i
+    have hH := measurable_heatSemigroup_uncurry (d := d) (hGK n)
+    have hB : Measurable (CanonicalWienerSpace.B (d := d) (T := T) ((π n).left i)) :=
+      proposition_5_3.measurable_B _
+    have h2 : Measurable fun q : CanonicalWienerSpace d T × ℝ =>
+        brownianHitting.heatSemigroup d q.2 (fun z => G z - K n)
+          (CanonicalWienerSpace.B ((π n).left i) q.1) := by
+      have h := hH.comp (measurable_snd.prodMk (hB.comp measurable_fst) :
+        Measurable fun q : CanonicalWienerSpace d T × ℝ =>
+          ((q.2, CanonicalWienerSpace.B ((π n).left i) q.1) : ℝ × Rd d))
+      simp only [Function.comp_def] at h
+      exact h
+    exact h2.lintegral_prod_right'
+  refine ae_tendsto_zero_of_tsum_lintegral_lt_top
+    (fun n => (Finset.measurable_sum _ fun i _ => hmeas n i).aemeasurable) ?_
+  have hbound : ∀ n, ∫⁻ ω, ∑ i, heatMean (fun z => G z - K n) (π n) i ω ∂P ≤
+      K n ^ (1 - r) * ∫⁻ s in Ioc 0 T, brownianHitting.heatSemigroup d s (fun z => G z ^ r) x := by
+    intro n
+    have hGr : Measurable fun z => G z ^ r := hG.pow_const r
+    calc ∫⁻ ω, ∑ i, heatMean (fun z => G z - K n) (π n) i ω ∂P
+        = ∑ i, ∫⁻ ω, heatMean (fun z => G z - K n) (π n) i ω ∂P :=
+          lintegral_finsetSum _ fun i _ => hmeas n i
+      _ = ∑ i, ∫⁻ ω, timeIntegral (fun z => G z - K n) (π n) i ω ∂P := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          have h := lintegral_mul_timeIntegral_eq x (π n) i
+            (measurable_const (a := (1 : ℝ≥0∞))) (hGK n)
+          simp only [one_mul] at h
+          exact h.symm
+      _ = ∫⁻ ω, ∑ i, timeIntegral (fun z => G z - K n) (π n) i ω ∂P := by
+          refine (lintegral_finsetSum' _ fun i _ => ?_).symm
+          have hBu := brownianHitting.measurable_B_uncurry (d := d) hT
+          exact (((hGK n).comp (hBu.comp (measurable_snd.prodMk measurable_fst))).lintegral_prod_right'
+            (ν := volume.restrict (Ioc ((π n).left i) ((π n).right i)))).aemeasurable
+      _ ≤ ∫⁻ ω, (∫⁻ r' in Ioc 0 T, G (CanonicalWienerSpace.B r' ω) - K n) ∂P :=
+          lintegral_mono fun ω => sum_timeIntegral_le _ _ _
+      _ ≤ ∫⁻ ω, (∫⁻ r' in Ioc 0 T, K n ^ (1 - r) * G (CanonicalWienerSpace.B r' ω) ^ r) ∂P :=
+          lintegral_mono fun ω => lintegral_mono fun r' =>
+            tsub_le_rpow_mul_rpow (hK0 n) (hKt n) hr _
+      _ = K n ^ (1 - r) * ∫⁻ ω, (∫⁻ r' in Ioc 0 T, G (CanonicalWienerSpace.B r' ω) ^ r) ∂P := by
+          have hBu := brownianHitting.measurable_B_uncurry (d := d) hT
+          rw [← lintegral_const_mul]
+          · refine lintegral_congr fun ω => ?_
+            exact lintegral_const_mul _ (hGr.comp (hBu.comp (measurable_id.prodMk measurable_const)))
+          · exact (hGr.comp (hBu.comp (measurable_snd.prodMk measurable_fst))).lintegral_prod_right'
+      _ = _ := by rw [lintegral_timeIntegral_eq x hT hGr]
+  calc ∑' n, ∫⁻ ω, ∑ i, heatMean (fun z => G z - K n) (π n) i ω ∂P
+      ≤ ∑' n, K n ^ (1 - r) *
+          ∫⁻ s in Ioc 0 T, brownianHitting.heatSemigroup d s (fun z => G z ^ r) x :=
+        ENNReal.tsum_le_tsum hbound
+    _ = (∑' n, K n ^ (1 - r)) *
+          ∫⁻ s in Ioc 0 T, brownianHitting.heatSemigroup d s (fun z => G z ^ r) x :=
+        ENNReal.tsum_mul_right
+    _ < ∞ := ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hK) (lt_top_iff_ne_top.2 hU)
+
 end appendix_B
 
 end WeakPathwiseIto
