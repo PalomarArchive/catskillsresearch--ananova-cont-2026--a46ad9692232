@@ -76,6 +76,7 @@ public import WeakPathwiseIto.Main.Proposition54Steps
 public import WeakPathwiseIto.Main.SuccessiveRatioBound
 public import WeakPathwiseIto.Appendix.LemmaC1
 public import WeakPathwiseIto.Main.Proposition55Steps
+public import WeakPathwiseIto.Main.Proposition55Covariation
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Occupation.ApproximatingSequence

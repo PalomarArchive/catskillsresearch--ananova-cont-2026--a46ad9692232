@@ -198,6 +198,7 @@ VERIFIED: set[str] = {
     "Main.SuccessiveRatioBound",
     "Appendix.LemmaC1",
     "Main.Proposition55Steps",
+    "Main.Proposition55Covariation",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -304,6 +305,7 @@ PAPER_LABEL: dict[str, str] = {
     "Main.SuccessiveRatioBound": "Step-ratio constant M_2 = sup Delta t_i / Delta t_{i-1} (Lemma C.1)",
     "Appendix.LemmaC1": "Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths",
     "Main.Proposition55Steps": "Proposition 5.5 steps: endpoint control (Theorem 2.3 both ways + Lemma C.1), Assumption 1 => M_2 < inf",
+    "Main.Proposition55Covariation": "Proposition 5.5 steps: eq. (direct-covariation) under M_2 < inf given continuity of F(B), smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1)",
     "Main.Remark54": "Remark 5.4",
 }
 
