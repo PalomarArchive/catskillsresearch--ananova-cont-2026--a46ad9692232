@@ -10,9 +10,10 @@ public import WeakPathwiseIto.Main.Proposition54Steps
 public import WeakPathwiseIto.Main.Definition43Subspace
 public import WeakPathwiseIto.Smooth.FollmerItoFormula
 public import WeakPathwiseIto.Appendix.AppendixBSmooth
+public import WeakPathwiseIto.Main.SmoothItoAt
 
 /-!
-# Proposition 5.5: the covariation sums (steps, part 2)
+# Proposition 5.5: the covariation and left Riemann sums (steps, part 2)
 
 Helper results for eq. (direct-covariation) of Proposition 5.5 of arXiv:2608.07365v3:
 
@@ -21,6 +22,10 @@ Helper results for eq. (direct-covariation) of Proposition 5.5 of arXiv:2608.073
 * the smooth part: for `f ∈ C^1_b` the covariation sums over completed intervals converge
   uniformly on `[0, T]` to `[f(B), B]_π` (Proposition 3.1 pointwise, then a monotone (Pólya)
   argument, since `|⟨f(b') - f(b), b' - b⟩| ≤ K |b' - b|^2`).
+* eq. (direct-integral) from eq. (direct-covariation): the smooth trapezoid errors vanish
+  (`tendsto_sum_abs_trapezoid`), the straddling increment of a continuous `F(B(·))` vanishes
+  uniformly (`tendstoUniformlyOn_straddle`), and the deterministic assembly
+  `tendstoUniformlyOn_integral_of_trapezoid`.
 -/
 
 @[expose] public section
@@ -539,11 +544,213 @@ theorem pathwiseCovariation_zero (π : ℕ → Partition T) (f : Rd d → Rd d) 
   simp_rw [h]
   exact tendsto_const_nhds.limUnder_eq
 
+/-- **Subgoal** (Proposition 5.5, eq. (direct-integral), smooth part): for `f ∈ C²_b` along a
+continuous path with quadratic variation and vanishing oscillation, the total trapezoid error
+`∑_k |f(b_k) - f(a_k) - ∇f(a_k)·Δ_k - ½(∇f(b_k) - ∇f(a_k))·Δ_k| → 0`. -/
+theorem tendsto_sum_abs_trapezoid {π : ℕ → Partition T} {ω : ℝ → Rd d}
+    (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
+    (hosc : pathOscillation.Vanishes ω π) {f : Rd d → ℝ} (hf : ContDiffBounded 2 f) :
+    Tendsto (fun n => ∑ k : Fin (π n).m,
+      |f (ω ((π n).right k)) - f (ω ((π n).left k)) -
+        ⟪gradient f (ω ((π n).left k)), ω ((π n).right k) - ω ((π n).left k)⟫ -
+        1 / 2 * ⟪gradient f (ω ((π n).right k)) - gradient f (ω ((π n).left k)),
+          ω ((π n).right k) - ω ((π n).left k)⟫|) atTop (𝓝 0) := by
+  have hg := follmer_ito_formula.contDiffBounded_gradient hf
+  have hHc : Continuous (smoothHessian f) := hg.1.continuous_fderiv (by norm_num)
+  obtain ⟨C, hC⟩ := (isCompact_Icc.image_of_continuousOn hω).isBounded.exists_norm_le
+  have hωC : ∀ s ∈ Icc 0 T, ‖ω s‖ ≤ C := fun s hs => hC _ (mem_image_of_mem ω hs)
+  have hu := Metric.uniformContinuousOn_iff.1
+    ((isCompact_closedBall (0 : Rd d) (C + 1)).uniformContinuousOn_of_continuous hHc.continuousOn)
+  set M : ℝ := |hQV.trace T| + 1 with hM
+  have hM0 : 0 < M := by positivity
+  have hevS : ∀ᶠ n in atTop, ∑ k, ‖ω ((π n).right k) - ω ((π n).left k)‖ ^ 2 ≤ M :=
+    ((lemma_4_2.tendsto_sum_sq hQV).eventually (gt_mem_nhds
+      (show hQV.trace T < M by rw [hM]; linarith [le_abs_self (hQV.trace T)]))).mono
+        fun n h => h.le
+  refine Metric.tendsto_nhds.2 fun ε hε => ?_
+  set ε' := ε / (4 * (M + 1)) with hε'
+  have hε'0 : 0 < ε' := by positivity
+  obtain ⟨δ, hδ, hδD⟩ := hu ε' hε'0
+  filter_upwards [hevS, hosc.eventually (gt_mem_nhds (lt_min hδ one_pos))] with n hn hon
+  have hterm : ∀ k : Fin (π n).m,
+      |f (ω ((π n).right k)) - f (ω ((π n).left k)) -
+        ⟪gradient f (ω ((π n).left k)), ω ((π n).right k) - ω ((π n).left k)⟫ -
+        1 / 2 * ⟪gradient f (ω ((π n).right k)) - gradient f (ω ((π n).left k)),
+          ω ((π n).right k) - ω ((π n).left k)⟫| ≤
+        2 * ε' * ‖ω ((π n).right k) - ω ((π n).left k)‖ ^ 2 := by
+    intro k
+    have hs : (π n).right k ∈ Icc ((π n).left k) ((π n).right k) :=
+      ⟨((π n).left_lt_right k).le, le_rfl⟩
+    have hΔ := proposition_3_1.norm_sub_left_le hω (π n) k hs
+    have hΔ' : ‖ω ((π n).right k) - ω ((π n).left k)‖ < min δ 1 := hΔ.trans_lt hon
+    have ha : ‖ω ((π n).left k)‖ ≤ C := hωC _ ((π n).t_mem _)
+    have haB : ω ((π n).left k) ∈ Metric.closedBall (0 : Rd d) (C + 1) := by
+      rw [Metric.mem_closedBall, dist_zero_right]; linarith
+    refine theorem_5_1.ito_at.abs_trapezoid_le hf.1 fun z hz => ?_
+    have hz' : z ∈ Metric.closedBall (ω ((π n).left k))
+        ‖ω ((π n).right k) - ω ((π n).left k)‖ :=
+      (convex_closedBall _ _).segment_subset (Metric.mem_closedBall_self (norm_nonneg _))
+        (by rw [Metric.mem_closedBall, dist_eq_norm]) hz
+    rw [Metric.mem_closedBall, dist_eq_norm] at hz'
+    have hzB : z ∈ Metric.closedBall (0 : Rd d) (C + 1) := by
+      rw [Metric.mem_closedBall, dist_zero_right]
+      calc ‖z‖ = ‖(z - ω ((π n).left k)) + ω ((π n).left k)‖ := by rw [sub_add_cancel]
+        _ ≤ ‖z - ω ((π n).left k)‖ + ‖ω ((π n).left k)‖ := norm_add_le _ _
+        _ ≤ C + 1 := by linarith [min_le_right δ 1]
+    have := hδD z hzB _ haB (by rw [dist_eq_norm]; linarith [min_le_left δ 1])
+    rw [dist_eq_norm] at this
+    exact this.le
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _)]
+  have h4 : ε' * (M + 1) = ε / 4 := by rw [hε']; field_simp
+  calc _ ≤ ∑ k : Fin (π n).m, 2 * ε' * ‖ω ((π n).right k) - ω ((π n).left k)‖ ^ 2 :=
+        Finset.sum_le_sum fun k _ => hterm k
+    _ = 2 * ε' * ∑ k : Fin (π n).m, ‖ω ((π n).right k) - ω ((π n).left k)‖ ^ 2 := by
+        rw [Finset.mul_sum]
+    _ ≤ 2 * ε' * M := mul_le_mul_of_nonneg_left hn (by positivity)
+    _ < ε := by nlinarith
+
+/-- **Subgoal** (Proposition 5.5, eq. (direct-integral)): for `g` continuous on `[0, T]` and
+vanishing mesh, the straddling increment `∑_{t_k < t < t_{k+1}} (g(t) - g(t_k))` (at most one
+term) tends to zero uniformly on `[0, T]`. -/
+theorem tendstoUniformlyOn_straddle {π : ℕ → Partition T}
+    (hmesh : Tendsto (fun n => (π n).mesh) atTop (𝓝 0)) {g : ℝ → ℝ}
+    (hg : ContinuousOn g (Icc 0 T)) :
+    TendstoUniformlyOn (fun n t => ∑ k ∈ Finset.univ.filter
+        (fun k => (π n).left k < t ∧ t < (π n).right k), (g t - g ((π n).left k)))
+      (fun _ => 0) atTop (Icc 0 T) := by
+  have hu := Metric.uniformContinuousOn_iff.1 (isCompact_Icc.uniformContinuousOn_of_continuous hg)
+  refine Metric.tendstoUniformlyOn_iff.2 fun ε hε => ?_
+  obtain ⟨δ, hδ, hδD⟩ := hu (ε / 2) (by positivity)
+  filter_upwards [hmesh.eventually (gt_mem_nhds hδ)] with n hn t ht
+  have hcard : (Finset.univ.filter
+      (fun k => (π n).left k < t ∧ t < (π n).right k)).card ≤ 1 := by
+    refine Finset.card_le_one.2 fun a ha b hb => ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
+    have key : ∀ a b : Fin (π n).m, a < b → (π n).right a ≤ (π n).left b := fun a b hab =>
+      (π n).strictMono.monotone (by rw [Fin.le_def]; simp; omega)
+    rcases lt_trichotomy a b with h | h | h
+    · exact absurd ((key a b h).trans_lt hb.1) (not_lt.2 ha.2.le)
+    · exact h
+    · exact absurd ((key b a h).trans_lt ha.1) (not_lt.2 hb.2.le)
+  have hb : ∀ k ∈ Finset.univ.filter (fun k => (π n).left k < t ∧ t < (π n).right k),
+      |g t - g ((π n).left k)| ≤ ε / 2 := fun k hk => by
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hk
+    have hgap := (π n).gap_le_mesh k
+    have hd : dist t ((π n).left k) < δ := by
+      rw [Real.dist_eq, abs_of_pos (sub_pos.2 hk.1)]; linarith
+    have := hδD t ht _ ((π n).t_mem _) hd
+    rw [Real.dist_eq] at this
+    exact this.le
+  rw [dist_zero_left, Real.norm_eq_abs]
+  calc _ ≤ ∑ k ∈ Finset.univ.filter (fun k => (π n).left k < t ∧ t < (π n).right k),
+        |g t - g ((π n).left k)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ (Finset.univ.filter (fun k => (π n).left k < t ∧ t < (π n).right k)).card •
+          (ε / 2) := Finset.sum_le_card_nsmul _ _ _ hb
+    _ ≤ 1 • (ε / 2) := nsmul_le_nsmul_left (by positivity) hcard
+    _ < ε := by rw [one_nsmul]; linarith
+
+/-- **Subgoal** (Proposition 5.5): `∑_k a_k = a_0 + ∑_{k ≥ 1} a_k`. -/
+theorem sum_eq_first_add (p : Partition T) (hm : 0 < p.m) (a : Fin p.m → ℝ) :
+    ∑ k, a k = a ⟨0, hm⟩ + ∑ i ∈ Finset.univ.filter (fun i : Fin p.m => 1 ≤ i.val), a i := by
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin p.m => 1 ≤ i.val), add_comm]
+  congr 1
+  have he : Finset.univ.filter (fun i : Fin p.m => ¬ 1 ≤ i.val) = {⟨0, hm⟩} := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, Fin.ext_iff]
+    omega
+  rw [he, Finset.sum_singleton]
+
+/-- **Subgoal** (Proposition 5.5, eq. (direct-integral), deterministic assembly by the trapezoid
+decomposition). Along a path `ω`, suppose the Itô identity `f(ω(t)) - f(ω(0)) = I(t) + ½ W(t)`
+holds on `[0, T]`, the covariation sums `C_n` converge to `W` uniformly, the straddling
+increments of `f(ω(·))` vanish uniformly, and the total trapezoid error
+`∑_k |f(b_k) - f(a_k) - G(a_k)·Δ_k - ½(G(b_k) - G(a_k))·Δ_k|` tends to zero. Then the left sums
+`S_n(t) = ∑_{t_{k+1} ≤ t} G(a_k)·Δ_k` converge to `I` uniformly on `[0, T]`
+(`S_n = f(ω(τ_n t)) - f(ω(0)) - ½ C_n - ∑ (trapezoid errors)`). -/
+theorem tendstoUniformlyOn_integral_of_trapezoid {π : ℕ → Partition T} {f : Rd d → ℝ}
+    {G : Rd d → Rd d} {ω : ℝ → Rd d} {I W : ℝ → ℝ}
+    (hIto : ∀ t ∈ Icc 0 T, f (ω t) - f (ω 0) = I t + 1 / 2 * W t)
+    (hcov : TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+        ⟪G (ω ((π n).right i)) - G (ω ((π n).left i)), ω ((π n).right i) - ω ((π n).left i)⟫)
+      W atTop (Icc 0 T))
+    (hstr : TendstoUniformlyOn (fun n t => ∑ k ∈ Finset.univ.filter
+        (fun k => (π n).left k < t ∧ t < (π n).right k), (f (ω t) - f (ω ((π n).left k))))
+      (fun _ => 0) atTop (Icc 0 T))
+    (hE : Tendsto (fun n => ∑ k : Fin (π n).m,
+      |f (ω ((π n).right k)) - f (ω ((π n).left k)) -
+        ⟪G (ω ((π n).left k)), ω ((π n).right k) - ω ((π n).left k)⟫ -
+        1 / 2 * ⟪G (ω ((π n).right k)) - G (ω ((π n).left k)),
+          ω ((π n).right k) - ω ((π n).left k)⟫|) atTop (𝓝 0)) :
+    TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+        ⟪G (ω ((π n).left i)), ω ((π n).right i) - ω ((π n).left i)⟫) I atTop (Icc 0 T) := by
+  refine Metric.tendstoUniformlyOn_iff.2 fun ε hε => ?_
+  filter_upwards [Metric.tendstoUniformlyOn_iff.1 hcov (ε / 2) (by positivity),
+    Metric.tendstoUniformlyOn_iff.1 hstr (ε / 4) (by positivity),
+    hE.eventually (gt_mem_nhds (show (0 : ℝ) < ε / 4 by positivity))] with n h1 h2 h3 t ht
+  have h1 := h1 t ht
+  have h2 := h2 t ht
+  rw [Real.dist_eq] at h1
+  rw [dist_zero_left, Real.norm_eq_abs] at h2
+  set φ : Rd d → Rd d → ℝ := fun a b => f b - f a with hφdef
+  have htel : f (ω t) - f (ω 0) =
+      ∑ k ∈ Finset.univ.filter (fun k => (π n).right k ≤ t),
+        (f (ω ((π n).right k)) - f (ω ((π n).left k))) +
+      ∑ k ∈ Finset.univ.filter (fun k => (π n).left k < t ∧ t < (π n).right k),
+        (f (ω t) - f (ω ((π n).left k))) := by
+    rw [theorem_5_1.ito_at.sub_eq_sum_stopped (π n) f ω ht]
+    exact theorem_5_1.ito_at.stopped_sum_eq (π n) φ (fun a => by simp [hφdef]) ω t
+  have hsplit : ∑ k ∈ Finset.univ.filter (fun k => (π n).right k ≤ t),
+        (f (ω ((π n).right k)) - f (ω ((π n).left k))) =
+      ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+        ⟪G (ω ((π n).left i)), ω ((π n).right i) - ω ((π n).left i)⟫ +
+      1 / 2 * ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+        ⟪G (ω ((π n).right i)) - G (ω ((π n).left i)), ω ((π n).right i) - ω ((π n).left i)⟫ +
+      ∑ k ∈ Finset.univ.filter (fun k => (π n).right k ≤ t),
+        (f (ω ((π n).right k)) - f (ω ((π n).left k)) -
+          ⟪G (ω ((π n).left k)), ω ((π n).right k) - ω ((π n).left k)⟫ -
+          1 / 2 * ⟪G (ω ((π n).right k)) - G (ω ((π n).left k)),
+            ω ((π n).right k) - ω ((π n).left k)⟫) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hEle : |∑ k ∈ Finset.univ.filter (fun k => (π n).right k ≤ t),
+        (f (ω ((π n).right k)) - f (ω ((π n).left k)) -
+          ⟪G (ω ((π n).left k)), ω ((π n).right k) - ω ((π n).left k)⟫ -
+          1 / 2 * ⟪G (ω ((π n).right k)) - G (ω ((π n).left k)),
+            ω ((π n).right k) - ω ((π n).left k)⟫)| < ε / 4 :=
+    ((Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.filter_subset _ _) fun _ _ _ => abs_nonneg _)).trans_lt h3
+  have hI := hIto t ht
+  rw [Real.dist_eq]
+  rw [abs_lt] at h1 h2 hEle ⊢
+  constructor <;> linarith
+
+
+/-- **Subgoal** (Proposition 5.5): `u = x + y - ½ z ⇒ |u| ≤ |x| + |y| + |z|`. -/
+theorem abs_le_three {u x y z : ℝ} (h : u = x + y - 1 / 2 * z) : |u| ≤ |x| + |y| + |z| := by
+  rw [h, abs_le]
+  constructor <;> linarith [le_abs_self x, neg_abs_le x, le_abs_self y, neg_abs_le y,
+    le_abs_self z, neg_abs_le z]
+
+/-- **Subgoal** (Proposition 5.5, eq. (direct-integral), splitting a trapezoid error): if
+`h = F - f` and `v = G - g` at `a, b`, the trapezoid error of `(F, G)` is at most that of `(f, g)`
+plus the Taylor and covariation remainders of `(h, v)`. -/
+theorem abs_trapezoid_split {a b : Rd d} {Fa Fb fa fb ha hb : ℝ} {Ga Gb ga gb va vb : Rd d}
+    (hFa : ha = Fa - fa) (hFb : hb = Fb - fb) (hva : va = Ga - ga) (hvb : vb = Gb - gb) :
+    |Fb - Fa - ⟪Ga, b - a⟫ - 1 / 2 * ⟪Gb - Ga, b - a⟫| ≤
+      |fb - fa - ⟪ga, b - a⟫ - 1 / 2 * ⟪gb - ga, b - a⟫| + |hb - ha - ⟪va, b - a⟫| +
+        |⟪vb - va, b - a⟫| := by
+  refine abs_le_three ?_
+  rw [hFa, hFb, hva, hvb]
+  simp only [inner_sub_left]
+  ring
+
 /-- **Subgoal** (Proposition 5.5, eq. (direct-covariation), under M₂ < ∞ (Remark 5.6) and given
 continuity of F(B(·))). Under the hypotheses of Corollary 5.3, with M₂ < ∞ and a finite-valued
 representative G of ∇F agreeing with the precise representative at Lebesgue points, there is a
 polar set E such that for x ∉ E, P_x-a.s., if t ↦ F(B(t)) is continuous on [0, T] then
-C_n → [∇F(B), B]_π uniformly on [0, T]. The continuity of F(B(·)) is what the paper takes from
+C_n → [∇F(B), B]_π and S_n → ∫_0^· ∇F(B) d^π B uniformly on [0, T] (eq. (direct-integral), by
+the trapezoid decomposition S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors), Theorem 5.1
+and the continuity of F(B(·))). The continuity of F(B(·)) is what the paper takes from
 eq. (weak-Brownian-Ito) of Proposition 5.4; it is used only for the first interval
 (F(b_1^n) → F(x)). -/
 theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
@@ -564,7 +771,12 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
                   G (CanonicalWienerSpace.B ((π n).left i) ω),
                 CanonicalWienerSpace.B ((π n).right i) ω -
                   CanonicalWienerSpace.B ((π n).left i) ω⟫)
-            (weakCovariation S) atTop (Icc 0 T) := by
+            (weakCovariation S) atTop (Icc 0 T) ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakPathwiseIntegral S) atTop (Icc 0 T) := by
   have hsum := hπ.summable_mesh (lt_min hp one_lt_two) (min_le_right _ _)
   have hmesh := appendix_B.tendsto_mesh_of_meshSummable hπ (lt_min hp one_lt_two) (min_le_right _ _)
   have hp0 : (0 : ℝ) < p := by linarith
@@ -777,83 +989,209 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
   have hc : Tendsto c atTop (𝓝 0) := by
     have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hvarm
     simpa [hcdef, Function.comp_def] using this
-  refine tendstoUniformlyOn_of_approx_eventually
-    (Fj := fun j n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
-      ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
-          gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
-        CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
-    (Gj := fun j t => pathwiseCovariation π (gradient (Fm (m j))) (CanonicalWienerSpace.path ω) t)
-    (fun j => tendstoUniformlyOn_cov_smooth hmesh hQV hq1ω hq2ω hqv (hgr _ (hm1 j))) he hc
-    (Eventually.of_forall fun j => fun ε hε => ?_) ?_
-  · -- the comparison with F_{m_j}
-    obtain ⟨K, -, hK⟩ := exists_abs_inner_le (hgr _ (hm1 j))
-    have hfirstk : Tendsto (fun n => ⟪gradient (Fm (m j)) (y n) - gradient (Fm (m j)) x, y n - x⟫)
-        atTop (𝓝 0) := by
-      have hb : Tendsto (fun n => K * ‖y n - x‖ ^ 2) atTop (𝓝 0) := by
-        have := ((hy.sub_const x).norm.pow 2).const_mul K
-        simpa using this
-      exact squeeze_zero_norm (fun n => (hK x (y n)).trans_eq rfl) hb
-    obtain ⟨hbdd, hls⟩ := (h6ω j).1
-    have hev := eventually_lt_of_limsup_lt (lt_of_le_of_lt hls (by linarith : e j < e j + ε / 2)) hbdd
-    have hε4 : 0 < ε / 4 := by positivity
-    have hF1' : Tendsto (fun n => |⟪G (y n) - G x, y n - x⟫|) atTop (𝓝 0) := by
-      simpa using hfirstF.abs
-    have hk1' : Tendsto (fun n => |⟪gradient (Fm (m j)) (y n) - gradient (Fm (m j)) x, y n - x⟫|)
-        atTop (𝓝 0) := by
-      simpa using hfirstk.abs
-    filter_upwards [hev, hF1'.eventually (gt_mem_nhds hε4), hk1'.eventually (gt_mem_nhds hε4)]
-      with n hn hn1 hn2 t ht
-    have hsplit := abs_sum_sub_le (π n) (hm0 n) t
-      (fun i => ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+  have hcov : TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+      ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
           G (CanonicalWienerSpace.B ((π n).left i) ω),
-        CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
-      (fun i => ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
-          gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
-        CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
-    have hrest : ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val),
-        |⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
-          G (CanonicalWienerSpace.B ((π n).left i) ω),
-        CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+        CanonicalWienerSpace.B ((π n).right i) ω -
+          CanonicalWienerSpace.B ((π n).left i) ω⟫)
+      (weakCovariation S) atTop (Icc 0 T) := by
+    refine tendstoUniformlyOn_of_approx_eventually
+      (Fj := fun j n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
         ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
-          gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
-        CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| =
-        covRemSum (Gd j) (π n) ω := by
-      unfold covRemSum
-      refine Finset.sum_congr rfl fun i hi => ?_
+            gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
+      (Gj := fun j t => pathwiseCovariation π (gradient (Fm (m j))) (CanonicalWienerSpace.path ω) t)
+      (fun j => tendstoUniformlyOn_cov_smooth hmesh hQV hq1ω hq2ω hqv (hgr _ (hm1 j))) he hc
+      (Eventually.of_forall fun j => fun ε hε => ?_) ?_
+    · -- the comparison with F_{m_j}
+      obtain ⟨K, -, hK⟩ := exists_abs_inner_le (hgr _ (hm1 j))
+      have hfirstk : Tendsto (fun n => ⟪gradient (Fm (m j)) (y n) - gradient (Fm (m j)) x, y n - x⟫)
+          atTop (𝓝 0) := by
+        have hb : Tendsto (fun n => K * ‖y n - x‖ ^ 2) atTop (𝓝 0) := by
+          have := ((hy.sub_const x).norm.pow 2).const_mul K
+          simpa using this
+        exact squeeze_zero_norm (fun n => (hK x (y n)).trans_eq rfl) hb
+      obtain ⟨hbdd, hls⟩ := (h6ω j).1
+      have hev := eventually_lt_of_limsup_lt (lt_of_le_of_lt hls (by linarith : e j < e j + ε / 2)) hbdd
+      have hε4 : 0 < ε / 4 := by positivity
+      have hF1' : Tendsto (fun n => |⟪G (y n) - G x, y n - x⟫|) atTop (𝓝 0) := by
+        simpa using hfirstF.abs
+      have hk1' : Tendsto (fun n => |⟪gradient (Fm (m j)) (y n) - gradient (Fm (m j)) x, y n - x⟫|)
+          atTop (𝓝 0) := by
+        simpa using hfirstk.abs
+      filter_upwards [hev, hF1'.eventually (gt_mem_nhds hε4), hk1'.eventually (gt_mem_nhds hε4)]
+        with n hn hn1 hn2 t ht
+      have hsplit := abs_sum_sub_le (π n) (hm0 n) t
+        (fun i => ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+            G (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
+        (fun i => ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
+            gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫)
+      have hrest : ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val),
+          |⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+            G (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
+            gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| =
+          covRemSum (Gd j) (π n) ω := by
+        unfold covRemSum
+        refine Finset.sum_congr rfl fun i hi => ?_
+        have hi1 : 1 ≤ i.val := (Finset.mem_filter.1 hi).2
+        have hl := pos_left_of_one_le (π n) i hi1
+        have hr := hl.trans ((π n).left_lt_right i)
+        have hvec : ∀ z, z ∉ N → preciseRepresentative.vec (Gd j) z = G z - gradient (Fm (m j)) z :=
+          fun z hz => by
+            rw [hLebG z hz]
+            exact vec_sub_continuous (fun i => (hG i).2.1) (hgr _ (hm1 j)).1.continuous
+              (isLebesguePoint_coord_of_full_ne_top hd hF1 hG hH (hfullne z hz))
+        rw [hvec (CanonicalWienerSpace.B ((π n).left i) ω) (hNω n i.castSucc hl),
+          hvec (CanonicalWienerSpace.B ((π n).right i) ω) (hNω n i.succ hr), ← inner_sub_left]
+        congr 2
+        abel
+      have hfirst : |⟪G (CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω) -
+            G (CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω),
+          CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω -
+            CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω⟫ -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω) -
+            gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω),
+          CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω -
+            CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω⟫| < ε / 2 := by
+        rw [hleft0]
+        have := abs_sub _ _ |>.trans_lt (add_lt_add hn1 hn2)
+        linarith
+      rw [hrest] at hsplit
+      linarith
+    · -- the limits
+      filter_upwards [hvarm.eventually (gt_mem_nhds ENNReal.zero_lt_top)] with j hj t ht
+      have hed := eVariationOn.edist_le (fun t => pathwiseCovariation π (gradient (Fm (m j)))
+        (CanonicalWienerSpace.path ω) t - weakCovariation S t) h0mem ht
+      simp only [pathwiseCovariation_zero, hW0, sub_zero, edist_dist] at hed
+      have h := ENNReal.toReal_mono hj.ne hed
+      rw [ENNReal.toReal_ofReal dist_nonneg, dist_zero_left, Real.norm_eq_abs] at h
+      rw [abs_sub_comm]
+      exact h
+
+  refine ⟨hcov, ?_⟩
+  -- eq. (direct-integral), by the trapezoid decomposition of the left sums
+  have hIto := theorem_5_1 hω hQV hosc hFS hH S
+  have hFloc : LocallyIntegrable F := (memLp_one_iff_integrable.1 hF1.1).locallyIntegrable
+  have hE0 : Tendsto (fun n => |preciseRepresentative F (y n) - preciseRepresentative F x -
+      ⟪G x, y n - x⟫ - 1 / 2 * ⟪G (y n) - G x, y n - x⟫|) atTop (𝓝 0) := by
+    have h := ((hFy.sub_const (preciseRepresentative F x)).sub hGx).sub (hfirstF.const_mul (1 / 2))
+    simp only [sub_self, mul_zero] at h
+    simpa using h.abs
+  have hrest : Tendsto (fun n => ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val),
+      |preciseRepresentative F (CanonicalWienerSpace.B ((π n).right i) ω) -
+          preciseRepresentative F (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+          1 / 2 * ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+              G (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫|) atTop (𝓝 0) := by
+    refine Metric.tendsto_nhds.2 fun ε hε => ?_
+    obtain ⟨j, hj⟩ := (he.eventually (gt_mem_nhds (show (0 : ℝ) < ε / 4 by positivity))).exists
+    obtain ⟨hbc, hlc⟩ := (h6ω j).1
+    obtain ⟨hbt, hlt⟩ := (h6ω j).2
+    have hev1 := eventually_lt_of_limsup_lt
+      (lt_of_le_of_lt hlc (by linarith : e j < e j + ε / 8)) hbc
+    have hev2 := eventually_lt_of_limsup_lt
+      (lt_of_le_of_lt hlt (by linarith : e j < e j + ε / 8)) hbt
+    have hsm : Tendsto (fun n => ∑ k : Fin (π n).m,
+        |Fm (m j) (CanonicalWienerSpace.B ((π n).right k) ω) -
+          Fm (m j) (CanonicalWienerSpace.B ((π n).left k) ω) -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫ -
+          1 / 2 * ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right k) ω) -
+              gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫|) atTop (𝓝 0) :=
+      tendsto_sum_abs_trapezoid (ω := CanonicalWienerSpace.path ω) hω hQV hosc (hmem _ (hm1 j)).1
+    have hvec : ∀ z, z ∉ N → preciseRepresentative.vec (Gd j) z = G z - gradient (Fm (m j)) z :=
+      fun z hz => by
+        rw [hLebG z hz]
+        exact vec_sub_continuous (fun i => (hG i).2.1) (hgr _ (hm1 j)).1.continuous
+          (isLebesguePoint_coord_of_full_ne_top hd hF1 hG hH (hfullne z hz))
+    have hpr : ∀ z, z ∉ N → preciseRepresentative (fun w => F w - Fm (m j) w) z =
+        preciseRepresentative F z - Fm (m j) z :=
+      fun z hz => preciseRepresentative_sub_continuous hFloc (hmem _ (hm1 j)).1.1.continuous
+        (isLebesguePoint_of_full_ne_top hd hF1 hG hH (hfullne z hz))
+    filter_upwards [hev1, hev2, hsm.eventually (gt_mem_nhds (show (0 : ℝ) < ε / 4 by positivity))]
+      with n h1 h2 h3
+    beta_reduce at h1 h2 h3
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (Finset.sum_nonneg fun _ _ => abs_nonneg _)]
+    have hterm : ∀ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val),
+        |preciseRepresentative F (CanonicalWienerSpace.B ((π n).right i) ω) -
+          preciseRepresentative F (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+          1 / 2 * ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+              G (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| ≤
+        |Fm (m j) (CanonicalWienerSpace.B ((π n).right i) ω) -
+          Fm (m j) (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+          1 / 2 * ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
+              gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| +
+        |preciseRepresentative (fun w => F w - Fm (m j) w) (CanonicalWienerSpace.B ((π n).right i) ω) -
+          preciseRepresentative (fun w => F w - Fm (m j) w) (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| +
+        |⟪preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).right i) ω) -
+            preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| := by
+      intro i hi
       have hi1 : 1 ≤ i.val := (Finset.mem_filter.1 hi).2
       have hl := pos_left_of_one_le (π n) i hi1
       have hr := hl.trans ((π n).left_lt_right i)
-      have hvec : ∀ z, z ∉ N → preciseRepresentative.vec (Gd j) z = G z - gradient (Fm (m j)) z :=
-        fun z hz => by
-          rw [hLebG z hz]
-          exact vec_sub_continuous (fun i => (hG i).2.1) (hgr _ (hm1 j)).1.continuous
-            (isLebesguePoint_coord_of_full_ne_top hd hF1 hG hH (hfullne z hz))
-      rw [hvec (CanonicalWienerSpace.B ((π n).left i) ω) (hNω n i.castSucc hl),
-        hvec (CanonicalWienerSpace.B ((π n).right i) ω) (hNω n i.succ hr), ← inner_sub_left]
-      congr 2
-      abel
-    have hfirst : |⟪G (CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω) -
-          G (CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω),
-        CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω -
-          CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω⟫ -
-        ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω) -
-          gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω),
-        CanonicalWienerSpace.B ((π n).right ⟨0, hm0 n⟩) ω -
-          CanonicalWienerSpace.B ((π n).left ⟨0, hm0 n⟩) ω⟫| < ε / 2 := by
-      rw [hleft0]
-      have := abs_sub _ _ |>.trans_lt (add_lt_add hn1 hn2)
-      linarith
-    rw [hrest] at hsplit
+      exact abs_trapezoid_split (hpr _ (hNω n i.castSucc hl)) (hpr _ (hNω n i.succ hr))
+        (hvec _ (hNω n i.castSucc hl)) (hvec _ (hNω n i.succ hr))
+    have hsub : ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val),
+        |Fm (m j) (CanonicalWienerSpace.B ((π n).right i) ω) -
+          Fm (m j) (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫ -
+          1 / 2 * ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right i) ω) -
+              gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| ≤ ∑ k : Fin (π n).m, |Fm (m j) (CanonicalWienerSpace.B ((π n).right k) ω) -
+          Fm (m j) (CanonicalWienerSpace.B ((π n).left k) ω) -
+          ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫ -
+          1 / 2 * ⟪gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).right k) ω) -
+              gradient (Fm (m j)) (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫| :=
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun _ _ _ => abs_nonneg _
+    have hsum := Finset.sum_le_sum hterm
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at hsum
+    have ht : ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val), |preciseRepresentative (fun w => F w - Fm (m j) w) (CanonicalWienerSpace.B ((π n).right i) ω) -
+          preciseRepresentative (fun w => F w - Fm (m j) w) (CanonicalWienerSpace.B ((π n).left i) ω) -
+          ⟪preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).left i) ω),
+            CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| =
+        taylorRemSum (fun w => F w - Fm (m j) w) (Gd j) (π n) ω := rfl
+    have hc : ∑ i ∈ Finset.univ.filter (fun i : Fin (π n).m => 1 ≤ i.val), |⟪preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).right i) ω) -
+            preciseRepresentative.vec (Gd j) (CanonicalWienerSpace.B ((π n).left i) ω),
+          CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω⟫| =
+        covRemSum (Gd j) (π n) ω := rfl
+    rw [ht, hc] at hsum
     linarith
-  · -- the limits
-    filter_upwards [hvarm.eventually (gt_mem_nhds ENNReal.zero_lt_top)] with j hj t ht
-    have hed := eVariationOn.edist_le (fun t => pathwiseCovariation π (gradient (Fm (m j)))
-      (CanonicalWienerSpace.path ω) t - weakCovariation S t) h0mem ht
-    simp only [pathwiseCovariation_zero, hW0, sub_zero, edist_dist] at hed
-    have h := ENNReal.toReal_mono hj.ne hed
-    rw [ENNReal.toReal_ofReal dist_nonneg, dist_zero_left, Real.norm_eq_abs] at h
-    rw [abs_sub_comm]
-    exact h
+  have hEall : Tendsto (fun n => ∑ k : Fin (π n).m, |preciseRepresentative F (CanonicalWienerSpace.B ((π n).right k) ω) -
+          preciseRepresentative F (CanonicalWienerSpace.B ((π n).left k) ω) -
+          ⟪G (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫ -
+          1 / 2 * ⟪G (CanonicalWienerSpace.B ((π n).right k) ω) -
+              G (CanonicalWienerSpace.B ((π n).left k) ω),
+            CanonicalWienerSpace.B ((π n).right k) ω - CanonicalWienerSpace.B ((π n).left k) ω⟫|) atTop (𝓝 0) := by
+    have h := hE0.add hrest
+    rw [zero_add] at h
+    refine h.congr' (Eventually.of_forall fun n => ?_)
+    beta_reduce
+    rw [sum_eq_first_add (π n) (hm0 n)]
+    congr 1
+    rw [hleft0]
+  exact tendstoUniformlyOn_integral_of_trapezoid (ω := CanonicalWienerSpace.path ω)
+    (f := preciseRepresentative F) hIto hcov (tendstoUniformlyOn_straddle hmesh hcont) hEall
 
 end proposition_5_5
 

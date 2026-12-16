@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Main.Proposition55Covariation
+public import WeakPathwiseIto.Main.Proposition55
 
 /-!
 # Remark 5.6
@@ -20,9 +20,9 @@ The pieces formalized here:
 
 * `remark_5_6_balanced`: Assumption 1 implies `M₂ < ∞` (so the weakened hypothesis is weaker);
 * `remark_5_6_endpoint_control`: eq. (endpoint-control) under `M₂ < ∞` and eq. (16) only;
-* `remark_5_6_covariation`: eq. (direct-covariation) under `M₂ < ∞` and eq. (16) only, for paths
-  along which `F(B(·))` is continuous (the continuity the paper takes from eq. (weak-Brownian-Ito)
-  of Proposition 5.4; once that is formalized the hypothesis is discharged almost surely);
+* `remark_5_6`: Proposition 5.5 (eqs. (direct-integral), (direct-covariation)) under `M₂ < ∞`
+  and eq. (16) only (no Assumption 1), with the two halves `remark_5_6_integral`,
+  `remark_5_6_covariation`;
 * `remark_5_6_right_endpoint_sums`: the right endpoint sums (19), (20) converge under eq. (16)
   alone (no balance, no `M₂`);
 * `remark_5_6_covariation_pathwise`: the generalized covariation of Proposition 5.4, eq. (24),
@@ -66,22 +66,48 @@ theorem remark_5_6_endpoint_control (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 
                 ∫ s in (0 : ℝ)..T, proposition_5_5.maxFn H (CanonicalWienerSpace.B s ω))) :=
   proposition_5_5.exists_polar_ae_limsup_le hd hT hp hπ hM
 
-/-- **Remark 5.6** (eq. (direct-covariation) with `M₂ < ∞` in place of Assumption 1). Under the
-hypotheses of Corollary 5.3 and `M₂ < ∞`, for a finite-valued representative `G` of `∇F`
-agreeing with its precise representative at Lebesgue points, off a polar set of starting points,
-almost surely along every path on which `F(B(·))` is continuous,
-`sup_{t ≤ T} |C_n(t) - [∇F(B), B]_π(t)| → 0`. -/
-theorem remark_5_6_covariation (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
+/-- **Remark 5.6** (main statement): Proposition 5.5 (eqs. (direct-integral) and
+(direct-covariation)) holds with Assumption 1 replaced by `M₂ := sup_{n, i ≥ 1} Δt_i^n/Δt_{i-1}^n < ∞`
+(no condition on the ratio of successive mesh sizes `|π_{n+1}|/|π_n|` is imposed). -/
+theorem remark_5_6 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
     (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
     {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F)
-    {G : Rd d → Rd d} (hG : IsWeakGradient F G)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
     (hGv : ∀ z, (∀ i, IsLebesguePoint (fun w => Rd.coord i (G w)) z) →
       G z = preciseRepresentative.vec G z)
     {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (hHs : StronglyMeasurable H) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
       ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
-        ContinuousOn (fun t => preciseRepresentative F (CanonicalWienerSpace.B t ω)) (Icc 0 T) →
+        ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω) (preciseRepresentative F) H,
+          S.seq = standardMollification η F ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakPathwiseIntegral S) atTop (Icc 0 T) ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).right i) ω) -
+                  G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakCovariation S) atTop (Icc 0 T) :=
+  proposition_5_5.ae_tendstoUniformlyOn hd hT hp hπ hM hη hFp hF1 hG hGm hGv hH hHs
+
+/-- **Remark 5.6** (eq. (direct-covariation) with `M₂ < ∞` in place of Assumption 1). Under the
+hypotheses of Corollary 5.3 and `M₂ < ∞`, for a finite-valued Borel representative `G` of `∇F`
+agreeing with its precise representative at Lebesgue points, off a polar set of starting points,
+almost surely `sup_{t ≤ T} |C_n(t) - [∇F(B), B]_π(t)| → 0`. -/
+theorem remark_5_6_covariation (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
+    {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
+    (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
+    {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
+    (hGv : ∀ z, (∀ i, IsLebesguePoint (fun w => Rd.coord i (G w)) z) →
+      G z = preciseRepresentative.vec G z)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (hHs : StronglyMeasurable H) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
         ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω) (preciseRepresentative F) H,
           S.seq = standardMollification η F ∧
           TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
@@ -90,7 +116,27 @@ theorem remark_5_6_covariation (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
                 CanonicalWienerSpace.B ((π n).right i) ω -
                   CanonicalWienerSpace.B ((π n).left i) ω⟫)
             (weakCovariation S) atTop (Icc 0 T) :=
-  proposition_5_5.exists_polar_ae_tendstoUniformlyOn_cov hd hT hp hπ hM hη hFp hF1 hG hGv hH hHs
+  proposition_5_5.ae_tendstoUniformlyOn_cov hd hT hp hπ hM hη hFp hF1 hG hGm hGv hH hHs
+
+/-- **Remark 5.6** (eq. (direct-integral) with `M₂ < ∞` in place of Assumption 1). -/
+theorem remark_5_6_integral (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
+    {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
+    (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
+    {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F) (hF1 : MemW 2 1 F)
+    {G : Rd d → Rd d} (hG : IsWeakGradient F G) (hGm : Measurable G)
+    (hGv : ∀ z, (∀ i, IsLebesguePoint (fun w => Rd.coord i (G w)) z) →
+      G z = preciseRepresentative.vec G z)
+    {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H) (hHs : StronglyMeasurable H) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+        ∃ S : ApproximatingSequence π (CanonicalWienerSpace.path ω) (preciseRepresentative F) H,
+          S.seq = standardMollification η F ∧
+          TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+              ⟪G (CanonicalWienerSpace.B ((π n).left i) ω),
+                CanonicalWienerSpace.B ((π n).right i) ω -
+                  CanonicalWienerSpace.B ((π n).left i) ω⟫)
+            (weakPathwiseIntegral S) atTop (Icc 0 T) :=
+  proposition_5_5.ae_tendstoUniformlyOn_integral hd hT hp hπ hM hη hFp hF1 hG hGm hGv hH hHs
 
 /-- **Remark 5.6** (last sentence, right endpoint sums): the right endpoint sums (19) and (20)
 converge uniformly on `[0, T]` under the mesh summability (16) alone, with neither Assumption 1

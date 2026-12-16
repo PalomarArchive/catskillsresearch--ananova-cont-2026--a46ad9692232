@@ -315,8 +315,8 @@ PAPER_LABEL: dict[str, str] = {
     "Main.SuccessiveRatioBound": "Step-ratio constant M_2 = sup Delta t_i / Delta t_{i-1} (Lemma C.1)",
     "Appendix.LemmaC1": "Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths",
     "Main.Proposition55Steps": "Proposition 5.5 steps: endpoint control (Theorem 2.3 both ways + Lemma C.1), Assumption 1 => M_2 < inf",
-    "Main.Proposition55Covariation": "Proposition 5.5 steps: eq. (direct-covariation) under M_2 < inf given continuity of F(B), smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1)",
-    "Main.Remark56": "Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-covariation given continuity of F(B)); right endpoint sums and Prop 5.4 eq. (24) need only eq. (16)",
+    "Main.Proposition55Covariation": "Proposition 5.5 steps: eqs. (direct-covariation) and (direct-integral) under M_2 < inf given continuity of F(B); smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1), trapezoid decomposition of the left sums",
+    "Main.Remark56": "Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-integral, direct-covariation); right endpoint sums and Prop 5.4 eq. (24) need only eq. (16)",
     "Stochastic.ItoIncrement": "Prop 5.4 infrastructure: increments of the L2 Ito integral (conditional isometry, orthogonality, discrete stopped sums)",
     "Stochastic.ItoLocality": "Prop 5.4 infrastructure: locality of the L2 Ito integral along an adapted clock",
     "Stochastic.IsGeneralLocalItoIntegral": "General local Ito integral (Prop 5.4), localized at sigma_n = inf{t : int_0^t |theta|^2 > n}",
@@ -325,7 +325,7 @@ PAPER_LABEL: dict[str, str] = {
     "Stochastic.ItoLimit": "Prop 5.4 infrastructure: limits of L2 Ito integrals (L1-Cauchy terminal values + ds dP-a.e. convergence of integrands => energy finite a.s., general local integral of the limit, uniform convergence in probability)",
     "Main.Proposition54Stochastic": "Proposition 5.4 steps: smooth Ito integrals J_m of grad F_m(B), L1-Cauchy J_m(T) (classical Ito formula + L^p dominators + Lemma A.1), ds dP-a.e. grad F_m(B) -> grad F(B), identification with the pathwise integral, a.s. continuity of F(B)",
     "Main.Proposition54": "Proposition 5.4 (Follmer-Protter): eqs. (gradient-integrability), (stochastic-identification), (Laplacian-identification), (weak-Brownian-Ito)",
-    "Main.Proposition55": "Proposition 5.5: eq. (direct-covariation) under M_2 < inf with continuity of F(B) from Prop 5.4 (eq. (direct-integral) pending)",
+    "Main.Proposition55": "Proposition 5.5: eqs. (direct-integral), (direct-covariation) under Assumption 1 (proposition_5_5); independence of the representative",
     "Main.Remark54": "Remark 5.4",
 }
 
