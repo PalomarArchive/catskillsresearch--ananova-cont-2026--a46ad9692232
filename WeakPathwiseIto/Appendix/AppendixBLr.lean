@@ -165,8 +165,9 @@ such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the oc
 sums of |h| are eventually finite, and, uniformly in
 t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann
 sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to
-d int_0^t h(B). -/
-theorem exists_polar_ae_tendstoUniformlyOn_Lr (hd : 0 < d) (hT : 0 < T) {r : ℝ} (hr1 : 1 < r)
+d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (novel
+proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41). -/
+theorem exists_polar_ae_tendstoUniformlyOn_Lr (h41 : Eq41Statement d T) (hT : 0 < T) {r : ℝ} (hr1 : 1 < r)
     (hr2 : r ≤ 2) {π : ℕ → Partition T} (hπ : MeshSummable π r) {h : Rd d → ℝ}
     (hm : Measurable h) (hh : MemLp h (ENNReal.ofReal r)) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
@@ -214,9 +215,9 @@ theorem exists_polar_ae_tendstoUniformlyOn_Lr (hd : 0 < d) (hT : 0 < T) {r : ℝ
   obtain ⟨E2, hE2, H2⟩ := exists_polar_ae_tendsto_timeIntegral_zero hT hr1.le
     (f := fun j => localMaximalFunction.full (h - hj j))
     (fun j => localMaximalFunction.measurable_full _) hMsum
-  obtain ⟨C1, hC1, Q1⟩ := eq_41_occupation hd hT
-  obtain ⟨C2, hC2, Q2⟩ := eq_41_time hd hT
-  obtain ⟨C3, hC3, Q3⟩ := eq_41_qv hd hT
+  obtain ⟨C1, hC1, Q1⟩ := eq_41_occupation_of h41 hT
+  obtain ⟨C2, hC2, Q2⟩ := eq_41_time_of h41 hT
+  obtain ⟨C3, hC3, Q3⟩ := eq_41_qv_of h41 hT
   choose E3 hE3 H3 using fun j => Q1 hr1 hr2 π hπ (hdm j) (hdL j)
   choose E4 hE4 H4 using fun j => Q2 hr1 hr2 π hπ (hdm j) (hdL j)
   choose E5 hE5 H5 using fun j => Q3 hr1 hr2 π hπ (hdm j) (hdL j)

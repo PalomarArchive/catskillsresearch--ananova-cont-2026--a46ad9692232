@@ -161,11 +161,63 @@ theorem tsum_ofReal_mesh_rpow_ne_top {π : ℕ → Partition T} {r : ℝ} (hπ :
     (Real.rpow_nonneg (π n).mesh_nonneg _)) hs]
   exact ENNReal.ofReal_ne_top
 
-/-- **Eq. (41)** from the one-step bounds (novel proof). Let `d ≥ 1`, `T > 0`, `1 < r ≤ 2`, `π`
+/-- The statement of eq. (41) in the general reward form (Theorem 5.2, Appendix B), shared by the
+novel proof (`eq_41_statement`) and the original authors' proof (`appendix_B_original.eq_41`):
+there is `C' < ∞` (depending only on `d`) such that for every `x`, every sequence of partitions with
+`∑_n |π_n|^{r-1} < ∞` (`1 < r ≤ 2`), every interval reward `Y_i = Φ_{Δt_i}(b_i, Δ_i B)` whose one-step
+mean obeys eq. (37) with `a = 1`, `g = |h|` and constant `C`, with `∑_n ∑_i E_x Y_i^r < ∞` (eq. (38)) and
+`∫_0^T P_s((Mh)^r)(x) ds < ∞`, `P_x`-a.s. `limsup_n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds`. -/
+def Eq41Statement (d : ℕ) (T : ℝ) : Prop :=
+  ∃ C' : ℝ≥0∞, C' ≠ ⊤ ∧ ∀ (x : Rd d) (π : ℕ → Partition T) {r : ℝ}, 1 < r → r ≤ 2 →
+    (∑' n, ENNReal.ofReal ((π n).mesh ^ (r - 1)) ≠ ∞) →
+    ∀ {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}, (∀ τ, Measurable (Φ τ)) →
+    ∀ {C : ℝ} {h : Rd d → ℝ}, Measurable h →
+    (∀ τ : ℝ, 0 < τ → ∀ y : Rd d, ∫⁻ u, ENNReal.ofReal (heatKernel d τ u) * Φ τ (y, u) ≤
+      ENNReal.ofReal C * ∫⁻ s in Ioc 0 (16 * τ),
+        brownianHitting.heatSemigroup d s (fun z => ‖h z‖ₑ) y) →
+    (∑' n, ∑ i, ∫⁻ ω, reward Φ (π n) i ω ^ r ∂CanonicalWienerSpace.P (T := T) x ≠ ∞) →
+    (∫⁻ s in Ioc 0 T, brownianHitting.heatSemigroup d s
+      (fun z => localMaximalFunction.full h z ^ r) x ≠ ∞) →
+    ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+      limsup (fun n => ∑ i, reward Φ (π n) i ω) atTop ≤
+        ENNReal.ofReal C * C' *
+          ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω)
+
+/-- **Eq. (41)** in the form `Eq41Statement`, by the novel proof (`appendix_B.eq_41` with
+`K_n = |π_n|^{-1}`). -/
+theorem eq_41_statement (hd : 0 < d) (hT : 0 < T) : Eq41Statement d T := by
+  obtain ⟨C', hC', h41⟩ := eq_41 (T := T) hd
+  refine ⟨C', hC', ?_⟩
+  intro x π r hr hr2 hmesh' Φ hΦ C h hh hb1 hsum hU
+  have hmesh := mesh_pos hT
+  have hK1 : ∀ n, ENNReal.ofReal ((π n).mesh⁻¹) ^ (1 - r) =
+      ENNReal.ofReal (1 * (π n).mesh ^ (r - 1)) := by
+    intro n
+    rw [ENNReal.ofReal_rpow_of_pos (inv_pos.2 (hmesh (π n))), Real.inv_rpow (hmesh (π n)).le,
+      ← Real.rpow_neg (hmesh (π n)).le, one_mul, neg_sub]
+  have hK2 : ∀ n, ENNReal.ofReal (π n).mesh * ENNReal.ofReal ((π n).mesh⁻¹) ^ (2 - r) =
+      ENNReal.ofReal (1 * (π n).mesh ^ (r - 1)) := by
+    intro n
+    have hm := hmesh (π n)
+    rw [ENNReal.ofReal_rpow_of_pos (inv_pos.2 hm), ← ENNReal.ofReal_mul hm.le,
+      Real.inv_rpow hm.le, ← Real.rpow_neg hm.le, one_mul]
+    congr 1
+    rw [show (π n).mesh * (π n).mesh ^ (-(2 - r)) = (π n).mesh ^ (1 + -(2 - r)) by
+      rw [Real.rpow_add hm, Real.rpow_one]]
+    congr 1
+    ring
+  refine h41 x hT.le π hr.le hr2 hΦ hh hb1 hsum (K := fun n => ENNReal.ofReal ((π n).mesh⁻¹))
+    (fun n => by simp [hmesh (π n)]) (fun n => ENNReal.ofReal_ne_top) ?_ ?_ hU
+  · simp_rw [hK1]
+    simpa using hmesh'
+  · simp_rw [hK2]
+    simpa using hmesh'
+
+/-- **Eq. (41)** from the one-step bounds (from any proof of eq. (41) in the form `Eq41Statement`). Let `d ≥ 1`, `T > 0`, `1 < r ≤ 2`, `π`
 with eq. (16), `h ∈ L^r` Borel, and let the reward `Φ` obey eq. (37) for `a = 1` (constant `C`) and
 for `a = r` (constant `C₂`). Then there is a polar set `E` such that for `x ∉ E`, `P_x`-a.s.,
 `limsup_n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds`, where `C'` depends only on `d`. -/
-theorem eq_41_of_moments (hd : 0 < d) (hT : 0 < T) :
+theorem eq_41_of_moments_of (h41 : Eq41Statement d T) (hT : 0 < T) :
     ∃ C' : ℝ≥0∞, C' ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
       ∀ {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}, (∀ τ, Measurable (Φ τ)) →
       ∀ {C C₂ : ℝ}, 0 ≤ C₂ → ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
@@ -180,7 +232,7 @@ theorem eq_41_of_moments (hd : 0 < d) (hT : 0 < T) :
           limsup (fun n => ∑ i, reward Φ (π n) i ω) atTop ≤
             ENNReal.ofReal C * C' *
               ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) := by
-  obtain ⟨C', hC', h41⟩ := eq_41 (T := T) hd
+  obtain ⟨C', hC', h41⟩ := h41
   refine ⟨C', hC', ?_⟩
   intro r hr hr2 π hπ Φ hΦ C C₂ hC₂ h hh hLp hb1 hbr
   have hr0 : (0 : ℝ) < r := by linarith
@@ -204,7 +256,6 @@ theorem eq_41_of_moments (hd : 0 < d) (hT : 0 < T) :
   refine ⟨E₁ ∪ E₂, isBrownianPolar_union hE₁ hE₂, fun x hx => ?_⟩
   have hx₁ : x ∉ E₁ := fun h' => hx (Or.inl h')
   have hx₂ : x ∉ E₂ := fun h' => hx (Or.inr h')
-  have hmesh := mesh_pos hT
   have hsum : ∑' n, ∑ i, ∫⁻ ω, reward Φ (π n) i ω ^ r ∂CanonicalWienerSpace.P (T := T) x ≠ ∞ := by
     have hA := hU₁ (16 * T) (by positivity) x hx₁
     refine ne_top_of_le_ne_top (b := (∑' n, ENNReal.ofReal (C₂ * (π n).mesh ^ (r - 1))) *
@@ -216,35 +267,35 @@ theorem eq_41_of_moments (hd : 0 < d) (hT : 0 < T) :
       refine ENNReal.tsum_le_tsum fun n => ?_
       exact sum_lintegral_reward_le (Φ := fun τ q => Φ τ q ^ r) x (π n) hr.le hC₂
         (hh.enorm.pow_const r) (fun τ => (hΦ τ).pow_const r) hbr
-  have hK1 : ∀ n, ENNReal.ofReal ((π n).mesh⁻¹) ^ (1 - r) =
-      ENNReal.ofReal (1 * (π n).mesh ^ (r - 1)) := by
-    intro n
-    rw [ENNReal.ofReal_rpow_of_pos (inv_pos.2 (hmesh (π n))), Real.inv_rpow (hmesh (π n)).le,
-      ← Real.rpow_neg (hmesh (π n)).le, one_mul, neg_sub]
-  have hK2 : ∀ n, ENNReal.ofReal (π n).mesh * ENNReal.ofReal ((π n).mesh⁻¹) ^ (2 - r) =
-      ENNReal.ofReal (1 * (π n).mesh ^ (r - 1)) := by
-    intro n
-    have hm := hmesh (π n)
-    rw [ENNReal.ofReal_rpow_of_pos (inv_pos.2 hm), ← ENNReal.ofReal_mul hm.le,
-      Real.inv_rpow hm.le, ← Real.rpow_neg hm.le, one_mul]
-    congr 1
-    rw [show (π n).mesh * (π n).mesh ^ (-(2 - r)) = (π n).mesh ^ (1 + -(2 - r)) by
-      rw [Real.rpow_add hm, Real.rpow_one]]
-    congr 1
-    ring
-  refine h41 x hT.le π hr.le hr2 hΦ hh hb1 hsum (K := fun n => ENNReal.ofReal ((π n).mesh⁻¹))
-    (fun n => by simp [hmesh (π n)]) (fun n => ENNReal.ofReal_ne_top) ?_ ?_
+  exact h41 x π hr hr2 (by simpa using tsum_ofReal_mesh_rpow_ne_top hπ zero_le_one) hΦ hh hb1 hsum
     (hU₂ T hT x hx₂).ne
-  · simp_rw [hK1]
-    exact tsum_ofReal_mesh_rpow_ne_top hπ zero_le_one
-  · simp_rw [hK2]
-    exact tsum_ofReal_mesh_rpow_ne_top hπ zero_le_one
 
-/-- **Eq. (41)** for the occupation sums (novel proof): there is `C < ∞` (depending only on `d`)
+/-- **Eq. (41)** from the one-step bounds (novel proof; wrapper of `eq_41_of_moments_of`). Let `d ≥ 1`, `T > 0`, `1 < r ≤ 2`, `π`
+with eq. (16), `h ∈ L^r` Borel, and let the reward `Φ` obey eq. (37) for `a = 1` (constant `C`) and
+for `a = r` (constant `C₂`). Then there is a polar set `E` such that for `x ∉ E`, `P_x`-a.s.,
+`limsup_n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds`, where `C'` depends only on `d`. -/
+theorem eq_41_of_moments (hd : 0 < d) (hT : 0 < T) :
+    ∃ C' : ℝ≥0∞, C' ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
+      ∀ {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}, (∀ τ, Measurable (Φ τ)) →
+      ∀ {C C₂ : ℝ}, 0 ≤ C₂ → ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
+      (∀ τ : ℝ, 0 < τ → ∀ y : Rd d, ∫⁻ u, ENNReal.ofReal (heatKernel d τ u) * Φ τ (y, u) ≤
+        ENNReal.ofReal C * ∫⁻ s in Ioc 0 (16 * τ),
+          brownianHitting.heatSemigroup d s (fun z => ‖h z‖ₑ) y) →
+      (∀ τ : ℝ, 0 < τ → ∀ y : Rd d, ∫⁻ u, ENNReal.ofReal (heatKernel d τ u) * Φ τ (y, u) ^ r ≤
+        ENNReal.ofReal (C₂ * τ ^ (r - 1)) * ∫⁻ s in Ioc 0 (16 * τ),
+          brownianHitting.heatSemigroup d s (fun z => ‖h z‖ₑ ^ r) y) →
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+        ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+          limsup (fun n => ∑ i, reward Φ (π n) i ω) atTop ≤
+            ENNReal.ofReal C * C' *
+              ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) :=
+  eq_41_of_moments_of (eq_41_statement hd hT) hT
+
+/-- **Eq. (41)** for the occupation sums (from any proof of eq. (41) in the form `Eq41Statement`): there is `C < ∞` (depending only on `d`)
 such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set `E_h` of
 starting points, almost surely
 `limsup_n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds`. -/
-theorem eq_41_occupation (hd : 0 < d) (hT : 0 < T) :
+theorem eq_41_occupation_of (h41 : Eq41Statement d T) (hT : 0 < T) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
       ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
       ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
@@ -253,7 +304,7 @@ theorem eq_41_occupation (hd : 0 < d) (hT : 0 < T) :
               ENNReal.ofReal (piece (CanonicalWienerSpace.B ((π n).left i) ω)
                 (CanonicalWienerSpace.B ((π n).right i) ω) z)) atTop ≤
             C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) := by
-  obtain ⟨C', hC', h41⟩ := eq_41_of_moments (T := T) hd hT
+  obtain ⟨C', hC', h41⟩ := eq_41_of_moments_of h41 hT
   obtain ⟨C₁, -, hb₁⟩ := lintegral_occupationReward_le (d := d) (a := 1) le_rfl one_le_two
   refine ⟨ENNReal.ofReal C₁ * C', ENNReal.mul_ne_top ENNReal.ofReal_ne_top hC', ?_⟩
   intro r hr hr2 π hπ h hh hLp
@@ -268,11 +319,26 @@ theorem eq_41_occupation (hd : 0 < d) (hT : 0 < T) :
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_occReward] using hω
 
-/-- **Eq. (41)** for the right-endpoint time sums (novel proof): there is `C < ∞` (depending only
+/-- **Eq. (41)** for the occupation sums (novel proof): there is `C < ∞` (depending only on `d`)
+such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set `E_h` of
+starting points, almost surely
+`limsup_n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds`. -/
+theorem eq_41_occupation (hd : 0 < d) (hT : 0 < T) :
+    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
+      ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+        ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+          limsup (fun n => ∑ i : Fin (π n).m, ∫⁻ z, ‖h z‖ₑ *
+              ENNReal.ofReal (piece (CanonicalWienerSpace.B ((π n).left i) ω)
+                (CanonicalWienerSpace.B ((π n).right i) ω) z)) atTop ≤
+            C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) :=
+  eq_41_occupation_of (eq_41_statement hd hT) hT
+
+/-- **Eq. (41)** for the right-endpoint time sums (from any proof of eq. (41) in the form `Eq41Statement`): there is `C < ∞` (depending only
 on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
 `E_h` of starting points, almost surely
 `limsup_n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/
-theorem eq_41_time (hd : 0 < d) (hT : 0 < T) :
+theorem eq_41_time_of (h41 : Eq41Statement d T) (hT : 0 < T) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
       ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
       ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
@@ -280,7 +346,7 @@ theorem eq_41_time (hd : 0 < d) (hT : 0 < T) :
           limsup (fun n => ∑ i : Fin (π n).m, ENNReal.ofReal ((π n).right i - (π n).left i) *
               ‖h (CanonicalWienerSpace.B ((π n).right i) ω)‖ₑ) atTop ≤
             C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) := by
-  obtain ⟨C', hC', h41⟩ := eq_41_of_moments (T := T) hd hT
+  obtain ⟨C', hC', h41⟩ := eq_41_of_moments_of h41 hT
   set C₁ : ℝ := 32 * (16 ^ ((d : ℝ) / 2) / 8)
   refine ⟨ENNReal.ofReal C₁ * C', ENNReal.mul_ne_top ENNReal.ofReal_ne_top hC', ?_⟩
   intro r hr hr2 π hπ h hh hLp
@@ -298,11 +364,25 @@ theorem eq_41_time (hd : 0 < d) (hT : 0 < T) :
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_timeReward] using hω
 
-/-- **Eq. (41)** for the right-endpoint quadratic sums (novel proof): there is `C < ∞` (depending
+/-- **Eq. (41)** for the right-endpoint time sums (novel proof): there is `C < ∞` (depending only
+on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
+`E_h` of starting points, almost surely
+`limsup_n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/
+theorem eq_41_time (hd : 0 < d) (hT : 0 < T) :
+    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
+      ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+        ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+          limsup (fun n => ∑ i : Fin (π n).m, ENNReal.ofReal ((π n).right i - (π n).left i) *
+              ‖h (CanonicalWienerSpace.B ((π n).right i) ω)‖ₑ) atTop ≤
+            C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) :=
+  eq_41_time_of (eq_41_statement hd hT) hT
+
+/-- **Eq. (41)** for the right-endpoint quadratic sums (from any proof of eq. (41) in the form `Eq41Statement`): there is `C < ∞` (depending
 only on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
 `E_h` of starting points, almost surely
 `limsup_n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/
-theorem eq_41_qv (hd : 0 < d) (hT : 0 < T) :
+theorem eq_41_qv_of (h41 : Eq41Statement d T) (hT : 0 < T) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
       ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
       ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
@@ -312,7 +392,7 @@ theorem eq_41_qv (hd : 0 < d) (hT : 0 < T) :
                 CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2) *
               ‖h (CanonicalWienerSpace.B ((π n).right i) ω)‖ₑ) atTop ≤
             C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) := by
-  obtain ⟨C', hC', h41⟩ := eq_41_of_moments (T := T) hd hT
+  obtain ⟨C', hC', h41⟩ := eq_41_of_moments_of h41 hT
   set C₁ : ℝ := 32 * (16 ^ ((d : ℝ) / 2) / 8)
   refine ⟨ENNReal.ofReal C₁ * C', ENNReal.mul_ne_top ENNReal.ofReal_ne_top hC', ?_⟩
   intro r hr hr2 π hπ h hh hLp
@@ -329,6 +409,22 @@ theorem eq_41_qv (hd : 0 < d) (hT : 0 < T) :
   refine ⟨E, hE, fun x hx' => ?_⟩
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_qvReward] using hω
+
+/-- **Eq. (41)** for the right-endpoint quadratic sums (novel proof): there is `C < ∞` (depending
+only on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
+`E_h` of starting points, almost surely
+`limsup_n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/
+theorem eq_41_qv (hd : 0 < d) (hT : 0 < T) :
+    ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ {r : ℝ}, 1 < r → r ≤ 2 → ∀ (π : ℕ → Partition T), MeshSummable π r →
+      ∀ {h : Rd d → ℝ}, Measurable h → MemLp h (ENNReal.ofReal r) →
+      ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+        ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+          limsup (fun n => ∑ i : Fin (π n).m,
+              ENNReal.ofReal (‖CanonicalWienerSpace.B ((π n).right i) ω -
+                CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2) *
+              ‖h (CanonicalWienerSpace.B ((π n).right i) ω)‖ₑ) atTop ≤
+            C * ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω) :=
+  eq_41_qv_of (eq_41_statement hd hT) hT
 
 end appendix_B
 

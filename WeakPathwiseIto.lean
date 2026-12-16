@@ -88,6 +88,9 @@ public import WeakPathwiseIto.Stochastic.IsGeneralLocalItoIntegral
 public import WeakPathwiseIto.Stochastic.ItoLocality
 public import WeakPathwiseIto.Stochastic.ItoIncrement
 public import WeakPathwiseIto.Stochastic.DoobLr
+public import WeakPathwiseIto.Stochastic.VonBahrEsseen
+public import WeakPathwiseIto.Appendix.AppendixBOriginal
+public import WeakPathwiseIto.Main.Theorem52Original
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Occupation.ApproximatingSequence

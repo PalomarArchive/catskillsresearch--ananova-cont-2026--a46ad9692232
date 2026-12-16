@@ -32,6 +32,52 @@ namespace WeakPathwiseIto
 
 variable {d : ℕ} {T : ℝ}
 
+/-- **Subgoal** (Theorem 5.2 from eq. (41)): the conclusion of Theorem 5.2 (eqs. (17)–(20)) follows from
+eq. (41) in the form `Eq41Statement d T` by the density step and the localization of Appendix B
+(shared by the novel proof `theorem_5_2` and the original authors' proof `theorem_5_2_original`). -/
+theorem appendix_B.theorem_5_2_of_eq_41 (h41 : appendix_B.Eq41Statement d T) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
+    (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
+    (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :
+    ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
+      ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x,
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ∫ z, h z * piece (CanonicalWienerSpace.B ((π n).left i) ω) (CanonicalWienerSpace.B ((π n).right i) ω) z)
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        (IntegrableOn (fun s => h (CanonicalWienerSpace.B s ω)) (Icc 0 T) ∧
+          occupationSeminorm π (CanonicalWienerSpace.path ω) h =
+            ENNReal.ofReal (d * ∫ s in (0 : ℝ)..T, |h (CanonicalWienerSpace.B s ω)|)) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ((π n).right i - (π n).left i) * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
+        TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
+            ‖CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2 * h (CanonicalWienerSpace.B ((π n).right i) ω))
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) := by
+  have hma : Measurable fun z => |h z| := hm.abs
+  have hha : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator fun z => |h z|)
+      (ENNReal.ofReal p) := fun R => by
+    have he : (Metric.closedBall (0 : Rd d) R).indicator (fun z => |h z|) =
+        fun z => ‖(Metric.closedBall (0 : Rd d) R).indicator h z‖ := by
+      funext z
+      by_cases hz : z ∈ Metric.closedBall (0 : Rd d) R <;> simp [hz, Real.norm_eq_abs]
+    rw [he]
+    exact (hh R).norm
+  obtain ⟨E1, hE1, H1⟩ := appendix_B.exists_polar_ae_tendstoUniformlyOn_loc h41 hT hp hπ hm hh
+  obtain ⟨E2, hE2, H2⟩ := appendix_B.exists_polar_ae_tendstoUniformlyOn_loc h41 hT hp hπ hma hha
+  refine ⟨E1 ∪ E2, appendix_B.isBrownianPolar_union hE1 hE2, fun x hx => ?_⟩
+  simp only [mem_union, not_or] at hx
+  filter_upwards [H1 x hx.1, H2 x hx.2] with ω h1 h2
+  obtain ⟨hI, -, h17, h19, h20⟩ := h1
+  obtain ⟨-, hY, h17a, -, -⟩ := h2
+  refine ⟨h17, ⟨(integrableOn_Icc_iff_integrableOn_Ioc).2 hI, ?_⟩, h19, h20⟩
+  have hlim := h17a.tendsto_at (right_mem_Icc.2 hT.le)
+  have hfilt : ∀ n, Finset.univ.filter (fun i : Fin (π n).m => (π n).right i ≤ T) =
+      Finset.univ := fun n => Finset.filter_true_of_mem fun i _ => ((π n).t_mem _).2
+  simp only [hfilt] at hlim
+  refine appendix_B.occupationSeminorm_eq_of_tendsto hm ?_ hlim
+  filter_upwards [hY] with n hn
+  simpa only [Real.enorm_eq_ofReal_abs, abs_abs, CanonicalWienerSpace.path] using hn
+
+
 /-- **Theorem 5.2** (Convergence of weighted occupation measures). Let 1 < p < infinity and let pi
 satisfy eq. (16) with r = min(p, 2). For each finite-valued (Borel) function h in L^p_loc(R^d)
 there exists a polar set E_h such that, for every x not in E_h, almost surely:
@@ -58,30 +104,7 @@ theorem theorem_5_2 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ �
           (fun t => ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) ∧
         TendstoUniformlyOn (fun n t => ∑ i ∈ Finset.univ.filter (fun i => (π n).right i ≤ t),
             ‖CanonicalWienerSpace.B ((π n).right i) ω - CanonicalWienerSpace.B ((π n).left i) ω‖ ^ 2 * h (CanonicalWienerSpace.B ((π n).right i) ω))
-          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) := by
-  have hma : Measurable fun z => |h z| := hm.abs
-  have hha : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator fun z => |h z|)
-      (ENNReal.ofReal p) := fun R => by
-    have he : (Metric.closedBall (0 : Rd d) R).indicator (fun z => |h z|) =
-        fun z => ‖(Metric.closedBall (0 : Rd d) R).indicator h z‖ := by
-      funext z
-      by_cases hz : z ∈ Metric.closedBall (0 : Rd d) R <;> simp [hz, Real.norm_eq_abs]
-    rw [he]
-    exact (hh R).norm
-  obtain ⟨E1, hE1, H1⟩ := appendix_B.exists_polar_ae_tendstoUniformlyOn_loc hd hT hp hπ hm hh
-  obtain ⟨E2, hE2, H2⟩ := appendix_B.exists_polar_ae_tendstoUniformlyOn_loc hd hT hp hπ hma hha
-  refine ⟨E1 ∪ E2, appendix_B.isBrownianPolar_union hE1 hE2, fun x hx => ?_⟩
-  simp only [mem_union, not_or] at hx
-  filter_upwards [H1 x hx.1, H2 x hx.2] with ω h1 h2
-  obtain ⟨hI, -, h17, h19, h20⟩ := h1
-  obtain ⟨-, hY, h17a, -, -⟩ := h2
-  refine ⟨h17, ⟨(integrableOn_Icc_iff_integrableOn_Ioc).2 hI, ?_⟩, h19, h20⟩
-  have hlim := h17a.tendsto_at (right_mem_Icc.2 hT.le)
-  have hfilt : ∀ n, Finset.univ.filter (fun i : Fin (π n).m => (π n).right i ≤ T) =
-      Finset.univ := fun n => Finset.filter_true_of_mem fun i _ => ((π n).t_mem _).2
-  simp only [hfilt] at hlim
-  refine appendix_B.occupationSeminorm_eq_of_tendsto hm ?_ hlim
-  filter_upwards [hY] with n hn
-  simpa only [Real.enorm_eq_ofReal_abs, abs_abs, CanonicalWienerSpace.path] using hn
+          (fun t => d * ∫ s in (0 : ℝ)..t, h (CanonicalWienerSpace.B s ω)) atTop (Icc 0 T) :=
+  appendix_B.theorem_5_2_of_eq_41 (appendix_B.eq_41_statement hd hT) hT hp hπ hm hh
 
 end WeakPathwiseIto

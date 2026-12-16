@@ -32,8 +32,8 @@ namespace appendix_B
 variable {d : ℕ} {T : ℝ}
 
 /-- **Subgoal** (Theorem 5.2, localization): the three convergences of AppendixBLr for
-h in L^p_loc, 1 < p, under eq. (16) with r = min(p, 2). -/
-theorem exists_polar_ae_tendstoUniformlyOn_loc (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
+h in L^p_loc, 1 < p, under eq. (16) with r = min(p, 2), given eq. (41) in the form Eq41Statement d T. -/
+theorem exists_polar_ae_tendstoUniformlyOn_loc (h41 : Eq41Statement d T) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
     (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :
     ∃ E : Set (Rd d), IsBrownianPolar d T E ∧ ∀ x ∉ E,
@@ -56,7 +56,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_loc (hd : 0 < d) (hT : 0 < T) {p : �
       (ENNReal.ofReal (min p 2)) := fun R =>
     (hh R).mono_exponent_of_measure_support_ne_top (fun x hx => indicator_of_notMem hx _)
       measure_closedBall_lt_top.ne (ENNReal.ofReal_le_ofReal (min_le_left _ _))
-  choose E hE H using fun R : ℕ => exists_polar_ae_tendstoUniformlyOn_Lr hd hT hr1 hr2 hπ
+  choose E hE H using fun R : ℕ => exists_polar_ae_tendstoUniformlyOn_Lr h41 hT hr1 hr2 hπ
     (hm.indicator Metric.isClosed_closedBall.measurableSet) (hR R)
   refine ⟨⋃ R, E R, IsBrownianPolar.iUnion hE, fun x hx => ?_⟩
   simp only [mem_iUnion, not_exists] at hx
