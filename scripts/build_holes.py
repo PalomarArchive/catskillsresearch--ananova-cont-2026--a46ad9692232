@@ -190,6 +190,9 @@ VERIFIED: set[str] = {
     "Appendix.AppendixBLr",
     "Appendix.AppendixBLocal",
     "Main.Theorem52Occupation",
+    "Sobolev.StandardMollification",
+    "Main.Corollary53Steps",
+    "Main.Corollary53",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -288,6 +291,9 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.AppendixBLr": "Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
     "Appendix.AppendixBLocal": "Theorem 5.2 / App. B localization to L^p_loc and eq. (18), novel proof",
     "Main.Theorem52Occupation": "Theorem 5.2 (v3, eqs. (17)-(20)), novel proof",
+    "Sobolev.StandardMollification": "Standard mollifications F_m = eta_m * F (Corollary 5.3)",
+    "Main.Corollary53Steps": "Corollary 5.3 steps: maximal domination, Lebesgue differentiation, Brownian occupation of null sets, mu_B^T = d dt o B^-1",
+    "Main.Corollary53": "Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths",
     "Main.Remark54": "Remark 5.4",
 }
 
