@@ -243,7 +243,11 @@ status:
     file: WeakPathwiseIto/Main/Theorem52.lean
     paper_ref: Theorem 5.2
     kind: statement
-    note: eqs. (17)–(20); novel proof (truncation, Chebyshev, Borel–Cantelli)
+    note: >-
+      eqs. (17)–(20); novel proof (truncation, Chebyshev, Borel–Cantelli). The statement
+      matches Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers
+      a BDG-free route which is shorter because it
+      builds on existing Mathlib results.
     sorry_count: 0
     axioms:
     - propext

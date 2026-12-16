@@ -87,7 +87,11 @@ there exists a polar set E_h such that, for every x not in E_h, almost surely:
 (20) sum_{t_{i+1} <= t} |Delta_i B|^2 h(b_{i+1}) -> d int_0^t h(B(s)) ds, uniformly in t in [0, T].
 
 Proof: the **novel proof** developed for this formalization (truncation / L^2 / Borel-Cantelli),
-not the paper's Appendix B argument; see the module docstring. -/
+not the paper's Appendix B argument; see the module docstring. The statement matches
+Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers a
+BDG-free route which is shorter because it
+builds on existing Mathlib results. The original authors' proof of the same statement is
+`theorem_5_2_original`. -/
 theorem theorem_5_2 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
     (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
     (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :

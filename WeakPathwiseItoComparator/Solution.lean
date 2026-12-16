@@ -15,7 +15,9 @@ against these proved theorems:
 
 * Theorem 5.1: `theorem_5_1`, `theorem_5_1_tendsto`, `theorem_5_1_unique`
 * Theorem 5.2: `theorem_5_2` (novel proof) and `theorem_5_2_original` (the original authors' proof,
-  Appendix B), with the same statement
+  Appendix B), with the same statement. The statement matches Ananova & Cont's revised
+  Theorem 5.2 verbatim, while the Lean proof `theorem_5_2` delivers a BDG-free route which is shorter
+  because it builds on existing Mathlib results.
 * Corollary 5.3: `corollary_5_3`
 * Proposition 5.4: `proposition_5_4`
 * Proposition 5.5: `proposition_5_5`
