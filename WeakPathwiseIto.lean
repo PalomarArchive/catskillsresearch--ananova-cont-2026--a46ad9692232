@@ -67,6 +67,7 @@ public import WeakPathwiseIto.Main.Theorem52Steps
 public import WeakPathwiseIto.Main.Theorem52PathSteps
 public import WeakPathwiseIto.Main.Theorem51
 public import WeakPathwiseIto.Main.Theorem52
+public import WeakPathwiseIto.Main.Theorem52Occupation
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Occupation.ApproximatingSequence

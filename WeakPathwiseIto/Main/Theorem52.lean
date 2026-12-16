@@ -27,11 +27,11 @@ namespace WeakPathwiseIto
 
 variable {T : ℝ} {d : ℕ}
 
-/-- **Theorem 5.2** (equivalent form, as constructed in the paper's proof): there are a weak
+/-- **Subgoal** (v2 Theorem 5.2 under v2 hypotheses, superseded by v3 Corollary 5.3 at item 5; equivalent form, as constructed in the paper's proof): there are a weak
 Hessian `H` and a single deterministic sequence `F_m ∈ C^2_b ∩ W^{2,1}`, chosen before the
 starting point, and a polar set `E` such that for every `x₀ ∉ E` the sequence `F_m` works
 `ℙ_{x₀}`-almost surely. -/
-theorem theorem_5_2_deterministic {π : ℕ → Partition T}
+theorem theorem_5_2_v2_deterministic {π : ℕ → Partition T}
     (hT : 0 < T) (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
     {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F)
     (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
@@ -99,13 +99,13 @@ theorem theorem_5_2_deterministic {π : ℕ → Partition T}
   rw [h0]
   exact tendsto_lintegral_closedBall_kernel (hpot x₀ hx₁ (φ k)) (vanishes_path hT h2 ω)
 
-/-- **Theorem 5.2.** Let `π` satisfy Assumptions 1 and 2 and
+/-- **Subgoal** (v2 Theorem 5.2 under v2 hypotheses, superseded by v3 Corollary 5.3 at item 5). Let `π` satisfy Assumptions 1 and 2 and
 `F ∈ W^{2+,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`, with `F` equal to its precise
 representative `F̃` at every Lebesgue point (the paper's implicit convention; see
 `WeakPathwiseIto.md`, "Theorem 5.2 and Proposition 5.3: representative of F").
 Then there is a polar set `E` such that for
 every starting point `x₀ ∉ E`, `ℙ_{x₀}(F ∈ 𝓦^2_{B,π}) = 1`. -/
-theorem theorem_5_2 {π : ℕ → Partition T} (hT : 0 < T)
+theorem theorem_5_2_v2 {π : ℕ → Partition T} (hT : 0 < T)
     (h1 : BalancedPartitions π) (h2 : GeometricMeshDecay π) {p : ℝ} (hp : 1 < p)
     {F : Rd d → ℝ} (hF : MemW2Plus p F) (hF1 : MemW 2 1 F)
     (hFrep : ∀ x, IsLebesguePoint F x → F x = preciseRepresentative F x) :
@@ -113,7 +113,7 @@ theorem theorem_5_2 {π : ℕ → Partition T} (hT : 0 < T)
       ∀ᵐ ω ∂(CanonicalWienerSpace.P (T := T) x₀),
         ∃ H : Rd d → (Rd d →L[ℝ] Rd d), IsWeakHessian F H ∧
           Nonempty (ApproximatingSequence π (CanonicalWienerSpace.path ω) F H) := by
-  obtain ⟨H, hH, Fm, hFm, E, hE, hdet⟩ := theorem_5_2_deterministic hT h1 h2 hp hF hF1 hFrep
+  obtain ⟨H, hH, Fm, hFm, E, hE, hdet⟩ := theorem_5_2_v2_deterministic hT h1 h2 hp hF hF1 hFrep
   refine ⟨E, hE, fun x₀ hx₀ => ?_⟩
   filter_upwards [hdet x₀ hx₀] with ω hω
   exact ⟨H, hH, ⟨⟨Fm, fun m hm => (hFm m hm).1, fun m hm => (hFm m hm).2, hω.1, hω.2⟩⟩⟩
