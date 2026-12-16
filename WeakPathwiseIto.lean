@@ -79,6 +79,8 @@ public import WeakPathwiseIto.Main.Proposition55Steps
 public import WeakPathwiseIto.Main.Proposition55Covariation
 public import WeakPathwiseIto.Main.Remark56
 public import WeakPathwiseIto.Stochastic.ItoLimit
+public import WeakPathwiseIto.Main.Proposition54Stochastic
+public import WeakPathwiseIto.Main.Proposition54
 public import WeakPathwiseIto.Stochastic.ItoMaximal
 public import WeakPathwiseIto.Stochastic.GeneralLocalIto
 public import WeakPathwiseIto.Stochastic.IsGeneralLocalItoIntegral
