@@ -193,6 +193,8 @@ VERIFIED: set[str] = {
     "Sobolev.StandardMollification",
     "Main.Corollary53Steps",
     "Main.Corollary53",
+    "Sobolev.WeakLaplacian",
+    "Main.Proposition54Steps",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -294,6 +296,8 @@ PAPER_LABEL: dict[str, str] = {
     "Sobolev.StandardMollification": "Standard mollifications F_m = eta_m * F (Corollary 5.3)",
     "Main.Corollary53Steps": "Corollary 5.3 steps: maximal domination, Lebesgue differentiation, Brownian occupation of null sets, mu_B^T = d dt o B^-1",
     "Main.Corollary53": "Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths",
+    "Sobolev.WeakLaplacian": "Weak Laplacian Delta F = tr H (Proposition 5.4)",
+    "Main.Proposition54Steps": "Proposition 5.4 steps: eq. (24) [grad F(B), B]_pi(t) = int_0^t Delta F(B) ds",
     "Main.Remark54": "Remark 5.4",
 }
 
