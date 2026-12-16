@@ -187,6 +187,7 @@ VERIFIED: set[str] = {
     "Appendix.AppendixBSmooth",
     "Appendix.AppendixBSmoothSums",
     "Appendix.AppendixBDensity",
+    "Appendix.AppendixBLr",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -282,6 +283,7 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.AppendixBSmooth": "Theorem 5.2 / App. B weighted right-endpoint sums, uniformly in t (subgoals)",
     "Appendix.AppendixBSmoothSums": "Theorem 5.2 / App. B the three sums for continuous h, novel proof",
     "Appendix.AppendixBDensity": "Theorem 5.2 / App. B density step tools, novel proof (subgoals)",
+    "Appendix.AppendixBLr": "Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
     "Main.Remark54": "Remark 5.4",
 }
 
