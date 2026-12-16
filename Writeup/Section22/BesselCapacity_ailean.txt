@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** The paper cites “[AM71]” for the comparison of exceptional classes that would include $p=1$; Adams–Meyers–Ziemer (1973) treat only $p>1$. The comparison $B_{1,2}(A)\le Q\cdot B_{2,1}(A)$ is proved from [AM73] at $p=2$ together with Meyers (1970) and Fubini duality. Statement unchanged; reference changed.
 
 **Definition** (`besselCapacity`). The Bessel $(α, p)$-capacity (Definition 2.7): $B_{α,p}(E) := \inf  \{‖h‖_p^p : g_{α} ⋆ h ≥ 1_E, h ≥ 0\}$, over measurable $h ≥ 0$ (elements of $L^p$), with $g_{α} ⋆ h ∈ [0, ∞]$ computed as a $[0,\infty]$-valued integral.

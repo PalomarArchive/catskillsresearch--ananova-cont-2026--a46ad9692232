@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`pathOscillation`). The oscillation of $ω$ along $π_n$ (eq. (6)): $\operatorname{osc}(ω, π_n) := \max _i \sup _{t ∈ [t_i, t_{i+1}]} |ω(t) - ω(t_i)|$.
 
 **Definition** (`pathOscillation.Vanishes`). Condition (6): $\operatorname{osc}(ω,π_n)\to0$ as $n\to\infty$.

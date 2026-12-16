@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Route note.** The paper proves eq. (39) by the discrete Burkholder–Davis–Gundy inequality and `(∑ D_i²)^{r/2} ≤ ∑ |D_i|^r`; here the same inequality (with an explicit constant) is proved by the elementary inequality `|a + b|^r ≤ |a|^r + r sgn(a)|a|^{r-1} b + 2|b|^r` (von Bahr–Esseen) and Doob's `L^r` inequality, since Mathlib has neither the discrete BDG inequality nor von Bahr–Esseen.
 
 **Alignment notes.** The paper proves eq. (39) by the discrete BDG inequality; we use the von Bahr–Esseen inequality, whose proof is an elementary pointwise inequality plus conditional centring.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The paper leaves the value unspecified at the other points; Lean needs a total function, and we take the `limsup` there (at points where the limit exists the two agree).
 
 **Definition** (`preciseRepresentative`). The precise representative of eq. (3): $g^*(x) = \lim_{r\downarrow0}⨍_{B(x,r)}g(y)\,dy$ wherever this limit exists and is finite. The paper leaves the value unspecified elsewhere; to obtain an everywhere-defined function we take the $\limsup$ of the averages there (which agrees with the limit whenever the limit exists).

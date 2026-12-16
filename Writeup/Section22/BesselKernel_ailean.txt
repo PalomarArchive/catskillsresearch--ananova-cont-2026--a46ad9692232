@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`besselKernel`). The Bessel kernel $g_{α}$ on $ℝ^d$ (Definition 2.4), given by the subordination formula $g_{α}(x) = ((4π)^{α/2} Γ(α/2))^{-1} \int_0^{\infty} e^{-π|x|^2/δ} e^{-δ/(4π)} δ^{(α-d)/2}\,dδ/δ$ [Ste70, Ch. V §3]; its Fourier transform is $\hat g_{α}(ξ) = (1 + 4π^2|ξ|^2)^{-α/2}$.
 
 **Theorem** (`besselKernel.nonneg`). For $α>0$, $g_{α}(x)\ge0$ for every $x$.

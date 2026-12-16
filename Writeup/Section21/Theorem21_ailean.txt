@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 There is `C_d` such that for `f ∈ W^{1,1}(ℝ^d)` and Lebesgue points `x, y ∈ Q` of `f` (`Q` a cube or a ball), `|f(y) - f(x)| ≤ C_d (I¹_Q(|∇f|)(x) + I¹_Q(|∇f|)(y))`, where `I^α_Q h(x) = ∫_Q |h(z)| / |x - z|^{d-α} dz` and `f` is evaluated through its precise representative (3).
 
 **Alignment notes.** Agrees with v3. The v2 text printed a second estimate without the term $\operatorname{diam}(Q)\,I^1_Q(|\nabla^2 f|)(x)$ and without the Lebesgue-point hypotheses; that inequality is false for $d\ge2$. The formalization identified this, and v3 now states the estimate as [BH93, Thm. 2] with $m=2$ and with $x,y$ Lebesgue points of $f$ and $x$ a Lebesgue point of $\nabla f$, which is what is proved here. $Q$ ranges over cubes and balls, closed or open.

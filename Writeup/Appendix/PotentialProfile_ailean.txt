@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`potentialProfile`). The kernel profile $ν$ of eq. (32): $ν(r) = 1$ for $d = 1$, $1 + \log ⁺(1/r)$ for $d = 2$, and $r^{2-d}$ for $d ≥ 3$.

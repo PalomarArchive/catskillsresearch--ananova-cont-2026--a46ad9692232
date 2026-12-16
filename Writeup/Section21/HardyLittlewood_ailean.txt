@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** The uncentred maximal theorem is imported from the Carleson project, not from Mathlib at our pin. A short bridge relates Carleson's maximal function (all balls containing $x$) to the paper's centred $M_R$ and $M$ and gives the $L^p$ bounds used in Theorem 5.2, Corollary 5.3, Proposition 5.5 and Lemma C.1.
 
 **Theorem** (`hardyLittlewood.le_globalMaximalFunction_of`). For every $R\in(0,\infty]$, the local maximal function is dominated pointwise by the uncentred Hardy–Littlewood maximal function: $M_Rf(x)\le Mf(x)$.

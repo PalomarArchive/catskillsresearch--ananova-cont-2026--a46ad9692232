@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`generalLocalIto.energy`). The energy $A(u, ω) = ∫_0^u |θ(s, ω)|^{2} ds$ of an integrand $θ$.
 
 **Definition** (`generalLocalIto.localizingTime`). The localizing times $σ_n = \inf \{t ≥ 0 : ∫_0^t |θ(s)|^{2} ds > n\}$.

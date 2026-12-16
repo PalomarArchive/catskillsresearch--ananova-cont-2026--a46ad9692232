@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Structure** (`HasScalarQuadraticVariation`). A real path $x$ has finite quadratic variation along $π = (π_n)$ (eq. (5), [Föl81]): for every $t ∈ [0, T]$ the discrete quadratic variations converge to $[x]_{π}(t)$, and $t ↦ [x]_{π}(t)$ is continuous and increasing on $[0, T]$.
 
 **Definition** (`HasScalarQuadraticVariation.qvExt`). $[x]_{π}$ extended constantly outside $[0, T]$, $t ↦ [x]_{π}(\max  0 (\min  t T))$, a monotone function on $ℝ$ carrying the measure $d[x]_{π}$.

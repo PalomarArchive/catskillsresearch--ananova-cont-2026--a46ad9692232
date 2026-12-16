@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 For `f ∈ C^1_b(ℝ^d, ℝ^d)` the limit `[f(ω), ω]_π(t)` exists and equals `∫_0^t ⟨∇f(ω(u)), d[ω]_π(u)⟩`.
 
 **Theorem** (`proposition_3_1.stieltjesMeasure_Ioc`). For $0 ≤ a ≤ b ≤ T$, $d[x]_{π}((a, b]) = [x]_{π}(b) - [x]_{π}(a)$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 the time integrals of both `M|h - h_j|` and `|h - h_j|` along `B` tend to zero ... ". Route: `h_j` continuous with compact support (Mathlib's density of `C_c` in `L^r`; the smooth-case step only needs continuity), with `∑_j ∫ |h - h_j|^r < ∞`. Instead of `G = ∑_j M|h - h_j| ∈ L^r` we use `F = ∑_j f_j^r` with `∫ F = ∑_j ∫ f_j^r < ∞` (no Minkowski inequality for series needed): off a polar set `E_x ∫_0^T F(B) < ∞` (Lemma A.1), so a.s. `∫_0^T f_j^r(B) → 0` and then `∫_0^T f_j(B) → 0` from `y ≤ K + K^{1-r} y^r`. The abstract `tendstoUniformlyOn_of_approx` assembles the `ε/3` argument.
 
 **Alignment notes.** Shared by both proofs. Approximants $h_j$ are continuous with compact support (Mathlib's density of $C_c$ in $L^r$) instead of $C^\infty_c$; $G=\sum_jM|h-h_j|$ is replaced by $F=\sum_j(M|h-h_j|)^r$ with Lemma A.1, so no Minkowski inequality for series is needed and “Brownian motion spends zero time in null sets” is not used.

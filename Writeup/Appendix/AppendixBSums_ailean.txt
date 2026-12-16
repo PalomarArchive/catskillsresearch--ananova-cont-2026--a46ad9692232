@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** Route: the paper substitutes $s=cu$ and compares $p_{t_i+cu}$ with $p_{c(t_i+u)}$; the Lean proof compares $p_{t_i+s}$ with $p_{16t_i+s}$ and uses disjointness of the intervals $(16t_i,16t_{i+1}]$.
 
 **Theorem** (`appendix_B.measurable_heatSemigroup_uncurry`). $(s, y) ↦ P_s g(y)$ is jointly Borel.

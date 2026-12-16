@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`IsLebesguePoint`). $x$ is a Lebesgue point of $f$: $⨍_{B(x,r)} |f(y) - c| dy → 0$ as $r → 0$ for some $c$.
 
 **Theorem** (`IsLebesguePoint.tendsto_of_continuous`). Every point is a Lebesgue point of a continuous function, with value $f(x)$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`theorem_5_1.contDiffBounded_sub`). $C^2_b(ℝ^d)$ is closed under differences: if $F,G\in C^2_b$ then $F-G\in C^2_b$.
 
 **Theorem** (`theorem_5_1.gradient_smoothHessian_sub`). For $F,G\in C^2$: $∇(F-G) = ∇F-∇G$ and $∇^2(F-G) = ∇^2F-∇^2G$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 * A Lenglart-type energy bound: `E[1_{sup_{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|²] ≤ ε²` (`lintegral_indicator_energy_le`), by discrete stopping on dyadic grids.
 
 **Alignment notes.** Route note: Lenglart's inequality is replaced by the energy bound $\mathbb E[\mathbf 1_{\sup|I|\le\varepsilon}\int_0^T|H|^2]\le\varepsilon^2$ together with Doob's weak-$L^1$ inequality.

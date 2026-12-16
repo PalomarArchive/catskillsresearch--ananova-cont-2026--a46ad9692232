@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 : * linear algebra of weak derivatives for the differences `H_m = F - F_m`; * the precise representative of `G - φ` for continuous `φ` at Lebesgue points of `G`; * the smooth part: for `f ∈ C^1_b` the covariation sums over completed intervals converge uniformly on `[0, T]` to `[f(B), B]_π` (Proposition 3.1 pointwise, then a monotone (Pólya) argument, since `|⟨f(b') - f(b), b' - b⟩| ≤ K |b' - b|^2`). * eq. (direct-integral) from eq. (direct-covariation): the smooth trapezoid errors vanish (`tendsto_sum_abs_trapezoid`), the straddling increment of a continuous `F(B(·))` vanishes uniformly (`tendstoUniformlyOn_straddle`), and the deterministic assembly `tendstoUniformlyOn_integral_of_trapezoid`.
 
 **Theorem** (`proposition_5_5.coord_gradient`). The $i$-th coordinate of $∇f(x)$ is the partial derivative $Df(x)e_i$.

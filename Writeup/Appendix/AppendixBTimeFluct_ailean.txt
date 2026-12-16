@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The paper (before eq. (41)) treats the martingale `∑_i (V_i - k_i)` with a martingale moment inequality; here, after truncating `G` at level `K_n = |π_n|^{-1}`, plain `L²` orthogonality, Cauchy–Schwarz and Borel–Cantelli suffice.
 
 **Theorem** (`appendix_B.measurable_timeIntegral_naturalSigma`). $V_i(G)$ is $𝓕_{t_{i+1}}$-measurable.

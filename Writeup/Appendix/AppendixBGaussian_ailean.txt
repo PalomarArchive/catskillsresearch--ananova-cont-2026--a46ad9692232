@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 This replaces conditional expectations `E_x[· | 𝓕_{t_i}]` in Appendix B by explicit integrals against `p_{Δt_i}`.
 
 **Theorem** (`appendix_B.measurable_heatKernel`). For each $s$, the Gaussian density $u\mapsto p_s(u)$ is Borel on $ℝ^d$.

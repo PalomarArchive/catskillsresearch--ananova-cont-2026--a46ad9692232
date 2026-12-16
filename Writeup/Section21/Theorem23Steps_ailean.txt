@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Theorem 2.1 needs `x, y` to be Lebesgue points; when the relevant maximal functions are finite this holds (Poincaré on balls makes the ball averages Cauchy), and when one is infinite the right-hand side is `∞`.
 
 **Theorem** (`theorem_2_3.closedBall_midpoint`). For $x\ne y$, the closed ball about $\tfrac{x+y}2$ of radius $\tfrac12|x-y|$ is a ball in the sense of Lemma 2.2 and contains both $x$ and $y$.

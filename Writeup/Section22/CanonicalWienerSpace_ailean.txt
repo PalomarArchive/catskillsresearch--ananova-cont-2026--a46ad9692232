@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Abbreviation** (`CanonicalWienerSpace`). The canonical path space $Ω := C([0, T], ℝ^d)$ of Section 2.2, with its Borel σ-algebra.
 
 **Definition** (`CanonicalWienerSpace.B`). The canonical coordinate process $B(t)(ω) := ω(t)$ for $t ∈ [0, T]$ (and $0$ off $[0, T]$).

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Following the paper: for `d = 1`, `ν ≡ 1`; for `d ≥ 2`, `ν(|z|) ≤ C_d (1 + g_2(z))` (the asymptotics (4) of `g_2` at the origin), so `∫ |h(x)| ν(|x - x₀|) dx ≤ C ‖h‖_1 + C (g_2 ⋆ |h|)(x₀)`; the set `E = {g_2 ⋆ |h| = ∞}` has `B_{2,1}(E) ≤ B_{2,1}(E_N) ≤ ‖h‖_1 / N` for all `N`, so it is `(2,1)`-null; by [AM71] it is `(1,2)`-null, hence polar ([Fuk93]).
 
 **Theorem** (`lemma_A_1.isBrownianPolar_of_nonpos`). If $T\le0$ (no times in $(0,T]$), every subset of $ℝ^d$ is Brownian-polar.

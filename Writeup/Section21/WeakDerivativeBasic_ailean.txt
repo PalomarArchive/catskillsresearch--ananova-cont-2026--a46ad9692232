@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`IsWeakDerivative.ae_unique`). Weak derivatives are unique almost everywhere (fundamental lemma of the calculus of variations).
 
 **Theorem** (`IsWeakDerivative.testDeriv_zero`). The order-$0$ test derivative is the function itself: $D^0 ψ = ψ$.

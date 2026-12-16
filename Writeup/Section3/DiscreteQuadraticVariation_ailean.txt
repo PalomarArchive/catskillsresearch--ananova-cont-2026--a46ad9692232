@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`discreteQuadraticVariation`). The discrete quadratic variation of eq. (5): $∑_{t_{i+1} ≤ t} (x(t_{i+1}) - x(t_i))^{2}$ along a partition $π_n$.

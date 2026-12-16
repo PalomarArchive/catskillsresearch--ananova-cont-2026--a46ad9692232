@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The quadratic covariation `[ω]_{ij}` is then obtained by polarization.
 
 **Structure** (`HasQuadraticVariation`). A path $ω = (ω^1, …, ω^d)$ has finite quadratic variation along $π$ (Section 3): every $ω^i$ and every $ω^i + ω^j$ has finite quadratic variation along $π$. The quadratic covariation $[ω]_{ij}$ is then obtained by polarization.

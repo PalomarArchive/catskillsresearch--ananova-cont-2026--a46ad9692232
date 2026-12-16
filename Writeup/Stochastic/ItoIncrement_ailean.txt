@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 : * `isL2ItoIntegral_afterIntegrand`: for `A ∈ 𝓕_a`, `1_A (I(b) - I(a))` is the `L²` integral at time `b` of `1_{u > a} 1_A H(u)`; * `lintegral_indicator_sub_sq`: the conditional isometry `E[1_A (I(b) - I(a))²] = E[1_A ∫_a^b |H|²]`; * `integral_mul_sub_eq_zero`: increments are orthogonal to `L²` variables measurable at the left endpoint; * `lintegral_sq_sum_indicator_sub`: for `A_j ∈ 𝓕_{r_j}`, `E (∑_j 1_{A_j} (I(r_{j+1}) - I(r_j)))² = ∑_j E[1_{A_j} ∫_{r_j}^{r_{j+1}} |H|²]`. These are the discrete stopping arguments used for the general local Itô integral (`Stochastic/GeneralLocalIto.lean`).
 
 **Definition** (`itoIncrement.afterIntegrand`). The integrand $1_{u > a} 1_A(ω) H(u, ω)$.

@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`weakPathwiseIntegral`). The pathwise integral of a weak gradient (eq. (11)): $∫_0^t ∇F(ω(s)) d^{π} ω(s) := \lim _m ∫_0^t ∇F_m(ω(s)) d^{π} ω(s)$ along an approximating sequence.

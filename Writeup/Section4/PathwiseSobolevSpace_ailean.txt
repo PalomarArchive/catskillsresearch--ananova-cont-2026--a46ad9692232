@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The paper states the definition for `ω ∈ Q^π` satisfying (6); the set itself makes sense for every `ω`.
 
 **Definition** (`PathwiseSobolevSpace`). The pathwise Sobolev space $W^2_{ω,π}$ (Definition 4.3): the set of $F ∈ W^{2,1}(ℝ^d)$ whose precise representative (3) exists and is finite at every point of $ω([0,T])$, and for which there is a sequence $(F_m)_{m ≥ 1} ⊂ C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d)$ satisfying (8), with $F(ω(t))$ evaluated through the precise representative. The paper states the definition for $ω ∈ Q^{π}$ satisfying (6); the set itself makes sense for every $ω$.

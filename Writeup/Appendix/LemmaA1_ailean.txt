@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Consequently, for each `U > 0`, `∫_0^U P_s|h|(x) ds < ∞` for `x ∉ E` (eq. (33)).
 
 **Theorem** (`lemma_A_1.integral_heatKernel_le`). For every $U$ there is $C_{d,U}$ with $∫_0^U p_s(z) ds ≤ C_{d,U} ν(|z|)$ for $z ≠ 0$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 This file proves the underlying fact on `ℝ`: a locally integrable `f` with locally integrable weak derivative `g` agrees a.e. with `c + ∫_0^x g` (du Bois-Reymond lemma plus integration by parts for absolutely continuous functions).
 
 **Alignment notes.** Route note for Remark 4.5: the paper takes as standard that $F\in W^{2,1}(\mathbb R)$ has an absolutely continuous derivative. This is derived here from scratch: du Bois-Reymond's lemma and Mathlib's integration by parts for absolutely continuous functions give $f=c+\int_0^x g$ a.e. when $g$ is the weak derivative of $f$.

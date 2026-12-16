@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`ContDiffBounded`). $C^k_b$: $f$ is $k$ times continuously differentiable and all its derivatives of order $≤ k$ are bounded (the spaces $C^1_b$, $C^2_b$ of the paper).

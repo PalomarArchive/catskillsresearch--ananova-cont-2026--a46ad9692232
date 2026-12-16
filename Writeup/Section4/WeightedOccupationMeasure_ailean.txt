@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`weightedOccupationMeasure`). The quadratic-variation weighted occupation measure (Lemma 4.2): $μ^T_{ω}(A) := tr ∫_0^T 1_A(ω(t)) d[ω]_{π}(t)$, i.e. the image of $d tr[ω]_{π}$ on $[0, T]$ under $ω$.
 
 **Theorem** (`weightedOccupationMeasure.integral_eq`). $∫ φ dμ^T_{ω} = ∫_0^T φ(ω(t)) d tr[ω]_{π}(t)$ for continuous $φ$.

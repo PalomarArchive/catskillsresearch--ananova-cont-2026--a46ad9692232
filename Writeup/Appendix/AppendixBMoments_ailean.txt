@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 With `lintegral_past_increment` these give the paper's conditional bound `E_x[Y_i(h)^a | 𝓕_{t_i}] ≤ C (Δt_i)^{a-1} ∫_0^{cΔt_i} P_s(h^a)(b_i) ds`.
 
 **Theorem** (`appendix_B.measurable_heatKernel_uncurry`). The heat kernel $(s, u) ↦ p_s(u)$ is jointly Borel.

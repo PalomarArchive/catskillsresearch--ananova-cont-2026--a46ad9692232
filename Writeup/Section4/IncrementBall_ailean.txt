@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`incrementBall`). The ball $Q^n_i := \{x : |x - (a + b)/2| ≤ |b - a| / 2\}$ spanned by an increment from $a = ω(t_i)$ to $b = ω(t_{i+1})$ (eq. (7)).

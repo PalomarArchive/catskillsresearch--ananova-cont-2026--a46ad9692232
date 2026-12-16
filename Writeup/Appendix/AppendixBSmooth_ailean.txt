@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative sums `W_n(s) = ∑_{t_{i+1} ≤ s} w_i → c s` for every `s ∈ [0, T]`, then for every `g` continuous on `[0, T]`, `∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g` uniformly in `t ∈ [0, T]`. With `w_i = Δt_i` (`c = 1`) these are the Riemann sums of the paper; with `w_i = |Δ_i B|^2` (`c = d`, Brownian quadratic variation) they are the weighted quadratic sums. Uniformity in `t` comes from monotonicity in `t` for `g ≥ 0` (Pólya's theorem, `tendstoUniformlyOn_of_monotoneOn`) instead of the paper's step-function approximation.
 
 **Theorem** (`appendix_B.tendstoUniformlyOn_of_monotoneOn`). Functions monotone on $[0, T]$ converging pointwise on $[0, T]$ to a continuous limit converge uniformly on $[0, T]$.

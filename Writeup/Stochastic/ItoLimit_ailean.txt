@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Then `∫_0^T |θ_m - θ_k|² → 0` in probability (`energy_cauchy_in_prob`: Doob's weak `L¹` inequality and the discrete-stopping energy bound), hence by Fatou `∫_0^T |θ - θ_m|² → 0` in probability and `∫_0^T |θ|² < ∞` a.s. (`energy_sub_tendsto_in_prob`, `ae_energy_lt_top`). No martingale representation theorem is used.
 
 **Theorem** (`itoLimit.aemeasurable_section`). Time sections of a progressive process are a.e. measurable on $(0, T]$.

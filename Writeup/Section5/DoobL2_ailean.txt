@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Derived from the weak-type maximal inequality `MeasureTheory.maximal_ineq` by the layer-cake formula and Cauchy–Schwarz: `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`.
 
 **Theorem** (`DoobL2.lintegral_sq_le_of_weak_type`). If $0 ≤ Y$, $X$ measurable, $E Y^{2} < ∞$ and $t μ(Y ≥ t) ≤ ∫_{Y ≥ t} X$ for all $t > 0$, then $E Y^{2} ≤ 4 E X^{2}$ (layer cake: $E Y^{2} = 2 ∫_0^{∞} t μ(Y ≥ t) dt ≤ 2 E[X Y] ≤ 2 ‖X‖_{2} ‖Y‖_{2}$).

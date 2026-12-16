@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`localMaximalFunction`). The truncated Hardy–Littlewood maximal function $M_R f(x) := \sup _{r < R} ⨍_{B(x,r)} |f(y)| dy$ (Section 2.1).
 
 **Definition** (`localMaximalFunction.full`). The full maximal function $Mf := M_{\infty} f$.

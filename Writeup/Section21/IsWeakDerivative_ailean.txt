@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`IsWeakDerivative.order`). The order $|α| = α_1 + ⋯ + α_d$ of a multi-index $α$.
 
 **Definition** (`IsWeakDerivative.directions`). The list of directions of a multi-index $α$: $e_1$ repeated $α_1$ times, …, $e_d$ repeated $α_d$ times.

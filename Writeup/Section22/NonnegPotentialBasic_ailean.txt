@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`BesselSpace.nonnegPotential_const_mul`). Positive homogeneity of the potential: $g_{α} ⋆ (c h) = c (g_{α} ⋆ h)$ for $c ≥ 0$, $α ≠ 0$.

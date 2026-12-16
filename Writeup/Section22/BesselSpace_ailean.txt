@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`BesselSpace.potential`). The Bessel potential $g_{α} ⋆ f$, with the convention $g_0 ⋆ f = f$.
 
 **Definition** (`BesselSpace`). The Bessel space $𝓛^p_{α}(ℝ^d) := \{g_{α} ⋆ f : f ∈ L^p(ℝ^d)\}$ (Definition 2.5), with functions identified up to a.e. equality.

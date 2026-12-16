@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Route: weighted Jensen via Hölder, then Tonelli and translation invariance of Lebesgue measure; `p = ∞` by an a.e. bound.
 
 **Theorem** (`BesselSpace.young.rpow_lintegral_mul_le`). Jensen/Hölder in $[0,\infty]$: for $q\ge1$ and measurable $u,v\ge0$, $\left(\int uv\right)^q\le\left(\int u\right)^{q-1}\int uv^q$.

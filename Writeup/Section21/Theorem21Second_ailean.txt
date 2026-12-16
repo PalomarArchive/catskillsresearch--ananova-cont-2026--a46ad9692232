@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The splitting [BH93, (8)] then reduces the estimate to this bound at `x` and `y` plus the first estimate applied to the coordinates `∂_i f`.
 
 **Alignment notes.** Proves the v3 second estimate of Theorem 2.1 ([BH93, Thm. 2], $m=2$, with the diameter term).

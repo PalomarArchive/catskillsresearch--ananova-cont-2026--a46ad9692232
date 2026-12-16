@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 This file holds the pathwise part, eq. (25): along Brownian paths the generalized covariation of Theorem 5.1 is the time integral of the weak Laplacian, `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22) (Corollary 5.3) and `[B]_π(t) = t I_d`.
 
 **Theorem** (`proposition_5_4.stieltjesMeasure_restrict`). A scalar quadratic variation $[x]_{π}(t) = c t$ on $[0, T]$ has Stieltjes measure $c$ times Lebesgue measure on $(0, T]$.

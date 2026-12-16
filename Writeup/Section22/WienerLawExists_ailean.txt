@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`CanonicalWienerSpace.exists_isLaw`). For every $x\inℝ^d$, a law of $d$-dimensional Brownian motion started at $x$ exists on $Ω = C([0,T],ℝ^d)$.
 
 **Theorem** (`CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval`). A map into $C(X, Y)$ whose evaluations are all a.e.-measurable is a.e.-measurable (evaluate on a countable dense set, then pass to limits).

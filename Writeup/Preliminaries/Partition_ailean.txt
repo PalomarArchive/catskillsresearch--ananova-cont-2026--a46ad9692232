@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** Section 3 defines the mesh as a supremum that omits the first interval, while Assumption 1 uses $\max_i$. We use $\max_i$ throughout. Sequences of partitions are indexed by $\mathbb N$ and conditions are imposed for $n\ge1$.
 
 **Structure** (`Partition`). A partition $π = \{0 = t_0 < t_1 < \dots < t_m = T\}$ of $[0,T]$ (Section 3) consists of a number $m\in\mathbb N$ of subintervals and points $t_0,\dots,t_m\inℝ$ that are strictly increasing, with $t_0 = 0$ and $t_m = T$.

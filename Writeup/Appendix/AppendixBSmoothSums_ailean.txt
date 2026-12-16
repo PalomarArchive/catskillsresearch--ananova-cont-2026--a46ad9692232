@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 and uniform continuity of `h_j` on compact sets." For a continuous `h` (in particular `h_j ∈ C_c^∞`) and partitions with `∑_n |π_n| < ∞`: * `∑_{t_{i+1} ≤ t} Δt_i h(b_{i+1}) → ∫_0^t h(B(s)) ds` (Riemann sums; every path); * `∑_{t_{i+1} ≤ t} |Δ_i B|^2 h(b_{i+1}) → d ∫_0^t h(B(s)) ds` (a.s., from `[B]_π = t I_d`); * `∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds` (a.s.; the discrepancy with the previous sum is at most the oscillation of `h` at the largest spatial increment times the terminal quadratic sum), all uniformly in `t ∈ [0, T]`. Only continuity of `h` is used (uniform continuity on a compact neighbourhood of the path).
 
 **Alignment notes.** Uniformity in $t$ by Pólya's theorem (monotone partial sums of $h^\pm$) instead of the paper's step-function approximation; only continuity of $h$ is used.

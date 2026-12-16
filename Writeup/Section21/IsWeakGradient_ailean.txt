@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`IsWeakGradient`). $G$ is a weak gradient $∇f$ of $f$: each coordinate $G^i$ is the weak derivative $∂_i f$.

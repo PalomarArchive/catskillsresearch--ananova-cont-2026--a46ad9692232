@@ -228,11 +228,7 @@ def format_math(boxes: list[dict]) -> str:
 
 
 def english_of(mod: str, text: str) -> str:
-    parts = [
-        "The following is an AI-generated mathematical-English account of "
-        "every declaration in this Lean module, translated from its Lean "
-        "statement (binders, hypotheses and conclusion) and its docstring.\n"
-    ]
+    parts: list[str] = []
     doc = module_doc(text)
     # The first sentence of the module docstring is already shown as the leaf summary
     # (summary_of); repeat only the remainder here, so the leaf does not say it twice.

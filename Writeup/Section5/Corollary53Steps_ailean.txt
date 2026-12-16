@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`corollary_5_3.hasCompactSupport_of`). A standard mollifier $η$ has compact support.
 
 **Theorem** (`corollary_5_3.exists_bound`). A standard mollifier $η$ is bounded above.

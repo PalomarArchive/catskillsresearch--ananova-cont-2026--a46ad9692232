@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** Placed in `Main/` rather than next to Definition 4.3 because it imports Theorem 5.1 (merging it into `Occupation/PathwiseSobolevSpace.lean` would create an import cycle).
 
 **Theorem** (`definition_4_3.isWeakDerivative_add`). If $g_1 = ∂^{α}f_1$ and $g_2 = ∂^{α}f_2$ weakly, then $g_1+g_2 = ∂^{α}(f_1+f_2)$ weakly.

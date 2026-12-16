@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The fluctuation step is the truncation argument of `AppendixBFluctuation` (in place of eqs. (39)–(40)); the conditional means are bounded by eq. (37) (`a = 1`), the substitution `s = 16u` and eq. (35), and then compared with the occupation integral of `Mh` by `ae_limsup_sum_heatMean_le` (in place of the paper's martingale step for `V_i(h)`).
 
 **Theorem** (`appendix_B.setLIntegral_Ioc_mul`). $∫_0^{cτ} f(s) ds = c ∫_0^{τ} f(cu) du$ for $c > 0$.

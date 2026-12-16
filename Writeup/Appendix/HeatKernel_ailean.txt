@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`heatKernel`). The Gaussian heat kernel $p_s(x) := (2πs)^{-d/2} e^{-|x|^{2}/(2s)}$ (Appendix A).
 
 **Theorem** (`heatKernel.scaling`). For $x\ne0$ and $u>0$: $p_{|x|^2u}(x) = |x|^{-d}\,(2πu)^{-d/2}e^{-1/(2u)}$.

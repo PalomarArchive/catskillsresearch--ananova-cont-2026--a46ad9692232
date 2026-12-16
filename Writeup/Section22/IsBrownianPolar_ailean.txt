@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Alignment notes.** v3 attributes Definition 2.8 to [Fuk93] and now justifies “polar iff $(1,2)$-polar” for Borel sets through the Dirichlet-form capacity of [FOT11, Thm. 4.2.1] and the dual characterisation of Bessel capacity [AH96, §§2.5–2.6] (v2 cited only [Fuk93, p. 25], which does not contain it). The formalization proves the equivalence for arbitrary $E\subset\mathbb R^d$ by its own route (`iff_isNull`): a Borel hull, Choquet capacitability, a finite-energy equilibrium measure and a second-moment hitting bound, with the fixed horizon $T$.
 
 **Definition** (`IsBrownianPolar`). A polar set for Brownian motion (Definition 2.8), on the canonical space $Ω = C([0, T], ℝ^d)$: $ℙ_x(B(t) ∈ E \text{ for } \text{ some } t > 0) = 0$ for all $x ∈ ℝ^d$.

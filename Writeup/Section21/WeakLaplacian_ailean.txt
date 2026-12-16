@@ -1,3 +1,1 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`weakLaplacian`). The weak Laplacian $ΔF(z) = tr H(z) = ∑_i ⟨H(z) e_i, e_i⟩$ computed from a version $H$ of the weak Hessian of $F$.

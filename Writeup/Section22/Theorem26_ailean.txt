@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 For `k ≥ 1` and `1 < p < ∞`, `𝓛^p_k(ℝ^d) = W^{k,p}(ℝ^d)`: `F ∈ 𝓛^p_k` iff `F ∈ W^{k,p}`, and the norms `‖·‖_{𝓛^p_k}` and `‖·‖_{W^{k,p}}` are equivalent.
 
 **Theorem** (`theorem_2_6`). **Theorem 2.6** ([Ste70]). For $k ≥ 1$ and $1 < p < ∞$, $𝓛^p_k(ℝ^d) = W^{k,p}(ℝ^d)$: $F ∈ 𝓛^p_k$ iff $F ∈ W^{k,p}$, and the norms $‖\cdot ‖_{𝓛^p_k}$ and $‖\cdot ‖_{W^{k,p}}$ are equivalent.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`follmerIntegral.riemannSum`). Left Riemann sum $∑_k ⟨g(ω(t_k ∧ t)), ω(t_{k+1} ∧ t) - ω(t_k ∧ t)⟩$ along $π_n$.
 
 **Definition** (`follmerIntegral`). The pathwise (Föllmer) integral $∫_0^t g(ω) d^{π} ω$, defined as the limit of left Riemann sums along $(π_n)$ (Corollary 3.2, [Föl81]).

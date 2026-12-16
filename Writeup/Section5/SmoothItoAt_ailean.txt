@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 We derive it from Proposition 3.1 by the trapezoid rule on each stopped increment.
 
 **Theorem** (`theorem_5_1.ito_at.abs_trapezoid_le`). If $‖∇^{2}f(z) - ∇^{2}f(x)‖ ≤ ε$ on the segment $[x, y]$, then $|f(y) - f(x) - ∇f(x)\cdot (y-x) - ½(∇f(y) - ∇f(x))\cdot (y-x)| ≤ 2ε|y-x|^{2}$.

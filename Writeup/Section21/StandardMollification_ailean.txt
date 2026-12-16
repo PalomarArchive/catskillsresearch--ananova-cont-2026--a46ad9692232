@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The paper does not fix a particular `η`; we allow any smooth, nonnegative `η` supported in the open unit ball with `∫ η = 1` (this includes the classical bump `C exp(1/(|x|^2 - 1))`).
 
 **Structure** (`IsStandardMollifier`). A standard mollifier: $η ∈ C^{∞}(ℝ^d)$, $η ≥ 0$, $\operatorname{supp} η ⊆ B(0, 1)$ and $∫ η = 1$.

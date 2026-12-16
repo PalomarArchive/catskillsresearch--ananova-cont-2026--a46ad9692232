@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top`). If $∑_n E X_n < ∞$ for nonnegative $X_n$, then $∑_n X_n < ∞$ almost surely, hence $X_n → 0$ almost surely.
 
 **Theorem** (`appendix_B.integral_pow_four_gaussianReal`). $∫ x^{4} dN(0, v) = 3 v^{2}$ (the fourth derivative at $0$ of the moment generating function $\exp (v t^{2} / 2)$).

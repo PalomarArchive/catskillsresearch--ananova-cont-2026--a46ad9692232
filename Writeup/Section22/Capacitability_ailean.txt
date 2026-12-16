@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Route: `B_{1,2}` is a Choquet capacity for the paving of compact sets (P1.1: continuity along decreasing compacts, from outer regularity on compacts; P1.2: continuity along increasing sequences, from the uniform convexity of `L²`). Choquet capacitability (the theorem) is reused from the vendored `BrownianMotion.Choquet.Capacity` (`MeasureTheory.IsPavingAnalytic.isCapacitable`, R. Degenne, pruned copy of RemyDegenne/brownian-motion `497e5e2`, see `PROVENANCE.md`), applied on the compact Polish space `closedBall 0 R`, where closed sets are compact (P1.3–P1.5). The Chebyshev-type capacity bound is reused from `theorem_2_9.besselCapacity_superlevel_le`.
 
 **Theorem** (`besselCapacity.exists_admissible_lt`). $B_{1,2}(S) < c$ gives an admissible measurable $h ≥ 0$ with $g_1 ⋆ h ≥ 1$ on $S$ and $‖h‖_{2}^{2} < c$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Formerly `Main/Eq18.lean`; the namespace `theorem_5_1.eq_18` is now `theorem_5_1.covBound` and the bound is `theorem_5_1.covariation_bound`.
 
 **Alignment notes.** Route difference. The v3 proof of Theorem 5.1 bounds the total variation of $[\nabla F_m(\omega),\omega]_\pi$ minus the trace covariation via Proposition 3.1 and $|A_\omega|\le1$. The Lean proof uses this file's bound: for $H\in C^2_b\cap W^{2,1}$ the covariation of $\nabla H(\omega)$ with $\omega$ is at most the seminorm of $\nabla^2H$, proved from uniform continuity of $\nabla^2H$ and $\int\mathcal L^{n,i}_\omega=|b-a|^2$ (constant $1$). In v2 this bound was eq. (18), derived there from the incorrect form of Theorem 2.1.

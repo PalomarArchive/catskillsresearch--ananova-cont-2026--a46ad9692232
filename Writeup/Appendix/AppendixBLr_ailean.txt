@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 With h_j continuous with compact support (AppendixBDensity.exists_continuous_approx), the smooth case (AppendixBSmoothSums.ae_tendstoUniformlyOn_continuous), eq. (41) applied to h - h_j (for the three sums: eq_41_occupation / eq_41_time / eq_41_qv) and the vanishing of the time integrals of M(h - h_j) and |h - h_j| along B (exists_polar_ae_tendsto_timeIntegral_zero) give, off a polar set, the three convergences (17), (19), (20) uniformly in t in [0, T], for h in L^r, 1 < r <= 2.
 
 **Theorem** (`appendix_B.exists_polar_ae_setLIntegral_lt_top`). Let $r\ge1$ and $G:ℝ^d\to[0,\infty]$ Borel with $\int G^r<\infty$. Then there is a polar set $E$ such that for every $x\notin E$, $\mathbb P_x$-almost surely $\int_0^T G(B(s))\,ds<\infty$.

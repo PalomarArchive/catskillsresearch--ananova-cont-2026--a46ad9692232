@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 ROUTE NOTE: the paper identifies the `L¹` limit `Y` of `J_m(T)` through Doob's weak-`L¹` maximal inequality and the Brownian martingale representation theorem. Here the limit is constructed directly as a general local Itô integral of `∇F(B)` (`itoLimit.exists_isGeneralLocalItoIntegral_limit`), without the martingale representation theorem.
 
 **Alignment notes.** See the route notes under Proposition 5.4: the $J_m$ are shown to have $L^1$-Cauchy terminal values and integrands converging $ds\otimes d\mathbb P$-a.e., and the abstract limit theorem of `Stochastic/ItoLimit.lean` replaces martingale representation.

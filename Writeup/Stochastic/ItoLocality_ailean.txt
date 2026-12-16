@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 If an integrand `H` vanishes whenever `C(u) ≤ c`, then its `L²` Itô integral `I` vanishes on `{C(t) ≤ c}`, simultaneously for all `t ∈ [0, T]`, almost surely (`ae_forall_eq_zero_of_clock`). The proof is a discrete stopping argument (`itoIncrement.lintegral_sq_sum_indicator_sub` on dyadic grids), not the optional stopping theorem.
 
 **Alignment notes.** Route note: locality and consistency of stopped integrals are proved by a discrete dyadic stopping argument with the conditional isometry, instead of optional stopping for continuous martingales.

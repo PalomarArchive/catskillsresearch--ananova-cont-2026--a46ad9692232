@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 The purely analytic mollification lemmas of the proof of Corollary 5.3 (v2 Appendix C) (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`, `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of `Main.Theorem52Steps` unchanged so that they do not depend on the probabilistic steps.
 
 **Theorem** (`corollary_5_3.exists_isWeakGradient`). For $k\ge1$, every $F\in W^{k,1}$ has a weak gradient $G$.

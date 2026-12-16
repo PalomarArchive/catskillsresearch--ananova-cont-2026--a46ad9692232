@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Theorem** (`theorem_2_1_first.abs_sub_le_lintegral_segment`). $|f(y) - f(x)| ≤ ∫_0^1 |∇f(x + s(y - x))| |y - x| ds$.
 
 **Theorem** (`theorem_2_1_first.lintegral_comp_homothety_le`). Let $Q$ be convex and measurable, $x\in Q$, $|z-x|\le D$ on $Q$, $g\ge0$ measurable and $0<s\le1$. Then $\int_Qg(x+s(y-x))|y-x|\,dy\le s^{-d-1}\int_{Q\cap\{|z-x|\le sD\}}g(z)|z-x|\,dz$.

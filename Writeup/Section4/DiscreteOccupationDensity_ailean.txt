@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`discreteOccupationDensity.piece`). The single-increment density $𝓛^{n,i}_{ω}(x) = c_d (|x - a|^{2-d} + |x - b|^{2-d}) 1_{Q}(x)$ for an increment from $a$ to $b$, set to $0$ when $a = b$ (eq. (7)).
 
 **Definition** (`discreteOccupationDensity`). The discrete weighted occupation density $𝓛^{π_n}_{ω} := ∑_i 𝓛^{n,i}_{ω}$ (eq. (7)).

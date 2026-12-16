@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 **Definition** (`IsCubeOrBall.openCube`). The open axis-parallel cube $\{y : |y^i - c^i| < r ∀ i\}$ of centre $c$ and half-side $r$.
 
 **Definition** (`IsCubeOrBall.closedCube`). The closed axis-parallel cube $\{y : |y^i - c^i| ≤ r ∀ i\}$ of centre $c$ and half-side $r$.

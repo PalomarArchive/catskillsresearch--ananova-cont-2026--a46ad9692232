@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Neither is in Mathlib or the vendored code for the `d`-dimensional canonical process, so they are built here. * **L2.M** (martingale structure): increments are orthogonal to the past; conditional expectation of an elementary integral; common refinement of two elementary integrands; the isometry in `∫⁻` form; uniqueness of the `L²` integral; `E[I(t) | 𝓕_{t'}] = I(t')`. * **L2.BDG** (`p = 2`): Doob's `L²` inequality along finite time sets, then the supremum over `[0, T]` by path continuity; this proves `brownianIto.bdg_two` with `C = 4`. * **L2.E** (existence): density of elementary integrands in `L²(dℙ ⊗ ds)` for progressive integrands (bounded continuous adapted; bounded progressive; truncation), existence at a fixed time, and a version with continuous paths on `[0, T]`.
 
 **Theorem** (`itoL2.setIntegral_inner_increment_eq_zero`). For $a ≤ c ≤ b ≤ T$, $ξ ∈ L^{2}$ $𝓕_a$-measurable and $A ∈ 𝓕_c$, $∫_A ⟨ξ, B(b) - B(c)⟩ dℙ_x = 0$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 For `k ∈ ℕ` and `1 < p < ∞`, the set of non-Lebesgue points of any `F ∈ W^{k,p}(ℝ^d)` is `(k, p)`-polar.
 
 **Theorem** (`theorem_2_9`). **Theorem 2.9** ([BH93, Cor. 4]). For $k ∈ ℕ$ and $1 < p < ∞$, the set of non-Lebesgue points of any $F ∈ W^{k,p}(ℝ^d)$ is $(k, p)$-polar.

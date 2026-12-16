@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 For `α > 0` there is `C_{α,d}` such that for every cube or ball `Q`, every `f ∈ L^1(Q)` and every `x ∈ Q`, `∫_Q |f(y)| / |x - y|^{d-α} dy ≤ C_{α,d} (diam Q)^α M_{diam Q} f(x)`.
 
 **Theorem** (`lemma_2_2.lintegral_closedBall_le`). For $0 < ρ$ with $ρ ≤ R$, $∫_{\bar{B}(a,ρ)} |f| ≤ |B(a,ρ)| M_R f(a)$.

@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 Route (divergence of *route* only, not of statement; the paper proves nothing here): Adams–Hedberg [AH96, Thm 2.2.7] derive this from the dual definition of capacity via the minimax theorem. We instead reuse the Meyers equilibrium measures already formalized in `BesselCapacity.lean` (`exists_equilibrium`, S4; `one_le_lintegral_besselKernel_of_ae`, S3; Prokhorov, S4a; lower semicontinuity of the energy, S4b), on the compact neighbourhoods `K_n = cthickening (1/(n+1)) K` of positive volume: the equilibrium measure `μ_n` of `K_n` has energy `W_n` with `B_{1,2}(K) ≤ B_{1,2}(int K_n) ≤ W_n⁻¹` (P2.1), so the energies are bounded by `B_{1,2}(K)⁻¹`; a weak limit lives on `⋂ K_n = K` and has energy `≤ B_{1,2}(K)⁻¹ < ∞`.
 
 **Alignment notes.** The paper gives no proof of this step. Adams–Hedberg use minimax; we use Meyers' equilibrium measures on shrinking compact neighbourhoods. Route divergence only.

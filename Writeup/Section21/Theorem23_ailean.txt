@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
-
 There is `C_d > 0` such that for `f ∈ W^{1,1}(ℝ^d)` and Lebesgue points `x, y` of `f`, `|f(y) - f(x)| ≤ C_d (M_{|x-y|}(|∇f|)(x) + M_{|x-y|}(|∇f|)(y)) |x - y|`.
 
 **Theorem** (`theorem_2_3_first`). **Theorem 2.3** (first estimate). There is $C_d > 0$ such that for $f ∈ W^{1,1}(ℝ^d)$ and Lebesgue points $x, y$ of $f$, $|f(y) - f(x)| ≤ C_d (M_{|x-y|}(|∇f|)(x) + M_{|x-y|}(|∇f|)(y)) |x - y|$.
