@@ -1,7 +1,22 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Theorem 2.3 (itosobolev.tex ll. 163–177) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Theorem 2.3 (itosobolev.tex ll. 160–177)**
 
-Applying Theorem 2.1 and Lemma 2.2 on the ball with endpoints $x,y$: for $f\in W^{1,1}$ and Lebesgue points $x,y$, $|f(y)-f(x)|\le C_d(M_{|x-y|}(|\nabla f|)(x)+M_{|x-y|}(|\nabla f|)(y))|x-y|$; for $f\in W^{2,1}$ with $x$ also a Lebesgue point of $\nabla f$, the first-order Taylor remainder is bounded by $C_d(M_{|x-y|}(|\nabla^2f|)(x)+M_{|x-y|}(|\nabla^2f|)(y))|x-y|^2$.
+Applying Theorem 2.1 and Lemma 2.2
+to the ball of diameter $|x-y|$ with endpoints $x,y$ gives the following
+estimates (the case $x=y$ is immediate).
+**Theorem 2.3.** There exists $C_d>0$ such that for $f\in W^{1,1}(\mathbb R^d)$ and
+Lebesgue points $x,y$ of $f$,
+$$
+|f(y)-f(x)|\leq C_d\big(M_{|x-y|}(|\nabla f|)(x)
++M_{|x-y|}(|\nabla f|)(y)\big)|x-y|.
+$$
+If $f\in W^{2,1}(\mathbb R^d)$, $x,y$ are Lebesgue points of $f$,
+and $x$ is a Lebesgue point of $\nabla f$, then
+\begin{align*}
+&|f(y)-f(x)-\nabla f(x)\cdot(y-x)|\\
+&\qquad\leq C_d\big(M_{|x-y|}(|\nabla^2 f|)(x)
++M_{|x-y|}(|\nabla^2 f|)(y)\big)|x-y|^2.
+\end{align*}
 
 </div>

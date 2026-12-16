@@ -1,5 +1,7 @@
 # Basic facts about weak derivatives
 
+@import "WeakDerivativeBasic_math.txt" {code_block=false}
+
 @import "WeakDerivativeBasic_aisummary.txt" {code_block=false}
 
 @import "WeakDerivativeBasic_ailean.txt" {code_block=false}

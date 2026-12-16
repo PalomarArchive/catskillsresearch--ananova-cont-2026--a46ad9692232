@@ -1,7 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, eq. (16) (itosobolev.tex ll. 892–897) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, eq. (16) (itosobolev.tex ll. 892–896)**
 
-Given $1<p<\infty$ and $r=\min(p,2)$, $\sum_{n\ge1}|\pi_n|^{r-1}<\infty$; in particular $\sum_n|\pi_n|<\infty$, and Brownian paths then lie in $Q^\pi$ with $[B]_\pi(t)=tI_d$ a.s.
+Given $1<p<\infty$, set $r=\min(p,2)$ and assume that
+$$\sum_{n\geq1}|\pi_n|^{r-1}<\infty.\tag{16}$$
+In particular $\sum_n|\pi_n|<\infty$. Brownian paths then belong to $Q^\pi([0,T];\mathbb R^d)$ with $[B]_\pi(t)=t I_d$, almost surely for every starting point (see Appendix B).
 
 </div>

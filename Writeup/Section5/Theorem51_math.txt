@@ -1,7 +1,26 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, Theorem 5.1 (itosobolev.tex ll. 829–859) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, Theorem 5.1 (itosobolev.tex ll. 829–859)**
 
-Let $\omega\in Q^\pi$ satisfy (6) and $F\in W^2_{\omega,\pi}$. Along any approximating sequence, $\nabla^2F_m$ converges in $L^1(\mu^T_\omega)$ to a unique trace $\mathcal T_{\omega,\pi}(\nabla^2F)$ with $L^1$ norm equal to $\|\nabla^2F\|_{W^0_{\omega,\pi}}$ (eqs. (9), (10)); the limits (11), (12) exist and do not depend on the sequence; the covariation converges in total variation and equals $\int_0^t\langle\mathcal T_{\omega,\pi}(\nabla^2F)(\omega),d[\omega]_\pi\rangle$ (eq. (13)); and $F(\omega(t))-F(\omega(0))=\int_0^t\nabla F(\omega)\,d^\pi\omega+\tfrac12[\nabla F(\omega),\omega]_\pi(t)$ (eq. (14)).
+**Theorem 5.1 (Pathwise integration and weak change-of-variable formula).** Let $\omega\in Q^\pi([0,T];\mathbb R^d)$ satisfy (6), and let $F\in W^2_{\omega,\pi}$. For any sequence $(F_m)_{m\geq1}$ satisfying Definition 4.3, there exists a unique
+$$
+\mathcal T_{\omega,\pi}(\nabla^2 F)\in L^1(\mu_\omega^T;\mathbb S^d)
+$$
+where $\mathbb S^d$ denotes the space of symmetric $d\times d$ matrices, such that
+$$\nabla^2 F_m\longrightarrow\mathcal T_{\omega,\pi}(\nabla^2 F)
+\quad\text{in }L^1(\mu_\omega^T).\tag{9}$$
+This trace of the weak Hessian is independent of the approximating sequence and satisfies
+$$\|\mathcal T_{\omega,\pi}(\nabla^2 F)\|_{L^1(\mu_\omega^T)}=\|\nabla^2 F\|_{W^0_{\omega,\pi}}.\tag{10}$$
+For every $t\in[0,T]$, the limits
+\begin{align*}
+\int_0^t\nabla F(\omega(s))\,d^\pi\omega(s)
+&:=\lim_{m\to\infty}\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s),\tag{11}\\
+[\nabla F(\omega),\omega]_\pi(t)
+&:=\lim_{m\to\infty}[\nabla F_m(\omega),\omega]_\pi(t)\tag{12}\end{align*}
+exist and are independent of the approximating sequence. The convergence in (12) holds in total variation on $[0,T]$, and
+$$[\nabla F(\omega),\omega]_\pi(t)=\int_0^t
+\left\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),d[\omega]_\pi(s)\right\rangle.\tag{13}$$
+In particular the generalized covariation is a continuous function of finite variation, vanishing at zero. We have the change of variable formula
+$$F(\omega(t))-F(\omega(0))=\int_0^t\nabla F(\omega(s))\,d^\pi\omega(s)+\frac12[\nabla F(\omega),\omega]_\pi(t).\tag{14}$$
 
 </div>

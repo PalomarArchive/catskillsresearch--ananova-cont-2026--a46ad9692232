@@ -1,5 +1,7 @@
 # Theorem 2.6: proof steps
 
+@import "Theorem26Steps_math.txt" {code_block=false}
+
 @import "Theorem26Steps_aisummary.txt" {code_block=false}
 
 @import "Theorem26Steps_ailean.txt" {code_block=false}

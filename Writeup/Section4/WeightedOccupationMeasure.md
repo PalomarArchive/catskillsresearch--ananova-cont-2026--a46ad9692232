@@ -1,5 +1,7 @@
 # The weighted occupation measure
 
+@import "WeightedOccupationMeasure_math.txt" {code_block=false}
+
 @import "WeightedOccupationMeasure_aisummary.txt" {code_block=false}
 
 @import "WeightedOccupationMeasure_ailean.txt" {code_block=false}

@@ -1,0 +1,9 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, eq. (41) for the three sums (AppendixB.tex ll. 70–74)**
+
+Combining this with (40) gives, for each of the three sums,
+$$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds.\tag{41}$$
+The constants are independent of $h$.
+
+</div>

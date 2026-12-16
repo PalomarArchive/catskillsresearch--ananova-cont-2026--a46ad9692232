@@ -1,0 +1,15 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, proof of Theorem 5.1, the covariation bound (itosobolev.tex ll. 874–882)**
+
+Since the matrix-valued measure $d[\omega]_\pi$ is positive semidefinite, its Radon--Nikodym derivative with respect to $d\operatorname{tr}[\omega]_\pi$ is a positive semidefinite matrix $A_\omega(s)$ of trace one, almost everywhere with respect to the latter measure. The right-hand side of (13) is defined as
+$$
+\int_0^t\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),A_\omega(s)\rangle\,d\operatorname{tr}[\omega]_\pi(s).
+$$
+It is independent of the $\mu_\omega^T$-representative of the trace. Proposition 3.1 and $|A_\omega|\leq1$ imply that the total variation of the difference between $[\nabla F_m(\omega),\omega]_\pi$ and this function is bounded by
+$$
+\|\nabla^2 F_m-\mathcal T_{\omega,\pi}(\nabla^2 F)\|_{L^1(\mu_\omega^T)},
+$$
+which tends to zero.
+
+</div>

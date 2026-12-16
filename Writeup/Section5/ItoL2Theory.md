@@ -1,5 +1,7 @@
 # Martingale and BDG theory for the $L^2$ integral
 
+@import "ItoL2Theory_math.txt" {code_block=false}
+
 @import "ItoL2Theory_aisummary.txt" {code_block=false}
 
 @import "ItoL2Theory_ailean.txt" {code_block=false}

@@ -1,7 +1,8 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Theorem 2.9 (itosobolev.tex ll. 297–299) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Theorem 2.9 (itosobolev.tex ll. 296–299)**
 
-A Bessel-potential form of the Hardy–Littlewood maximal inequality: the maximal function of a potential is controlled, outside a set of small capacity, by a constant times the potential of $|f|$.
+Finally we recall the following important theorem [BH93, Corollary 4]:
+**Theorem 2.9 ([BH93]).** Let $k\in\mathbb N$ and $1<p<\infty$. The set of points that are not Lebesgue points of $F\in W^{k,p}(\mathbb R^d)$ is $(k,p)$-polar.
 
 </div>

@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, partitions and mesh (itosobolev.tex l. 303 ff.) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, partitions and mesh (itosobolev.tex l. 308, 330)**
 
-A partition of $[0,T]$ is a finite set $\pi=\{0=t_0<t_1<\cdots<t_m=T\}$. The mesh $|\pi|$ is the length of the longest interval. The paper's Section 3 writes the mesh as a supremum that omits the first interval; Assumption 1 uses the maximum over all intervals, and that is the definition formalized here.
+Consider a sequence $\pi_n = \{0 = t_0^n < t_1^n < ... < t^n_{m(n)} = T\}$ of partitions of $[0, T]$.
+
+[...]
+
+Alternatively we can assume $|\pi_n| \rightarrow 0$, where $|\pi_n| := \sup\{|t_{i + 1}^n - t_i^n|, i = 0, \ldots, m(n)-1 \}$ denotes the mesh size of the partition $\pi_n$. This will imply (6) due to the continuity of $\omega.$
 
 </div>

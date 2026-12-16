@@ -1,7 +1,30 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, eqs. (39)–(41) (AppendixB.tex) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, eqs. (39)–(41) (AppendixB.tex ll. 45–74)**
 
-With $D_i=Y_i-\mathbb E_x[Y_i|\mathcal F_{t_i}]$, the discrete BDG inequality and conditional Jensen give (39); by (37)–(38) and (16), Borel–Cantelli gives (40); the conditional means are dominated by the time integrals of $Mh$ along the path, giving (41).
+The variables $D_i(h)=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$ are martingale differences. For $1<r\leq2$, the discrete martingale moment inequality gives
+$$\mathbb E_x\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|^r
+\leq C_r\sum_i\mathbb E_x|D_i(h)|^r.\tag{39}$$
+Indeed, the discrete Burkholder--Davis--Gundy inequality and $(\sum_i |D_i|^2)^{r/2}\leq\sum_i|D_i|^r$ give this bound. By conditional Jensen, the right-hand side is bounded by a constant times (38). By (16) and Borel--Cantelli,
+$$\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|\longrightarrow0\tag{40}$$
+almost surely outside a polar set of starting points.
+
+To estimate the conditional means, use (37) for $a=1$, change variables $s=cu$ and apply (35). It follows that
+\begin{align*}
+\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]
+&\leq C\int_0^{\Delta t_i^n}P_u(Mh)(b_i^n)\,du\\
+&= C\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}],
+\end{align*}
+where $V_i(h):=\int_{t_i^n}^{t_{i+1}^n}Mh(B(s))\,ds$. The maximal inequality implies $Mh\in L^r(\mathbb R^d)$, hence Lemma A.1 applied to $(Mh)^r$ yields
+$$
+\mathbb E_x\int_0^T (Mh)^r(B(s))\,ds<\infty
+$$
+outside a polar set. By Jensen's inequality,
+$$
+\sum_i\mathbb E_x[V_i(h)^r]\leq|\pi_n|^{r-1}\mathbb E_x\int_0^T(Mh)^r(B(s))\,ds.
+$$
+Applying (39) and Borel--Cantelli to the martingale differences formed from $V_i(h)$, we obtain $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to0$ almost surely. Combining this with (40) gives, for each of the three sums,
+$$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds.\tag{41}$$
+The constants are independent of $h$.
 
 </div>

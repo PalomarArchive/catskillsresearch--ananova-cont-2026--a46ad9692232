@@ -1,5 +1,7 @@
 # Increments of the $L^2$ Itô integral
 
+@import "ItoIncrement_math.txt" {code_block=false}
+
 @import "ItoIncrement_aisummary.txt" {code_block=false}
 
 @import "ItoIncrement_ailean.txt" {code_block=false}

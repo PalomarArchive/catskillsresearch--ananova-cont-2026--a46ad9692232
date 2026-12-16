@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, limits of $J_m$ (FPSrecovered.tex ll. 26–30)**
+
+Applying this to $J_m-J$ gives
+$$
+\int_0^T|\nabla F_m(B(s))-\theta(s)|^2\,ds\longrightarrow0
+$$
+in probability. On the other hand $\nabla F_m\to\nabla F$ almost everywhere in $\mathbb R^d$, so absolute continuity of the laws of $B(s)$, $s>0$, and Fubini's theorem give $\nabla F_m(B(s))\to\nabla F(B(s))$ for $ds\otimes d\mathbb P_x$-almost every $(s,\omega)$. By extracting a subsequence in the quadratic variation convergence and applying Fatou's lemma, we conclude that $\theta(s)=\nabla F(B(s))$ for $ds\otimes d\mathbb P_x$-almost every $(s,\omega)$. This proves (23).
+
+</div>

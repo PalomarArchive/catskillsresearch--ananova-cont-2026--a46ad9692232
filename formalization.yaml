@@ -155,7 +155,7 @@ automation:
       framework: Cursor
       role: >-
         Agent for Lean 4 / Mathlib formalization and lake build repair; wrote the
-        WeakPathwiseIto writeup (paraphrased paper boxes and mathematical-English
+        WeakPathwiseIto writeup (verbatim v3 paper boxes and mathematical-English
         module summaries) and the md -> tex -> pdf pipeline.
     - method: manual
       models: []

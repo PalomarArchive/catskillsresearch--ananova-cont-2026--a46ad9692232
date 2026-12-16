@@ -1,5 +1,7 @@
 # The law of Brownian increments and path facts
 
+@import "BrownianLaw_math.txt" {code_block=false}
+
 @import "BrownianLaw_aisummary.txt" {code_block=false}
 
 @import "BrownianLaw_ailean.txt" {code_block=false}

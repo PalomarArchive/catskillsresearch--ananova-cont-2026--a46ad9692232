@@ -1,7 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, Proposition 5.4 (itosobolev.tex ll. 949–964) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, Proposition 5.4 (itosobolev.tex ll. 949–964)**
 
-Under the assumptions of Corollary 5.3 there is a polar set $E$ such that for $x\notin E$, a.s., $\int_0^T|\nabla F(B(s))|^2ds<\infty$ (23) and, simultaneously for all $t\in[0,T]$, $\int_0^t\nabla F(B)\,d^\pi B=\int_0^t\nabla F(B)\,dB$ (24), $[\nabla F(B),B]_\pi(t)=\int_0^t\Delta F(B(s))\,ds$ (25), hence $F(B(t))-F(B(0))=\int_0^t\nabla F(B)\,dB+\tfrac12\int_0^t\Delta F(B)\,ds$ (26). Any finite-valued Borel representatives of $\nabla F$ and $\Delta F$ may be used; $F$ is evaluated by (3).
+**Proposition 5.4.** Under the assumptions of Corollary 5.3, there exists a polar set $E$ such that for every $x\notin E$, almost surely,
+$$\int_0^T|\nabla F(B(s))|^2\,ds<\infty,\tag{23}$$
+and, simultaneously for all $t\in[0,T]$,
+\begin{align*}
+\int_0^t\nabla F(B(s))\,d^\pi B(s)&=\int_0^t\nabla F(B(s))\,dB(s),\tag{24}\\
+[\nabla F(B),B]_\pi(t)&=\int_0^t\Delta F(B(s))\,ds,\tag{25}\end{align*}
+where $\Delta F$ denotes the weak Laplacian. In particular,
+$$F(B(t))-F(B(0))=\int_0^t\nabla F(B(s))\,dB(s)+\frac12\int_0^t\Delta F(B(s))\,ds.\tag{26}$$
+The gradient and Laplacian may be evaluated using any  finite-valued Borel representative and $F$ is evaluated using (3).
 
 </div>

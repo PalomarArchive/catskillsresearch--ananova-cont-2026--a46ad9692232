@@ -1,5 +1,7 @@
 # Brownian increments and elementary Itô calculus
 
+@import "BrownianIncrements_math.txt" {code_block=false}
+
 @import "BrownianIncrements_aisummary.txt" {code_block=false}
 
 @import "BrownianIncrements_ailean.txt" {code_block=false}

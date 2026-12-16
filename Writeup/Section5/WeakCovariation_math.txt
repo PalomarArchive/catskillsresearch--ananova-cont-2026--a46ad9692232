@@ -1,7 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, eq. (12), Theorem 5.1 (itosobolev.tex ll. 847–851) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, Theorem 5.1, eqs. (12)–(13) (itosobolev.tex ll. 843–854)**
 
-$[\nabla F(\omega),\omega]_\pi(t):=\lim_m[\nabla F_m(\omega),\omega]_\pi(t)$ along an approximating sequence.
+For every $t\in[0,T]$, the limits
+\begin{align*}
+\int_0^t\nabla F(\omega(s))\,d^\pi\omega(s)
+&:=\lim_{m\to\infty}\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s),\tag{11}\\
+[\nabla F(\omega),\omega]_\pi(t)
+&:=\lim_{m\to\infty}[\nabla F_m(\omega),\omega]_\pi(t)\tag{12}\end{align*}
+exist and are independent of the approximating sequence. The convergence in (12) holds in total variation on $[0,T]$, and
+$$[\nabla F(\omega),\omega]_\pi(t)=\int_0^t
+\left\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),d[\omega]_\pi(s)\right\rangle.\tag{13}$$
 
 </div>

@@ -1,5 +1,7 @@
 # Theorem 5.1: proof steps
 
+@import "Theorem51Steps_math.txt" {code_block=false}
+
 @import "Theorem51Steps_aisummary.txt" {code_block=false}
 
 @import "Theorem51Steps_ailean.txt" {code_block=false}

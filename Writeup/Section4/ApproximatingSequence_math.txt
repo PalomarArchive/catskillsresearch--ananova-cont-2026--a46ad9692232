@@ -1,7 +1,12 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, eq. (8) (itosobolev.tex ll. 490–495) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Definition 4.3, eq. (8) (itosobolev.tex ll. 488–495)**
 
-An approximating sequence for $F$ along $(\omega,\pi)$: $F_m\in C^2_b\cap W^{2,1}$ with $F_m(\omega(t))\to F(\omega(t))$ for every $t\in[0,T]$ and $\|\nabla^2F_m-\nabla^2F\|_{W^0_{\omega,\pi}}\to0$.
+for which there
+exists a sequence $(F_m)_{m\geq1}\subset C_b^2(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ satisfying
+$$\begin{aligned}
+F_m(\omega(t))&\longrightarrow F(\omega(t)),\qquad t\in[0,T],\\
+\|\nabla^2F_m-\nabla^2F\|_{W^0_{\omega,\pi}}&\longrightarrow0.
+\end{aligned}\tag{8}$$
 
 </div>

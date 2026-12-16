@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Theorem 2.6 (itosobolev.tex ll. 256–262)**
+
+**Theorem 2.6 ([Ste70]).** Let $k$ be a positive integer and $1<p<+\infty$, then
+$$
+\mathcal{L}^p_{k}({\mathbb{R}}^d) = W^{k, p}({\mathbb{R}}^d).
+$$
+In the sense that $F\in \mathcal{L}^p_{k}({\mathbb{R}}^d)$ if and only if $F\in W^{k, p}({\mathbb{R}}^d)$ and the norms $\|\cdot \|_{\mathcal{L}^p_{k}({\mathbb{R}}^d)}$ and $\|\cdot\|_{W^{k, p}({\mathbb{R}}^d)}$ are equivalent.
+
+</div>

@@ -1,7 +1,12 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, eqs. (37)–(38) (AppendixB.tex) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, Appendix B, eq. (38) (AppendixB.tex ll. 37–43)**
 
-Taking expectations and summing over the partition, $\sum_i\mathbb E_xY_i^a\le C|\pi_n|^{a-1}\int_0^{cT}P_s(h^a)(x)\,ds$, finite off a polar set by Lemma A.1.
+Summing (37) for $a=r$, we obtain
+\begin{align*}
+\sum_i\mathbb E_x[Y_i(h)^r]
+&\leq C|\pi_n|^{r-1}\sum_i\int_0^{c\Delta t_i^n}P_{t_i^n+s}(h^r)(x)\,ds\\
+&\leq C|\pi_n|^{r-1}\int_0^{cT}P_s(h^r)(x)\,ds.\tag{38}\end{align*}
+For the last inequality, set $s=cu$ and use $p_{t_i^n+cu}\leq c^{d/2}p_{c(t_i^n+u)}$, $0<u\leq\Delta t_i^n$, and sum over the disjoint intervals $[t_i^n,t_{i+1}^n]$. Lemma A.1 shows that the last potential is finite outside a polar set.
 
 </div>

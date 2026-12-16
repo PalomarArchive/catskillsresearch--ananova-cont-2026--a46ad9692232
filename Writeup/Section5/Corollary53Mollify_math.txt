@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, proof of Corollary 5.3, the mollification estimates (itosobolev.tex ll. 940–944)**
+
+By Lebesgue differentiation, $u_m\to0$ almost everywhere in $\mathbb R^d$ and hence $u_m(B(s))\to0$ for Lebesgue-almost every $s$, almost surely. Moreover
+$$
+u_m\leq C M(|\nabla^2 F|)+|\nabla^2 F|=:G\quad\text{a.e.},
+$$
+where $G\in L^p(\mathbb R^d)$ by the maximal inequality.
+
+</div>

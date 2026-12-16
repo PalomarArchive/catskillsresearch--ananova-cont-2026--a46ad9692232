@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, cubes or balls $Q$ (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, cubes or balls $Q$ (itosobolev.tex ll. 115–119)**
 
-The pointwise inequalities of §2.1 are stated for a set $Q$ that is either a cube or a ball in $\mathbb R^d$, containing the two points under comparison. Both open and closed, Euclidean balls and axis-parallel cubes are included.
+Let $Q\subset\mathbb R^d$ be a cube or a ball. For $h\in L^1(Q)$ and
+$\alpha>0$, write
+$$
+I_Q^\alpha h(x):=\int_Q\frac{|h(z)|}{|x-z|^{d-\alpha}}\,dz.
+$$
 
 </div>

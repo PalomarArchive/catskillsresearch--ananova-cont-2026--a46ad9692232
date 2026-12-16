@@ -1,5 +1,7 @@
 # The domination (41) for the three interval rewards
 
+@import "AppendixBEq41Rewards_math.txt" {code_block=false}
+
 @import "AppendixBEq41Rewards_aisummary.txt" {code_block=false}
 
 @import "AppendixBEq41Rewards_ailean.txt" {code_block=false}

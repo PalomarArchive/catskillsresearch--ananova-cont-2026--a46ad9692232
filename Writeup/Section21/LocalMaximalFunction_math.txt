@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, $M_R f$ and $Mf$ (itosobolev.tex ll. 137–141) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, $M_R f$ and $Mf$ (itosobolev.tex ll. 137–141)**
 
-The truncated Hardy–Littlewood maximal function is $M_R f(x)=\sup_{r<R}\,\mathrm{avg}_{B(x,r)}|f|$.
+Recall the Hardy--Littlewood maximal functions
+$$
+M_Rf(x):=\sup_{0<r\leq R}\fint_{B(x,r)}|f(y)|\,dy,
+\qquad Mf(x):=\sup_{r>0}\fint_{B(x,r)}|f(y)|\,dy.
+$$
 
 </div>

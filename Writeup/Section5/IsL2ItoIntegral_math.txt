@@ -1,0 +1,10 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, proof of Proposition 5.4, the smooth Itô martingales (FPSrecovered.tex ll. 4–7)**
+
+It remains to establish stochastic integrability of the weak gradient and identify the pathwise integral. Define the smooth Ito martingales
+$$
+J_m(t)=\int_0^t\nabla F_m(B(s))\,dB(s).
+$$
+
+</div>

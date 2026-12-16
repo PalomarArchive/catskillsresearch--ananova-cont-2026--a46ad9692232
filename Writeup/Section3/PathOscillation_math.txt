@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, eq. (6) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, eq. (6) (itosobolev.tex ll. 325–330)**
 
-Along the sequence $\pi_n$, the path oscillation on each increment is required to vanish as $n\to\infty$: the path does not oscillate more than the mesh on the intervals of $\pi_n$. This is assumed throughout §3 once it has been stated.
+In the sequel we will fix a sequence of partitions $\pi$ and assume that
+\begin{align*}
+osc(\omega, \pi_n) :=\max_{i=\overline{0,\, m(n)-1}}\sup_{t\in [t^n_i, t^n_{i+1}]}|\omega(t) - \omega(t^n_i)| \rightarrow 0.\tag{6}\end{align*}
+
+Alternatively we can assume $|\pi_n| \rightarrow 0$, where $|\pi_n| := \sup\{|t_{i + 1}^n - t_i^n|, i = 0, \ldots, m(n)-1 \}$ denotes the mesh size of the partition $\pi_n$. This will imply (6) due to the continuity of $\omega.$
 
 </div>

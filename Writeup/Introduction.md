@@ -17,9 +17,12 @@ does this writeup: after this introduction come the preliminaries (the
 shared `Basic/` modules), then §2.1–§5, Appendices A–C, and a final chapter
 of stochastic-integration infrastructure. Each chapter opens with a short
 orientation and a graph of its Lean modules, followed by one subsection per
-Lean file. Each subsection has three parts. A green box restates, in our own
-words, the part of v3 that the module formalizes, with its v3 page and TeX
-lines; it is an *AI paraphrase*, not a quotation, and is marked as such. Next
+Lean file. Each subsection has three parts. A green box quotes verbatim the
+passage of v3 that the module formalizes, with its v3 page and the TeX file
+and lines it is taken from; only non-printing markup is dropped, and
+cross-references and citations show v3's printed numbers and labels. Only the
+library root and the type alias `Basic/Rd`, which no passage of v3 states,
+have no box. Next
 comes an *AI Lean-to-English translation* of every declaration in the file,
 with alignment notes recording readings and proof-route differences. Last,
 the complete Lean source is reproduced, with a hyperlink to the file on GitHub
@@ -354,7 +357,7 @@ and scott1964 pipelines.
 Lars Warren Ericson directed and reviewed the development and takes
 responsibility for the mathematical claims. As recorded in
 `scripts/ai_model_cards.py`, AI assistance came from Grok Bot
-[@ai-grok-bot]. Grok Bot wrote the paraphrased paper boxes and the
+[@ai-grok-bot]. Grok Bot selected the v3 passages quoted in the paper boxes and wrote the
 mathematical-English module summaries from the Lean source. Following COPE
 guidance [@COPE24], no AI system is listed as an author.
 

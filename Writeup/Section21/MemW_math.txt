@@ -1,7 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, $W^{k,p}(\mathbb R^d)$ (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, $W^{k,p}(\mathbb R^d)$ (itosobolev.tex ll. 96–99)**
 
-The Sobolev space $W^{k,p}(\mathbb R^d)$ consists of functions in $L^p$ all of whose weak derivatives up to order $k$ also lie in $L^p$.
+For $k\in \mathbb {N} ,p\in [1,\infty ],$ denote by $W^{k,p}({\mathbb{R}}^d)$  the Sobolev space of functions $f\in L^p({\mathbb{R}}^d)$ such that for every multi-index $\alpha=(\alpha_1, \ldots, \alpha_d)\in \mathbf{N}^d$ with $|\alpha|:=\alpha_1\,+ \ldots\,+\, \alpha_d\leq k$,
+$$
+D^{\alpha }f=\frac {\partial ^{|\alpha |}f} { \partial x_{1}^{\alpha _{1}} \dots \partial x_{d}^{\alpha _{d}} }\in L^p({\mathbb{R}}^d).
+$$
 
 </div>

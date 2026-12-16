@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, the three convergences for $h\in L^r$ (AppendixB.tex ll. 84–88)**
+
+By linearity, the supremum in $t$ of the difference between each partial sum for $h$ and for $h_j$ is bounded by the terminal nonnegative sum for $|h-h_j|$. Applying (41) to this difference for every $j$ gives
+$$
+\lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
+$$
+almost surely. The time integral errors also tend to zero uniformly in $t$. Taking a countable union of the exceptional polar sets proves all three convergences for $h\in L^r$. Applying the first convergence to $|h|$ yields (18).
+
+</div>

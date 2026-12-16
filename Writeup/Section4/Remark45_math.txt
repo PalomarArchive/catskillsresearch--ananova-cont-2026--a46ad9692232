@@ -1,7 +1,27 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 15, Remark 4.5, pp. 15–17 (itosobolev.tex ll. 664–824) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 16, Remark 4.5, left sums and covariation sums (itosobolev.tex ll. 782–802)**
 
-In dimension one $L^{\pi_n}_\omega$ equals, for almost every level, half the sum of the forward and backward discrete local times of Davis–Obłój–Siorpaes, so the two pathwise constructions agree whenever both apply; the left Riemann sums and covariation sums of $F'$ converge for $F\in W^{2,1}(\mathbb R)$ along paths with the stated local-time bounds.
+For $F\in W^2_{\omega,\pi}$, the one-dimensional integral and
+covariation in Theorem 5.1 also agree with the
+usual limits of left sums and covariation sums along $\pi$. To see this,
+write $H=F-F_m$ with $(F_m)$ as in Definition 4.3.
+Since $H'$ is absolutely continuous, for any completed increment
+from $a$ to $b$ we have
+\begin{align*}
+|(H'(b)-H'(a))(b-a)|
+&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du,\\
+|H(b)-H(a)-H'(a)(b-a)|
+&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du.
+\end{align*}
+In each case the sum over completed increments is bounded by
+$$
+\int_{\mathbb R}|H''(u)|L^{\pi_n}_\omega(u)\,du.
+$$
+For fixed $m$, the contribution of the single truncated increment
+at $t$ tends to zero by continuity of $H$ and $H'$ and
+(6). Using the telescoping sum for the second estimate,
+then taking the limsup in $n$ and letting $m\to\infty$ in
+(8), proves the two identifications.
 
 </div>

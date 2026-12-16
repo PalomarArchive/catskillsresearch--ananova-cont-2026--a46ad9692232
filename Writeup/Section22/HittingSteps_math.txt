@@ -1,0 +1,19 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Section 2.2, polarity and $B_{1,2}$-capacity (itosobolev.tex ll. 282–294)**
+
+For Borel sets, Brownian polarity is equivalent to vanishing capacity for
+the Dirichlet form of Brownian motion; see [FOT11, Theorem 4.2.1 and
+Section 4.2]. This is equivalent to vanishing
+Bessel $(1,2)$-capacity: the Brownian $1$-resolvent kernel is a constant
+multiple of a spatial rescaling of $g_2=g_1*g_1$, and the corresponding
+energy capacity has the same null sets as $B_{1,2}$, since the kernels
+are comparable near the origin and bounded away from the origin, by the dual
+characterization of Bessel capacity [AH96, Sections 2.5--2.6].
+Equivalently, the Brownian Dirichlet-form norm and the Bessel $L^2_1$
+norm are equivalent on $W^{1,2}(\mathbb R^d)$. Thus $E$ is polar if and
+only if it is $(1,2)$-polar. Here and below, polarity refers to hitting at
+positive times; using a fixed positive time horizon or the infinite time
+horizon yields the same polar sets.
+
+</div>

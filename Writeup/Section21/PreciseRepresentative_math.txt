@@ -1,7 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, eq. (3), precise representative (itosobolev.tex ll. 106–108) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, eq. (3) (itosobolev.tex ll. 103–113)**
 
-The precise representative of a locally integrable function $g$ is $\tilde g(x)=\limsup_{r\to 0}\,\mathrm{avg}_{B(x,r)}g$. At every Lebesgue point this coincides with the Lebesgue value of $g$.
+For a Sobolev function $f\in W^{k,p}(\mathbb R^d)$, we use the precise
+representatives of $f$ and its weak derivatives wherever the following
+limits exist and are finite:
+$$D^\alpha f(x)=\lim_{r\downarrow0}\fint_{B(x,r)}D^\alpha f(y)\,dy,
+\qquad |\alpha|\leq k.\tag{3}$$
+In particular these representatives are defined at Lebesgue points.
+Values at other points, where the limits do not exist or are infinite,
+are not specified by this convention. In statements involving only
+Lebesgue integration, any Borel representative may be used.
 
 </div>

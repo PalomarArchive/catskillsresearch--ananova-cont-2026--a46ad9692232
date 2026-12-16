@@ -1,0 +1,11 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, proof of Lemma A.1 (AppendixA.tex ll. 26–32)**
+
+*Proof.* For $d=1$ the assertion is immediate. For $d\geq2$, the behaviour of the Bessel kernel $g_2$ at the origin (see (4)) gives
+$$
+\nu(|z|)\leq C_d(1+g_2(z)),\qquad z\ne0.
+$$
+If $E_N=\{x:(g_2*|h|)(x)>N\}$, the definition of Bessel capacity yields $B_{2,1}(E_N)\leq \|h\|_{L^1}/N$. Thus the set $E=\{x:(g_2*|h|)(x)=\infty\}$ has zero $(2,1)$-capacity. By [AM71, Theorem 1], it has zero $(1,2)$-capacity and is polar. The inequality above gives the first assertion, and (31) gives (33).
+
+</div>

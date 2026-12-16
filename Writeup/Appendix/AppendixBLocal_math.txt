@@ -1,7 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AppendixB.tex) (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AppendixB.tex ll. 90–94)**
 
-For $h\in L^p_{\rm loc}$, apply the $L^r$ case to $h\mathbf 1_{B(0,R)}$; the path stays in a bounded set, and (18) follows from (17).
+Finally, if $h\in L^p_{\rm loc}(\mathbb R^d)$, set $h_R=h1_{\overline B(0,R)}$, $R\in\mathbb N$, $R\geq1$. Each $h_R\in L^r$, so outside a countable union of polar sets of starting points the preceding conclusions hold almost surely simultaneously for all $R$. By continuity, almost every Brownian path stays in $\overline B(0,R)$ on $[0,T]$ for some integer $R$. Since $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to0$, for all sufficiently large $n$ we have
+$$
+Q_i^n\subseteq\overline B(0,R+1),\qquad 0\leq i<m(n).
+$$
+On that event, for all sufficiently large $n$, all the sums and time integrals for $h$ equal those for $h_{R+1}$. The conclusion follows from the convergence for $h_{R+1}$. This completes the proof.
 
 </div>

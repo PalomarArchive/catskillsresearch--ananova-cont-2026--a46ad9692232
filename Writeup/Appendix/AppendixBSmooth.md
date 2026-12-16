@@ -1,5 +1,7 @@
 # Weighted right-endpoint sums for continuous integrands
 
+@import "AppendixBSmooth_math.txt" {code_block=false}
+
 @import "AppendixBSmooth_aisummary.txt" {code_block=false}
 
 @import "AppendixBSmooth_ailean.txt" {code_block=false}

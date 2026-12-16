@@ -1,5 +1,7 @@
 # Dimension one: $\mathbb R^1\cong\mathbb R$
 
+@import "DimOne_math.txt" {code_block=false}
+
 @import "DimOne_aisummary.txt" {code_block=false}
 
 @import "DimOne_ailean.txt" {code_block=false}

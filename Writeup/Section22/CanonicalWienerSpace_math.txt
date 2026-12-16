@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Section 2.2, canonical Wiener space (AI paraphrase)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Section 2.2, canonical Wiener space (itosobolev.tex l. 274)**
 
-The canonical space is $\Omega=C([0,T],\mathbb R^d)$ with its Borel $\sigma$-algebra, $B$ the coordinate process, and $\mathbb P_x$ the law of $d$-dimensional Brownian motion starting at $x$.
+Hereafter, we denote $\Omega:=C([0, T], {\mathbb{R}}^d)$, let $B$ be the canonical coordinate process on $\Omega$ and $\mathbb{P}_x$ be the law of Brownian motion starting at $x$.
 
 </div>

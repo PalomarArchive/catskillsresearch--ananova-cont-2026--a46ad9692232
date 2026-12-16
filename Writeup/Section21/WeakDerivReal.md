@@ -1,5 +1,7 @@
 # Weak derivatives on the line
 
+@import "WeakDerivReal_math.txt" {code_block=false}
+
 @import "WeakDerivReal_aisummary.txt" {code_block=false}
 
 @import "WeakDerivReal_ailean.txt" {code_block=false}
