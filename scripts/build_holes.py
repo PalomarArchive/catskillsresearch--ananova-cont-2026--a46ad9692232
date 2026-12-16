@@ -182,6 +182,7 @@ VERIFIED: set[str] = {
     "Appendix.AppendixBFluctuation",
     "Appendix.AppendixBDomination",
     "Appendix.AppendixBTimeFluct",
+    "Appendix.AppendixBEq41",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -272,6 +273,7 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.AppendixBFluctuation": "Theorem 5.2 / App. B fluctuations, novel proof (subgoals)",
     "Appendix.AppendixBDomination": "Theorem 5.2 / App. B time integrals toward eq. (41), novel proof (subgoals)",
     "Appendix.AppendixBTimeFluct": "Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), novel proof (subgoals)",
+    "Appendix.AppendixBEq41": "Theorem 5.2 / App. B eq. (41), novel proof",
     "Main.Remark54": "Remark 5.4",
 }
 
