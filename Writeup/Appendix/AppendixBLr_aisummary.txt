@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B: the three convergences for h in L^r (novel proof) "For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...".
+"For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...".

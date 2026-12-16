@@ -31,7 +31,7 @@ open itoL2 itoIncrement itoMaximal generalLocalIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- Time sections of a progressive process are a.e. measurable on `(0, T]`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): Time sections of a progressive process are a.e. measurable on `(0, T]`. -/
 theorem aemeasurable_section {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ)
     (hT : 0 ≤ T) (ω : CanonicalWienerSpace d T) :
     AEMeasurable (fun u => θ u ω) (volume.restrict (Ioc 0 T)) := by
@@ -43,7 +43,7 @@ theorem aemeasurable_section {θ : ℝ → CanonicalWienerSpace d T → Rd d} (h
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu
   rw [projIcc_of_mem hT ⟨hu.1.le, hu.2⟩]
 
-/-- `sup_{t ≤ T} |X(t)|` is a.e. measurable for a.e. continuous `X`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): `sup_{t ≤ T} |X(t)|` is a.e. measurable for a.e. continuous `X`. -/
 theorem aemeasurable_iSup_Icc_enorm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : ℝ → Ω → ℝ} (hX : ∀ t ∈ Icc 0 T, AEMeasurable (X t) μ)
     (hc : ∀ᵐ ω ∂μ, ContinuousOn (fun t => X t ω) (Icc 0 T)) :
@@ -66,7 +66,7 @@ theorem aemeasurable_iSup_Icc_enorm {Ω : Type*} [MeasurableSpace Ω] {μ : Meas
     exact hclosed.closure_subset_iff.2 hsub
       (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
 
-/-- If `P(s_k) ≤ δ` for all `k ≥ M`, then `P(eventually s_k) ≤ δ`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): If `P(s_k) ≤ δ` for all `k ≥ M`, then `P(eventually s_k) ≤ δ`. -/
 theorem measure_eventually_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {s : ℕ → Set Ω} {M : ℕ} {δ : ℝ≥0∞} (h : ∀ k ≥ M, μ (s k) ≤ δ) :
     μ {ω | ∀ᶠ k in atTop, ω ∈ s k} ≤ δ := by
@@ -78,7 +78,7 @@ theorem measure_eventually_le {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
   exact iSup_le fun n => (measure_mono (iInter₂_subset (max n M) (le_max_left _ _))).trans
     (h _ (le_max_right _ _))
 
-/-- **Energy of differences is Cauchy in probability** when the terminal values are Cauchy in
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): **Energy of differences is Cauchy in probability** when the terminal values are Cauchy in
 `L¹`. -/
 theorem energy_cauchy_in_prob (x : Rd d) {θs : ℕ → ℝ → CanonicalWienerSpace d T → Rd d}
     {Js : ℕ → ℝ → CanonicalWienerSpace d T → ℝ}
@@ -166,7 +166,7 @@ theorem energy_cauchy_in_prob (x : Rd d) {θs : ℕ → ℝ → CanonicalWienerS
     _ ≤ δ := min_le_left _ _
 
 
-/-- **Fatou in probability**: if moreover `θ_m → θ` for `ds ⊗ dP`-a.e. `(s, ω)`, then
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): **Fatou in probability**: if moreover `θ_m → θ` for `ds ⊗ dP`-a.e. `(s, ω)`, then
 `∫_0^T |θ - θ_m|² → 0` in probability. -/
 theorem energy_sub_tendsto_in_prob (x : Rd d) (hT : 0 ≤ T)
     {θs : ℕ → ℝ → CanonicalWienerSpace d T → Rd d}
@@ -204,7 +204,7 @@ theorem energy_sub_tendsto_in_prob (x : Rd d) (hT : 0 ≤ T)
       _ = liminf (fun k => energy (fun u ω => θs k u ω - θs m u ω) T ω) atTop := rfl
   exact eventually_lt_of_lt_liminf (lt_of_lt_of_le hlt hfat)
 
-/-- Under the same hypotheses, `∫_0^T |θ|² < ∞` almost surely. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): Under the same hypotheses, `∫_0^T |θ|² < ∞` almost surely. -/
 theorem ae_energy_lt_top (x : Rd d) (hT : 0 ≤ T)
     {θs : ℕ → ℝ → CanonicalWienerSpace d T → Rd d}
     {Js : ℕ → ℝ → CanonicalWienerSpace d T → ℝ} {θ : ℝ → CanonicalWienerSpace d T → Rd d}
@@ -249,12 +249,13 @@ theorem ae_energy_lt_top (x : Rd d) (hT : 0 ≤ T)
         (ENNReal.add_lt_top.2 ⟨hle.trans_lt ENNReal.one_lt_top, hω⟩)
 
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): helper lemma `energy_sub_comm`. -/
 theorem energy_sub_comm (a b : ℝ → CanonicalWienerSpace d T → Rd d) :
     energy (fun u ω => a u ω - b u ω) = energy (fun u ω => b u ω - a u ω) := by
   funext t ω
   exact lintegral_congr fun u => by rw [enorm_sub_rev]
 
-/-- Convergence in probability of nonnegative variables gives `E min(X_m, K) → 0`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): Convergence in probability of nonnegative variables gives `E min(X_m, K) → 0`. -/
 theorem tendsto_lintegral_min {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] {X : ℕ → Ω → ℝ≥0∞} (hX : ∀ m, Measurable (X m))
     (h : ∀ η : ℝ≥0∞, 0 < η → Tendsto (fun m => μ {ω | η < X m ω}) atTop (𝓝 0))
@@ -283,7 +284,7 @@ theorem tendsto_lintegral_min {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
     _ ≤ δ / 2 + δ / 2 := add_le_add le_rfl hm
     _ = δ := ENNReal.add_halves δ
 
-/-- **Limits of `L²` Itô integrals.** If `J_m = ∫ θ_m dB` are continuous `L²` Itô integrals with
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, limits of L² Itô integrals): **Limits of `L²` Itô integrals.** If `J_m = ∫ θ_m dB` are continuous `L²` Itô integrals with
 `J_m(T)` Cauchy in `L¹(P)` and `θ_m → θ` for `ds ⊗ dP`-a.e. `(s, ω)`, with `θ` progressive,
 then `θ` has a general local Itô integral `J` and `J_m → J` uniformly on `[0, T]` in
 probability. -/

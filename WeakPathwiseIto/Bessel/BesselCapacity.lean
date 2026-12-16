@@ -872,7 +872,7 @@ capacities for potentials of functions in Lebesgue classes", Math. Scand. 26 (19
 def measurePotential (d : ℕ) (β : ℝ) (μ : Measure (Rd d)) (z : Rd d) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal (besselKernel d β (z - y)) ∂μ
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0a, our own step: the Beta integral
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0a, our own step: the Beta integral
 `B(1/2, 1/2) = Γ(1/2)² / Γ(1) = π`, as `∫_0^1 t^{-1/2} (1 - t)^{-1/2} dt = π`, used for the
 semigroup law `g_1 ⋆ g_1 = g_2` (S0)). -/
 theorem lintegral_Ioo_beta_half :
@@ -907,7 +907,7 @@ theorem lintegral_Ioo_beta_half :
     ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
       (Eventually.of_forall hnn))]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0b1, our own step: the scaled Beta integral
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0b1, our own step: the scaled Beta integral
 `∫_0^s a^{-1/2} (s - a)^{-1/2} da = π` for `s > 0`, by `a = s t` and S0a). -/
 theorem lintegral_Ioo_rpow_neg_half_mul_sub {s : ℝ} (hs : 0 < s) :
     ∫⁻ a in Ioo (0 : ℝ) s, ENNReal.ofReal (a ^ (-(1 / 2) : ℝ) * (s - a) ^ (-(1 / 2) : ℝ)) =
@@ -958,7 +958,7 @@ theorem lintegral_Ioo_rpow_neg_half_mul_sub {s : ℝ} (hs : 0 < s) :
     ofReal_integral_eq_lintegral_ofReal hfi ((ae_restrict_iff' measurableSet_Ioc).2
       (Eventually.of_forall hnns))]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0b, our own step: for measurable `F ≥ 0`,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0b, our own step: for measurable `F ≥ 0`,
 `∫_0^∞ ∫_0^∞ a^{-1/2} b^{-1/2} F(a + b) db da = π ∫_0^∞ F(s) ds`; shift `s = a + b`, Tonelli,
 and S0b1 for the inner integral over `0 < a < s`). -/
 theorem lintegral_Ioi_rpow_neg_half_mul_comp_add {F : ℝ → ℝ≥0∞} (hF : Measurable F) :
@@ -1026,7 +1026,7 @@ theorem lintegral_Ioi_rpow_neg_half_mul_comp_add {F : ℝ → ℝ≥0∞} (hF : 
   simp only [step4]
   rw [lintegral_indicator measurableSet_Ioi, lintegral_const_mul _ (hF)]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0c, our own step: Gaussian convolution, for
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0c, our own step: Gaussian convolution, for
 `a, b > 0`, `∫ e^{-π|x-y|²/a} e^{-π|y|²/b} dy = (ab/(a+b))^{d/2} e^{-π|x|²/(a+b)}`, by
 completing the square and `∫ e^{-π|y|²/δ} dy = δ^{d/2}`). -/
 theorem lintegral_exp_mul_exp_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : Rd d) :
@@ -1064,7 +1064,7 @@ theorem lintegral_exp_mul_exp_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : Rd 
   rw [← ofReal_integral_eq_lintegral_ofReal hfi
     (Eventually.of_forall fun y => (mul_pos (Real.exp_pos _) (Real.exp_pos _)).le), hint]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0d, our own step: off the origin the subordination
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0d, our own step: off the origin the subordination
 integrand of `g_α` is integrable in `δ`; by `e^{-u} ≤ d!/u^d` it is dominated by a constant times
 `δ^{(α+d)/2-1} e^{-δ/(4π)}`). -/
 theorem integrableOn_besselKernel_slice {α : ℝ} (hα : 0 < α) {x : Rd d} (hx : x ≠ 0) :
@@ -1118,7 +1118,7 @@ theorem integrableOn_besselKernel_slice {α : ℝ} (hα : 0 < α) {x : Rd d} (hx
         mul_le_mul_of_nonneg_right hexp hE
     _ = _ := by ring
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
+/-- **Subgoal** (Lemma A.1 proof, AM route, S0: the semigroup law `g_1 ⋆ g_1 = g_2` holds at
 every point off the origin. Sketch: both sides are given by the subordination integral in `δ`;
 Tonelli and the Gaussian convolution `e^{-π|·|²/δ₁} ⋆ e^{-π|·|²/δ₂}` reduce the left side to
 the profile integral defining `g_2(x)`, finite for `x ≠ 0` ([AM71] §1, p. 875)). -/
@@ -1253,7 +1253,7 @@ theorem besselKernel_conv_eq_of_ne {x : Rd d} (hx : x ≠ 0) :
     ring
   rw [step1, step2, step4, hg2, ← mul_assoc, hc]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S1, duality: if `ν` is a finite measure carried by
+/-- **Subgoal** (Lemma A.1 proof, AM route, S1, duality: if `ν` is a finite measure carried by
 `L` and `g_2 ⋆ ν ≤ M < ∞` a.e., then `ν(ℝ^d) ≤ M · B_{2,1}(L)`. Sketch: for every test
 function `h` of `B_{2,1}(L)`, by Tonelli
 `ν(ℝ^d) ≤ ∫ g_2 ⋆ h dν = ∫ h(y) ∫ g_2(x - y) dν(x) dy ≤ M ‖h‖_1`; take the infimum
@@ -1314,7 +1314,7 @@ theorem mass_le_mul_besselCapacity_two_one {ν : Measure (Rd d)} [IsFiniteMeasur
   refine ENNReal.div_le_of_le_mul ?_
   simpa [mul_comm] using key h hm h0 ht
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2a: `g_α` is radially nonincreasing,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2a: `g_α` is radially nonincreasing,
 `|z| ≤ |w|`, `z ≠ 0` gives `g_α(w) ≤ g_α(z)`. Sketch: every slice
 `e^{-π|z|²/δ}` of the subordination integral is nonincreasing in `|z|` ([AM71] §1, p. 875)). -/
 theorem besselKernel_le_of_norm_le {α : ℝ} (hα : 0 < α) {z w : Rd d} (hz : z ≠ 0)
@@ -1356,7 +1356,7 @@ theorem besselKernel_le_of_norm_le {α : ℝ} (hα : 0 < α) {z w : Rd d} (hz : 
   · rw [integral_undef hiw]
     exact setIntegral_nonneg measurableSet_Ioi fun δ hδ => hknn z δ hδ
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2b, the reflection lemma [AM71] (2.8), p. 883:
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2b, the reflection lemma [AM71] (2.8), p. 883:
 let `σ` be the reflection in the hyperplane `⟪y, e⟫ = c` and `P₊ = {⟪y, e⟫ ≥ c}`. If
 `f ≥ 0` satisfies `f(σ y) ≤ f(y)` for a.e. `y ∈ P₊`, then `g_α ⋆ f(σ x) ≤ g_α ⋆ f(x)` for
 `x ∈ P₊`. Sketch: pair `y ∈ P₊` with `σ y`; with `a = g_α(x - y) ≥ b = g_α(σx - y)` (S2a)
@@ -1474,7 +1474,7 @@ theorem lintegral_besselKernel_reflect_le {α : ℝ} (hα : 0 < α) {e : Rd d} (
       exact mul_le_mul_left (hba hyP) _
     · rw [indicator_of_notMem hyP, indicator_of_notMem hyP]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2c, the cone cover in the proof of [AM71]
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2c, the cone cover in the proof of [AM71]
 Thm. 2.3, p. 884: `ℝ^d` is a finite disjoint union of measurable cones of aperture `π/3`
 with vertex `0`; two points of one cone with `|y| ≤ |z|` satisfy `|z - y| ≤ |z|`. Sketch:
 cover the unit sphere by finitely many caps of angular radius `π/6` (compactness) and
@@ -1572,7 +1572,7 @@ theorem exists_cone_partition : ∃ (N : ℕ) (C : Fin N → Set (Rd d)),
     · exact hgeom y z _ hy'.1 hz'.1 hy'.2 hz'.2 hyz
     · exact hy'.elim
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side"
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2d, the step "`g_1 ⋆ ν_i` is larger on that side"
 in the proof of [AM71] Thm. 2.3, p. 884: if a finite `ν` is carried by the half-space
 `P₊ = {⟪w, e⟫ ≥ c}` then `g_1 ⋆ ν(σ y) ≤ g_1 ⋆ ν(y)` for a.e. `y ∈ P₊`, `σ` the reflection in
 `⟪y, e⟫ = c`. Sketch: for `y, w ∈ P₊`, `|σ y - w|² = |y - w|² + 4(⟪y,e⟫ - c)(⟪w,e⟫ - c)`, so
@@ -1607,7 +1607,7 @@ theorem measurePotential_reflect_le {e : Rd d} (he : ‖e‖ = 1) {c : ℝ}
     nlinarith
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h2
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2e, the bisector step in the proof of [AM71]
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2e, the bisector step in the proof of [AM71]
 Thm. 2.3, p. 884: if a finite `ν` is carried by `{w : |w - x'| ≤ |w - x|}` then
 `g_1 ⋆ (g_1 ⋆ ν)(x) ≤ g_1 ⋆ (g_1 ⋆ ν)(x')`. Sketch: that set is the closed half-space on the
 side of `x'` of the bisector `⟪y, e⟫ = c` of `x, x'`, `e = (x' - x)/|x' - x|`, whose
@@ -1653,7 +1653,7 @@ theorem lintegral_potential_le_of_nearer {ν : Measure (Rd d)} [IsFiniteMeasure 
     (hside x' (by rw [sub_self, norm_zero]; exact norm_nonneg _))
   rwa [hσx] at this
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2f, our own step for the closed cones used in the
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2f, our own step for the closed cones used in the
 proof of [AM71] Thm. 2.3, p. 884: the cone inequality of S2c passes to the closure,
 `y, z ∈ closure C` gives `|z - y| ≤ max(|y|, |z|)`. Sketch: the symmetric form holds on `C × C`
 by S2c and `le_total`, and is a closed condition; `closure (C × C) = closure C × closure C`). -/
@@ -1674,7 +1674,7 @@ theorem norm_sub_le_max_of_mem_closure {C : Set (Rd d)}
   have hmem : (y, z) ∈ S := closure_minimal hCS hSc hyz
   simpa only [hS, Set.mem_ofPred_eq] using hmem
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S2, the boundedness principle [AM71] Thm. 2.3,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S2, the boundedness principle [AM71] Thm. 2.3,
 pp. 883–884, at `p = 2`, `k_1 = k_2 = g_1`: there is `Q` depending only on `d` such that
 `u = g_1 ⋆ (g_1 ⋆ ν) ≤ M` on `supp ν` gives `u ≤ Q M` everywhere. Sketch: at `x`, split `ν`
 over the translated cones `x + C_i` (S2c); for each nonzero piece `ν_i` take `x_i ∈ supp ν_i`
@@ -1757,7 +1757,7 @@ theorem lintegral_potential_le_of_le_on_support : ∃ Q : ℝ≥0, ∀ (ν : Mea
       ≤ ∑ _i : Fin N, M := Finset.sum_le_sum fun i _ => hpiece i
     _ = ((N : ℝ≥0) : ℝ≥0∞) * M := by simp
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3a, [AM71] §1, p. 878 (`g_α` is continuous off
 the origin), used for `ψ_ε ⋆ g_α → g_α` in Prop. 2.1: `g_α` is continuous at every `x ≠ 0`.
 Sketch: for `|y| ≥ |x|/2` the subordination integrand is dominated by the slice at `x/2`,
 which is integrable (`integrableOn_besselKernel_slice`); continuity of parametric integrals). -/
@@ -1796,7 +1796,7 @@ theorem continuousAt_besselKernel {α : ℝ} (hα : 0 < α) {x : Rd d} (hx : x �
   -- step 2: multiply by the normalising constant
   exact (continuousAt_const.mul hcont)
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3b, the hypothesis of [AM71] Prop. 2.1 for
 `k = g_α`, `k(r) ~ r^{-n} ∫_0^r k(t) t^{n-1} dt` as `r → 0` (p. 879), upper half, in volume
 form: `∫_{B(0,R)} g_α ≤ Q₀ R^d g_α(R)` for `0 < R ≤ 1`. Sketch (our own derivation, uniform
 in `α` vs `d`): by subordination and Tonelli, `∫_{B_R} g_α = c ∫_0^∞ e^{-δ/4π} δ^{(α-d)/2-1}
@@ -2052,7 +2052,7 @@ theorem lintegral_ball_besselKernel_le {α : ℝ} (hα : 0 < α) : ∃ Q : ℝ�
         exact add_le_add (hfirst.trans' hsmall) (mul_le_mul' hlarge le_rfl)
     _ = Q * ENNReal.ofReal (R ^ d) * (ENNReal.ofReal c * I) := by rw [hQ]; ring
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3c, the doubling step in the proof of [AM71]
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3c, the doubling step in the proof of [AM71]
 Prop. 2.1, p. 880, `k(r) ≤ n r^{-n} ∫_0^r k(t) t^{n-1} dt ≤ Q k(2r)` for small `r`: there is
 `Q` with `g_α(y) ≤ Q g_α(w)` whenever `y, w ≠ 0`, `|w| ≤ 1` and `|w| ≤ 2|y|`. Sketch: if
 `|y| ≥ |w|` use S2a; else `g_α(y) |B_{|w|/2}| ≤ ∫_{B_{|w|/2}} g_α ≤ ∫_{B_{|w|}} g_α` (S2a,
@@ -2119,7 +2119,7 @@ theorem besselKernel_le_mul_of_norm_le_two_mul {α : ℝ} (hα : 0 < α) : ∃ Q
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg ENNReal.toReal_nonneg (hgn w))] at hkey
   exact hkey.trans (mul_le_mul_of_nonneg_right (by linarith) (hgn w))
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3d, the decay of `g_α` at infinity, [AM71] §1,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3d, the decay of `g_α` at infinity, [AM71] §1,
 p. 878, `g_α(x) ~ |x|^{(α-n-1)/2} e^{-|x|}` as `|x| → ∞`, in the ratio form needed for
 dominated convergence in Prop. 2.1 away from the vertex: there is `Q` with
 `g_α(y) ≤ Q g_α(w)` whenever `|w| ≥ 1` and `|w - y| ≤ 1/2`. Sketch: by S2a it suffices to
@@ -2366,7 +2366,7 @@ theorem besselKernel_le_mul_of_one_le_norm {α : ℝ} (hα : 0 < α) : ∃ Q : �
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by positivity)
     (besselKernel.nonneg hα w))).1 key
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3e, the bound `ψ_ε ⋆ g_α ≤ Q g_α` in the proof of
 [AM71] Prop. 2.1, p. 880, for `Γ_ε = ε Γ` with `Γ ⊆ B(0,1)` of positive measure (in
 particular a truncated right circular cone with vertex `0`):
 `∫_{εΓ} g_α(w + h) dh ≤ Q |εΓ| g_α(w)` for `0 < ε ≤ 1/4`, `w ≠ 0`. Sketch: AM's three
@@ -2466,7 +2466,7 @@ theorem lintegral_smul_besselKernel_le {α : ℝ} (hα : 0 < α) {Γ : Set (Rd d
     refine ENNReal.ofReal_le_ofReal (hdd _ _ hD.le ?_)
     rw [sub_add_cancel_left, norm_neg]; linarith
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3f, `ψ_ε ⋆ g_α(x) → g_α(x)` for `x ≠ 0` in the
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3f, `ψ_ε ⋆ g_α(x) → g_α(x)` for `x ≠ 0` in the
 proof of [AM71] Prop. 2.1, p. 880: for `Γ ⊆ B(0,1)` of positive measure and `w ≠ 0`,
 `|εΓ|⁻¹ ∫_{εΓ} g_α(w + h) dh → g_α(w)` as `ε → 0⁺`. Sketch: continuity of `g_α` at `w`
 (S3a): for `|h| < ε` small, `|g_α(w + h) - g_α(w)| < η`, so the average is within `η`). -/
@@ -2527,7 +2527,7 @@ theorem tendsto_lintegral_smul_besselKernel {α : ℝ} (hα : 0 < α) {Γ : Set 
           exact lintegral_mono_ae ((ae_restrict_mem (hSm ε hε0)).mono fun h hh => (hin h hh).2)
       _ = a + η := hcancel _
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
+/-- **Subgoal** (Lemma A.1 proof, AM route, S3, the cone lemma [AM71] Prop. 2.1, pp. 879–880:
 if `g_α ⋆ f ≥ 1` a.e. on an open set `U` (`f ≥ 0`), then `g_α ⋆ f ≥ 1` everywhere on `U`.
 Sketch (AM's proof): at `x₀ ∈ U` with `g_α ⋆ f(x₀) < ∞` take the truncated right circular
 cone `Γ = {h : |h| < 1, |h| < 2⟪h, v⟫}` and `Γ_ε = εΓ`, so `x₀ + Γ_ε ⊆ U` for small `ε`;
@@ -2695,7 +2695,7 @@ theorem one_le_lintegral_besselKernel_of_ae {α : ℝ} (hα : 0 < α) {f : Rd d 
       · exact ENNReal.Tendsto.mul_const hT (Or.inr hft))
   exact ge_of_tendsto' hlim hone
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4a, after Meyers 1970, proof of Thm. 13
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4a, after Meyers 1970, proof of Thm. 13
 (p. 272; AM Prop. 1.8): probability measures carried by a compact set `L` are sequentially
 compact for weak convergence, and limits are carried by `L`. Sketch: tightness and Prokhorov
 (Meyers: weak compactness of test measures in `𝓛_1⁺`); `L` closed and the portmanteau theorem
@@ -2721,7 +2721,7 @@ theorem exists_tendsto_probabilityMeasure_of_isCompact {L : Set (Rd d)} (hL : Is
   have h := ProbabilityMeasure.le_liminf_measure_open_of_tendsto hlim hL.isClosed.isOpen_compl
   simpa [Function.comp_def, hν] using h
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ)` is
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4b, after Meyers 1970, Lemma 1 (p. 259: `k(ν, μ)` is
 lower semicontinuous on `𝓜⁺ × 𝓜⁺`): the energy `‖g_β ⋆ μ‖_2²` is lower semicontinuous for
 weak convergence. Sketch: `y ↦ g_β(z - y)` is lower semicontinuous and `≥ 0`, so
 `g_β ⋆ μ(z) ≤ liminf g_β ⋆ ν_n(z)` for every `z` (portmanteau); then Fatou). -/
@@ -2772,7 +2772,7 @@ theorem energy_le_liminf {β : ℝ} (hβ : 0 < β) {ν : ℕ → ProbabilityMeas
               (ENNReal.continuous_pow 2).continuousAt
     _ ≤ _ := lintegral_liminf_le fun n => (hpm _).pow_const 2
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4c, our own argument (Meyers 1970 Thm. 15, p. 275,
 characterizes compact sets of infinite capacity instead): a compact set of positive volume
 carries a probability measure of finite energy. Sketch: normalized Lebesgue measure on `L`;
 Young gives `‖g_β ⋆ μ‖_2 ≤ ‖g_β‖_1 |L|^{-1/2}`). -/
@@ -2822,7 +2822,7 @@ theorem exists_probabilityMeasure_energy_lt_top {β : ℝ} (hβ : 0 < β) {L : S
     _ < ⊤ := ENNReal.mul_lt_top (ENNReal.mul_lt_top hcfin hKfin)
         (ENNReal.mul_lt_top hcfin (ENNReal.mul_lt_top hL.measure_lt_top hKfin))
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4d, after Meyers 1970, the variational inequality of
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4d, after Meyers 1970, the variational inequality of
 Thm. 9 (p. 264) and the saddle point of Thm. 16(ii) (p. 276; AM Prop. 1.9), first variation:
 if `μ` minimizes the energy `W = ‖g_β ⋆ μ‖_2² < ∞` among probability measures on `L`, then
 `W ≤ ∫ g_β ⋆ (g_β ⋆ μ) dν` for every probability measure `ν` on `L` of finite energy. Sketch:
@@ -2934,7 +2934,7 @@ theorem energy_le_lintegral_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)}
   have key2 : 2 * ((w : ℝ) - x) ≤ t * ((w : ℝ) + y) := le_of_mul_le_mul_left key ht0
   nlinarith
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4e, after Meyers 1970, Thm. 16(ii) (p. 276: the
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4e, after Meyers 1970, Thm. 16(ii) (p. 276: the
 capacitary potential is `≥ 1` on `A` `C_{k,p}`-a.e., proved by testing against the capacitary
 distribution of a compact subset); here a.e. for Lebesgue measure, which suffices with S3:
 for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≥ W` a.e. on `L`. Sketch: if
@@ -2987,7 +2987,7 @@ theorem le_lintegral_ae_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL 
   simp only [lintegral_const, measure_univ, mul_one] at h2
   exact absurd (h1.trans_lt h2) (lt_irrefl _)
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4f, the inequality of Meyers 1970, Corollary to
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4f, the inequality of Meyers 1970, Corollary to
 Thm. 16 (p. 278; AM Prop. 1.9(iii)): for an energy minimizer, `g_β ⋆ (g_β ⋆ μ) ≤ W` on
 `supp μ`. Meyers obtains it by approximation through compact sets and Lemma 1; our own
 argument is a direct variation: the potential `u` is lower semicontinuous, so `u(x₀) > W` at
@@ -3232,7 +3232,7 @@ theorem lintegral_le_of_mem_support_of_isMin {β : ℝ} (hβ : 0 < β) {L : Set 
     exact le_of_mul_le_mul_left this ht0
   nlinarith
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S4, Gauss–Frostman after Meyers 1970: existence of the
+/-- **Subgoal** (Lemma A.1 proof, AM route, S4, Gauss–Frostman after Meyers 1970: existence of the
 `c_{k,p}`-capacitary distribution, Thm. 13 (p. 272; AM Prop. 1.8), and its properties,
 Thm. 16 and Corollary (pp. 276–278; AM Prop. 1.9), at `p = 2`, `k = g_β`, with the measure
 normalized to mass 1 (Meyers maximizes `‖ν‖_1` subject to `‖g_β ⋆ ν‖_2 ≤ 1`; we minimize
@@ -3310,7 +3310,7 @@ theorem exists_equilibrium {β : ℝ} (hβ : 0 < β) {L : Set (Rd d)} (hL : IsCo
   rw [hone] at this
   exact one_ne_zero this
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5b: a finite measure on `ℝ^d`, `d ≥ 1`, has
 Lebesgue-null set of atoms. Sketch: the atoms are disjoint singletons of positive mass, so
 at most countably many, and singletons are Lebesgue-null). -/
 theorem ae_measure_singleton_eq_zero (hd : 0 < d) (ν : Measure (Rd d)) [IsFiniteMeasure ν] :
@@ -3324,7 +3324,7 @@ theorem ae_measure_singleton_eq_zero (hd : 0 < d) (ν : Measure (Rd d)) [IsFinit
   refine measure_mono_null (fun y hy => ?_) (hc.measure_zero volume)
   exact pos_iff_ne_zero.2 hy
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5e: Lebesgue measure on the point `ℝ⁰` has total
 mass `1`). -/
 theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
   have h := (PiLp.volume_preserving_ofLp (ι := Fin 0)).measure_preimage
@@ -3333,7 +3333,7 @@ theorem volume_univ_dim_zero : volume (univ : Set (Rd 0)) = 1 := by
   rw [h, MeasureTheory.volume_pi, Measure.pi_univ]
   simp
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5c: on the point `ℝ⁰`, `g_α ≡ 1`, since
 `∫ g_α = ĝ_α(0) = 1` and `|ℝ⁰| = 1` (S5e)). -/
 theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKernel 0 α x = 1 := by
   have h := besselKernel.fourier_eq (d := 0) hα 0
@@ -3349,14 +3349,14 @@ theorem besselKernel_dim_zero {α : ℝ} (hα : 0 < α) (x : Rd 0) : besselKerne
   rw [hc, integral_const, hv, one_smul] at hint
   exact hint
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5d: the empty set has `(α, 2)`-capacity `0`,
 witnessed by `h = 0`). -/
 theorem besselCapacity_empty_two (α : ℝ) : besselCapacity d α 2 ∅ = 0 := by
   refine le_antisymm (iInf_le_of_le 0 (iInf_le_of_le measurable_const (iInf_le_of_le le_rfl
     (iInf_le_of_le (fun x hx => absurd hx (notMem_empty x)) ?_)))) zero_le
   simp
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5a, Tonelli and S0: off the atoms of `ν`,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5a, Tonelli and S0: off the atoms of `ν`,
 `g_2 ⋆ ν = g_1 ⋆ (g_1 ⋆ ν)`. Sketch: swap the integrals,
 `∫ g_1(y - z) (g_1 ⋆ ν)(z) dz = ∫ (∫ g_1(y - z) g_1(z - x) dz) dν(x)`; the inner integral is
 `g_2(y - x) = g_2(x - y)` for `x ≠ y` by S0 (translate `z = x + w`), and `{x = y}` is
@@ -3396,7 +3396,7 @@ theorem lintegral_besselKernel_two_eq {ν : Measure (Rd d)} [IsFiniteMeasure ν]
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hy] with x hx
     exact hinner x (Or.inr hx)
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S5, the comparison on bounded open sets, after
+/-- **Subgoal** (Lemma A.1 proof, AM route, S5, the comparison on bounded open sets, after
 [AM71] Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, and the proof of Thm. 2.1 (pp. 881–882):
 `B_{1,2}(G) ≤ Q · B_{2,1}(cl G)`. Sketch: if `|cl G| = 0` then `G = ∅`. Otherwise let `μ, W`
 be the equilibrium of `L = cl G` for `β = 1` (S4) and `ν = W⁻¹ μ`, `u = g_1 ⋆ (g_1 ⋆ ν)`.
@@ -3491,7 +3491,7 @@ theorem besselCapacity_one_two_le_two_one : ∃ Q : ℝ≥0, ∀ G : Set (Rd d),
         rw [lintegral_besselKernel_two_eq hy]
         exact hup y
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6a, Meyers 1970 Thm. 2 (p. 260), the capacitary
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6a, Meyers 1970 Thm. 2 (p. 260), the capacitary
 Chebyshev bound at `k = g_1`, `p = 2`: `B_{1,2}{g_1 ⋆ h ≥ a} ≤ a^{-2} ‖h‖_2²` for measurable
 `h ≥ 0` and `0 < a < ∞`. Sketch: `a⁻¹ h` is a test function for the superlevel set). -/
 theorem besselCapacity_one_two_superlevel_le {h : Rd d → ℝ} (hm : Measurable h) (h0 : 0 ≤ h)
@@ -3521,7 +3521,7 @@ theorem besselCapacity_one_two_superlevel_le {h : Rd d → ℝ} (hm : Measurable
     exact hx
   · rw [hgn, ENNReal.toReal_ofNat, ENNReal.mul_rpow_of_nonneg _ _ (by norm_num)]
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6b, the parallelogram law in `L^2` (behind the
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6b, the parallelogram law in `L^2` (behind the
 uniqueness in Meyers 1970 Thm. 9, p. 264), in midpoint form:
 `‖u - v‖_2² + 4 ‖(u + v)/2‖_2² = 2 ‖u‖_2² + 2 ‖v‖_2²`. Sketch: integrate the pointwise
 identity `(a - b)² + 4((a + b)/2)² = 2a² + 2b²`). -/
@@ -3554,7 +3554,7 @@ theorem eLpNorm_sub_sq_add_four_mul_eLpNorm_midpoint_sq {u v : Rd d → ℝ} (hu
   simp only [Pi.sub_apply]
   ring
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6c, the minimal-norm argument (Meyers 1970
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6c, the minimal-norm argument (Meyers 1970
 Thm. 9, p. 264, and its second Corollary, p. 265, in Hilbert-space form): along increasing
 sets `G_j` with `L = sup_j B_{1,2}(G_j) < ∞` there are test functions `h_j` for `G_j` with
 `‖h_j‖_2² ≤ B_{1,2}(G_j) + 1/(j+1)` forming a Cauchy sequence in `L^2`. Sketch: for
@@ -3659,7 +3659,7 @@ theorem exists_test_functions_cauchy {G : ℕ → Set (Rd d)} (hmono : Monotone 
       h8η
   exact ((ENNReal.rpow_lt_rpow_iff (by norm_num : (0 : ℝ) < 2)).1 hA').trans_le heε
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6d, completeness of `L^2` (Meyers 1970 Thm. 4,
 p. 261, uses a fast subsequence): a Cauchy sequence of measurable `h_j ≥ 0` in `L^2` has a
 subsequence converging at rate `‖h_{φ k} - f‖_2 ≤ 4^{-k}` to a measurable `f ≥ 0`. Sketch:
 pick `φ` strictly increasing with `‖h_i - h_j‖_2 < 4^{-k}` for `i, j ≥ φ k`; Riesz–Fischer
@@ -3726,7 +3726,7 @@ theorem exists_fast_limit {h : ℕ → Rd d → ℝ} (hm : ∀ j, Measurable (h 
         simp [hx]
     _ ≤ 4⁻¹ ^ k := (hrate k).trans (hle1 k)
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6e, the exceptional set (Meyers 1970 Thm. 4,
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6e, the exceptional set (Meyers 1970 Thm. 4,
 p. 261: strong convergence gives convergence of potentials off sets of small capacity): if
 `‖u_k‖_2 ≤ 4^{-k}` then `E_K = ⋃_{k ≥ K} {g_1 ⋆ |u_k| ≥ 2^{-k}}` has
 `B_{1,2}(E_K) ≤ ∑_{k ≥ K} 4^{-k}`. Sketch: S6a on each set (`4^k · 16^{-k} = 4^{-k}`) and
@@ -3771,7 +3771,7 @@ theorem besselCapacity_exceptional_le {u : ℕ → Rd d → ℝ} (hm : ∀ k, Me
       BesselSpace.nonnegPotential d 1 (fun y => |u k y|) x}) = ⋃ k ≥ K, E k from rfl, hU]
   exact (iUnion_le _ _ _).trans (ENNReal.tsum_le_tsum fun i => hE (i + K))
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6f, the limit tests the union off the exceptional
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6f, the limit tests the union off the exceptional
 set (Meyers 1970 Thm. 6, p. 262, via Thm. 5): if `h_k` tests `G_{φ k}` and `f ≥ 0`, then
 `g_1 ⋆ f ≥ 1` at every `x ∈ ⋃_j G_j` outside `⋃_{k ≥ K} {g_1 ⋆ |h_k - f| ≥ 2^{-k}}`.
 Sketch: `x ∈ G_{φ k}` for all large `k`, and
@@ -3815,7 +3815,7 @@ theorem one_le_potential_of_not_mem_exceptional {G : ℕ → Set (Rd d)} (hmono 
     _ ≤ BesselSpace.nonnegPotential d 1 f x + ε := by
         gcongr; exact (hxE k hKk).le.trans hsmall
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives
+/-- **Subgoal** (Lemma A.1 proof, AM route, S6, Meyers 1970, Thm. 6 (p. 262: `A_i ↑ A` gives
 `C_{k,p}(A_i) ↑ C_{k,p}(A)`, behind AM Props. 1.4 and 1.10) at `k = g_1`, `p = 2`:
 `B_{1,2}` is continuous along increasing unions. Sketch, following Meyers: `≥` is monotonicity.
 For `≤` assume `L = sup_j B_{1,2}(G_j) < ∞` and take test functions `f_j` for `G_j` with
@@ -3937,7 +3937,7 @@ theorem besselCapacity_one_two_iUnion_of_monotone {G : ℕ → Set (Rd d)}
     _ ≤ besselCapacity d 1 2 ((⋃ j, G j) \ E) + besselCapacity d 1 2 E := hU _ _
     _ ≤ L + ε := add_le_add hA (hE.trans hK.le)
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S7, the outer step: a `(2,1)`-null set lies in open
+/-- **Subgoal** (Lemma A.1 proof, AM route, S7, the outer step: a `(2,1)`-null set lies in open
 sets of arbitrarily small `(2,1)`-capacity. Sketch: take a test function `h` with
 `‖h‖_1 < ε/2`; `G = {x : 1 < 2 g_2 ⋆ h(x)}` is open since the potential is lower
 semicontinuous, contains `S`, and is tested by `2h`). -/
@@ -3976,7 +3976,7 @@ theorem exists_isOpen_superset_of_isNull_two_one {S : Set (Rd d)} (h : IsNull d 
   calc 2 * eLpNorm g 1 volume ≤ 2 * (ε / 2) := by gcongr
     _ = ε := ENNReal.mul_div_cancel two_ne_zero ENNReal.ofNat_ne_top
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), AM route, S8, exhaustion: an open set is the increasing union
+/-- **Subgoal** (Lemma A.1 proof, AM route, S8, exhaustion: an open set is the increasing union
 of bounded open sets whose closures lie inside it. Sketch:
 `K_j = {x : |x| < j, closedBall(x, 1/(j+1)) ⊆ G}`). -/
 theorem exists_exhaustion {G : Set (Rd d)} (hG : IsOpen G) :
@@ -4033,7 +4033,7 @@ theorem exists_exhaustion {G : Set (Rd d)} (hG : IsOpen G) :
       rw [div_lt_iff₀ hpos] at h1
       linarith
 
-/-- **Subgoal** (Lemma A.1 proof (v2 Lemma B.1), [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
+/-- **Subgoal** (Lemma A.1 proof, [AM71]). Inclusion of exceptional classes [AM71, Thm. 1], as used
 in Lemma A.1 (v3; v2 Lemma B.1):
 every `(2, 1)`-polar set is `(1, 2)`-polar.
 Divergence (flagged): [AM71] treats only `p > 1`; for `d ≥ 2` we assemble AM Cor. 2.2
@@ -4601,7 +4601,7 @@ theorem hausdorff_null_of_two_p (hd : 3 ≤ d) {p : ℝ} (hp : 1 < p) {S : Set (
         rw [mul_div_assoc', div_le_iff₀ hη0]
         linarith
 
-/-- **Subgoal** (Corollary 5.3 proof, [AM71]; v2 Appendix C). Inclusion of exceptional classes
+/-- **Subgoal** (Corollary 5.3 proof, [AM71]). Inclusion of exceptional classes
 [AM71, Thm. 1], as used in the proof of Corollary 5.3:
 for `p > 1`, every `(2, p)`-polar set is `(1, 2)`-polar. -/
 theorem IsNull.one_two_of_two_p {p : ℝ} (hp : 1 < p) {S : Set (Rd d)}

@@ -1,1 +1,1 @@
-# Appendix A, eq. (35): the semigroup–maximal estimate For `h ≥ 0`, `c ≥ 1` and `u > 0`, `P_{cu} h(x) ≤ C_{c,d} P_u(Mh)(x)`.
+For `h ≥ 0`, `c ≥ 1` and `u > 0`, `P_{cu} h(x) ≤ C_{c,d} P_u(Mh)(x)`.

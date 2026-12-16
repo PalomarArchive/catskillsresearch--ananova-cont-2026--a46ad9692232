@@ -43,17 +43,20 @@ def afterIntegrand (H : ℝ → CanonicalWienerSpace d T → Rd d) (a : ℝ)
     (A : Set (CanonicalWienerSpace d T)) (u : ℝ) (ω : CanonicalWienerSpace d T) : Rd d :=
   if a < u ∧ ω ∈ A then H u ω else 0
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `afterIntegrand_enorm_le`. -/
 theorem afterIntegrand_enorm_le (H : ℝ → CanonicalWienerSpace d T → Rd d) (a : ℝ)
     (A : Set (CanonicalWienerSpace d T)) (u : ℝ) (ω : CanonicalWienerSpace d T) :
     ‖afterIntegrand H a A u ω‖ₑ ≤ ‖H u ω‖ₑ := by
   unfold afterIntegrand; split_ifs <;> simp
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `afterIntegrand_sub`. -/
 theorem afterIntegrand_sub (H H' : ℝ → CanonicalWienerSpace d T → Rd d) (a : ℝ)
     (A : Set (CanonicalWienerSpace d T)) (u : ℝ) (ω : CanonicalWienerSpace d T) :
     afterIntegrand H a A u ω - afterIntegrand H' a A u ω =
       afterIntegrand (fun u ω => H u ω - H' u ω) a A u ω := by
   unfold afterIntegrand; split_ifs <;> simp
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `isProgressive_afterIntegrand`. -/
 theorem isProgressive_afterIntegrand {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) {a : ℝ} {A : Set (CanonicalWienerSpace d T)}
     (hA : MeasurableSet[IsItoIntegral.naturalSigma d T a] A) :
@@ -83,7 +86,7 @@ theorem isProgressive_afterIntegrand {H : ℝ → CanonicalWienerSpace d T → R
     exact @MeasurableSet.inter _ (MeasurableSpace.prod inferInstance
       (IsItoIntegral.naturalSigma d T r)) _ _ h1 h2
 
-/-- `v(max y' a) - v(max y a) = (v y' - v y) - (v(min y' a) - v(min y a))`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): `v(max y' a) - v(max y a) = (v y' - v y) - (v(min y' a) - v(min y a))`. -/
 theorem max_sub_max_eq {E : Type*} [AddCommGroup E] (v : ℝ → E) (y y' a : ℝ) :
     v (max y' a) - v (max y a) = (v y' - v y) - (v (min y' a) - v (min y a)) := by
   rcases le_total y a with h | h <;> rcases le_total y' a with h' | h' <;>
@@ -98,14 +101,17 @@ def afterCoeff {k : ℕ} (ξ : Fin k → CanonicalWienerSpace d T → Rd d)
     (A : Set (CanonicalWienerSpace d T)) : Fin (k + 1) → CanonicalWienerSpace d T → Rd d :=
   Fin.cons 0 (fun j => A.indicator (ξ j))
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `afterGrid_castSucc_succ`. -/
 theorem afterGrid_castSucc_succ {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ) (j : Fin k) :
     afterGrid s a j.succ.castSucc = max (s j.castSucc) a := by
   rw [← Fin.succ_castSucc]; simp [afterGrid]
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `afterGrid_succ_succ`. -/
 theorem afterGrid_succ_succ {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ) (j : Fin k) :
     afterGrid s a j.succ.succ = max (s j.succ) a := by
   simp [afterGrid]
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `monotone_afterGrid`. -/
 theorem monotone_afterGrid {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s) {a : ℝ}
     (ha : 0 ≤ a) : Monotone (afterGrid s a) := by
   rw [Fin.monotone_iff_le_succ]
@@ -116,6 +122,7 @@ theorem monotone_afterGrid {k : ℕ} {s : Fin (k + 1) → ℝ} (hs : Monotone s)
     simp only [afterGrid, Fin.cons_succ]
     exact max_le_max (hs (Fin.castSucc_le_succ j)) le_rfl
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `elementaryValue_after`. -/
 theorem elementaryValue_after {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ)
     (ξ : Fin k → CanonicalWienerSpace d T → Rd d) (A : Set (CanonicalWienerSpace d T))
     (u : ℝ) (ω : CanonicalWienerSpace d T) :
@@ -149,6 +156,7 @@ theorem elementaryValue_after {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ)
         hu ((le_max_right _ _).trans_lt h.1)) _
     · simp [indicator_of_notMem hω]
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): helper lemma `elementaryIntegral_after`. -/
 theorem elementaryIntegral_after {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ)
     (ξ : Fin k → CanonicalWienerSpace d T → Rd d) (A : Set (CanonicalWienerSpace d T))
     (ω : CanonicalWienerSpace d T) :
@@ -169,7 +177,7 @@ theorem elementaryIntegral_after {k : ℕ} (s : Fin (k + 1) → ℝ) (a : ℝ)
     simp [indicator_of_notMem hω]
 
 
-/-- The truncated elementary integrals `∫ (H_n 1_{u ≤ a}) dB` of an approximating sequence for `I(b)`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): The truncated elementary integrals `∫ (H_n 1_{u ≤ a}) dB` of an approximating sequence for `I(b)`
 converge in `L²` to `I(a)`. -/
 theorem tendsto_truncated (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} {a b : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T) {Ia Ib : CanonicalWienerSpace d T → ℝ}
@@ -193,7 +201,7 @@ theorem tendsto_truncated (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → R
   exact condExp_elementaryIntegral x (hs n).1 (hs n).2.1 (by rw [(hs n).2.2]; exact hb)
     (hξ n) (hξ2 n) ha (hab.trans hb)
 
-/-- For `A ∈ 𝓕_a`, `1_A (I(b) - I(a))` is the `L²` Itô integral at time `b` of `1_{u > a} 1_A H(u)`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): For `A ∈ 𝓕_a`, `1_A (I(b) - I(a))` is the `L²` Itô integral at time `b` of `1_{u > a} 1_A H(u)`. -/
 theorem isL2ItoIntegral_afterIntegrand (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T) {A : Set (CanonicalWienerSpace d T)}
     (hA : MeasurableSet[IsItoIntegral.naturalSigma d T a] A)
@@ -254,7 +262,7 @@ theorem isL2ItoIntegral_afterIntegrand (x : Rd d) {H : ℝ → CanonicalWienerSp
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum
       (fun n => zero_le) hle
 
-/-- **Conditional isometry**: for `A ∈ 𝓕_a`, `E[1_A (I(b) - I(a))²] = E[1_A ∫_a^b |H|²]`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): **Conditional isometry**: for `A ∈ 𝓕_a`, `E[1_A (I(b) - I(a))²] = E[1_A ∫_a^b |H|²]`. -/
 theorem lintegral_indicator_sub_sq (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T) {A : Set (CanonicalWienerSpace d T)}
     (hA : MeasurableSet[IsItoIntegral.naturalSigma d T a] A)
@@ -283,7 +291,7 @@ theorem lintegral_indicator_sub_sq (x : Rd d) {H : ℝ → CanonicalWienerSpace 
     · rw [indicator_of_notMem hω]
       simp [afterIntegrand, hω]
 
-/-- `I(0) = 0` almost surely. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): `I(0) = 0` almost surely. -/
 theorem ae_eq_zero_at_zero (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d} (hT : 0 ≤ T)
     {I : CanonicalWienerSpace d T → ℝ} (hI : IsL2ItoIntegral x H 0 I) :
     I =ᵐ[CanonicalWienerSpace.P (T := T) x] 0 := by
@@ -294,7 +302,7 @@ theorem ae_eq_zero_at_zero (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → 
   filter_upwards [(lintegral_eq_zero_iff' hm).1 h] with ω hω
   simpa using hω
 
-/-- Increments are orthogonal to `L²` variables that are (a.e.) `𝓕_a`-measurable. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): Increments are orthogonal to `L²` variables that are (a.e.) `𝓕_a`-measurable. -/
 theorem integral_mul_sub_eq_zero (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ T)
     {Ia Ib : CanonicalWienerSpace d T → ℝ} (hIa : IsL2ItoIntegral x H a Ia)
@@ -320,7 +328,7 @@ theorem integral_mul_sub_eq_zero (x : Rd d) {H : ℝ → CanonicalWienerSpace d 
     exact integral_congr_ae (Eventually.of_forall fun ω => by simp [mul_sub])
   rw [this, h1, sub_self]
 
-/-- `∫⁻ |f|² = ofReal ∫ f²` for `f ∈ L²`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): `∫⁻ |f|² = ofReal ∫ f²` for `f ∈ L²`. -/
 theorem lintegral_enorm_sq_eq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {f : Ω → ℝ}
     (hf : MemLp f 2 μ) : ∫⁻ ω, ‖f ω‖ₑ ^ 2 ∂μ = ENNReal.ofReal (∫ ω, f ω ^ 2 ∂μ) := by
   rw [ofReal_integral_eq_lintegral_ofReal hf.integrable_sq
@@ -328,7 +336,7 @@ theorem lintegral_enorm_sq_eq {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
   refine lintegral_congr fun ω => ?_
   rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), Real.norm_eq_abs, sq_abs]
 
-/-- Pythagoras in `L²` (in `∫⁻` form). -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): Pythagoras in `L²` (in `∫⁻` form). -/
 theorem lintegral_sq_add_of_orth {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {f g : Ω → ℝ}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (h : ∫ ω, f ω * g ω ∂μ = 0) :
     ∫⁻ ω, ‖f ω + g ω‖ₑ ^ 2 ∂μ = ∫⁻ ω, ‖f ω‖ₑ ^ 2 ∂μ + ∫⁻ ω, ‖g ω‖ₑ ^ 2 ∂μ := by
@@ -346,7 +354,7 @@ theorem lintegral_sq_add_of_orth {Ω : Type*} [MeasurableSpace Ω] {μ : Measure
     integral_const_mul, h]
   ring
 
-/-- An `L²` Itô integral at time `t` has an `𝓕_u`-strongly measurable version for `u ≥ t`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): An `L²` Itô integral at time `t` has an `𝓕_u`-strongly measurable version for `u ≥ t`. -/
 theorem exists_stronglyMeasurable_version (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {t u : ℝ} (ht : t ∈ Icc 0 T) (htu : t ≤ u) {I : CanonicalWienerSpace d T → ℝ}
     (hI : IsL2ItoIntegral x H t I) :
@@ -355,7 +363,7 @@ theorem exists_stronglyMeasurable_version (x : Rd d) {H : ℝ → CanonicalWiene
   ⟨_, stronglyMeasurable_condExp.mono (naturalSigma_mono htu),
     (condExp_self_isL2ItoIntegral x ht hI).symm⟩
 
-/-- **Discrete stopped sums**: for a grid `0 ≤ r_0 ≤ r_1 ≤ ⋯ ≤ r_N ≤ T` and `A_j ∈ 𝓕_{r_j}`,
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, increments of the L² Itô integral): **Discrete stopped sums**: for a grid `0 ≤ r_0 ≤ r_1 ≤ ⋯ ≤ r_N ≤ T` and `A_j ∈ 𝓕_{r_j}`,
 `E (∑_{j<N} 1_{A_j} (I(r_{j+1}) - I(r_j)))² = ∑_{j<N} E[1_{A_j} ∫_{r_j}^{r_{j+1}} |H|²]`. -/
 theorem lintegral_sq_sum_indicator_sub (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ} (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (I t))

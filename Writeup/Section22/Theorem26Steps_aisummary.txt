@@ -1,1 +1,1 @@
-# Theorem 2.6 ([Ste70, Ch. V §3.3, Theorem 3]): subgoal decomposition `𝓛^p_k(ℝ^d) = W^{k,p}(ℝ^d)` for integers `k ≥ 1`, `1 < p < ∞`, with equivalent norms.
+`𝓛^p_k(ℝ^d) = W^{k,p}(ℝ^d)` for integers `k ≥ 1`, `1 < p < ∞`, with equivalent norms.

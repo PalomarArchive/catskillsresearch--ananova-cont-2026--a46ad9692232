@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Steps of the proof of Theorem 2.3 ([BH93, Thm 3]) Following [BH93, Thm 3]: take `Q` the closed ball with diameter `[x, y]`, so `diam Q ≤ |x - y|`, apply Theorem 2.1 on `Q` and bound the local Riesz potentials by Lemma 2.2 ([BH93, Lemma 3]). Theorem 2.1 needs `x, y` to be Lebesgue points; when the relevant maximal functions are finite this holds (Poincaré on balls makes the ball averages Cauchy), and when one is infinite the right-hand side is `∞`.
+Following [BH93, Thm 3]: take `Q` the closed ball with diameter `[x, y]`, so `diam Q ≤ |x - y|`, apply Theorem 2.1 on `Q` and bound the local Riesz potentials by Lemma 2.2 ([BH93, Lemma 3]). Theorem 2.1 needs `x, y` to be Lebesgue points; when the relevant maximal functions are finite this holds (Poincaré on balls makes the ball averages Cauchy), and when one is infinite the right-hand side is `∞`.
 
 **Theorem** (`closedBall_midpoint`). Stated and proved in Lean; see the source listing below.
 

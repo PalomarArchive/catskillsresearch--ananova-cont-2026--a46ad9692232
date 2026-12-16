@@ -1,1 +1,1 @@
-# Mollification steps for Corollary 5.3 (v3; formerly the v2 Theorem 5.2 helpers, Appendix C) Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`).
+Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`).

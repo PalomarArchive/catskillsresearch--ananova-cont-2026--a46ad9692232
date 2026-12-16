@@ -159,7 +159,7 @@ theorem lintegral_rpow_le_of_weak_type [SFinite μ] {X Y : Ω → ℝ} {r : ℝ}
         rw [ENNReal.mul_rpow_of_nonneg _ _ hr0.le, ← ENNReal.rpow_mul, one_div_mul_cancel hr0.ne',
           ENNReal.rpow_one]
 
-/-- **Doob's `L^r` maximal inequality** (discrete time, `r > 1`; original authors' proof of
+/-- **Subgoal** (Theorem 5.2 original authors' proof, Doob L^r maximal inequality): **Doob's `L^r` maximal inequality** (discrete time, `r > 1`; original authors' proof of
 Theorem 5.2): for a real martingale `M` with `M_k ∈ L^r`,
 `E (max_{k ≤ n} |M_k|)^r ≤ (r/(r-1))^r E |M_n|^r`. -/
 theorem lintegral_sup_rpow_le [IsFiniteMeasure μ] {𝓕 : Filtration ℕ mΩ} {M : ℕ → Ω → ℝ}

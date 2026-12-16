@@ -1,1 +1,1 @@
-# Proof of Theorem 2.9 ([BH93, Cor. 4]), step by step `k = 0`: `(0, p)`-null sets are the Lebesgue-null sets, and non-Lebesgue points of an `L^p` function form a null set (Lebesgue differentiation).
+`k = 0`: `(0, p)`-null sets are the Lebesgue-null sets, and non-Lebesgue points of an `L^p` function form a null set (Lebesgue differentiation).

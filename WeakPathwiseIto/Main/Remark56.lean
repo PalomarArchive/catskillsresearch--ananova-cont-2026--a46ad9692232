@@ -25,7 +25,7 @@ The pieces formalized here:
   `remark_5_6_covariation`;
 * `remark_5_6_right_endpoint_sums`: the right endpoint sums (19), (20) converge under eq. (16)
   alone (no balance, no `M₂`);
-* `remark_5_6_covariation_pathwise`: the generalized covariation of Proposition 5.4, eq. (24),
+* `remark_5_6_covariation_pathwise`: the generalized covariation of Proposition 5.4, eq. (25),
   needs only eq. (16).
 -/
 
@@ -157,7 +157,7 @@ theorem remark_5_6_right_endpoint_sums (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp :
   exact ⟨E, hE, fun x hx => (H x hx).mono fun ω h => ⟨h.2.2.1, h.2.2.2⟩⟩
 
 /-- **Remark 5.6** (last sentence, Proposition 5.4): the generalized covariation of Proposition 5.4,
-eq. (24) `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, holds under the mesh summability (16) alone. -/
+eq. (25) `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, holds under the mesh summability (16) alone. -/
 theorem remark_5_6_covariation_pathwise (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2)) {η : Rd d → ℝ}
     (hη : IsStandardMollifier η) {F : Rd d → ℝ} (hFp : MemW 2 (ENNReal.ofReal p) F)

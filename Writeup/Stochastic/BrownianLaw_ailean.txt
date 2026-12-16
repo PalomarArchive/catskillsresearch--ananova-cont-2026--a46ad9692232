@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Law of Brownian increments and Brownian path facts (infrastructure) Formerly the v2-only parts of `Appendix/NormalizedQuadraticDensity.lean` (Gaussian law of increments, independence of increments over a partition, coordinates of `B`) and `Main/Theorem52PathSteps.lean` (`B(0) = x₀`, continuity). Namespace `brownianIto` (was `lemma_A_1` / `theorem_5_2`). Used by Appendix/BrownianQuadraticVariation, Appendix B, Corollary 5.3 and Proposition 5.5.
+Formerly the v2-only parts of `Appendix/NormalizedQuadraticDensity.lean` (Gaussian law of increments, independence of increments over a partition, coordinates of `B`) and `Main/Theorem52PathSteps.lean` (`B(0) = x₀`, continuity). Namespace `brownianIto` (was `lemma_A_1` / `theorem_5_2`). Used by Appendix/BrownianQuadraticVariation, Appendix B, Corollary 5.3 and Proposition 5.5.
 
 **Theorem** (`B_ofCoords`). Stated and proved in Lean; see the source listing below.
 

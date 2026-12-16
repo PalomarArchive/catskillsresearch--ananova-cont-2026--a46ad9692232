@@ -163,7 +163,15 @@ def topo_order(mods: list[str]) -> list[str]:
 def module_doc(text: str) -> str:
     bodies = list(re.finditer(r"/-[-!]?\s*(.*?)-/", text, re.S))
     for i, m in enumerate(bodies):
-        body = re.sub(r"\s+", " ", m.group(1)).strip()
+        raw = m.group(1).strip()
+        # A leading Markdown heading ("# Title") duplicates the leaf title; keep only the prose
+        # after it, so the summary is not rendered as a heading glued to the first sentence.
+        head = re.match(r"#+[ \t]+([^\n]*)\n(.*)", raw, re.S)
+        if head and head.group(2).strip():
+            raw = head.group(2)
+        elif head or raw.startswith("#"):
+            raw = re.sub(r"^#+[ \t]*", "", raw)
+        body = re.sub(r"\s+", " ", raw).strip()
         if body.lower().startswith("copyright"):
             continue
         if body.startswith("**Subgoal**"):

@@ -13,7 +13,7 @@ public import WeakPathwiseIto.Sobolev.WeakLaplacian
 # Proposition 5.4: steps
 
 Helper results for Proposition 5.4 of arXiv:2608.07365v3 (relation with the Föllmer-Protter
-formula). This file holds the pathwise part, eq. (24): along Brownian paths the generalized
+formula). This file holds the pathwise part, eq. (25): along Brownian paths the generalized
 covariation of Theorem 5.1 is the time integral of the weak Laplacian,
 `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22)
 (Corollary 5.3) and `[B]_π(t) = t I_d`.
@@ -32,7 +32,7 @@ namespace proposition_5_4
 
 variable {d : ℕ} {T : ℝ} {π : ℕ → Partition T}
 
-/-- **Subgoal** (Proposition 5.4, eq. (24)): a scalar quadratic variation `[x]_π(t) = c t` on
+/-- **Subgoal** (Proposition 5.4, eq. (25)): a scalar quadratic variation `[x]_π(t) = c t` on
 `[0, T]` has Stieltjes measure `c` times Lebesgue measure on `(0, T]`. -/
 theorem stieltjesMeasure_restrict {x : ℝ → ℝ} (h : HasScalarQuadraticVariation π x) {c : ℝ}
     (hc : 0 ≤ c) (hqv : ∀ t ∈ Icc 0 T, h.qv t = c * t) :
@@ -70,7 +70,7 @@ theorem stieltjesMeasure_restrict {x : ℝ → ℝ} (h : HasScalarQuadraticVaria
       rw [ENNReal.ofReal_of_nonpos (by linarith : b' - a' ≤ 0), mul_zero,
         ENNReal.ofReal_of_nonpos (sub_nonpos.2 (mul_le_mul_of_nonneg_left hle hc))]
 
-/-- **Subgoal** (Proposition 5.4, eq. (24)): `∫_0^t g d[x]_π = c ∫_0^t g(u) du` when
+/-- **Subgoal** (Proposition 5.4, eq. (25)): `∫_0^t g d[x]_π = c ∫_0^t g(u) du` when
 `[x]_π(t) = c t`. -/
 theorem integral_eq {x : ℝ → ℝ} (h : HasScalarQuadraticVariation π x) {c : ℝ} (hc : 0 ≤ c)
     (hqv : ∀ t ∈ Icc 0 T, h.qv t = c * t) (g : ℝ → ℝ) {t : ℝ} (ht : t ∈ Icc 0 T) :
@@ -92,7 +92,7 @@ theorem norm_basisVec_add_sq (i j : Fin d) :
   · simp [Rd.basisVec, hij, EuclideanSpace.inner_single_left]
     norm_num
 
-/-- **Subgoal** (Proposition 5.4, eq. (24)): along a Brownian path with `[B]_π = t I_d` the matrix
+/-- **Subgoal** (Proposition 5.4, eq. (25)): along a Brownian path with `[B]_π = t I_d` the matrix
 Stieltjes integral is `∫_0^t ⟨G(u), d[B]_π(u)⟩ = ∑_i ∫_0^t G_{ii}(u) du`. -/
 theorem matrixIntegral_eq {ω : CanonicalWienerSpace d T}
     (hQV : HasQuadraticVariation π (CanonicalWienerSpace.path ω))
@@ -132,7 +132,7 @@ theorem matrixIntegral_eq {ω : CanonicalWienerSpace d T}
   · intro h
     exact absurd (Finset.mem_univ i) h
 
-/-- **Subgoal** (Proposition 5.4, eq. (24)): for a fixed Brownian path carrying the full
+/-- **Subgoal** (Proposition 5.4, eq. (25)): for a fixed Brownian path carrying the full
 quadratic variation `[B]_π = t I_d` and an approximating sequence whose Hessians converge in
 `L^1(μ)` to `H`, the generalized covariation equals `∫_0^t ΔF(B(s)) ds`. -/
 theorem weakCovariation_eq_of {ω : CanonicalWienerSpace d T}
@@ -192,7 +192,7 @@ theorem weakCovariation_eq_of {ω : CanonicalWienerSpace d T}
   rw [integral_finsetSum _ fun i _ => (hci i).mono_set (Ioc_subset_Ioc_right ht.2)]
   rfl
 
-/-- **Proposition 5.4, eq. (24)** (pathwise part). Under the hypotheses of Corollary 5.3, off a
+/-- **Proposition 5.4, eq. (25)** (pathwise part). Under the hypotheses of Corollary 5.3, off a
 polar set of starting points, for every Borel version `H` of the weak Hessian, `P_x`-a.s. the
 standard mollifications form an approximating sequence along `B` and
 `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds` for all `t ∈ [0, T]`. -/

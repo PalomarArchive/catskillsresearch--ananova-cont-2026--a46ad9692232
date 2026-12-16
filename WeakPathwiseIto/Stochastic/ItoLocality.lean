@@ -32,7 +32,7 @@ open itoL2 itoIncrement
 
 variable {d : ℕ} {T : ℝ}
 
-/-- `ω ↦ ∫_a^b |H|²` is a.e. measurable for progressive `H`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): `ω ↦ ∫_a^b |H|²` is a.e. measurable for progressive `H`. -/
 theorem aemeasurable_lintegral_Ioc (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     (hH : IsProgressive H) {a : ℝ} (ha : 0 ≤ a) (b : ℝ) :
     AEMeasurable (fun ω => ∫⁻ u in Ioc a b, ‖H u ω‖ₑ ^ 2) (CanonicalWienerSpace.P (T := T) x) := by
@@ -55,20 +55,26 @@ theorem aemeasurable_lintegral_Ioc (x : Rd d) {H : ℝ → CanonicalWienerSpace 
 /-- Dyadic grid `r_j = min(j t / 2^k, t)`. -/
 def grid (t : ℝ) (k j : ℕ) : ℝ := min ((j : ℝ) * (t / 2 ^ k)) t
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_mono`. -/
 theorem grid_mono {t : ℝ} (_ht : 0 ≤ t) (k : ℕ) : Monotone (grid t k) := fun i j hij =>
   min_le_min_right _ (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hij) (by positivity))
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_zero`. -/
 theorem grid_zero (t : ℝ) (ht : 0 ≤ t) (k : ℕ) : grid t k 0 = 0 := by simp [grid, ht]
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_last`. -/
 theorem grid_last {t : ℝ} (_ht : 0 ≤ t) (k : ℕ) : grid t k (2 ^ k) = t := by
   simp only [grid]; push_cast
   rw [mul_div_cancel₀ _ (by positivity)]; exact min_self t
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_le`. -/
 theorem grid_le {t : ℝ} (k j : ℕ) : grid t k j ≤ t := min_le_right _ _
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_nonneg`. -/
 theorem grid_nonneg {t : ℝ} (ht : 0 ≤ t) (k j : ℕ) : 0 ≤ grid t k j :=
   le_min (by positivity) ht
 
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): helper lemma `grid_succ_le`. -/
 theorem grid_succ_le {t : ℝ} (ht : 0 ≤ t) (k j : ℕ) :
     grid t k (j + 1) ≤ grid t k j + t / 2 ^ k := by
   simp only [grid]; push_cast
@@ -78,7 +84,7 @@ theorem grid_succ_le {t : ℝ} (ht : 0 ≤ t) (k j : ℕ) :
   · rw [min_eq_right h]
     exact (min_le_right _ _).trans (le_add_of_nonneg_right (by positivity))
 
-/-- **Locality at a fixed time.** -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): **Locality at a fixed time.** -/
 theorem ae_eq_zero_of_clock_fixed (x : Rd d) (hT : 0 ≤ T) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ} (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (I t))
     {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞}
@@ -233,7 +239,7 @@ theorem ae_eq_zero_of_clock_fixed (x : Rd d) (hT : 0 ≤ T) {H : ℝ → Canonic
   rw [Pi.zero_apply, indicator_of_mem (show ω ∈ {ω | C t ω ≤ c} from hct)] at hω
   simpa using hω
 
-/-- **Locality along an adapted clock.** If `H(u, ω) = 0` whenever `C(u, ω) ≤ c`, then a.s.
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, locality along a clock): **Locality along an adapted clock.** If `H(u, ω) = 0` whenever `C(u, ω) ≤ c`, then a.s.
 `I(t) = 0` for every `t ∈ [0, T]` with `C(t) ≤ c`. -/
 theorem ae_forall_eq_zero_of_clock (x : Rd d) (hT : 0 ≤ T)
     {H : ℝ → CanonicalWienerSpace d T → Rd d}

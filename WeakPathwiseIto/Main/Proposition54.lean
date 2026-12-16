@@ -14,7 +14,7 @@ Proposition 5.4 of arXiv:2608.07365v3: under the assumptions of Corollary 5.3, o
 set of starting points, almost surely the weak gradient is square integrable along the Brownian
 path (eq. (gradient-integrability)), the pathwise integral of Theorem 5.1 is the stochastic Itô
 integral (eq. (stochastic-identification)), the generalized covariation is the time integral of
-the weak Laplacian (eq. (Laplacian-identification), eq. (24)), and the weak Itô formula
+the weak Laplacian (eq. (Laplacian-identification), eq. (25)), and the weak Itô formula
 (eq. (weak-Brownian-Ito)) holds, simultaneously for all `t ∈ [0, T]`.
 
 The stochastic integral `∫_0^t ∇F(B(s)) dB(s)` is the general local Itô integral

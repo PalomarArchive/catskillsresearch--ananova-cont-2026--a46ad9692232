@@ -58,7 +58,7 @@ HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.MULTILINE)
 DEFAULT_ABSTRACT = """\
 We give a Lean 4 / Mathlib formalization of A. Ananova and R. Cont,
 *A pathwise Ito formula for weakly differentiable functions*
-(arXiv:2608.07365v2). The library develops the paper's Sobolev and Bessel
+(arXiv:2608.07365v3). The library develops the paper's Sobolev and Bessel
 preliminaries, occupation measures, the path-dependent space, and the main
 pathwise and stochastic change-of-variable theorems, with no `sorry`.
 """

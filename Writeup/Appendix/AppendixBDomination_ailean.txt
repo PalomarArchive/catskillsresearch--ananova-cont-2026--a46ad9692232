@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Theorem 5.2 (v3), Appendix B: time integrals along the partition (novel proof, toward eq. (41)) For a Borel `G ≥ 0` let `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` and `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du`. The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
+For a Borel `G ≥ 0` let `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` and `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du`. The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
 
 **Alignment notes.** Novel proof only. The paper's $k_i=\mathbb E_x[V_i|\mathcal F_{t_i}]$ is replaced by the explicit kernel integral, and the martingale step for $V_i(Mh)$ by truncation at $K_n=|\pi_n|^{-1}$ ($L^2$ for the bounded part, a first-moment bound for the rest).
 

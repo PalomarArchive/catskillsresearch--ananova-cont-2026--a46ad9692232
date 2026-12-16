@@ -27,7 +27,7 @@ namespace heatKernel
 
 variable {d : ℕ}
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), scaling `s = |x|² u`):
+/-- **Subgoal** (Appendix A, eq. (31), scaling `s = |x|² u`):
 `p_{|x|² u}(x) = |x|^{-d} · (2πu)^{-d/2} e^{-1/(2u)}`. -/
 theorem scaling (x : Rd d) (hx : x ≠ 0) {u : ℝ} (hu : 0 < u) :
     heatKernel d (‖x‖ ^ 2 * u) x =
@@ -45,7 +45,7 @@ theorem scaling (x : Rd d) (hx : x ≠ 0) {u : ℝ} (hu : 0 < u) :
   rw [h1, Real.mul_rpow (by positivity) (by positivity), h2, h3]
   ring
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), unit kernel): for `d ≥ 3`,
+/-- **Subgoal** (Appendix A, eq. (31), unit kernel): for `d ≥ 3`,
 `u ↦ (2πu)^{-d/2} e^{-1/(2u)}` is integrable on `(0, ∞)` (substitute `v = 1/u`). -/
 theorem integrableOn_unitKernel (hd : 2 < d) :
     IntegrableOn (fun u : ℝ => (2 * Real.pi * u) ^ (-(d : ℝ) / 2) * Real.exp (-1 / (2 * u)))
@@ -70,7 +70,7 @@ theorem integrableOn_unitKernel (hd : 2 < d) :
   rw [hp, he, Real.rpow_sub hv, Real.rpow_two]
   field_simp
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), case `d ≥ 3`):
+/-- **Subgoal** (Appendix A, eq. (31), case `d ≥ 3`):
 `∫_0^T p_s(x) ds ≤ C |x|^{2-d}` (scaling `s = |x|² u` on `(0, ∞)`). -/
 theorem integral_le_potentialProfile_of_two_lt (hd : 2 < d) (T : ℝ) : ∃ C : ℝ, ∀ x : Rd d,
     x ≠ 0 → ∫ s in Ioc 0 T, heatKernel d s x ≤ C * potentialProfile d ‖x‖ := by
@@ -104,7 +104,7 @@ theorem integral_le_potentialProfile_of_two_lt (hd : 2 < d) (T : ℝ) : ∃ C : 
           Real.rpow_sub hr, Real.rpow_neg hr.le, Real.rpow_two]
         field_simp
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), case `d = 1`): `∫_0^T p_s(x) ds ≤ C`, since
+/-- **Subgoal** (Appendix A, eq. (31), case `d = 1`): `∫_0^T p_s(x) ds ≤ C`, since
 `p_s(x) ≤ (2πs)^{-1/2}` and `s^{-1/2}` is integrable on `(0, T]`. -/
 theorem integral_le_potentialProfile_one (T : ℝ) : ∃ C : ℝ, ∀ x : Rd 1,
     x ≠ 0 → ∫ s in Ioc 0 T, heatKernel 1 s x ≤ C * potentialProfile 1 ‖x‖ := by
@@ -128,7 +128,7 @@ theorem integral_le_potentialProfile_one (T : ℝ) : ∃ C : ℝ, ∀ x : Rd 1,
     refine mul_le_of_le_one_right (by positivity) (Real.exp_le_one_iff.2 ?_)
     exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 (by positivity)) (by positivity)
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), case `d = 2`, pointwise step): since
+/-- **Subgoal** (Appendix A, eq. (31), case `d = 2`, pointwise step): since
 `e^{-y} ≤ 1/(1+y)`, `p_s(x) ≤ π^{-1} / (2s + |x|²)` for `s > 0`. -/
 theorem le_inv_two_mul_add (x : Rd 2) {s : ℝ} (hs : 0 < s) :
     heatKernel 2 s x ≤ 1 / Real.pi / (2 * s + ‖x‖ ^ 2) := by
@@ -143,7 +143,7 @@ theorem le_inv_two_mul_add (x : Rd 2) {s : ℝ} (hs : 0 < s) :
         field_simp
         ring
 
-/-- **Subgoal** (Appendix A, eq. (31) (v2 eq. (32), Lemma B.2 proof), case `d = 2`):
+/-- **Subgoal** (Appendix A, eq. (31), case `d = 2`):
 `∫_0^T p_s(x) ds ≤ (2π)^{-1} log(1 + 2T/|x|²) ≤ C (1 + log⁺(1/|x|))`. -/
 theorem integral_le_potentialProfile_two (T : ℝ) : ∃ C : ℝ, ∀ x : Rd 2,
     x ≠ 0 → ∫ s in Ioc 0 T, heatKernel 2 s x ≤ C * potentialProfile 2 ‖x‖ := by
@@ -209,7 +209,7 @@ theorem integral_le_potentialProfile_two (T : ℝ) : ∃ C : ℝ, ∀ x : Rd 2,
         gcongr
         nlinarith
 
-/-- **Subgoal** (Appendix A, eq. (31) and Lemma A.1, integrability; v2 Lemma B.2 proof): for `d ≥ 1` and `x ≠ 0`,
+/-- **Subgoal** (Appendix A, eq. (31) and Lemma A.1, integrability): for `d ≥ 1` and `x ≠ 0`,
 `s ↦ p_s(x)` is integrable on `(0, T]` (dominations from the proof of eq. (31)). -/
 theorem integrableOn_Ioc (hd : 0 < d) {x : Rd d} (hx : x ≠ 0) (T : ℝ) :
     IntegrableOn (fun s => heatKernel d s x) (Ioc 0 T) := by

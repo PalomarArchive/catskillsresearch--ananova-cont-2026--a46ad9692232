@@ -39,10 +39,12 @@ open itoL2 itoIncrement itoLocality
 
 variable {d : ℕ} {T : ℝ}
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `energy_of_nonpos`. -/
 theorem energy_of_nonpos (θ : ℝ → CanonicalWienerSpace d T → Rd d) {u : ℝ} (hu : u ≤ 0)
     (ω : CanonicalWienerSpace d T) : energy θ u ω = 0 := by
   simp [energy, Ioc_eq_empty (not_lt.2 hu)]
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `energy_mono`. -/
 theorem energy_mono (θ : ℝ → CanonicalWienerSpace d T → Rd d) (ω : CanonicalWienerSpace d T) :
     Monotone fun u => energy θ u ω := fun _ _ h =>
   lintegral_mono_set (Ioc_subset_Ioc_right h)
@@ -51,14 +53,16 @@ theorem energy_mono (θ : ℝ → CanonicalWienerSpace d T → Rd d) (ω : Canon
 def cumul (g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) (u : ℝ) (ω : CanonicalWienerSpace d T) : ℝ≥0∞ :=
   ∫⁻ s in Ioc 0 u, g s ω
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `energy_eq_cumul`. -/
 theorem energy_eq_cumul (θ : ℝ → CanonicalWienerSpace d T → Rd d) :
     energy θ = cumul (fun s ω => ‖θ s ω‖ₑ ^ 2) := rfl
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `cumul_mono`. -/
 theorem cumul_mono (g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) (ω : CanonicalWienerSpace d T) :
     Monotone fun u => cumul g u ω := fun _ _ h =>
   lintegral_mono_set (Ioc_subset_Ioc_right h)
 
-/-- Cumulative integrals are left-continuous. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): Cumulative integrals are left-continuous. -/
 theorem cumul_left (g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) (ω : CanonicalWienerSpace d T)
     (u : ℝ) (hu : 0 < u) (c : ℝ≥0∞) (hc : c < cumul g u ω) : ∃ v < u, c < cumul g v ω := by
   set f : ℝ → ℝ≥0∞ := fun s => g s ω
@@ -99,7 +103,7 @@ theorem cumul_left (g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) (ω : C
   obtain ⟨n, hn⟩ := (hlim.eventually (lt_mem_nhds hc)).exists
   exact ⟨v n, hvu n, by rw [hν]; exact hn⟩
 
-/-- The energy is left-continuous. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): The energy is left-continuous. -/
 theorem energy_left (θ : ℝ → CanonicalWienerSpace d T → Rd d) (ω : CanonicalWienerSpace d T)
     (u : ℝ) (hu : 0 < u) (c : ℝ≥0∞) (hc : c < energy θ u ω) : ∃ v < u, c < energy θ v ω :=
   cumul_left (fun s ω => ‖θ s ω‖ₑ ^ 2) ω u hu c hc
@@ -111,12 +115,13 @@ def IsProgressiveENN (g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) : Pro
       (IsItoIntegral.naturalSigma d T r)] (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T =>
         g p.1 p.2)
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `isProgressiveENN_enorm_sq`. -/
 theorem isProgressiveENN_enorm_sq {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ) :
     IsProgressiveENN (fun s ω => ‖θ s ω‖ₑ ^ 2) := fun r hr =>
   let _ : MeasurableSpace (CanonicalWienerSpace d T) := IsItoIntegral.naturalSigma d T r
   (hθ r hr).enorm.pow_const 2
 
-/-- Cumulative integrals are jointly measurable on `[0, r] × Ω` for `𝓑([0, r]) ⊗ 𝓕_r`. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): Cumulative integrals are jointly measurable on `[0, r] × Ω` for `𝓑([0, r]) ⊗ 𝓕_r`. -/
 theorem measurable_cumul_prod {g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞} (hg : IsProgressiveENN g)
     {r : ℝ} (hr : 0 ≤ r) :
     Measurable[MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)]
@@ -156,13 +161,14 @@ theorem measurable_cumul_prod {g : ℝ → CanonicalWienerSpace d T → ℝ≥0�
     rw [hs']
   rw [← heq]; exact hl
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `measurable_energy_prod`. -/
 theorem measurable_energy_prod {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ)
     {r : ℝ} (hr : 0 ≤ r) :
     Measurable[MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)]
       (fun p : Icc (0 : ℝ) r × CanonicalWienerSpace d T => energy θ p.1 p.2) :=
   measurable_cumul_prod (isProgressiveENN_enorm_sq hθ) hr
 
-/-- The energy at time `t` is `𝓕_t`-measurable. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): The energy at time `t` is `𝓕_t`-measurable. -/
 theorem measurable_energy {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ)
     {t : ℝ} (ht : 0 ≤ t) : Measurable[IsItoIntegral.naturalSigma d T t] (energy θ t) := by
   let _ : MeasurableSpace (CanonicalWienerSpace d T) := IsItoIntegral.naturalSigma d T t
@@ -171,7 +177,7 @@ theorem measurable_energy {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ 
       ((⟨t, ht, le_rfl⟩ : Icc (0 : ℝ) t), ω) := measurable_const.prodMk measurable_id
   exact h.comp hm
 
-/-- `u ≤ σ_n ↔ ∫_0^u |θ|² ≤ n`. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): `u ≤ σ_n ↔ ∫_0^u |θ|² ≤ n`. -/
 theorem le_localizingTime_iff (θ : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
     (ω : CanonicalWienerSpace d T) :
     ENNReal.ofReal u ≤ localizingTime θ n ω ↔ energy θ u ω ≤ n := by
@@ -199,6 +205,7 @@ theorem le_localizingTime_iff (θ : ℝ → CanonicalWienerSpace d T → Rd d) (
       exact absurd (((energy_mono θ ω hut.le).trans h).trans_lt ht) (lt_irrefl _)
     rw [ENNReal.coe_nnreal_eq]; exact ENNReal.ofReal_le_ofReal this
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `localizedIntegrand_eq`. -/
 theorem localizedIntegrand_eq (θ : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) (u : ℝ)
     (ω : CanonicalWienerSpace d T) :
     localizedIntegrand θ n u ω = if energy θ u ω ≤ n then θ u ω else 0 := by
@@ -210,6 +217,7 @@ def clockCut (θ : ℝ → CanonicalWienerSpace d T → Rd d) (C : ℝ → Canon
     (c : ℝ≥0∞) (u : ℝ) (ω : CanonicalWienerSpace d T) : Rd d :=
   if C u ω ≤ c then θ u ω else 0
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `isProgressive_clockCut`. -/
 theorem isProgressive_clockCut {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ)
     {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞}
     (hC : ∀ r, 0 ≤ r → Measurable[MeasurableSpace.prod inferInstance (IsItoIntegral.naturalSigma d T r)]
@@ -219,16 +227,18 @@ theorem isProgressive_clockCut {θ : ℝ → CanonicalWienerSpace d T → Rd d} 
   intro r hr
   exact Measurable.ite (measurableSet_le (hC r hr) measurable_const) (hθ r hr) measurable_const
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `localizedIntegrand_eq_clockCut`. -/
 theorem localizedIntegrand_eq_clockCut (θ : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) :
     localizedIntegrand θ n = clockCut θ (energy θ) n := by
   funext u ω; rw [localizedIntegrand_eq]; rfl
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `isProgressive_localizedIntegrand`. -/
 theorem isProgressive_localizedIntegrand {θ : ℝ → CanonicalWienerSpace d T → Rd d}
     (hθ : IsProgressive θ) (n : ℕ) : IsProgressive (localizedIntegrand θ n) := by
   rw [localizedIntegrand_eq_clockCut]
   exact isProgressive_clockCut hθ (fun r hr => measurable_energy_prod hθ hr) _
 
-/-- A deterministic cut lemma: if `C` is nondecreasing and left-continuous and `∫_0^u f ≤ C(u)`,
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): A deterministic cut lemma: if `C` is nondecreasing and left-continuous and `∫_0^u f ≤ C(u)`,
 then `∫_0^T 1_{C(u) ≤ c} f(u) du ≤ c`. -/
 theorem lintegral_cut_le {C : ℝ → ℝ≥0∞} (hCmono : Monotone C)
     (hCl : ∀ u, 0 < u → ∀ c', c' < C u → ∃ v < u, c' < C v) {f : ℝ → ℝ≥0∞}
@@ -263,7 +273,7 @@ theorem lintegral_cut_le {C : ℝ → ℝ≥0∞} (hCmono : Monotone C)
       _ ≤ C l := hf l
       _ ≤ c := hCl'
 
-/-- `∫_0^T |θ 1_{u ≤ σ_n}|² ≤ n`. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): `∫_0^T |θ 1_{u ≤ σ_n}|² ≤ n`. -/
 theorem energy_localizedIntegrand_le (θ : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ)
     (ω : CanonicalWienerSpace d T) : energy (localizedIntegrand θ n) T ω ≤ n := by
   have := lintegral_cut_le (T := T) (energy_mono θ ω) (energy_left θ ω) (f := fun s => ‖θ s ω‖ₑ ^ 2)
@@ -282,14 +292,17 @@ structure IsClock (C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞) : Prop w
   mono : ∀ ω, Monotone fun u => C u ω
   left : ∀ ω u, 0 < u → ∀ c, c < C u ω → ∃ v < u, c < C v ω
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `isClock_cumul`. -/
 theorem isClock_cumul {g : ℝ → CanonicalWienerSpace d T → ℝ≥0∞} (hg : IsProgressiveENN g) :
     IsClock (cumul g) :=
   ⟨fun _ hr => measurable_cumul_prod hg hr, cumul_mono g, cumul_left g⟩
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `isClock_energy`. -/
 theorem isClock_energy {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ) :
     IsClock (energy θ) :=
   isClock_cumul (isProgressiveENN_enorm_sq hθ)
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `measurable_apply`. -/
 theorem IsClock.measurable_apply {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞} (hC : IsClock C)
     {t : ℝ} (ht : 0 ≤ t) : Measurable[IsItoIntegral.naturalSigma d T t] (C t) := by
   let _ : MeasurableSpace (CanonicalWienerSpace d T) := IsItoIntegral.naturalSigma d T t
@@ -298,7 +311,7 @@ theorem IsClock.measurable_apply {C : ℝ → CanonicalWienerSpace d T → ℝ�
       ((⟨t, ht, le_rfl⟩ : Icc (0 : ℝ) t), ω) := measurable_const.prodMk measurable_id
   exact h.comp hm
 
-/-- Locality along a clock (\`itoLocality.ae_forall_eq_zero_of_clock\`). -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): Locality along a clock (\`itoLocality.ae_forall_eq_zero_of_clock\`). -/
 theorem IsClock.ae_forall_eq_zero (x : Rd d) (hT : 0 ≤ T) {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞}
     (hC : IsClock C) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ} (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (I t))
@@ -307,7 +320,7 @@ theorem IsClock.ae_forall_eq_zero (x : Rd d) (hT : 0 ≤ T) {C : ℝ → Canonic
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ t ∈ Icc 0 T, C t ω ≤ c → I t ω = 0 :=
   ae_forall_eq_zero_of_clock x hT hI hIc (fun _ ht => hC.measurable_apply ht.1) hC.mono hC.left hH
 
-/-- The energy of a clock cut: if \`∫_0^u |θ|² ≤ C(u)\`, then \`∫_0^T |θ 1_{C ≤ c}|² ≤ c\`. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): The energy of a clock cut: if \`∫_0^u |θ|² ≤ C(u)\`, then \`∫_0^T |θ 1_{C ≤ c}|² ≤ c\`. -/
 theorem energy_clockCut_le {θ : ℝ → CanonicalWienerSpace d T → Rd d}
     {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞} (hC : IsClock C)
     (hCθ : ∀ u ω, energy θ u ω ≤ C u ω) (c : ℝ≥0∞) (ω : CanonicalWienerSpace d T) :
@@ -321,6 +334,7 @@ theorem energy_clockCut_le {θ : ℝ → CanonicalWienerSpace d T → Rd d}
   · simp [clockCut, h]
   · simp [clockCut, h]
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `lintegral_energy_clockCut_lt_top`. -/
 theorem lintegral_energy_clockCut_lt_top (x : Rd d) {θ : ℝ → CanonicalWienerSpace d T → Rd d}
     {C : ℝ → CanonicalWienerSpace d T → ℝ≥0∞} (hC : IsClock C)
     (hCθ : ∀ u ω, energy θ u ω ≤ C u ω) {c : ℝ≥0∞} (hc : c ≠ ⊤) :
@@ -329,7 +343,7 @@ theorem lintegral_energy_clockCut_lt_top (x : Rd d) {θ : ℝ → CanonicalWiene
   refine lt_of_le_of_lt (lintegral_mono fun ω => energy_clockCut_le hC hCθ c ω) ?_
   simpa using hc.lt_top
 
-/-- The general local integral agrees, up to the time the clock \`C ≥ ∫_0^· |θ|²\` passes \`c\`, with the
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): The general local integral agrees, up to the time the clock \`C ≥ ∫_0^· |θ|²\` passes \`c\`, with the
 \`L²\` integral of the clock cut \`θ 1_{C ≤ c}\`. -/
 theorem ae_eq_of_clock (x : Rd d) (hT : 0 ≤ T) {θ : ℝ → CanonicalWienerSpace d T → Rd d}
     {J : ℝ → CanonicalWienerSpace d T → ℝ} (hJ : IsGeneralLocalItoIntegral x θ J)
@@ -352,6 +366,7 @@ theorem ae_eq_of_clock (x : Rd d) (hT : 0 ≤ T) {θ : ℝ → CanonicalWienerSp
   rw [h2 t ht ((le_localizingTime_iff θ n t ω).2 ((hCθ t ω).trans (hct.trans hn.le)))]
   exact sub_eq_zero.1 (h1 t ht hct)
 
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): helper lemma `lintegral_energy_localizedIntegrand_lt_top`. -/
 theorem lintegral_energy_localizedIntegrand_lt_top (x : Rd d)
     (θ : ℝ → CanonicalWienerSpace d T → Rd d) (n : ℕ) :
     ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖localizedIntegrand θ n u ω‖ₑ ^ 2)
@@ -360,7 +375,7 @@ theorem lintegral_energy_localizedIntegrand_lt_top (x : Rd d)
   refine lt_of_le_of_lt (lintegral_mono fun ω => energy_localizedIntegrand_le θ n ω) ?_
   simp
 
-/-- **Existence** of the general local Itô integral. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): **Existence** of the general local Itô integral. -/
 theorem exists_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
     {θ : ℝ → CanonicalWienerSpace d T → Rd d} (hθ : IsProgressive θ)
     (hfin : ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, energy θ T ω < ∞) :
@@ -403,7 +418,7 @@ theorem exists_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
     · exact hc _ _ hle t ht ((energy_mono θ ω ht.2).trans hN)
     · exact (hc _ _ hle t ht hσ).symm
 
-/-- **Uniqueness** of the general local Itô integral up to indistinguishability. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): **Uniqueness** of the general local Itô integral up to indistinguishability. -/
 theorem ae_eq_of_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
     {θ : ℝ → CanonicalWienerSpace d T → Rd d} {J J' : ℝ → CanonicalWienerSpace d T → ℝ}
     (hJ : IsGeneralLocalItoIntegral x θ J) (hJ' : IsGeneralLocalItoIntegral x θ J') :
@@ -422,7 +437,7 @@ theorem ae_eq_of_isGeneralLocalItoIntegral (x : Rd d) (hT : 0 ≤ T)
   have hle : energy θ t ω ≤ n := (energy_mono θ ω ht.2).trans hn.le
   rw [h1 n t ht hle, h2 n t ht hle]
 
-/-- An \`L²\` Itô integral with continuous paths is the general local Itô integral. -/
+/-- **Subgoal** (Prop. 5.4 general local Itô integral): An \`L²\` Itô integral with continuous paths is the general local Itô integral. -/
 theorem isGeneralLocalItoIntegral_of_isL2 (x : Rd d) (hT : 0 ≤ T)
     {θ : ℝ → CanonicalWienerSpace d T → Rd d} {I : ℝ → CanonicalWienerSpace d T → ℝ}
     (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x θ t (I t))

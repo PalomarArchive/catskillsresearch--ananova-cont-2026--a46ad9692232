@@ -208,7 +208,7 @@ theorem tendsto_trapezoid {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : 
 
 end ito_at
 
-/-- **Subgoal** (Theorem 5.1 proof, eq. (14); v2 eq. (21)): the smooth pathwise Itô formula at every
+/-- **Subgoal** (Theorem 5.1 proof, eq. (14)): the smooth pathwise Itô formula at every
 `t ∈ [0,T]`: for `f ∈ C²_b` the left Riemann sums converge to
 `f(ω(t)) - f(ω(0)) - ½ [∇f(ω), ω]_π(t)`. -/
 theorem ito_at {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : ContinuousOn ω (Icc 0 T))

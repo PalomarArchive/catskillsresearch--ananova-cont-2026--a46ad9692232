@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Theorem 5.2 (v3), Appendix B: summed moment bounds, eqs. (37)-(38) Summing the one-step bounds of eq. (36) over a partition: the Markov property in expectation (`lintegral_B_heatTime`), the kernel comparison `p_σ ≤ K^{d/2} p_ρ` (`σ ≤ ρ ≤ Kσ`) and disjointness of the intervals `(16 t_i, 16 t_{i+1}]` give `∑_i E_x Φ_{Δt_i}(b_i, Δ_i B) ≤ C |π|^{a-1} ∫_0^{16T} P_s g(x) ds` (eq. (38), with `c = 16`). The paper substitutes `s = cu` and compares `p_{t_i + cu}` with `p_{c(t_i+u)}`; here `p_{t_i+s}` is compared with `p_{16 t_i + s}` directly, which avoids the change of variables.
+Summing the one-step bounds of eq. (36) over a partition: the Markov property in expectation (`lintegral_B_heatTime`), the kernel comparison `p_σ ≤ K^{d/2} p_ρ` (`σ ≤ ρ ≤ Kσ`) and disjointness of the intervals `(16 t_i, 16 t_{i+1}]` give `∑_i E_x Φ_{Δt_i}(b_i, Δ_i B) ≤ C |π|^{a-1} ∫_0^{16T} P_s g(x) ds` (eq. (38), with `c = 16`). The paper substitutes `s = cu` and compares `p_{t_i + cu}` with `p_{c(t_i+u)}`; here `p_{t_i+s}` is compared with `p_{16 t_i + s}` directly, which avoids the change of variables.
 
 **Alignment notes.** Route: the paper substitutes $s=cu$ and compares $p_{t_i+cu}$ with $p_{c(t_i+u)}$; the Lean proof compares $p_{t_i+s}$ with $p_{16t_i+s}$ and uses disjointness of the intervals $(16t_i,16t_{i+1}]$.
 

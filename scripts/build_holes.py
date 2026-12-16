@@ -237,11 +237,11 @@ PAPER_LABEL: dict[str, str] = {
     "Main.BalancedPartitions": "Assumption 1",
     "Sobolev.HardyLittlewood": "Hardy–Littlewood bound for M_1 (Appendix C; bridge to Carleson project)",
     "Main.IsItoIntegral": "Itô integral (elementary integrands, natural filtration)",
-    "Main.ItoRiemannSum": "S_n^m Riemann sums (Itô infrastructure for Prop. 5.4; v2 Prop. 5.3)",
-    "Main.PartitionEta": "η_n left grid point (Itô infrastructure for Prop. 5.4; v2 Prop. 5.3)",
-    "Main.IsProgressive": "progressively measurable integrands (Itô infrastructure for Prop. 5.4; v2 Prop. 5.3)",
+    "Main.ItoRiemannSum": "S_n^m Riemann sums (Itô infrastructure for Prop. 5.4)",
+    "Main.PartitionEta": "η_n left grid point (Itô infrastructure for Prop. 5.4)",
+    "Main.IsProgressive": "progressively measurable integrands (Itô infrastructure for Prop. 5.4)",
     "Main.DoobL2": "Doob L² maximal inequality (for BDG p=2; Itô infrastructure for Prop. 5.4)",
-    "Main.ItoL2Theory": "L² Itô integral: martingale, BDG p=2, existence (Itô infrastructure for Prop. 5.4; v2 Prop. 5.3)",
+    "Main.ItoL2Theory": "L² Itô integral: martingale, BDG p=2, existence (Itô infrastructure for Prop. 5.4)",
     "Main.IsL2ItoIntegral": "L² Itô integral (stopped integrals J^R)",
     "Appendix.LemmaA1": "Lemma A.1",
     "Appendix.PotentialProfile": "Eq. (33)",
@@ -268,12 +268,12 @@ PAPER_LABEL: dict[str, str] = {
     "Main.Corollary53Steps": "Corollary 5.3 steps: maximal domination, Lebesgue differentiation, Brownian occupation of null sets, mu_B^T = d dt o B^-1",
     "Main.Corollary53": "Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths",
     "Sobolev.WeakLaplacian": "Weak Laplacian Delta F = tr H (Proposition 5.4)",
-    "Main.Proposition54Steps": "Proposition 5.4 steps: eq. (24) [grad F(B), B]_pi(t) = int_0^t Delta F(B) ds",
+    "Main.Proposition54Steps": "Proposition 5.4 steps: eq. (25) [grad F(B), B]_pi(t) = int_0^t Delta F(B) ds",
     "Main.SuccessiveRatioBound": "Step-ratio constant M_2 = sup Delta t_i / Delta t_{i-1} (Lemma C.1)",
     "Appendix.LemmaC1": "Lemma C.1 (v3, eq. (42)): endpoint estimates for Brownian paths",
     "Main.Proposition55Steps": "Proposition 5.5 steps: endpoint control (Theorem 2.3 both ways + Lemma C.1), Assumption 1 => M_2 < inf",
     "Main.Proposition55Covariation": "Proposition 5.5 steps: eqs. (direct-covariation) and (direct-integral) under M_2 < inf given continuity of F(B); smooth covariation sums (Polya), first interval (Thm 2.1 + Hedberg + Lemma A.1), trapezoid decomposition of the left sums",
-    "Main.Remark56": "Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-integral, direct-covariation); right endpoint sums and Prop 5.4 eq. (24) need only eq. (16)",
+    "Main.Remark56": "Remark 5.6: M_2 < inf suffices for Prop 5.5 (endpoint control, direct-integral, direct-covariation); right endpoint sums and Prop 5.4 eq. (25) need only eq. (16)",
     "Stochastic.ItoIncrement": "Prop 5.4 infrastructure: increments of the L2 Ito integral (conditional isometry, orthogonality, discrete stopped sums)",
     "Stochastic.DoobLr": "Theorem 5.2 original authors' proof (Appendix B, eq. (martingale-moments)) infrastructure: Doob L^r maximal inequality, discrete time, r > 1",
     "Stochastic.VonBahrEsseen": "Theorem 5.2 original authors' proof: App. B eq. (39) (martingale-moments), von Bahr-Esseen + Doob L^r; conditional Jensen",
@@ -297,7 +297,7 @@ PAPER_LABEL: dict[str, str] = {
     "Main.WeakCovariation": "Eq. (12)",
     "Main.WeakPathwiseIntegral": "Eq. (11)",
     "Appendix.LemmaA1Steps": "Lemma A.1 proof steps",
-    "Sobolev.DimOne": "Rd 1 = R transfer lemmas for weak derivatives (Remark 4.5, d = 1; formerly v2 Remark 5.4 dim one)",
+    "Sobolev.DimOne": "Rd 1 = R transfer lemmas for weak derivatives (Remark 4.5, d = 1)",
     "Stochastic.BrownianLaw": "Law of Brownian increments, independence over partitions, B(0) = x0 and path continuity (infrastructure)",
     "Occupation.OccupationSeminorm": "Section 4.2 seminorm ||.||_{W^0_{omega,pi}}",
 }
@@ -314,7 +314,7 @@ SECTIONS = {
 }
 
 # Main results of the paper (shown highlighted; compared in comparator.json).
-PAPER_GOALS = ["Main.Theorem51", "Main.Theorem52", "Main.Corollary53", "Main.Proposition54", "Main.Proposition55"]
+PAPER_GOALS = ["Main.Theorem51", "Main.Theorem52", "Main.Theorem52Original", "Main.Corollary53", "Main.Proposition54", "Main.Proposition55"]
 
 
 def strip_lean_comments(text: str) -> str:
@@ -355,6 +355,7 @@ PAPER_BOLD_RE = re.compile(r"^\*\*(Theorem|Lemma|Proposition|Corollary|Remark|As
 SUBGOAL_RE = re.compile(r"^\*\*Subgoal\*\*\s*(?:\(([^)]*)\))?")
 DOC_DECL_RE = re.compile(
     r"(?:/--(?P<doc>(?:(?!-/).)*?)-/\s*)?(?:set_option[^\n]*\bin\s*\n\s*)?(?:open scoped[^\n]*\bin\s*\n\s*)?"
+    r"(?:(?<=\n)|^)[ \t]*"  # declaration keyword starts a line (not prose such as "Fubini's theorem implies")
     r"(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
     r"(?P<kind>theorem|lemma|def|abbrev|structure)\s+(?P<name>[^\s:({\[]+)", re.S)
 NS_RE = re.compile(r"^(namespace|end)\s+([A-Za-z0-9_.']+)\s*$", re.M)
@@ -619,7 +620,7 @@ def build():
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable "
-                 "functions, arXiv:2608.07365v2",
+                 "functions, arXiv:2608.07365v3",
         "sorryCount": total,
         "counts": counts,
         "goalCounts": goal_counts,

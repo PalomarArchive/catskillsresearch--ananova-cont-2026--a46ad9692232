@@ -1,1 +1,1 @@
-# Proposition 5.5 (v3): steps Helper results for Proposition 5.5 of arXiv:2608.07365v3 (convergence of pathwise Riemann sums).
+Helper results for Proposition 5.5 of arXiv:2608.07365v3 (convergence of pathwise Riemann sums).

@@ -1,1 +1,1 @@
-# Proof of Lemma A.1 (v3; v2 Lemma B.1), step by step Formerly `Appendix/LemmaB1Steps.lean`; namespace `lemma_A_1` (was `lemma_B_1`).
+Formerly `Appendix/LemmaB1Steps.lean`; namespace `lemma_A_1` (was `lemma_B_1`).

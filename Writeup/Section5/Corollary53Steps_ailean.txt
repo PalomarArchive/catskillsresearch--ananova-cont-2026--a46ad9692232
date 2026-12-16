@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Corollary 5.3: steps Helper lemmas for Corollary 5.3 of arXiv:2608.07365v3 (Sobolev trace along Brownian paths for the full sequence of standard mollifications `F_m = η_m * F`): the rescaled kernels `η_m`, the domination `|η_m * H - H| ≤ C M|H| + |H|` by the (global) maximal function, and the a.e. convergence `η_m * H → H` (Lebesgue differentiation).
+Helper lemmas for Corollary 5.3 of arXiv:2608.07365v3 (Sobolev trace along Brownian paths for the full sequence of standard mollifications `F_m = η_m * F`): the rescaled kernels `η_m`, the domination `|η_m * H - H| ≤ C M|H| + |H|` by the (global) maximal function, and the a.e. convergence `η_m * H → H` (Lebesgue differentiation).
 
 **Theorem** (`hasCompactSupport_of`). Stated and proved in Lean; see the source listing below.
 

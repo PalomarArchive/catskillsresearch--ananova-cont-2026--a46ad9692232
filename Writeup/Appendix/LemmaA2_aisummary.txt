@@ -1,1 +1,1 @@
-# Lemma A.2 (v3): Gaussian majorant, eq. (34) For `R_τ ~ N(0, τ I_d)` and `1 ≤ a ≤ 2` there is `C = C(a, d)` with `E[|R_τ|^{2(a-1)} L_{0,R_τ}(z)] ≤ C τ^{a-1} ∫_0^{cτ} p_s(z) ds` for `c ≥ 16` and a.e. `z`.
+For `R_τ ~ N(0, τ I_d)` and `1 ≤ a ≤ 2` there is `C = C(a, d)` with `E[|R_τ|^{2(a-1)} L_{0,R_τ}(z)] ≤ C τ^{a-1} ∫_0^{cτ} p_s(z) ds` for `c ≥ 16` and a.e. `z`.

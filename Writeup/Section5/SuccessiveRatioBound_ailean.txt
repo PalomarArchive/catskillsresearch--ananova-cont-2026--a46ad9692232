@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# The step-ratio constant `M₂` of Lemma C.1 (v3, Appendix C) `M₂ := sup_{n, 1 ≤ i < m(n)} Δt_i^n / Δt_{i-1}^n`. As for `MeshSummable` and `BalancedPartitions`, the partition index runs over `n ≥ 1` (the Lean index `0` is unused). The paper's hypothesis `M₂ < ∞` is `BddAbove (successiveRatioBound.ratios π)`.
+`M₂ := sup_{n, 1 ≤ i < m(n)} Δt_i^n / Δt_{i-1}^n`. As for `MeshSummable` and `BalancedPartitions`, the partition index runs over `n ≥ 1` (the Lean index `0` is unused). The paper's hypothesis `M₂ < ∞` is `BddAbove (successiveRatioBound.ratios π)`.
 
 **Definition** (`successiveRatioBound.ratios`). Stated and proved in Lean; see the source listing below.
 

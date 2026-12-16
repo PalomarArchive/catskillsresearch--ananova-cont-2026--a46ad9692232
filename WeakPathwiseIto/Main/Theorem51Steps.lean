@@ -138,7 +138,7 @@ theorem isWeakHessian_ae {F : Rd d → ℝ} {H H' : Rd d → (Rd d →L[ℝ] Rd 
     rw [hrep (H x), hrep (H' x)]
     simp only [hx]
 
-/-- **Subgoal** (Theorem 5.1 proof, v2 eqs. (19) and (23)): for `C²_b` functions `F, G` and
+/-- **Subgoal** (Theorem 5.1 proof, covariation estimate along an approximating sequence): for `C²_b` functions `F, G` and
 a.e.-equal measurable `H, H'`,
 `|[∇F(ω), ω]_π(t) - [∇G(ω), ω]_π(t)| ≤ C_d (‖∇²F - H‖_{W^0} + ‖∇²G - H'‖_{W^0})`. -/
 theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
@@ -196,7 +196,7 @@ theorem abs_covariation_sub_le {π : ℕ → Partition T} {ω : ℝ → Rd d}
         exact occupationSeminorm.add_le π ω m1 m2
     _ = _ := by rw [hneg (fun x => smoothHessian G x - H' x)]
 
-/-- **Subgoal** (Theorem 5.1 proof, eq. (12); v2 eqs. (20) and (15)): the covariations along an approximating
+/-- **Subgoal** (Theorem 5.1 proof, eq. (12)): the covariations along an approximating
 sequence form a Cauchy sequence, hence converge to `[∇F(ω), ω]_π(t)`. -/
 theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
@@ -248,7 +248,7 @@ theorem tendsto_covariation {π : ℕ → Partition T} {ω : ℝ → Rd d}
   rw [weakCovariation, ha.limUnder_eq]
   exact ha
 
-/-- **Subgoal** (Theorem 5.1 proof, eq. (11); v2 eqs. (22) and (14)): the pathwise integrals along an approximating
+/-- **Subgoal** (Theorem 5.1 proof, eq. (11)): the pathwise integrals along an approximating
 sequence converge to `F(ω(t)) - F(ω(0)) - ½ [∇F(ω), ω]_π(t)`. -/
 theorem tendsto_integral {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)

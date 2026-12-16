@@ -1,20 +1,34 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Maximal inequalities for the Itô integral * Doob's weak-type inequality for continuous `L²` Itô integrals: `ε P(sup_{t ≤ T} |I(t)| > ε) ≤ E |I(T)|` (`meas_sup_gt_le`). * A Lenglart-type energy bound: `E[1_{sup_{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|²] ≤ ε²` (`lintegral_indicator_energy_le`), by discrete stopping on dyadic grids.
+* Doob's weak-type inequality for continuous `L²` Itô integrals: `ε P(sup_{t ≤ T} |I(t)| > ε) ≤ E |I(T)|` (`meas_sup_gt_le`). * A Lenglart-type energy bound: `E[1_{sup_{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|²] ≤ ε²` (`lintegral_indicator_energy_le`), by discrete stopping on dyadic grids.
 
 **Alignment notes.** Route note: Lenglart's inequality is replaced by the energy bound $\mathbb E[\mathbf 1_{\sup|I|\le\varepsilon}\int_0^T|H|^2]\le\varepsilon^2$ together with Doob's weak-$L^1$ inequality.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`meas_sup_finite_le`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`meas_sup_gt_le`). Stated and proved in Lean; see the source listing below.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`sq_iSup`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`add_two_mul_sq_le`). Stated and proved in Lean; see the source listing below.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`sum_lintegral_Ioc`). Stated and proved in Lean; see the source listing below.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`stopped_sum_bound`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`lintegral_indicator_energy_le`). Stated and proved in Lean; see the source listing below.
 
@@ -24,9 +38,15 @@ The following is an AI-generated mathematical-English account of every declarati
 
 **Definition** (`set`). Stated and proved in Lean; see the source listing below.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`add_sq_le_four`). Stated and proved in Lean; see the source listing below.
 
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+
 **Theorem** (`aemeasurable_iSup_Icc`). Stated and proved in Lean; see the source listing below.
+
+**Structure** (`for`). Stated and proved in Lean; see the source listing below.
 
 **Theorem** (`meas_sup_sub_gt_le`). Stated and proved in Lean; see the source listing below.
 

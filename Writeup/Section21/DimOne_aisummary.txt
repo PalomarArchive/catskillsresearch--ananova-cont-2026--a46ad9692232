@@ -1,1 +1,1 @@
-# Dimension one: `Rd 1 ≅ ℝ` transfer lemmas (used by Remark 4.5, d = 1) Formerly `Main/Remark54DimOne.lean` (v2 Remark 5.4, dimension one).
+Formerly `Main/Remark54DimOne.lean` (v2 Remark 5.4, dimension one).

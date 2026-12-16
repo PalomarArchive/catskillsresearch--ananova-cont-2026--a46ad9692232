@@ -1,1 +1,1 @@
-# Proposition 5.4: steps Helper results for Proposition 5.4 of arXiv:2608.07365v3 (relation with the Föllmer-Protter formula).
+Helper results for Proposition 5.4 of arXiv:2608.07365v3 (relation with the Föllmer-Protter formula).

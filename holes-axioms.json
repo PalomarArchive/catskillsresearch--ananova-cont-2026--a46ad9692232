@@ -1,6 +1,741 @@
 {
  "axioms": {
-  "Appendix.HeatKernel::heatKernel.div_scaling": [
+  "Appendix.AppendixBDensity::appendix_B.exists_continuous_approx": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDensity::appendix_B.exists_polar_ae_tendsto_timeIntegral_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDensity::appendix_B.tendstoUniformlyOn_of_approx": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.ae_tendsto_sum_heatMean_tsub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.lintegral_heatKernel_mul_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.lintegral_timeIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.sum_timeIntegral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBDomination::appendix_B.tsub_le_rpow_mul_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41::appendix_B.ofReal_truncMean_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41::appendix_B.setLIntegral_Ioc_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.exists_polar_setLIntegral_heatSemigroup_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.isBrownianPolar_union": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.measurable_occReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.measurable_qvReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.measurable_timeReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.mesh_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.piece_eq_zero_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.reward_occReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.reward_qvReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.reward_timeReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBEq41Rewards::appendix_B.tsum_ofReal_mesh_rpow_ne_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.abs_fluct_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.ae_tendsto_sum_reward_sub_truncMean": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.integral_fluct_mul_fluct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.integral_past_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.integral_sq_sum_fluct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.integral_truncReward_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.isProbabilityMeasure_incLaw": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.lintegral_fluct_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.measurable_fluct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.measurable_fluct_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.measurable_reward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.measurable_truncMean_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.measurable_truncReward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.min_one_sq_le_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.ofReal_sq_integral_truncReward_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.sub_min_one_le_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.truncMean_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.truncMean_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.truncReward_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBFluctuation::appendix_B.truncReward_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBGaussian::appendix_B.hasLaw_increment_heatKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBGaussian::appendix_B.lintegral_past_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBGaussian::appendix_B.map_toLp_pi_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBGaussian::appendix_B.measurable_heatKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLocal::appendix_B.exists_polar_ae_tendstoUniformlyOn_loc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLocal::appendix_B.occupationSeminorm_eq_of_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.abs_integral_mul_piece_sub_le'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.abs_intervalIntegral_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.abs_mul_sub_mul_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.abs_sum_filter_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.exists_polar_ae_setLIntegral_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.integrable_mul_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.lintegral_enorm_rpow_ne_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBLr::appendix_B.tendstoUniformlyOn_of_approx_limsup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.heatKernel_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.lintegral_mul_piece_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.lintegral_occupationReward_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.lintegral_qvReward_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.lintegral_timeIntegral_heat_translate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.lintegral_timeReward_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.measurable_heatKernel_uncurry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.measurable_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.measurable_piece_zero_uncurry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.piece_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBMoments::appendix_B.rpow_mul_heatKernel_le_time": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.ae_tendsto_sup_sum_sub_condExp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.condExp_toReal_ae_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.enorm_toReal_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.finSeq_fin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.le_one_add_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.lintegral_ne_top_of_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.lintegral_ne_top_of_tsum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.measurable_rewardMean": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.measurable_reward_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.memLp_finSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.memLp_toReal_of_lintegral_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.ofReal_abs_le_iSup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.partFiltration_of_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.partFiltration_succ_of_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.rewardMean_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.rpow_setLIntegral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.setLIntegral_reward_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.setLIntegral_timeIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.stronglyMeasurable_finSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.sum_range_eq_sum_fin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBOriginal::appendix_B_original.timeIntegral_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmooth::appendix_B.abs_grid_sub_integral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmooth::appendix_B.tendstoUniformlyOn_of_monotoneOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmooth::appendix_B.tendstoUniformlyOn_sum_weighted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmooth::appendix_B.tendsto_sum_weighted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.abs_integral_mul_piece_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.ae_tendsto_sum_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.continuousOn_path": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.norm_sq_eq_sum_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.norm_sub_right_le_of_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.piece_eq_zero_of_notMem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.tendstoUniformlyOn_occupation_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.tendsto_mesh_of_meshSummable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSmoothSums::appendix_B.tendsto_sum_cells": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.heatKernel_le_of_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.heatSemigroup_le_of_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.lintegral_B_heatTime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.measurable_heatSemigroup_uncurry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.setLIntegral_Ioc_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.sum_lintegral_reward_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBSums::appendix_B.sum_setLIntegral_heat_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.abs_timeFluct_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.ae_limsup_sum_heatMean_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.ae_tendsto_sum_timeFluct_min": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.heatMean_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.heatMean_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.heatMean_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.heatSemigroup_le_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.integral_mul_timeIntegral_eq_of_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.integral_mul_timeIntegral_eq_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_mul_timeFluct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.lintegral_sq_sum_timeFluct_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.lintegral_timeIntegral_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_timeFluct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_timeFluct_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_timeIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.measurable_timeIntegral_naturalSigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.min_sq_le_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.sq_setLIntegral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.timeIntegral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.toReal_heatMean_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.AppendixBTimeFluct::appendix_B.toReal_timeIntegral_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.abs_sum_cells_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.ae_hasQuadraticVariation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_discreteQV_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_discreteQV_inner_at": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.hasLaw_inner_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.integral_pow_four_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.integral_sq_sub_sq_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.lintegral_discreteQV_sub_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.monotone_discreteQV": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.norm_basisVec_add_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.sum_sq_gap_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.sum_telescope": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Appendix.BrownianQuadraticVariation::appendix_B.tendsto_forall_of_rat": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -11,21 +746,6 @@
    "Quot.sound"
   ],
   "Appendix.HeatKernel::heatKernel.integrableOn_unitKernel": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.HeatKernel::heatKernel.integrableOn_unitProfile": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.HeatKernel::heatKernel.integral_div_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.HeatKernel::heatKernel.integral_le_potentialProfile": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -50,397 +770,247 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.HeatKernel::heatKernel.le_rpow_mul": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.HeatKernel::heatKernel.riemannSum_le_integral": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.HeatKernel::heatKernel.riemannSum_le_potentialProfile": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "Appendix.HeatKernel::heatKernel.scaling": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.B_ofCoords": [
+  "Appendix.LemmaA1::lemma_A_1.integral_heatKernel_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.covariance_coordIncrements_eq_zero": [
+  "Appendix.LemmaA1::lemma_A_1.lintegral_brownianHitting.heatSemigroup_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.hasGaussianLaw_coordIncrements": [
+  "Appendix.LemmaA1::lemma_A_1.potentialProfile_nonneg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.hasLaw_increment": [
+  "Appendix.LemmaA1Steps::lemma_A_1.besselCapacity_le_of_feasible": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.hasLaw_sum_smul_basisVec": [
+  "Appendix.LemmaA1Steps::lemma_A_1.besselKernel_sub_comm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.iIndepFun_increments": [
+  "Appendix.LemmaA1Steps::lemma_A_1.besselKernel_two_ge_log": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.iIndepFun_map_of_comp": [
+  "Appendix.LemmaA1Steps::lemma_A_1.isBrownianPolar_of_nonpos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.integral_eq": [
+  "Appendix.LemmaA1Steps::lemma_A_1.isNull_potential_eq_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.integral_rpow_eq_sum": [
+  "Appendix.LemmaA1Steps::lemma_A_1.lintegral_le_norm_add_potential": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.integral_rpow_eq_sum_norm": [
+  "Appendix.LemmaA1Steps::lemma_A_1.lintegral_lt_top_of_le_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.memLp_norm_rpow_stdGaussian": [
+  "Appendix.LemmaA1Steps::lemma_A_1.nonnegPotential_congr_ae": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.memLp_two": [
+  "Appendix.LemmaA1Steps::lemma_A_1.nonnegPotential_const_mul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.tendsto_ae_of_summable_variance": [
+  "Appendix.LemmaA1Steps::lemma_A_1.potentialProfile_le_besselKernel": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaA1::lemma_A_1.variance_le": [
+  "Appendix.LemmaA1Steps::lemma_A_1.potentialProfile_le_of_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.besselCapacity_le_of_feasible": [
+  "Appendix.LemmaA1Steps::lemma_A_1.proof": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_sub_comm": [
+  "Appendix.LemmaA2::lemma_A_2.aux_mul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.besselKernel_two_ge_log": [
+  "Appendix.LemmaA2::lemma_A_2.det_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.isBrownianPolar_of_nonpos": [
+  "Appendix.LemmaA2::lemma_A_2.det_two": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.isNull_potential_eq_top": [
+  "Appendix.LemmaA2::lemma_A_2.heat_majorant_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.lintegral_le_norm_add_potential": [
+  "Appendix.LemmaA2::lemma_A_2.heat_majorant_le_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.lintegral_lt_top_of_le_one": [
+  "Appendix.LemmaA2::lemma_A_2.integral_ball_rpow": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_congr_ae": [
+  "Appendix.LemmaA2::lemma_A_2.le_majorant": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.nonnegPotential_const_mul": [
+  "Appendix.LemmaA2::lemma_A_2.lintegral_exp_neg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_besselKernel": [
+  "Appendix.LemmaA2::lemma_A_2.lintegral_rpow_mul_exp_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.potentialProfile_le_of_le": [
+  "Appendix.LemmaA2::lemma_A_2.lower_far": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB1Steps::lemma_B_1.proof": [
+  "Appendix.LemmaA2::lemma_A_2.lower_far'": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2::lemma_B_2_literal": [
+  "Appendix.LemmaA2::lemma_A_2.lower_near": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.abs_first_interval_le": [
+  "Appendix.LemmaA2::lemma_A_2.lower_rpow": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.ae_lintegral_path_ball_lt_top": [
+  "Appendix.LemmaA2::lemma_A_2.majorant": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.ae_tendsto_An_zero": [
+  "Appendix.LemmaA2::lemma_A_2.measurable_majorant": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.discreteSeminorm_le_riemannSum": [
+  "Appendix.LemmaA2::lemma_A_2.norm_le_of_mem": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.enorm_sum_integral_increment_le": [
+  "Appendix.LemmaA2::lemma_A_2.occupationConstant_nonneg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_ball_path": [
+  "Appendix.LemmaA2::lemma_A_2.piece_zero_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_geom_mesh": [
+  "Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_limsup_discreteSeminorm_le": [
+  "Appendix.LemmaA2::lemma_A_2.rpow_mul_heatKernel_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_G_lt_top": [
+  "Appendix.LemmaA2::lemma_A_2.w4": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_path_lt_top": [
+  "Appendix.LemmaC1::lemma_C_1.exists_polar_ae_tendsto_fluct": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_lintegral_potential_lt_top": [
+  "Appendix.LemmaC1::lemma_C_1.heatSemigroup_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_polar_tendsto_riemannSum": [
+  "Appendix.LemmaC1::lemma_C_1.leftQvReward": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.exists_subseq_summable": [
+  "Appendix.LemmaC1::lemma_C_1.lintegral_reward_rpow_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.isBrownianPolar_union_iUnion": [
+  "Appendix.LemmaC1::lemma_C_1.lintegral_sq_incLaw": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le": [
+  "Appendix.LemmaC1::lemma_C_1.lintegral_sq_rpow_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_An_le_kernel": [
+  "Appendix.LemmaC1::lemma_C_1.measurable_leftQvReward": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_comp_sub": [
+  "Appendix.LemmaC1::lemma_C_1.truncMean_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_Ioc_heatKernel_le_avg": [
+  "Appendix.SemigroupMaximal::semigroup_maximal.heatKernel_le_tsum": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_div_eq_scaled": [
+  "Appendix.SemigroupMaximal::semigroup_maximal.rpow_mul_pow_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_heatKernel_le_potentialProfile": [
+  "Appendix.SemigroupMaximal::semigroup_maximal.setLIntegral_ball_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_indicator_increment_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_pair_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_heatKernel": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_eq_indicator_ball": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_indicator_le_potential": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_lt_top_of_dim_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_path_tsum_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_profile_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.lintegral_tsum_subseq_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.measurableSet_ballPaths": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.measurable_increment_uncurry": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.measurable_indicator_An": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.measure_pair_mem_prod": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.ofReal_div_norm_pow_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.potentialProfile_nonneg": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.proof": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.riemannSum_sub_integral_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.sum_heatKernel_le_potential": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.sum_kernel_le_avg": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.sum_right_le_riemannSum": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tendsto_mesh_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tendsto_primitive_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tsum_avg_heatKernel_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tsum_inv_indicator_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tsum_kernel_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_An_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Appendix.LemmaB2Steps::lemma_B_2.tsum_lintegral_le_lintegral_tsum": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Basic.FunctionOscillation::functionOscillation.tendsto_zero": [
+  "Appendix.SemigroupMaximal::semigroup_maximal.summable_weights": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3419,62 +3989,317 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Main.Corollary53Mollify::corollary_5_3.contDiffBounded_convolution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.coord_toEuclideanCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.eLpNorm_mollify_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.exists_isWeakGradient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.exists_isWeakGradient_of_memW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.exists_isWeakHessian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.fderiv_convolution_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.isWeakDerivative_single_of_contDiff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.isWeakDerivative_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.le_one_cases": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.memLp_of_isWeakHessian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.memW_convolution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.mollify_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.mollify_sub_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.norm_convolution_le_of_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.order_le_two_cases": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.smoothHessian_convolution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_comp_sub_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_mollify_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.abs_mollify_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.abs_setAverage_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.ae_ae_notMem_of_null": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.ae_forall_path_not_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.ae_tendsto_conv_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.contDiff_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.enorm_conv_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.enorm_conv_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.exists_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.exists_measurableSet_of_ae": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.hasCompactSupport_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.hasCompactSupport_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.integral_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.lintegral_kernel_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.lintegral_weightedOccupationMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.nonneg_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.preciseRepresentative_eq_of_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.qv_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.scale_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.support_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.tendsto_mollify_of_isLebesguePoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.tendsto_one_div_nhdsGT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.tendsto_setLIntegral_of_dominated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.traceMeasure_restrict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Corollary53Steps::corollary_5_3.trace_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.average_ball_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.contDiffBounded_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.contDiffBounded_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.gradient_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.gradient_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.isWeakDerivative_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.isWeakDerivative_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.isWeakHessian_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.isWeakHessian_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.memW_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.memW_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.preciseRepresentative_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.preciseRepresentative_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.smoothHessian_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.smoothHessian_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Definition43Subspace::definition_4_3.zero_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Main.DoobL2::DoobL2.lintegral_sq_le_of_weak_type": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "Main.DoobL2::DoobL2.lintegral_sup_sq_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.abs_inner_increment_le_lintegral": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.abs_riemannSum_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.eventually_hessian_close": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.eventually_sum_abs_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Eq18::theorem_5_1.eq_18.le_lintegral_piece": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.GeometricMeshDecay::GeometricMeshDecay.mesh_succ": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.GeometricMeshDecay::GeometricMeshDecay.sum_inv_mesh_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.GeometricMeshDecay::GeometricMeshDecay.summable_mesh": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -3694,11 +4519,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "Main.ItoL2Theory::itoL2.lintegral_sup_elementary_sub_le": [
    "propext",
    "Classical.choice",
@@ -3834,6 +4654,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Main.MeshSummability::MeshSummable.mesh_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.MeshSummability::MeshSummable.summable_mesh": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Main.PartitionEta::Partition.cells_disjoint": [
    "propext",
    "Classical.choice",
@@ -3864,1282 +4694,342 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.abs_sum_cells_sub_le": [
+  "Main.Proposition54Steps::proposition_5_4.integral_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.ae_hasQuadraticVariation_path": [
+  "Main.Proposition54Steps::proposition_5_4.matrixIntegral_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner": [
+  "Main.Proposition54Steps::proposition_5_4.norm_basisVec_add_sq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_discreteQV_inner_at": [
+  "Main.Proposition54Steps::proposition_5_4.stieltjesMeasure_restrict": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.ae_tendsto_sup_J": [
+  "Main.Proposition54Steps::proposition_5_4.weakCovariation_eq_of": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.continuous_mollify": [
+  "Main.Proposition54Stochastic::proposition_5_4.ae_ae_tendsto_gradient": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.eLpNorm_mollify_sub_lt_top": [
+  "Main.Proposition54Stochastic::proposition_5_4.ae_tendsto_sup_itoRiemannSum_sub_of_summable": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.enorm_sq_eq_sum_coord": [
+  "Main.Proposition54Stochastic::proposition_5_4.enorm_matrixIntegral_sub_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.hasLaw_inner_increment": [
+  "Main.Proposition54Stochastic::proposition_5_4.exists_function_dominator": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.integral_pow_four_gaussianReal": [
+  "Main.Proposition54Stochastic::proposition_5_4.exists_hessian_dominator": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.integral_sq_sub_sq_gaussianReal": [
+  "Main.Proposition54Stochastic::proposition_5_4.exists_polar_lintegral_timeIntegral_lt_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.lintegral_discreteQV_sub_sq_le": [
+  "Main.Proposition54Stochastic::proposition_5_4.exists_subseq_ae_tendsto_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.lintegral_stopped_sq_lt_top": [
+  "Main.Proposition54Stochastic::proposition_5_4.gradient_mollify_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.lipschitz_gradient_of_contDiffBounded": [
+  "Main.Proposition54Stochastic::proposition_5_4.le_one_add_rpow": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.memLp_indicator_coord_of_memWLoc": [
+  "Main.Proposition54Stochastic::proposition_5_4.lintegral_B_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.mollify_eq_indicator_of_mem_ball": [
+  "Main.Proposition54Stochastic::proposition_5_4.lintegral_cauchy_of_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.monotone_discreteQV": [
+  "Main.Proposition54Stochastic::proposition_5_4.lintegral_dom_rpow_ne_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.proposition_5_3_proof": [
+  "Main.Proposition54Stochastic::proposition_5_4.locallyIntegrable_of_isWeakGradient": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.setLIntegral_ball_sq_le_eLpNorm": [
+  "Main.Proposition54Stochastic::proposition_5_4.norm_coord_apply_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.sum_sq_gap_le": [
+  "Main.Proposition54Stochastic::proposition_5_4.norm_weakLaplacian_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.sum_telescope": [
+  "Main.Proposition54Stochastic::proposition_5_4.stochastic_part": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.tendsto_forall_of_rat": [
+  "Main.Proposition55::proposition_5_5.approximatingSequence_ext": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.tendsto_gradient_mollify_L2loc": [
+  "Main.Proposition55Covariation::proposition_5_5.abs_le_three": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.theorem52_subseq": [
+  "Main.Proposition55Covariation::proposition_5_5.abs_sum_sub_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.theorem_5_2_deterministic_grad": [
+  "Main.Proposition55Covariation::proposition_5_5.abs_trapezoid_split": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.tsum_lintegral_stopped_sub_lt_top": [
+  "Main.Proposition55Covariation::proposition_5_5.coord_gradient": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Assembly::proposition_5_3.weakPathwiseIntegral_eq_limit": [
+  "Main.Proposition55Covariation::proposition_5_5.coord_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_B_zero_eq": [
+  "Main.Proposition55Covariation::proposition_5_5.exists_abs_inner_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_eq_zero_of_eq_zero_before_exitTime": [
+  "Main.Proposition55Covariation::proposition_5_5.exists_polar_ae_tendstoUniformlyOn_cov": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_follmerIntegral_eq": [
+  "Main.Proposition55Covariation::proposition_5_5.exists_subseq_hessian": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_forall_of_continuousOn": [
+  "Main.Proposition55Covariation::proposition_5_5.first_taylor_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_stopped_consistent": [
+  "Main.Proposition55Covariation::proposition_5_5.inv_rpow_le_potentialProfile": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_stopped_eq_sub": [
+  "Main.Proposition55Covariation::proposition_5_5.isWeakDerivative_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_itoRiemannSum_sub": [
+  "Main.Proposition55Covariation::proposition_5_5.isWeakGradient_gradient": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_tendsto_sup_stopped": [
+  "Main.Proposition55Covariation::proposition_5_5.isWeakGradient_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.ae_tendsto_zero_of_tsum_lintegral_lt_top": [
+  "Main.Proposition55Covariation::proposition_5_5.isWeakHessian_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.aemeasurable_iSup_Icc": [
+  "Main.Proposition55Covariation::proposition_5_5.left_first": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.bdg_two": [
+  "Main.Proposition55Covariation::proposition_5_5.m_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.cell_le_of_sub_dyadicGrid": [
+  "Main.Proposition55Covariation::proposition_5_5.memW_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.continuousOn_itoRiemannSum": [
+  "Main.Proposition55Covariation::proposition_5_5.monotone_sum_right": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.elementaryValue_eta_ae_eq": [
+  "Main.Proposition55Covariation::proposition_5_5.pathwiseCovariation_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_exitTime_eq_top": [
+  "Main.Proposition55Covariation::proposition_5_5.preciseRepresentative_sub_continuous": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_fine_elementary": [
+  "Main.Proposition55Covariation::proposition_5_5.sum_coord_smul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_glued": [
+  "Main.Proposition55Covariation::proposition_5_5.sum_eq_first_add": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_isL2ItoIntegral_of_lipschitz": [
+  "Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_cov_smooth": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_isLocalItoIntegral": [
+  "Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_integral_of_trapezoid": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_polar_E1": [
+  "Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_of_approx_eventually": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_polar_family": [
+  "Main.Proposition55Covariation::proposition_5_5.tendstoUniformlyOn_straddle": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_polar_of_lintegral_lt_top": [
+  "Main.Proposition55Covariation::proposition_5_5.tendsto_first_taylor": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_stopped_elementary": [
+  "Main.Proposition55Covariation::proposition_5_5.tendsto_sum_abs_trapezoid": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exists_subseq_summable_L2_ball": [
+  "Main.Proposition55Covariation::proposition_5_5.vec_sub_continuous": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.exitTime_mono": [
+  "Main.Proposition55Steps::proposition_5_5.abs_le_of_ofReal_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.integrable_toReal_of_lintegral_lt_top": [
+  "Main.Proposition55Steps::proposition_5_5.ae_forall_notMem_of_null": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_empty": [
+  "Main.Proposition55Steps::proposition_5_5.ae_notMem_of_null": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isBrownianPolar_union": [
+  "Main.Proposition55Steps::proposition_5_5.bddAbove_ratios_of_balanced": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_congr_integrand": [
+  "Main.Proposition55Steps::proposition_5_5.covRemSum": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum": [
+  "Main.Proposition55Steps::proposition_5_5.cov_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_itoRiemannSum_of_lipschitz": [
+  "Main.Proposition55Steps::proposition_5_5.exists_polar_ae_limsup_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isL2ItoIntegral_sub": [
+  "Main.Proposition55Steps::proposition_5_5.full_norm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_eta": [
+  "Main.Proposition55Steps::proposition_5_5.isLebesguePoint_coord_of_full_ne_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path": [
+  "Main.Proposition55Steps::proposition_5_5.isLebesguePoint_of_full_ne_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isProgressive_comp_path_of_measurable": [
+  "Main.Proposition55Steps::proposition_5_5.limsup_le_of_le_mul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand": [
+  "Main.Proposition55Steps::proposition_5_5.localMaximalFunction_le_full": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.isProgressive_stoppedIntegrand_of": [
+  "Main.Proposition55Steps::proposition_5_5.maxFn": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.itoRiemannSum_eq_elementaryIntegral": [
+  "Main.Proposition55Steps::proposition_5_5.pos_left_of_one_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff": [
+  "Main.Proposition55Steps::proposition_5_5.taylorRemSum": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.le_exitTime_iff_rat": [
+  "Main.Proposition55Steps::proposition_5_5.taylor_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_GR_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_HR_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_closedBall_eq_ball": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_comp_path_sq_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_eta_sub_sq_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_increment_sq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_lipschitz_comp_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_mul_eq_toReal": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_path_eq_heatKernel": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_path_eta_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_closedBall": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_stopped_le_potential": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.lintegral_sup_itoRiemannSum_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_of_nonneg": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurableSet_le_exitTime_prod": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurable_min_exitTime": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurable_path_prod": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurable_projIcc_eval_prod": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.measurable_sq_sub_proj": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.memLp_comp_path_of_lipschitz": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.path_eq_ite": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.riemannSum_path_eq_itoRiemannSum": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.stoppedIntegrand_stoppedIntegrand": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.summable_mesh": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.tendsto_iSup_of_tendsto_iSup_sq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Proof::proposition_5_3.tendsto_lintegral_exitTime_window": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.coord_apply": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.coord_sum_smul_basisVec": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.disjoint_Ioc_grid": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.elementary_isometry": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.exists_rep_increment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.iIndepFun_bool": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.increment_moments": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.indepFun_coords_past_shift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.indepFun_map_of_comp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.indepFun_naturalSigma_increment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.indepFun_past_increment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.indep_naturalSigma_increment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.inner_eq_sum_coord": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.integral_inner_increment_mul_eq_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.integral_inner_increment_sq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.integral_sq_elementaryIntegral": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.intervalIntegral_norm_sq_elementaryValue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.measurable_B": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.measurable_coord": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.memLp_inner_increment": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.norm_sq_elementaryValue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Proposition53Steps::proposition_5_3.norm_sq_eq_sum_coord": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ac_add_const": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ac_of_test": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ac_primitive": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ae_comp_coord_zero_iff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ae_deriv_primitive": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.ae_eq_const_of_deriv_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.continuous_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.continuous_of_ac": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.continuous_single_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_apply": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.coord_zero_single": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_ac_of_memWLoc": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_continuous_rep_of_isWeakDerivative": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_primitive_test": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_test_integral_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_vanish_off_Ioo": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.exists_weakDeriv_real": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_comp_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_eq_intervalIntegral": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_deriv_of_ac": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_mul_eq_of_deriv_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_primitive_mul_deriv": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.integral_sub_mul_deriv_eq_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_congr_ae": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_deriv_of_ac": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_single_iff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.isWeakDerivative_zero_self": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_comp_coord_zero_iff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_of_memLp_two_Icc": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.locallyIntegrable_primitive": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.measurableEmbedding_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.measurable_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.measurePreserving_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_ae_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memLp_Icc_of_restrict_compact": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_Icc": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memLp_restrict_compact_of_ae_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memLp_two_Icc_of_continuous": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.memWLoc_of_ac": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.multiIndex_cases": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.order_eq_apply_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.single_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_single_eq_deriv": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.testDeriv_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_coord_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54DimOne::remark_5_4.dim_one.test_comp_single": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.ae_eq_of_isWeakDerivative": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.bump": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffAt_rpow_norm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.contDiffOn_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_of_lt_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.counterexample_eq_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.exists_shrinking_cutoff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.exponents": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_far_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.gagliardo_near_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.gradient_rpow_norm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.integrableOn_ball_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.integral_fderiv_eq_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.integral_mul_fderiv_of_vanish": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakDerivative_of_smooth_off_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakGradient_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.isWeakHessian_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_hessian_mul_tail_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_near": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.lintegral_kernel_tail": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_gradient_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_hessian_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memLp_of_norm_le_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memW2PlusS_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memW2Plus_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_of_memLp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_one_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.memW_two_three_halves_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.multiIndex_cases_two": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.norm_gradient_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_counterexample_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.norm_hessian_sub_le_near": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_counterexample_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.norm_iteratedFDeriv_rpow_norm_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_ball_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.not_integrableOn_norm_gradient_sq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54NotImplied::remark_5_4.not_implied.not_memWLoc_counterexample": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_fderiv_of_contDiff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_le_liminf": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.eLpNorm_rpow_le_gagliardo_of_bounded": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exists_bounded_approx": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exists_cutoff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exists_grad_memLp_two_loc": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exists_smooth_approx": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exists_weakGradient": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_a": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_r": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_sp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.exponents_case_b_two_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_clamp_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_ge_tsum_level": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_hessian_coord_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.gagliardo_mul_cutoff_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_a": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_case_b": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.grad_memLp_two_loc_dim_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.gradient_mollify_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakDerivative_gradient_coord": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.isWeakGradient_mul_cutoff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_ge": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_ball_le_compl": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_compl_kernel_ge": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_cutoff_kernel_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.lintegral_rpow_le_tsum_level": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.locallyIntegrable_of_memLp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_hessian_coord": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_iterate": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_of_weakGradient": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_loc_step": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_compact_weakGradient": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_of_gagliardo": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_mono_exponent": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_restrict_of_memLp": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_dim_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_dim_two": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memLp_two_loc_of_grad_three_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_dim_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_grad": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memWLoc_of_two_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.memW_one_of_memW_two": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.mollify_contDiff_hasCompactSupport": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.multiIndex_cases": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.norm_fderiv_eq_norm_gradient": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.rpow_tsum_le_tsum_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_le_of_antitone_step": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_level_shift_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_rpow_zpow_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Remark54Sufficient::remark_5_4.sufficient.tsum_zpow_shift": [
+  "Main.Proposition55Steps::proposition_5_5.volume_full_eq_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5165,6 +5055,71 @@
    "Quot.sound"
   ],
   "Main.SmoothItoAt::theorem_5_1.ito_at.tendsto_trapezoid": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.gap_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.prev": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.ratios": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.right_prev": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.SuccessiveRatioBound::successiveRatioBound.sum_prev_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_inner_increment_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_inner_increment_le_lintegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.abs_riemannSum_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.eventually_hessian_close": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.eventually_sum_abs_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covBound.le_lintegral_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Main.Theorem51CovariationBound::theorem_5_1.covariation_bound": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5209,377 +5164,187 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.abs_convolution_le": [
+  "Main.Theorem51Trace::theorem_5_1.abs_coord_apply_basisVec_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.contDiffBounded_convolution": [
+  "Main.Theorem51Trace::theorem_5_1.ae_norm_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.coord_toEuclideanCLM": [
+  "Main.Theorem51Trace::theorem_5_1.continuousOn_integral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.eLpNorm_mollify_sub_le": [
+  "Main.Theorem51Trace::theorem_5_1.continuousOn_matrixIntegral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.exists_isWeakGradient": [
+  "Main.Theorem51Trace::theorem_5_1.continuous_qvExt": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.exists_isWeakGradient_of_memW": [
+  "Main.Theorem51Trace::theorem_5_1.covariation_trace": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.exists_isWeakHessian": [
+  "Main.Theorem51Trace::theorem_5_1.density_eq_zero_of_lt_norm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.fderiv_convolution_apply": [
+  "Main.Theorem51Trace::theorem_5_1.discreteQV_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.isWeakDerivative_single_of_contDiff": [
+  "Main.Theorem51Trace::theorem_5_1.eVariationOn_le_measure": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.isWeakDerivative_zero": [
+  "Main.Theorem51Trace::theorem_5_1.eVariationOn_matrixIntegral_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.le_one_cases": [
+  "Main.Theorem51Trace::theorem_5_1.edist_matrixIntegral_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.memLp_of_isWeakHessian": [
+  "Main.Theorem51Trace::theorem_5_1.exists_norm_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.memW_convolution": [
+  "Main.Theorem51Trace::theorem_5_1.exists_trace": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.mollify_mem": [
+  "Main.Theorem51Trace::theorem_5_1.exists_trace_stronglyMeasurable": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.mollify_sub_eq": [
+  "Main.Theorem51Trace::theorem_5_1.integrableOn_coord": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.norm_convolution_le_of_bound": [
+  "Main.Theorem51Trace::theorem_5_1.integrable_smoothHessian": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.order_le_two_cases": [
+  "Main.Theorem51Trace::theorem_5_1.isFiniteMeasure_occupation": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.smoothHessian_convolution": [
+  "Main.Theorem51Trace::theorem_5_1.lintegral_Ioc_le_four": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub": [
+  "Main.Theorem51Trace::theorem_5_1.lintegral_Ioc_trace_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_comp_sub_sub_of_hasCompactSupport": [
+  "Main.Theorem51Trace::theorem_5_1.lintegral_enorm_add": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52Mollify::theorem_5_2.tendsto_eLpNorm_mollify_sub": [
+  "Main.Theorem51Trace::theorem_5_1.lintegral_sub_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.ae_forall_partition_not_mem": [
+  "Main.Theorem51Trace::theorem_5_1.lintegral_trace_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.ae_localMaximalFunction_lt_top": [
+  "Main.Theorem51Trace::theorem_5_1.matrixIntegral_congr_ae": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.ae_path_zero": [
+  "Main.Theorem51Trace::theorem_5_1.matrixIntegral_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.ae_tendsto_mollify_path": [
+  "Main.Theorem51Trace::theorem_5_1.matrixIntegral_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.continuousOn_path": [
+  "Main.Theorem51Trace::theorem_5_1.nullSingletonClass_stieltjesMeasure": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.discreteSeminorm_enorm_rpow": [
+  "Main.Theorem51Trace::theorem_5_1.occupationSeminorm_eq_lintegral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.exists_index_memLp_gagliardo": [
+  "Main.Theorem51Trace::theorem_5_1.pathwiseCovariation_eq_matrixIntegral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.exists_mollifier": [
+  "Main.Theorem51Trace::theorem_5_1.piece_eq_zero_of_lt_norm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.exists_polar_forall_potential_lt_top": [
+  "Main.Theorem51Trace::theorem_5_1.qv_add_increment_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.integrable_norm_hessian_sub": [
+  "Main.Theorem51Trace::theorem_5_1.setIntegral_Ioc_sub": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.isBrownianPolar_union": [
+  "Main.Theorem51Trace::theorem_5_1.smoothHessian_continuous_bounded": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.le_limsup_discreteSeminorm_first": [
+  "Main.Theorem51Trace::theorem_5_1.stieltjesMeasure_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.lemma_B_2_hyps_maximal": [
+  "Main.Theorem51Trace::theorem_5_1.stieltjesMeasure_le_four_trace": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.lintegral_le_maximal_first": [
+  "Main.Theorem51Trace::theorem_5_1.trace_ae_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.lintegral_piece_le_first": [
+  "Main.Theorem52::appendix_B.theorem_5_2_of_eq_41": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Main.Theorem52PathSteps::theorem_5_2.memLp_maximal_toReal": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.occupationSeminorm_norm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.rpow_le_potentialProfile": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_maximal_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.tendsto_eLpNorm_rpow_one": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.tendsto_limsup_discreteSeminorm_of_rpow": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.tendsto_lintegral_closedBall_kernel": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.tendsto_occupationSeminorm_of_maximal": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.vanishes_path": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52PathSteps::theorem_5_2.volume_iUnion_maximal_eq_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.abs_mollify_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.abs_setAverage_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.ae_eq_of_isWeakHessian": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.ae_forall_mem_not_mem_null": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.ae_forall_path_not_mem": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.ae_localMaximalFunction_ne_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.eLpNorm_maximal_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.enorm_rpow_sub_rpow_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.enorm_toReal_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.exists_lintegral_edist_rpow_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.gagliardo_maximal_le_of_measurable": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.isBrownianPolar_nonLebesgue": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_gagliardo_eq_shift": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_lintegral_eq_add": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_lintegral_eq_add'": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_mul_rpow_div_lt_top": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_mul_rpow_div_lt_top'": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_rpow_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.lintegral_shift_mollify_sub_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.localMaximalFunction_comp_add": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.measure_path_mem_null": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.mul_rpow_div_le_add": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.pi_absolutelyContinuous": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.preciseRepresentative_eq_of_tendsto": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.tendsto_lintegral_shift_mollify_sub": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.tendsto_mollify_hessian": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.tendsto_mollify_of_isLebesguePoint": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Main.Theorem52Steps::theorem_5_2.volume_coords_preimage_null": [
+  "Main.Theorem52Original::theorem_5_2_original_eq_theorem_5_2": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5660,11 +5425,6 @@
    "Quot.sound"
   ],
   "Occupation.Lemma42::lemma_4_2.traceMeasure_Ioc": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.NormalizedQuadraticDensity::normalizedQuadraticDensity.memLp": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5869,62 +5629,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_closedBall_le": [
+  "Occupation.OccupationSeminorm::occupationSeminorm.congr_ae": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_kernel_le_of_le_two": [
+  "Occupation.OccupationSeminorm::occupationSeminorm.neg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_kernel_le_of_three_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_piece_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.lintegral_shell_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.norm_increment_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_10.volume_ball_eq": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_le_holder": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_rpow_le": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.eq_11.sum_rpow_le_eLpNorm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.le_limsup_discreteSeminorm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "Occupation.OccupationSeminorm::occupationSeminorm.lintegral_le_maximal": [
+  "Occupation.OccupationSeminorm::occupationSeminorm.smul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5969,12 +5684,57 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark44::remark_4_4.besselCapacity_le_of_admissible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark44::remark_4_4.conjExponent_facts": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark44::remark_4_4.continuousOn_brownianPath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.discreteQuadraticVariation_add_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.dist_midpoint_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.incrementBall_subset_ball": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.integrableOn_norm_sub_rpow_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark44::remark_4_4.integrable_mul_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.isBrownianPolar_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.isNull_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.lintegral_besselKernel_sq_eq_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5989,12 +5749,102 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark44::remark_4_4.measurableSet_incrementBall": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.measurable_besselKernel_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.memLp_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.norm_sub_left_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.norm_sub_right_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.not_integrableOn_rpow_closedBall": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.not_memLp_piece_of_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.occupationConstant_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.piece_eq_indicator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.piece_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.piece_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark44::remark_4_4.tendsto_mollify_of_continuousAt": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "Occupation.Remark44::remark_4_4.tendsto_seminorm_mollify_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.trace_eq_of_covariation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel.le_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel.lintegral_sq_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel.measurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel.nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark44::remark_4_4.truncKernel.tendsto_lintegral_sq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6044,12 +5894,57 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark45::remark_4_5.abs_coord_apply_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.abs_sub_le_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.abs_taylor_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark45::remark_4_5.ae_nonneg_of_weakLpTendsto": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark45::remark_4_5.card_straddle_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.covSum_eq_of_gradient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark45::remark_4_5.eLpNorm_top_le_of_setIntegral_abs_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.enorm_le_lintegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.enorm_stopped_sum_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.exists_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.exists_hasDerivAt_of_weak": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6064,7 +5959,37 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Occupation.Remark45::remark_4_5.isWeakDerivative_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.lintegral_line_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.riemannSum_eq_of_gradient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Occupation.Remark45::remark_4_5.setIntegral_abs_le_opNorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.sum_completed_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.sum_straddle_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Occupation.Remark45::remark_4_5.tendsto_of_approx": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6224,12 +6149,112 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Sobolev.DimOne::dimOne.continuous_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.continuous_single_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.coord_zero_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.coord_zero_single": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.integral_comp_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.isWeakDerivative_single_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.locallyIntegrable_comp_coord_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.measurableEmbedding_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.measurable_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.measurePreserving_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.order_eq_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.single_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.testDeriv_single_eq_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.test_comp_coord_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.DimOne::dimOne.test_comp_single": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "Sobolev.HardyLittlewood::hardyLittlewood.le_globalMaximalFunction_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le_full": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.HardyLittlewood::hardyLittlewood.lintegral_rpow_le_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.IsLebesguePoint::IsLebesguePoint.of_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.IsLebesguePoint::IsLebesguePoint.tendsto_of_continuous": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6275,6 +6300,51 @@
    "Quot.sound"
   ],
   "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable_full": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.LocalMaximalFunction::localMaximalFunction.measurable_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.Exists.of_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.Exists.of_isLebesguePoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.Exists.tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.eq_self_of_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.PreciseRepresentative::preciseRepresentative.tendsto_of_isLebesguePoint": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -6494,6 +6564,31 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "Sobolev.WeakDerivReal::weakDerivReal.ae_eq_const_add_primitive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.WeakDerivReal::weakDerivReal.exists_ae_eq_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.WeakDerivReal::weakDerivReal.exists_eq_zero_of_le_abs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.WeakDerivReal::weakDerivReal.integral_eq_intervalIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sobolev.WeakDerivReal::weakDerivReal.integral_primitive_mul_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "Sobolev.WeakDerivativeBasic::IsWeakDerivative.ae_unique": [
    "propext",
    "Classical.choice",
@@ -6508,7 +6603,742 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.coord_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.coord_sum_smul_basisVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.disjoint_Ioc_grid": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.exists_rep_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.iIndepFun_bool": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.increment_moments": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.indepFun_coords_past_shift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.indepFun_map_of_comp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.indepFun_naturalSigma_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.indepFun_past_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.indep_naturalSigma_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.inner_eq_sum_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.integral_inner_increment_mul_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.integral_inner_increment_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.integral_sq_elementaryIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.measurable_B": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.measurable_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.memLp_inner_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.norm_sq_elementaryValue": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianIncrements::brownianIto.norm_sq_eq_sum_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.B_ofCoords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.ae_path_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.continuousOn_path": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.covariance_coordIncrements_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.hasGaussianLaw_coordIncrements": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.hasLaw_increment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.hasLaw_sum_smul_basisVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.iIndepFun_increments": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.BrownianLaw::brownianIto.iIndepFun_map_of_comp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.DoobLr::doobLr.lintegral_rpow_Ioc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.DoobLr::doobLr.lintegral_rpow_le_of_weak_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.DoobLr::doobLr.lintegral_sup_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.IsClock.ae_forall_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.IsClock.measurable_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.ae_eq_of_clock": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.ae_eq_of_isGeneralLocalItoIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.cumul_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.cumul_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_clockCut_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_eq_cumul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_localizedIntegrand_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.energy_of_nonpos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.exists_isGeneralLocalItoIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isClock_cumul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isClock_energy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isGeneralLocalItoIntegral_of_isL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isProgressiveENN_enorm_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isProgressive_clockCut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.isProgressive_localizedIntegrand": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.le_localizingTime_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.lintegral_cut_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.lintegral_energy_clockCut_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.lintegral_energy_localizedIntegrand_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.localizedIntegrand_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.localizedIntegrand_eq_clockCut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.measurable_cumul_prod": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.measurable_energy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.GeneralLocalIto::generalLocalIto.measurable_energy_prod": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.ae_eq_zero_at_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.afterGrid_castSucc_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.afterGrid_succ_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.afterIntegrand_enorm_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.afterIntegrand_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.elementaryIntegral_after": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.elementaryValue_after": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.exists_stronglyMeasurable_version": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.integral_mul_sub_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.isL2ItoIntegral_afterIntegrand": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.isProgressive_afterIntegrand": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.lintegral_enorm_sq_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.lintegral_indicator_sub_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.lintegral_sq_add_of_orth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.lintegral_sq_sum_indicator_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.max_sub_max_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.monotone_afterGrid": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoIncrement::itoIncrement.tendsto_truncated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.ae_energy_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.aemeasurable_iSup_Icc_enorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.aemeasurable_section": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.energy_cauchy_in_prob": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.energy_sub_comm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.energy_sub_tendsto_in_prob": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.exists_isGeneralLocalItoIntegral_limit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.measure_eventually_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLimit::itoLimit.tendsto_lintegral_min": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.ae_eq_zero_of_clock_fixed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.ae_forall_eq_zero_of_clock": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.aemeasurable_lintegral_Ioc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_last": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_succ_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoLocality::itoLocality.grid_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.add_sq_le_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.add_two_mul_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.aemeasurable_iSup_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.lintegral_indicator_energy_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.meas_sup_finite_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.meas_sup_gt_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.meas_sup_sub_gt_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.sq_iSup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.stopped_sum_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoMaximal::itoMaximal.sum_lintegral_Ioc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.ae_B_zero_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.ae_follmerIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.aemeasurable_iSup_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.bdg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.continuousOn_itoRiemannSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.elementaryValue_eta_ae_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.exists_isL2ItoIntegral_of_lipschitz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.isL2ItoIntegral_congr_integrand": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.isL2ItoIntegral_itoRiemannSum_of_lipschitz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_eta": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_path": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.isProgressive_comp_path_of_measurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.itoRiemannSum_eq_elementaryIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_comp_path_sq_lt_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_eta_sub_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_increment_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_lipschitz_comp_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_path_eta_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lintegral_sup_itoRiemannSum_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.lipschitz_gradient_of_contDiffBounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.measurable_path_prod": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.measurable_projIcc_eval_prod": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.measurable_sq_sub_proj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.memLp_comp_path_of_lipschitz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.path_eq_ite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.riemannSum_path_eq_itoRiemannSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.ItoRiemannSums::brownianIto.tendsto_iSup_of_tendsto_iSup_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.abs_add_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.abs_rpow_mul_abs_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.abs_rpow_sub_rpow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.abs_signedPow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.abs_signedPow_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.hasDerivAt_abs_rpow'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.integrable_abs_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.integral_mul_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.integral_rpow_sum_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq_eLpNorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_rpow_sub_condExp_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.martingale_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Stochastic.VonBahrEsseen::vonBahrEsseen.measurable_signedPow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
- "generated": "2026-12-02T11:07:02Z"
+ "generated": "2026-12-16T06:19:20Z"
 }

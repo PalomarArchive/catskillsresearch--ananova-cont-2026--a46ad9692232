@@ -1,1 +1,1 @@
-# Maximal inequalities for the Itô integral * Doob's weak-type inequality for continuous `L²` Itô integrals: `ε P(sup_{t ≤ T} |I(t)| > ε) ≤ E |I(T)|` (`meas_sup_gt_le`).
+* Doob's weak-type inequality for continuous `L²` Itô integrals: `ε P(sup_{t ≤ T} |I(t)| > ε) ≤ E |I(T)|` (`meas_sup_gt_le`).

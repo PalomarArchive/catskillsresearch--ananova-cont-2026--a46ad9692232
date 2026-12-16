@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Mollification steps for Corollary 5.3 (v3; formerly the v2 Theorem 5.2 helpers, Appendix C) Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`). The purely analytic mollification lemmas of the proof of Corollary 5.3 (v2 Appendix C) (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`, `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of `Main.Theorem52Steps` unchanged so that they do not depend on the probabilistic steps.
+Formerly `Main/Theorem52Mollify.lean`; namespace `corollary_5_3` (was `theorem_5_2`). The purely analytic mollification lemmas of the proof of Corollary 5.3 (v2 Appendix C) (`F_m := η_m ⋆ F` is `C²_b ∩ W^{2,1}`, `∇²(F ⋆ ψ) = H ⋆ ψ`, translation continuity and `‖ψ_n ⋆ f - f‖_p → 0`), split out of `Main.Theorem52Steps` unchanged so that they do not depend on the probabilistic steps.
 
 **Theorem** (`exists_isWeakGradient`). Stated and proved in Lean; see the source listing below.
 

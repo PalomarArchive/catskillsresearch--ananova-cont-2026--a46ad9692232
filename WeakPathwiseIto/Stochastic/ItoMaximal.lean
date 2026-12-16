@@ -30,7 +30,7 @@ open itoL2 itoIncrement
 
 variable {d : ℕ} {T : ℝ}
 
-/-- Doob's weak-type inequality on a finite grid. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): Doob's weak-type inequality on a finite grid. -/
 theorem meas_sup_finite_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ}
     (hI : ∀ t ∈ Icc 0 T, IsL2ItoIntegral x H t (I t)) {N : ℕ} {r : Fin (N + 1) → ℝ}
@@ -71,7 +71,7 @@ theorem meas_sup_finite_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → 
         rfl
     _ = _ := hlast
 
-/-- **Doob's weak-type inequality** for a continuous `L²` Itô integral:
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): **Doob's weak-type inequality** for a continuous `L²` Itô integral:
 `ε P(sup_{t ≤ T} |I(t)|² > ε²) ≤ E |I(T)|`. -/
 theorem meas_sup_gt_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ}
@@ -119,12 +119,12 @@ theorem meas_sup_gt_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d
   rw [← iSup_sq_eq] at hω
   exact (lt_of_pow_lt_pow_left' 2 hω).le
 
-/-- `(⨆ i, a i)² = ⨆ i, a i²` in `ℝ≥0∞`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): `(⨆ i, a i)² = ⨆ i, a i²` in `ℝ≥0∞`. -/
 theorem sq_iSup {ι : Sort*} (a : ι → ℝ≥0∞) : (⨆ i, a i) ^ 2 = ⨆ i, a i ^ 2 :=
   Monotone.map_iSup_of_continuousAt (f := fun y : ℝ≥0∞ => y ^ 2)
     (ENNReal.continuous_pow 2).continuousAt (fun _ _ h => pow_le_pow_left' h 2) (by simp)
 
-/-- `(a + 2 b)² ≤ 9 (a² + b²)` in `ℝ≥0∞`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): `(a + 2 b)² ≤ 9 (a² + b²)` in `ℝ≥0∞`. -/
 theorem add_two_mul_sq_le (a b : ℝ≥0∞) : (a + 2 * b) ^ 2 ≤ 9 * (a ^ 2 + b ^ 2) := by
   have h1 : a + 2 * b ≤ 3 * max a b := by
     calc a + 2 * b ≤ max a b + 2 * max a b :=
@@ -138,7 +138,7 @@ theorem add_two_mul_sq_le (a b : ℝ≥0∞) : (a + 2 * b) ^ 2 ≤ 9 * (a ^ 2 + 
     _ = 9 * max a b ^ 2 := by rw [mul_pow]; norm_num
     _ ≤ 9 * (a ^ 2 + b ^ 2) := mul_le_mul_of_nonneg_left h2 bot_le
 
-/-- Additivity of `∫⁻` over consecutive intervals of a monotone grid. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): Additivity of `∫⁻` over consecutive intervals of a monotone grid. -/
 theorem sum_lintegral_Ioc (g : ℝ → ℝ≥0∞) {r : ℕ → ℝ} (hr : Monotone r) (N : ℕ) :
     ∑ j ∈ Finset.range N, ∫⁻ u in Ioc (r j) (r (j + 1)), g u = ∫⁻ u in Ioc (r 0) (r N), g u := by
   induction N with
@@ -148,7 +148,7 @@ theorem sum_lintegral_Ioc (g : ℝ → ℝ≥0∞) {r : ℕ → ℝ} (hr : Monot
       (Ioc_disjoint_Ioc_of_le le_rfl), Ioc_union_Ioc_eq_Ioc (hr (Nat.zero_le N)) (hr N.le_succ)]
 
 open Classical in
-/-- Deterministic core of the discrete stopping argument: stopping the increments of `f`
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): Deterministic core of the discrete stopping argument: stopping the increments of `f`
 (`f 0 = 0`) at the first index where `|f| > ε`, the stopped sum is bounded by `ε` plus the
 largest increment. -/
 theorem stopped_sum_bound (f : ℕ → ℝ) (ε : ℝ≥0∞) (h0 : f 0 = 0) (N : ℕ) :
@@ -178,7 +178,7 @@ theorem stopped_sum_bound (f : ℕ → ℝ) (ε : ℝ≥0∞) (h0 : f 0 = 0) (N 
       exact ⟨fun h => absurd (fun i hi => h i (hi.trans N.le_succ)) ha,
         ih2.trans (add_le_add le_rfl hosc)⟩
 
-/-- **Lenglart-type energy bound** (discrete stopping): for a continuous `L²` Itô integral
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): **Lenglart-type energy bound** (discrete stopping): for a continuous `L²` Itô integral
 `I = ∫ H dB` and `ε ≥ 0`, `E[1_{sup_{t ≤ T} |I(t)| ≤ ε} ∫_0^T |H|²] ≤ ε²`. -/
 theorem lintegral_indicator_energy_le (x : Rd d) {H : ℝ → CanonicalWienerSpace d T → Rd d}
     {I : ℝ → CanonicalWienerSpace d T → ℝ} (hH : IsProgressive H)
@@ -323,7 +323,7 @@ theorem lintegral_indicator_energy_le (x : Rd d) {H : ℝ → CanonicalWienerSpa
   exact lintegral_mono_ae ((hSo n).mono fun ω h => ENNReal.pow_le_pow_left h)
 
 
-/-- `(a + b)² ≤ 4 (a² + b²)` in `ℝ≥0∞`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): `(a + b)² ≤ 4 (a² + b²)` in `ℝ≥0∞`. -/
 theorem add_sq_le_four (a b : ℝ≥0∞) : (a + b) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2) := by
   have h1 : a + b ≤ 2 * max a b := by
     rw [two_mul]; exact add_le_add (le_max_left _ _) (le_max_right _ _)
@@ -335,7 +335,7 @@ theorem add_sq_le_four (a b : ℝ≥0∞) : (a + b) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2) 
     _ = 4 * max a b ^ 2 := by rw [mul_pow]; norm_num
     _ ≤ 4 * (a ^ 2 + b ^ 2) := mul_le_mul_of_nonneg_left h2 bot_le
 
-/-- `sup_{t ≤ T} |X(t)|²` is a.e. measurable for a.e. continuous `X`. -/
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): `sup_{t ≤ T} |X(t)|²` is a.e. measurable for a.e. continuous `X`. -/
 theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℝ → Ω → ℝ}
     (hX : ∀ t ∈ Icc 0 T, AEMeasurable (X t) μ) (hc : ∀ᵐ ω ∂μ, ContinuousOn (fun t => X t ω) (Icc 0 T)) :
     AEMeasurable (fun ω => ⨆ t ∈ Icc 0 T, ‖X t ω‖ₑ ^ 2) μ := by
@@ -357,7 +357,7 @@ theorem aemeasurable_iSup_Icc {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω
     exact hclosed.closure_subset_iff.2 hsub
       (hDd.closure_eq.symm ▸ mem_univ (⟨t, ht⟩ : Icc (0:ℝ) T))
 
-/-- **Comparison of two general local Itô integrals** (clock `C = ∫_0^· (|θ|² + |θ'|²)` cut at
+/-- **Subgoal** (Itô infrastructure for Prop. 5.4, maximal and energy bounds): **Comparison of two general local Itô integrals** (clock `C = ∫_0^· (|θ|² + |θ'|²)` cut at
 level `c`): `P(sup_{t ≤ T} |J' - J|² > ε²) ≤ P(C(T) > c) + 4 E[min(∫_0^T |θ' - θ|², 4c)] / ε²`. -/
 theorem meas_sup_sub_gt_le (x : Rd d) (hT : 0 ≤ T) {θ θ' : ℝ → CanonicalWienerSpace d T → Rd d}
     {J J' : ℝ → CanonicalWienerSpace d T → ℝ} (hJ : IsGeneralLocalItoIntegral x θ J)

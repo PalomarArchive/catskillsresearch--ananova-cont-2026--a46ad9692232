@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Proposition 5.5 (v3): steps Helper results for Proposition 5.5 of arXiv:2608.07365v3 (convergence of pathwise Riemann sums). This file holds the endpoint control (eq. (endpoint-control) of the proof): Theorem 2.3 at points where `M|∇²f| < ∞` (applied in both directions for the covariation increments), the almost sure finiteness of `M|∇²f|` at all positive partition points (absolute continuity of the laws of `B(t)`, `t > 0`), and Lemma C.1 for `g = M|∇²f|`. Assumption 1 implies the hypothesis `M₂ < ∞` of Lemma C.1.
+Helper results for Proposition 5.5 of arXiv:2608.07365v3 (convergence of pathwise Riemann sums). This file holds the endpoint control (eq. (endpoint-control) of the proof): Theorem 2.3 at points where `M|∇²f| < ∞` (applied in both directions for the covariation increments), the almost sure finiteness of `M|∇²f|` at all positive partition points (absolute continuity of the laws of `B(t)`, `t > 0`), and Lemma C.1 for `g = M|∇²f|`. Assumption 1 implies the hypothesis `M₂ < ∞` of Lemma C.1.
 
 **Alignment notes.** First interval: both Taylor remainders are bounded with the $I_Q$ form of Theorem 2.1 on the ball with endpoints $x,b_1^n$ together with Lemma 2.2 at $b_1^n$ and Lemma A.1 at $x$, as in v3; the deterministic subsequence replaces $G=\sum_mg_m$.
 

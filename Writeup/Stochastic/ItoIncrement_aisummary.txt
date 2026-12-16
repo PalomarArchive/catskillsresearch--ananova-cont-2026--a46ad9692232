@@ -1,1 +1,1 @@
-# Increments of the `L²` Itô integral (infrastructure for Proposition 5.4) For the `L²` Itô integral `I` of a progressive integrand `H` (`IsL2ItoIntegral`).
+For the `L²` Itô integral `I` of a progressive integrand `H` (`IsL2ItoIntegral`).

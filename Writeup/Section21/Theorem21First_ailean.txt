@@ -1,6 +1,6 @@
 The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
 
-# Steps of the proof of Theorem 2.1, first estimate ([BH93], `m = 1`) Following [BH93, §2]: the Poincaré-type bound (2) for `C¹` functions on a convex `Q` ([GT, Lemma 7.16], proved here by a homothety change of variables instead of polar coordinates), its a.e. extension to `W^{1,1}` by mollification, and the passage to a Lebesgue point by averaging over `Q ∩ B(x,r)` with [BH93, Lemma 2].
+Following [BH93, §2]: the Poincaré-type bound (2) for `C¹` functions on a convex `Q` ([GT, Lemma 7.16], proved here by a homothety change of variables instead of polar coordinates), its a.e. extension to `W^{1,1}` by mollification, and the passage to a Lebesgue point by averaging over `Q ∩ B(x,r)` with [BH93, Lemma 2].
 
 **Theorem** (`abs_sub_le_lintegral_segment`). Stated and proved in Lean; see the source listing below.
 

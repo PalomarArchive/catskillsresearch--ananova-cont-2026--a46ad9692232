@@ -1,1 +1,1 @@
-# Theorem 5.2 (v3), Appendix B, eq. (41) for the three interval rewards (novel proof) The general `appendix_B.eq_41` is specialised to the three rewards of eq. (36), `Y_i(h) = ∫ h L^{n,i}`, `Δt_i h(b_{i+1})` and `|Δ_i B|^2 h(b_{i+1})` (for `h ≥ 0`; for a real `h` we use `|h|`).
+The general `appendix_B.eq_41` is specialised to the three rewards of eq. (36), `Y_i(h) = ∫ h L^{n,i}`, `Δt_i h(b_{i+1})` and `|Δ_i B|^2 h(b_{i+1})` (for `h ≥ 0`; for a real `h` we use `|h|`).

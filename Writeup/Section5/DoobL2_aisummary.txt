@@ -1,1 +1,1 @@
-# Doob's `L²` maximal inequality (discrete time) Used for the Burkholder–Davis–Gundy inequality with `p = 2` in the proof of Proposition 5.4 (v2 Proposition 5.3).
+Used for the Burkholder–Davis–Gundy inequality with `p = 2` in the proof of Proposition 5.4 (v2 Proposition 5.3).
