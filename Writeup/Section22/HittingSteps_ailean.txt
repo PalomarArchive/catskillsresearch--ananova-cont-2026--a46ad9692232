@@ -1,361 +1,299 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar [Fuk93, p. 25]". The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is `IsBrownianPolar.ae_hitting_eq_zero_of_isNull`; the passage to every starting point is `IsBrownianPolar.of_ae_hitting_eq_zero`. This file follows the Dirichlet-form proof for Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = 𝓔 + (·,·)_{L²}`): * **C** capacity side: `B_{1,2}(S) = 0` gives open `U ⊇ S` of arbitrarily small `1`-capacity `Cap_1(U)` (`‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`, superlevel sets of the lower-semicontinuous potential are open); * **M** Markov property of the canonical process and the Gaussian law of `B(s)`; * **E** the (finite-horizon) `1`-equilibrium potential `e_U(y) = 𝔼_y[e^{-σ_U}; σ_U ≤ T]` is dominated by every `1`-excessive `v ≥ 1` on `U` (supermartingale `e^{-t} v(B_t)`, optional stopping at dyadic first-entrance times, Fatou); * **O** the obstacle problem: every `u ∈ H¹` with `u ≥ 1` a.e. on `U` has a `1`-excessive majorant `v ≥ 1` on `U` with `‖v‖²_{L²} ≤ 𝓔_1(u,u)`; * **G** assembly: `∫ e_U² ≤ Cap_1(U)`, so capacity zero makes the equilibrium potentials tend to `0` in `L²`, and `ℙ_y(hit S) ≤ e^T e_U(y)`; * **P** passage from Lebesgue-a.e. starting points to every starting point.
+25]". The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is `IsBrownianPolar.ae_hitting_eq_zero_of_isNull`; the passage to every starting point is `IsBrownianPolar.of_ae_hitting_eq_zero`. This file follows the Dirichlet-form proof for Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = 𝓔 + (·,·)_{L²}`): * **C** capacity side: `B_{1,2}(S) = 0` gives open `U ⊇ S` of arbitrarily small `1`-capacity `Cap_1(U)` (`‖g_1 ⋆ h‖²_{L²} + ‖∇(g_1 ⋆ h)‖²_{L²} = ‖h‖²_{L²}`, superlevel sets of the lower-semicontinuous potential are open); * **M** Markov property of the canonical process and the Gaussian law of `B(s)`; * **E** the (finite-horizon) `1`-equilibrium potential `e_U(y) = 𝔼_y[e^{-σ_U}; σ_U ≤ T]` is dominated by every `1`-excessive `v ≥ 1` on `U` (supermartingale `e^{-t} v(B_t)`, optional stopping at dyadic first-entrance times, Fatou); * **O** the obstacle problem: every `u ∈ H¹` with `u ≥ 1` a.e. on `U` has a `1`-excessive majorant `v ≥ 1` on `U` with `‖v‖²_{L²} ≤ 𝓔_1(u,u)`; * **G** assembly: `∫ e_U² ≤ Cap_1(U)`, so capacity zero makes the equilibrium potentials tend to `0` in `L²`, and `ℙ_y(hit S) ≤ e^T e_U(y)`; * **P** passage from Lebesgue-a.e. starting points to every starting point.
 
-**Definition** (`hitEvent`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.hitEvent`). The event that the canonical path visits $S$ during $[0, T]$.
 
-**Definition** (`firstHit`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.firstHit`). The first hitting time $σ_S = \inf  \{t ∈ [0, T] : ω(t) ∈ S\}$.
 
-**Definition** (`eqPotT`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.eqPotT`). The finite-horizon $1$-equilibrium potential $e_S(y) = 𝔼_y[e^{-σ_S}; σ_S ≤ T]$.
 
-**Definition** (`heatSemigroup`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.heatSemigroup`). The Brownian (heat) semigroup $P_t v(y) = ∫ p_t(z - y) v(z) dz$ on $[0, ∞]$-valued functions.
 
-**Definition** (`IsOneExcessive`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.IsOneExcessive`). $v$ is $1$-excessive for Brownian motion: lower semicontinuous and $e^{-t} P_t v ≤ v$.
 
-**Definition** (`energyOne`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.energyOne`). The $1$-order energy $𝓔_1(u,u) = ½ ∫ |∇u|^{2} + ∫ u^{2}$ of the Dirichlet form of Brownian motion, for $u$ with weak gradient $G$.
 
-**Definition** (`capOneOpen`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.capOneOpen`). Fukushima's $1$-capacity of an open set: $Cap_1(U) = \inf  \{𝓔_1(u,u) : u ≥ 1 \text{ a.e. } \text{ on } U\}$.
 
-**Definition** (`shiftPath`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.shiftPath`). The shifted path $θ_s ω = ω(s + \cdot )$ on $[0, T - s]$.
 
-**Definition** (`restrictPath`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.restrictPath`). The restriction of a path on $[0, T]$ to $[0, T']$, $T' ≤ T$.
 
-**Definition** (`dyadicHitEvent`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.dyadicHitEvent`). The event that some dyadic time $k T / 2^n$, $k ≤ 2^n$, lies in $S$.
 
-**Definition** (`dyadicHit`). Stated and proved in Lean; see the source listing below.
+**Definition** (`brownianHitting.dyadicHit`). The dyadic first-entrance time $\min  \{k T / 2^n : k ≤ 2^n, B(k T / 2^n) ∈ S\}$.
 
-**Theorem** (`isOpen_superlevel_nonnegPotential`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isOpen_superlevel_nonnegPotential`). Superlevel sets of the potential $g_1 ⋆ h$, $h ≥ 0$, are open (lower semicontinuity).
 
-**Theorem** (`nonnegPotential_lt_top_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nonnegPotential_lt_top_ae`). For $0 ≤ h ∈ L^{2}$ the potential $g_1 ⋆ h$ is finite a.e. (Young: $g_1 ∈ L^{1}$).
 
-**Theorem** (`nonnegPotential_eq_ofReal_of_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nonnegPotential_eq_ofReal_of_lt_top`). Where it is finite, the $[0,∞]$-valued potential is the real potential $g_1 ⋆ h$.
 
-**Theorem** (`nonnegPotential_eq_ofReal_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nonnegPotential_eq_ofReal_ae`). For $0 ≤ h ∈ L^{2}$, $g_1 ⋆ h$ agrees a.e. with its $[0,∞]$-valued version.
 
-**Theorem** (`exists_weakGradient_potential_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_weakGradient_potential_one`). $g_1 ⋆ h$ has an $L^{2}$ weak gradient for $h ∈ L^{2}$.
 
-**Theorem** (`eLpNorm_two_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.eLpNorm_two_sq`). For a.e.-strongly measurable $f$, $‖f‖^{2}_{L^{2}} = ∫ |f|^{2}$.
 
-**Theorem** (`lintegral_potential_one_sq_schwartz`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_potential_one_sq_schwartz`). For Schwartz $ψ$, $∫ |g_1 ⋆ ψ|^{2} = ∫ |(1 + 4π^{2}|ξ|^{2})^{-1/2} \hat{ψ}(ξ)|^{2} dξ$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.plancherel_potential_one_schwartz`). For Schwartz $φ$, $‖g_1 ⋆ φ‖^{2}_2 + Σ_j ‖g_1 ⋆ ∂_j φ‖^{2}_2 = ‖φ‖^{2}_2$.
 
-**Theorem** (`plancherel_potential_one_schwartz`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.plancherel_potential_one_rieszStein`). For $d > 0$ and $h ∈ L^{2}$, $‖g_1 ⋆ h‖^{2}_2 + Σ_j ‖R_j T h‖^{2}_2 = ‖h‖^{2}_2$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_weakGradient_sq_eq`). For $d > 0$, $h ∈ L^{2}$ and any weak gradient $G$ of $g_1 ⋆ h$, $∫ |G|^{2} = Σ_j ∫ |R_j T h|^{2}$.
 
-**Theorem** (`plancherel_potential_one_rieszStein`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.plancherel_potential_one`). $‖g_1 ⋆ h‖^{2}_{L^{2}} + ‖∇(g_1 ⋆ h)‖^{2}_{L^{2}} = ‖h‖^{2}_{L^{2}}$.
 
-**Theorem** (`lintegral_weakGradient_sq_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.energyOne_potential_le`). $𝓔_1(g_1 ⋆ h) ≤ ‖h‖^{2}_{L^{2}}$ (the factor $½$ only helps).
 
-**Theorem** (`plancherel_potential_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakGradient_const_smul`). Weak gradients scale: $∇(c u) = c ∇u$.
 
-**Theorem** (`energyOne_potential_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.energyOne_const_smul`). $𝓔_1(c u) = c^{2} 𝓔_1(u)$.
 
-**Theorem** (`isWeakGradient_const_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.capOneOpen_superlevel_le`). The open superlevel set $\{g_1 ⋆ h > 1 - δ\}$ has $Cap_1 ≤ (1 - δ)^{-2} ‖h‖^{2}_{L^{2}}$ (test function $(1-δ)^{-1} g_1 ⋆ h$).
 
-**Theorem** (`energyOne_const_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_open_capOneOpen_lt`). A $(1,2)$-null set (Definition 2.7) lies in open sets of arbitrarily small $1$-capacity.
 
-**Theorem** (`capOneOpen_superlevel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_B_zero`). $B(0) = y$ $ℙ_y$-a.s.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.map_W_eval_eq_pi`). For independent real Brownian motions $W^1, …, W^d$, the vector $(W^i_s)_i$ has law $N(0, s)^{⊗d}$.
 
-**Theorem** (`exists_open_capOneOpen_lt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_fin_prod_eq_prod`). The lower integral of a product of coordinate functions with respect to a finite product of σ-finite measures is the product of the lower integrals.
 
-**Theorem** (`ae_B_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_pi_prod_eq_prod`). Tonelli for product measures over a finite index set: for σ-finite measures $μ_i$ and measurable $f_i\ge0$, $\int\prod_if_i(x_i)\,d(\bigotimes_iμ_i)(x) = \prod_i\int f_i\,dμ_i$.
 
-**Theorem** (`map_W_eval_eq_pi`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.pi_gaussianReal_eq_withDensity`). $N(0, s)^{⊗d}$ has density $∏_i φ_s(x_i)$ w.r.t. Lebesgue measure on $ℝ^{Fin d}$.
 
-**Theorem** (`lintegral_fin_prod_eq_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.prod_gaussianPDF_eq_heatKernel`). The product of $d$ one-dimensional $N(0,s)$ densities is the heat kernel $p_s$ on $ℝ^d$.
 
-**Theorem** (`lintegral_pi_prod_eq_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_B_eq_heatSemigroup`). The law of $B(s)$ under $ℙ_y$ has density $p_s(\cdot  - y)$.
 
-**Theorem** (`pi_gaussianReal_eq_withDensity`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measurable_of_eval`). A map into $C([0,T'], ℝ^d)$ is measurable once every evaluation is (Borel = cylinder σ-algebra).
 
-**Theorem** (`prod_gaussianPDF_eq_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.map_restrictPath`). Restricting $ℙ_y$ on $C([0,T])$ to $[0,T']$ gives $ℙ_y$ on $C([0,T'])$ (uniqueness of the law).
 
-**Theorem** (`lintegral_B_eq_heatSemigroup`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.indepFun_pi_of_iIndepFun`). If $X_1, …, X_d$ are independent and, for each $i$, $φ(X_i)$ and $ψ(X_i)$ are independent, then the vectors $(φ(X_i))_i$ and $(ψ(X_i))_i$ are independent.
 
-**Theorem** (`measurable_of_eval`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.indepFun_shift_past`). For a real Brownian motion $W$ with continuous paths, the increment path $t ↦ W(s_{0}+t) - W(s_{0})$ and the past $(W(t))_{t ≤ s_{0}}$ are independent as $C$-valued random variables.
 
-**Theorem** (`map_restrictPath`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.iIndepFun_continuousMap`). The coordinate paths $W^1, …, W^d$, as $C(ℝ≥0, ℝ)$-valued random variables, are independent.
 
-**Theorem** (`indepFun_pi_of_iIndepFun`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.P_eq_map_shift`). The shifted coordinates $W^i(s_{0} + \cdot ) - W^i(s_{0})$ are again independent Brownian motions, so $x + ∑_i (W^i(s_{0} + \cdot ) - W^i(s_{0})) e_i$ has law $ℙ_x$ on $C([0, T'], ℝ^d)$ (uniqueness of the law).
 
-**Theorem** (`indepFun_shift_past`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.shiftPath_ofCoords`). The pathwise identity $θ_s(y + W) = (y + W(s)) + (W(s + \cdot ) - W(s))$ for paths built from coordinates.
 
-**Theorem** (`iIndepFun_continuousMap`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.P_eq_map_add`). Translation invariance, $ℙ_y = (ω ↦ ω + y)_* ℙ_0$.
 
-**Theorem** (`P_eq_map_shift`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measurable_lintegral_P`). $y ↦ 𝔼_y[F]$ is measurable for measurable $F ≥ 0$.
 
-**Theorem** (`shiftPath_ofCoords`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.markov_property`). Simple Markov property at time $s$ for the natural filtration: $𝔼_y[F(θ_s B); A] = 𝔼_y[𝔼_{B(s)}[F]; A]$ for $A ∈ 𝓕_s$.
 
-**Theorem** (`P_eq_map_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measurableSet_hitEvent`). Hitting an open set is an event (rational times).
 
-**Theorem** (`measurable_lintegral_P`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measurable_firstHit`). The first hitting time of an open set is measurable.
 
-**Theorem** (`markov_property`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.firstHit_mem_Icc`). On the hitting event, $σ_U ∈ [0, T]$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.hitProb_le_eqPotT`). $ℙ_y(σ_U ≤ T) ≤ e^T e_U(y)$.
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measurable_eqPotT`). The equilibrium potential of an open set is measurable in the starting point.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.supermartingale_of_isOneExcessive`). For $1$-excessive $v$, $e^{-t} v(B_t)$ is a $ℙ_y$-supermartingale for the natural filtration (Markov property).
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.optional_stopping_dyadicHit`). Optional stopping at a stopping time for the supermartingale $e^{-t} v(B_t)$ at the dyadic first-entrance time (a stopping time with finitely many values).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.tendsto_dyadicHit`). On the hitting event of an open set the dyadic first-entrance times eventually exist and converge to $σ_U$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.one_le_v_dyadicHit`). At the dyadic first-entrance time the path is in $U$, so $v(B) ≥ 1$ there.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.dyadicStopped_eq_sum`). For $T ≥ 0$, any function of $(τ_n, B(τ_n))$ on the event $\{τ_n ≤ T\}$ is the sum over grid indices $k ≤ 2^n$ of its value at $t_k = k T / 2^n$ on $\{B(t_k) ∈ U, B(t_m) ∉ U \text{ for } m < k\}$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.eqPotT_le_of_isOneExcessive`). Every $1$-excessive function $v\ge1$ on the open set $U$ dominates the equilibrium potential $e_U$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakGradient_congr_ae`). If $G$ is a weak gradient of $u$, $u' = u$ a.e. and $G' = G$ a.e., then $G'$ is a weak gradient of $u'$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakGradient_add`). Weak gradients add.
 
-**Theorem** (`measurableSet_hitEvent`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakGradient_of_tendsto`). If $u_n → w$ and $G_n → W$ in $L^{2}$ with $G_n$ a weak gradient of $u_n$, then $W$ is a weak gradient of $w$.
 
-**Theorem** (`measurable_firstHit`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_restrict_one_le_of_tendsto`). If $f_n → g$ in $L^{2}$ and $f_n ≥ 1$ a.e. on $U$, then $g ≥ 1$ a.e. on $U$.
 
-**Theorem** (`firstHit_mem_Icc`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_Lp_two_sq`). For $f ∈ L^{2}$, $∫ |f|^{2} = ‖f‖^{2}_{L^{2}}$ (as $[0,\infty]$).
 
-**Theorem** (`hitProb_le_eqPotT`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.memLp_two_pair_of_energyOne`). A pair $(w, W)$ with $W$ a weak gradient of $w$ and finite $𝓔_1(w,w)$ lies in $L^{2} × L^{2}$.
 
-**Theorem** (`measurable_eqPotT`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_energy_minimizer`). The obstacle problem $\min  \{𝓔_1(w,w) : w ≥ 1 \text{ a.e. } \text{ on } U\}$ has a minimizer.
 
-**Theorem** (`supermartingale_of_isOneExcessive`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_enorm_sq_eq_ofReal`). For $f\in L^2$, the $[0,\infty]$-valued integral $\int|f|^2$ equals the real integral $\int|f|^2$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.energyOne_eq_ofReal`). For $u, G ∈ L^{2}$ the energy $𝓔_1(u,u)$ is the real number $½ ∫ ‖G‖^{2} + ∫ u^{2}$.
 
-**Theorem** (`optional_stopping_dyadicHit`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.minimizer_variational`). If $w$ minimizes $𝓔_1$ among $w' ≥ 1$ a.e. on $U$, then $𝓔_1(w, v) = ½ ∫ ⟪W, V⟫ + ∫ w v ≥ 0$ for every $v ≥ 0$ in $W^{1,2}$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_mul_fderiv_of_isWeakDerivative`). The weak-derivative identity $∫ u ∂_j ψ = -∫ g ψ$ extends from compactly supported test functions to smooth $ψ$ with $ψ, ∂_j ψ ∈ L^{2}$, when $u, g ∈ L^{2}$.
 
-**Theorem** (`tendsto_dyadicHit`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_nonneg_of_integral_mul_nonneg`). An $L^{2}$ function with $∫ f φ ≥ 0$ for every smooth compactly supported $φ ≥ 0$ is $≥ 0$ a.e.
 
-**Theorem** (`one_le_v_dyadicHit`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourierInv_eq_integral_exp`). The inverse Fourier integral as an explicit exponential integral, $𝓕⁻ g(ξ) = ∫ e^{2πi⟪x,ξ⟫} g(x) dx$.
 
-**Theorem** (`dyadicStopped_eq_sum`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_conj_mul_fourier`). For integrable $h$ and Schwartz $φ$, $∫ \operatorname{conj}(φ) 𝓕 h = ∫ \operatorname{conj}(𝓕⁻ φ) h$ (Fubini; mirror of T2.5e).
 
-**Theorem** (`eqPotT_le_of_isOneExcessive`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_conj_mul_fourier_L2`). For $h ∈ L^{2}$ and Schwartz $φ$, $∫ \operatorname{conj}(φ) 𝓕 h = ∫ \operatorname{conj}(𝓕⁻ φ) h$ with the $L^{2}$ Fourier transform (Plancherel; mirror of T2.5f).
 
-**Theorem** (`isWeakGradient_congr_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourier_ae_eq_L2`). For $h ∈ L^{1} ∩ L^{2}$ the Fourier integral agrees a.e. with the $L^{2}$ Fourier transform (test against smooth compactly supported functions; mirror of T2.5g).
 
-**Theorem** (`isWeakGradient_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_mul_conj_fderiv_of_isWeakDerivative`). For complex Schwartz test functions, $∫ u \operatorname{conj}(∂_j ψ) = -∫ g \operatorname{conj}(ψ)$.
 
-**Theorem** (`isWeakGradient_of_tendsto`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourier_isWeakDerivative`). For $u, g ∈ L^{2}$ with $g = ∂_j u$ weakly, the $L^{2}$ Fourier transforms satisfy $\hat{g}(ξ) = 2πi ξ_j \hat{u}(ξ)$ a.e.
 
-**Theorem** (`ae_restrict_one_le_of_tendsto`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakDerivative_of_fourier`). Converse of. If $u, g ∈ L^{2}$ and $\hat{g}(ξ) = 2πi ξ_j \hat{u}(ξ)$ a.e., then $g = ∂_j u$ weakly.
 
-**Theorem** (`lintegral_Lp_two_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatKernel_eq_cexp`). The heat kernel as a complex Gaussian, $p_s(x) = (2πs)^{-d/2} \exp (-(2s)^{-1} ‖x‖^{2})$.
 
-**Theorem** (`memLp_two_pair_of_energyOne`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourier_heatKernel`). The Fourier transform of the heat kernel: $\hat p_s(ξ) = \exp(-2π^2 s|ξ|^2)$ (the Gaussian Fourier transform).
 
-**Theorem** (`exists_energy_minimizer`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatKernel_sub_comm`). $p_s(x - y) = p_s(y - x)$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_heatKernel_complex`). The heat kernel is integrable (complex form).
 
-**Theorem** (`lintegral_enorm_sq_eq_ofReal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_heatKernel`). The heat kernel is integrable.
 
-**Theorem** (`energyOne_eq_ofReal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourier_heatConv`). For integrable $f$, the Fourier transform of $P_s f = ∫ p_s(z - \cdot ) f(z) dz$ is $\exp (-2π^{2} s ‖ξ‖^{2}) \hat{f}(ξ)$ (convolution theorem).
 
-**Theorem** (`minimizer_variational`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_heatKernel`). $∫ p_s = 1$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatKernel_nonneg`). $p_s ≥ 0$.
 
-**Theorem** (`integral_mul_fderiv_of_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_heatConv`). $P_s f$ is integrable for integrable $f$ (Young, $L^{1} ⋆ L^{1}$).
 
-**Theorem** (`ae_nonneg_of_integral_mul_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.abs_heatConv_le`). $|P_s f| ≤ C$ when $|f| ≤ C$.
 
-**Theorem** (`fourierInv_eq_integral_exp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.memLp_two_heatConv`). $P_s f ∈ L^{2}$ for bounded integrable $f$.
 
-**Theorem** (`integral_conj_mul_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.fourier_L2_heatConv`). For bounded integrable $f$ the $L^{2}$ Fourier transform of $P_s f$ is $\exp (-2π^{2} s ‖ξ‖^{2}) \hat{f}(ξ)$ a.e.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_conj_fourier_mul_fourier`). For real $f, g ∈ L^{2}$, $∫ \operatorname{conj}(\hat{f}) \hat{g} = ∫ f g$ with the $L^{2}$ Fourier transform.
 
-**Theorem** (`integral_conj_mul_fourier_L2`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_conj_mul_L2`). $\operatorname{conj}(F) G ∈ L^{1}$ for $F, G ∈ L^{2}$.
 
-**Theorem** (`fourier_ae_eq_L2`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.energy_pair_fourier`). The Fourier form of the Dirichlet form, $½ ∫ ⟪W, V⟫ + ∫ w v = ∫ (1 + 2π^{2} ‖ξ‖^{2}) \operatorname{conj}(\hat{w}) \hat{v}$ for $w, v ∈ W^{1,2}$.
 
-**Theorem** (`integral_mul_conj_fderiv_of_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatConv_facts_of_compact`). For continuous compactly supported $f$, $f ∈ L^{1}$ and $P_s f ∈ L^{2}$.
 
-**Theorem** (`fourier_isWeakDerivative`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.coord_sum_smul_basisVec`). $(Σ_j c_j e_j)_i = c_i$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isWeakGradient_heatConv`). For smooth compactly supported $φ$, $P_s φ$ has weak gradient $P_s ∇φ$.
 
-**Theorem** (`isWeakDerivative_of_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_weight_conj_mul_fourier`). For smooth compactly supported $φ$ and $F ∈ L^{2}$, $(1 + 2π^{2}|ξ|^{2}) \operatorname{conj}(F) \hat{φ} ∈ L^{1}$ (the weighted $\hat{φ}$ is Schwartz).
 
-**Theorem** (`heatKernel_eq_cexp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_mul_eq_fourier_of_compact`). $∫ w φ = ∫ \operatorname{conj}(\hat{w}) \hat{φ}$ for $w ∈ L^{2}$ and continuous compactly supported $φ$.
 
-**Theorem** (`fourier_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_mul_heatConv_eq_fourier`). $∫ w P_s φ = ∫ e^{-2π^{2} s|ξ|^{2}} \operatorname{conj}(\hat{w}) \hat{φ}$.
 
-**Theorem** (`heatKernel_sub_comm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_Ioc_mul_exp_neg`). $∫_0^t a e^{-s a} ds = 1 - e^{-t a}$.
 
-**Theorem** (`integrable_heatKernel_complex`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.minimizer_integral_sub_heatConv_nonneg`). For the obstacle minimizer $w$ and every smooth compactly supported $φ\ge0$: $\int w\,(φ-e^{-t}P_tφ)\ge0$.
 
-**Theorem** (`integrable_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.norm_toLp_heatConv_le`). $P_s$ is an $L^{2}$ contraction on continuous compactly supported functions (Plancherel $|e^{-2π^{2} s|ξ|^{2}}| ≤ 1$).
 
-**Theorem** (`fourier_heatConv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.abs_integral_mul_le_norm_toLp`). Cauchy–Schwarz, $|∫ f g| ≤ ‖f‖_{2} ‖g‖_{2}$.
 
-**Theorem** (`integral_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.minimizer_ae_nonneg`). The obstacle minimizer is $≥ 0$ a.e.
 
-**Theorem** (`heatKernel_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.memLp_two_heatKernel`). The heat kernel is in $L^{2}$ (bounded by $(2πs)^{-d/2}$ and integrable).
 
-**Theorem** (`integrable_heatConv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_heatKernel_mul_of_memLp`). For $w ∈ L^{2}$, $z ↦ p_s(z - y) w(z)$ is integrable.
 
-**Theorem** (`abs_heatConv_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.memLp_two_heatConv_of_memLp`). $P_s$ maps $L^{2}$ into $L^{2}$ (Young's inequality $‖p_s ⋆ w‖_{2} ≤ ‖p_s‖_{1} ‖w‖_{2}$ with $q = 2$, $∫ p_s = 1$).
 
-**Theorem** (`memLp_two_heatConv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integrable_prod_heatKernel`). Integrability on $ℝ^d × ℝ^d$ of $(x, z) ↦ w(x) p_s(z - x) φ(z)$ for $w ∈ L^{2}$ and continuous compactly supported $φ$ (Tonelli: the iterated integral of the absolute value is $∫ |w| P_s|φ| ≤ ‖w‖_{2} ‖P_s|φ|‖_{2}$).
 
-**Theorem** (`fourier_L2_heatConv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.integral_mul_heatConv_comm`). For $w ∈ L^{2}$ and continuous compactly supported $φ$, $∫ w P_s φ = ∫ (P_s w) φ$ (Fubini and $p_s(z - x) = p_s(x - z)$).
 
-**Theorem** (`integral_conj_fourier_mul_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.minimizer_heatConv_le`). The obstacle minimizer satisfies $e^{-t} P_t w ≤ w$ a.e.
 
-**Theorem** (`integrable_conj_mul_L2`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatSemigroup_ofReal_eq`). For $w\in L^2$ with $w\ge0$ a.e., the $[0,\infty]$-valued heat semigroup applied to $w$ agrees with the real one: $P_tw(y) = \int p_t(z-y)w(z)\,dz$.
 
-**Theorem** (`energy_pair_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.minimizer_supermedian`). The obstacle minimizer is a.e. $1$-supermedian, $e^{-t} P_t w ≤ w$ a.e.
 
-**Theorem** (`heatConv_facts_of_compact`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lowerSemicontinuous_heatSemigroup`). $P_t f$ is lower semicontinuous for $t > 0$ (Fatou, continuity of $p_t$).
 
-**Theorem** (`coord_sum_smul_basisVec`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_gaussian_sub`). $∫ e^{-c|a-m|^{2}} da = (π/c)^{d/2}$.
 
-**Theorem** (`isWeakGradient_heatConv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatKernel_mul_eq`). $p_s(a) p_t(b-a) = K(b) e^{-((s+t)/(2st))|a - (s/(s+t)) b|^{2}}$.
 
-**Theorem** (`integrable_weight_conj_mul_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_heatKernel_mul_heatKernel`). $∫ p_s(z-y) p_t(w-z) dz = p_{s+t}(w-y)$.
 
-**Theorem** (`integral_mul_eq_fourier_of_compact`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatSemigroup_add`). Semigroup property $P_s P_t = P_{s+t}$.
 
-**Theorem** (`integral_mul_heatConv_eq_fourier`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_heatKernel_one`). The Gaussian $p_1$ has total mass one: $\int p_1 = 1$.
 
-**Theorem** (`integral_Ioc_mul_exp_neg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatSemigroup_eq_lintegral_scaled`). $P_t g(y) = ∫ p_1(v) g(y + √t v) dv$.
 
-**Theorem** (`minimizer_integral_sub_heatConv_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.tendsto_heatSemigroup_indicator`). $P_t 1_U(x) → 1$ as $t ↓ 0$ for $x$ in the open set $U$.
 
-**Theorem** (`norm_toLp_heatConv_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.tendsto_heatSemigroup_of_continuous`). $P_t φ → φ$ pointwise as $t ↓ 0$ for continuous compactly supported $φ$ (Brownian scaling and dominated convergence).
 
-**Theorem** (`abs_integral_mul_le_norm_toLp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.setOf_lt_heatKernel_eq_ball`). Every superlevel set $\{w | s < p_t(w)\}$, $s > 0$, is a ball centred at $0$.
 
-**Theorem** (`minimizer_ae_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_ball_le_maximal`). $∫_{B(x,r)} g ≤ |B(x,r)| \cdot  M g(x)$ for the centred maximal function $M$.
 
-**Theorem** (`memLp_two_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatSemigroup_le_maximal`). The heat semigroup is dominated by the centred maximal function, $P_t g ≤ C \cdot  M g$.
 
-**Theorem** (`integrable_heatKernel_mul_of_memLp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.meas_maximal_gt_le`). Weak-type bound for the centred maximal function: there is $C<\infty$ such that for Borel $g\ge0$ and $c>0$, $|\{Mg>c\}|\le C\|g\|_2^2/c^2$, where $Mg(x) = \sup_{r>0}|B(x,r)|^{-1}\int_{B(x,r)}g$.
 
-**Theorem** (`memLp_two_heatConv_of_memLp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.tendsto_heatSemigroup_of_approx`). If $g ≤ ψ_k + D_k$ and $ψ_k ≤ g + D_k$ everywhere, $P_t ψ_k(x) → ψ_k(x)$ as $t ↓ 0$, and eventually in $k$ both $D_k(x)$ and $\sup _{t>0} P_t D_k(x)$ are $≤ e_k → 0$, then $P_t g(x) → g(x)$.
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_eventually_small_maximal`). If $∫ D_k^{2} ≤ 16^{-k}$, then for a.e. $x$, eventually in $k$, both $D_k(x)$ and the centred maximal function $M D_k(x)$ are $≤ 2^{-k}$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.tendsto_heatSemigroup_ae`). $P_t f → f$ a.e. as $t ↓ 0$ for $f ∈ L^{2}$.
 
-**Theorem** (`integrable_prod_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.heatSemigroup_antitone_of_supermedian`). If $e^{-r} P_r g ≤ g$ a.e. for every $r > 0$, then $t ↦ e^{-t} P_t g(y)$ is antitone on $(0, ∞)$ at every point $y$.
 
-**Theorem** (`integral_mul_heatConv_comm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_isOneExcessive_version`). An a.e. $1$-supermedian $w ∈ L^{2}$ with $w ≥ 1$ a.e. on the open $U$ has a $1$-excessive version $v ≥ 1$ everywhere on $U$.
 
-**Theorem** (`minimizer_heatConv_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.memLp_two_of_energyOne_lt_top`). If $W$ is a weak gradient of $w$ and $𝓔_1(w,w)<\infty$, then $w\in L^2$.
 
-**Theorem** (`heatSemigroup_ofReal_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isOneExcessive_top`). The constant function $\infty$ is $1$-excessive.
 
-**Theorem** (`minimizer_supermedian`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_ofReal_sq_le_energyOne`). The $L^2$ part of the energy bounds the square integral of the positive part: $\int(w^+)^2\le𝓔_1(w,w)$.
 
-**Theorem** (`lowerSemicontinuous_heatSemigroup`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_sq_eq_of_ae_eq`). If $v = w^+$ almost everywhere, then $\int v^2 = \int(w^+)^2$.
 
-**Theorem** (`lintegral_gaussian_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_isOneExcessive_majorant`). Every $u$ with $u ≥ 1$ a.e. on the open $U$ has a $1$-excessive majorant $v ≥ 1$ on $U$ with $∫ v^{2} ≤ 𝓔_1(u,u)$.
 
-**Theorem** (`heatKernel_mul_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.lintegral_eqPotT_sq_le`). For $T\ge0$ and open $U$: $\|e_U\|_2^2\le\mathrm{Cap}_1(U)$.
 
-**Theorem** (`lintegral_heatKernel_mul_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_open_lintegral_eqPotT_lt`). A $(1,2)$-null $S$ lies in open $U$ with $‖e_U‖^{2}_{L^{2}} < ε$.
 
-**Theorem** (`heatSemigroup_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_eq_zero_of_forall_le`). A function dominated by measurable functions of arbitrarily small $L^{2}$ norm vanishes a.e.
 
-**Theorem** (`lintegral_heatKernel_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.hitEvent_mono`). Hitting events are monotone in the target set.
 
-**Theorem** (`heatSemigroup_eq_lintegral_scaled`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.hitPos_eq_iUnion`). Visiting $S$ at a positive time means visiting it during some $[1/(n+1), T]$.
 
-**Theorem** (`tendsto_heatSemigroup_indicator`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.hitAfter_eq_preimage_shift`). Visiting $S$ during $[s, T]$ is visiting it with the shifted path during $[0, T - s]$.
 
-**Theorem** (`tendsto_heatSemigroup_of_continuous`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.analyticSet_hitEvent`). The hitting event of a Borel set is analytic: it is the projection to $Ω$ of the Borel set $\{(t, ω) : ω(t) ∈ S\}$ of the Polish space $[0,T] × Ω$.
 
-**Theorem** (`setOf_lt_heatKernel_eq_ball`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measure_image_eq_iSup_bounded`). For any $f : ℕ^{ℕ} → X$, $μ(f(S)) = \sup _k μ(f(S ∩ \{x_m ≤ k\}))$ (continuity of the outer measure from below).
 
-**Theorem** (`lintegral_ball_le_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.isCompact_boundedSeqs`). $\{x ∈ ℕ^{ℕ} : x_i ≤ k_i ∀ i\}$ is compact (Tychonoff).
 
-**Theorem** (`heatSemigroup_le_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nullMeasurableSet_of_forall_compact`). A set approximable from inside by compact sets up to every $ε > 0$ (for finite $μ$) is $μ$-null-measurable.
 
-**Theorem** (`meas_maximal_gt_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.iInter_closure_image_subset`). For continuous $f : ℕ^{ℕ} → X$, $X$ Hausdorff, $⋂_m cl f(\{x_i ≤ k_i, i < m\}) ⊆ f(\{x_i ≤ k_i ∀ i\})$ (cylinder basis + compactness).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_bounds_measure_image_ge`). For finite $μ$ and $ε > 0$ there are bounds $k_i$ with $μ(\operatorname{range} f) ≤ μ(f(\{x_i ≤ k_i, i < m\})) + ε$ for every $m$.
 
-**Theorem** (`tendsto_heatSemigroup_of_approx`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.exists_compact_subset_measure_ge`). An analytic set has compact subsets of measure within $ε$ of its (outer) measure, for finite Borel $μ$ on a Hausdorff space.
 
-**Theorem** (`ae_eventually_small_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nullMeasurableSet_of_analyticSet`). Analytic subsets of a Polish space are universally measurable, in particular null-measurable for every finite Borel measure.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.nullMeasurableSet_hitEvent`). The hitting event of a Borel set is $ℙ_y$-null-measurable.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.ae_hitting_horizon_mono`). A.e.-non-hitting on $[0,T]$ gives a.e.-non-hitting on $[0,T']$, $0 ≤ T' ≤ T$.
 
-**Theorem** (`tendsto_heatSemigroup_ae`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`heatSemigroup_antitone_of_supermedian`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_isOneExcessive_version`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`memLp_two_of_energyOne_lt_top`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`isOneExcessive_top`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_ofReal_sq_le_energyOne`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_sq_eq_of_ae_eq`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_isOneExcessive_majorant`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_eqPotT_sq_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_open_lintegral_eqPotT_lt`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_eq_zero_of_forall_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`hitEvent_mono`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`hitPos_eq_iUnion`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`hitAfter_eq_preimage_shift`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`analyticSet_hitEvent`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`measure_image_eq_iSup_bounded`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`isCompact_boundedSeqs`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`nullMeasurableSet_of_forall_compact`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`iInter_closure_image_subset`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_bounds_measure_image_ge`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_compact_subset_measure_ge`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`nullMeasurableSet_of_analyticSet`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`nullMeasurableSet_hitEvent`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_hitting_horizon_mono`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`measure_shift_preimage_eq_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianHitting.measure_shift_preimage_eq_zero`). If an analytic $A$ is $ℙ_z$-null for a.e. $z$, then $θ_s^{-1} A$ is $ℙ_x$-null for every $x$.

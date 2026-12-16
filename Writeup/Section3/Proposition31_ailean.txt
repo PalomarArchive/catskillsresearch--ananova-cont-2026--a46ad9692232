@@ -1,29 +1,25 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Proposition 3.1.** Let `ω ∈ C^0([0,T], ℝ^d) ∩ Q^π` satisfy (6). For `f ∈ C^1_b(ℝ^d, ℝ^d)` the limit `[f(ω), ω]_π(t)` exists and equals `∫_0^t ⟨∇f(ω(u)), d[ω]_π(u)⟩`.
+For `f ∈ C^1_b(ℝ^d, ℝ^d)` the limit `[f(ω), ω]_π(t)` exists and equals `∫_0^t ⟨∇f(ω(u)), d[ω]_π(u)⟩`.
 
-**Theorem** (`stieltjesMeasure_Ioc`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.stieltjesMeasure_Ioc`). For $0 ≤ a ≤ b ≤ T$, $d[x]_{π}((a, b]) = [x]_{π}(b) - [x]_{π}(a)$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.abs_integral_sub_grid_le`). With the grid $s_k = k t / K$ and $g$ continuous on $[0,T]$ varying by at most $η$ over distances $≤ t/K$ in $[0,t]$, $|∫_0^t g d[x]_{π} - ∑_{k<K} g(s_{k+1}) ([x](s_{k+1}) - [x](s_k))| ≤ η ([x](t) - [x](0))$.
 
-**Theorem** (`abs_integral_sub_grid_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.tendsto_riemannStieltjes`). For $g$ continuous on $[0,T]$ and $t ∈ [0,T]$, $∑_{t_{k+1} ≤ t} g(t_{k+1}) (x(t_{k+1}) - x(t_k))^{2} → ∫_0^t g d[x]_{π}$ (weak convergence of the discrete quadratic-variation measures).
 
-**Instance** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.norm_sub_left_le`). For $s ∈ [t_k, t_{k+1}]$, $|ω(s) - ω(t_k)| ≤ \operatorname{osc}(ω, π_n)$.
 
-**Theorem** (`tendsto_riemannStieltjes`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.norm_taylor_le`). If $|∇f(z) - ∇f(y)| ≤ ε$ on the segment $[x, y]$, then $|f(y) - f(x) - ∇f(y)(y - x)| ≤ ε |y - x|$.
 
-**Theorem** (`norm_sub_left_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.riemannSum_eq`). The stopped sum equals the sum over complete intervals $t_{k+1} ≤ t$ plus the straddling interval $t_k < t < t_{k+1}$.
 
-**Theorem** (`norm_taylor_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.inner_apply_eq`). $⟨A v, v⟩ = ∑_{i,j} A_{ij} ((v_i + v_j)^{2} - v_i^{2} - v_j^{2}) / 2$.
 
-**Theorem** (`riemannSum_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.tendsto_main`). Let $ω$ be continuous on $[0,T]$ with quadratic variation along $π$, $f\in C^1_b(ℝ^d,ℝ^d)$ and $t\in[0,T]$. Then $\sum_{t_{k+1}\le t}⟨Df(ω(t_{k+1}))Δ_kω,Δ_kω⟩\to\int_0^t⟨Df(ω(u)),d[ω]_{π}(u)⟩$, where $Δ_kω = ω(t_{k+1})-ω(t_k)$.
 
-**Theorem** (`inner_apply_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.tendsto_remainder`). Under the hypotheses of Proposition 3.1 ($ω$ continuous with quadratic variation along $π$ and (6), $f\in C^1_b(ℝ^d,ℝ^d)$): $\sum_{t_{k+1}\le t}\big(⟨f(ω(t_{k+1}))-f(ω(t_k)),Δ_kω⟩-⟨Df(ω(t_{k+1}))Δ_kω,Δ_kω⟩\big)\to0$.
 
-**Theorem** (`tendsto_main`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1.tendsto_boundary`). If $ω$ is continuous on $[0,T]$ with (6), $f\in C^1_b(ℝ^d,ℝ^d)$ and $t\in[0,T]$, the contribution of the interval straddling $t$ vanishes: $\sum_{t_k<t<t_{k+1}}⟨f(ω(t))-f(ω(t_k)),ω(t)-ω(t_k)⟩\to0$.
 
-**Theorem** (`tendsto_remainder`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_boundary`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`proposition_3_1`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_3_1`). **Proposition 3.1.** Let $ω ∈ C^0([0,T], ℝ^d) ∩ Q^{π}$ satisfy (6). For $f ∈ C^1_b(ℝ^d, ℝ^d)$ the limit $[f(ω), ω]_{π}(t)$ exists and equals $∫_0^t ⟨∇f(ω(u)), d[ω]_{π}(u)⟩$.

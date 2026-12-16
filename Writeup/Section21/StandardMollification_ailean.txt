@@ -1,9 +1,9 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The sequence of standard mollifications `F_m = η_m * F`, `η_m(x) = m^d η(m x)`, used in Corollary 5.3 of arXiv:2608.07365v3. The paper does not fix a particular `η`; we allow any smooth, nonnegative `η` supported in the open unit ball with `∫ η = 1` (this includes the classical bump `C exp(1/(|x|^2 - 1))`).
+The paper does not fix a particular `η`; we allow any smooth, nonnegative `η` supported in the open unit ball with `∫ η = 1` (this includes the classical bump `C exp(1/(|x|^2 - 1))`).
 
-**Structure** (`IsStandardMollifier`). Stated and proved in Lean; see the source listing below.
+**Structure** (`IsStandardMollifier`). A standard mollifier: $η ∈ C^{∞}(ℝ^d)$, $η ≥ 0$, $\operatorname{supp} η ⊆ B(0, 1)$ and $∫ η = 1$.
 
-**Definition** (`mollifierScale`). Stated and proved in Lean; see the source listing below.
+**Definition** (`mollifierScale`). The rescaled mollifier $η_m(x) = m^d η(m x)$.
 
-**Definition** (`standardMollification`). Stated and proved in Lean; see the source listing below.
+**Definition** (`standardMollification`). The standard mollification $F_m = η_m * F$, $F_m(x) = ∫ F(y) η_m(x - y) dy$ (used for $m ≥ 1$).

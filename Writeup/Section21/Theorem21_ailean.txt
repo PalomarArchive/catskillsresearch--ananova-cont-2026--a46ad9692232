@@ -1,15 +1,9 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Theorem 2.1** (first estimate; a special case of [BH93, Thm. 2]). There is `C_d` such that for `f ∈ W^{1,1}(ℝ^d)` and Lebesgue points `x, y ∈ Q` of `f` (`Q` a cube or a ball), `|f(y) - f(x)| ≤ C_d (I¹_Q(|∇f|)(x) + I¹_Q(|∇f|)(y))`, where `I^α_Q h(x) = ∫_Q |h(z)| / |x - z|^{d-α} dz` and `f` is evaluated through its precise representative (3).
+There is `C_d` such that for `f ∈ W^{1,1}(ℝ^d)` and Lebesgue points `x, y ∈ Q` of `f` (`Q` a cube or a ball), `|f(y) - f(x)| ≤ C_d (I¹_Q(|∇f|)(x) + I¹_Q(|∇f|)(y))`, where `I^α_Q h(x) = ∫_Q |h(z)| / |x - z|^{d-α} dz` and `f` is evaluated through its precise representative (3).
 
 **Alignment notes.** Agrees with v3. The v2 text printed a second estimate without the term $\operatorname{diam}(Q)\,I^1_Q(|\nabla^2 f|)(x)$ and without the Lebesgue-point hypotheses; that inequality is false for $d\ge2$. The formalization identified this, and v3 now states the estimate as [BH93, Thm. 2] with $m=2$ and with $x,y$ Lebesgue points of $f$ and $x$ a Lebesgue point of $\nabla f$, which is what is proved here. $Q$ ranges over cubes and balls, closed or open.
 
-**Theorem** (`theorem_2_1_first`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_first`). **Theorem 2.1** (first estimate; a special case of [BH93, Thm. 2]). There is $C_d$ such that for $f ∈ W^{1,1}(ℝ^d)$ and Lebesgue points $x, y ∈ Q$ of $f$ ($Q$ a cube or a ball), $|f(y) - f(x)| ≤ C_d (I^{1}_Q(|∇f|)(x) + I^{1}_Q(|∇f|)(y))$, where $I^{α}_Q h(x) = ∫_Q |h(z)| / |x - z|^{d-α} dz$ and $f$ is evaluated through its precise representative (3).
 
-**Theorem** (`theorem_2_1_second`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_1_second`). **Theorem 2.1** (second estimate; a special case of [BH93, Thm. 2]). For $f ∈ W^{2,1}(ℝ^d)$, Lebesgue points $x, y ∈ Q$ of $f$ with $x$ a Lebesgue point of $∇f$, $|f(y) - f(x) - ∇f(x)\cdot (y - x)| ≤ C_d (I^{2}_Q(|∇^{2}f|)(x) + I^{2}_Q(|∇^{2}f|)(y) + \operatorname{diam}(Q) I^{1}_Q(|∇^{2}f|)(x))$. This is the corrected form of the estimate adopted in the present version of the paper; an earlier version stated it without the last term, which is false for $d ≥ 2$ even for smooth $f$.

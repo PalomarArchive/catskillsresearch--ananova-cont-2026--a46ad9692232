@@ -1,119 +1,59 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Formerly `Main/Proposition53Proof.lean` (v2 Proposition 5.3); namespace `brownianIto`. The step labels A–E below are those of the v2 proof of Proposition 5.3; v3 Proposition 5.4 uses the Riemann-sum / BDG / Lipschitz-integrand parts (steps D and E). * **Step C** (subsequence and polar set): the deterministic subsequence with `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`, `E_R^2` from v3 Lemma A.1 (v2 Lemma B.1); `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`. * **Step D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`); `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (v3: implied by eq. (16); v2: Assumption 2); Tonelli; `sup|D_m^R| → 0` a.s. via `H_R`; `τ_R > T` for some `R`. * **Step E**: assembly of the v2 `proposition_5_3` (removed in v3; the Lipschitz-gradient lemma below is kept).
+The step labels A–E below are those of the v2 proof of Proposition 5.3; v3 Proposition 5.4 uses the Riemann-sum / BDG / Lipschitz-integrand parts (steps D and E). * **Step C** (subsequence and polar set): the deterministic subsequence with `∑_m ‖∇F_m - ∇F‖²_{L²(B_R)} < ∞` for every `R`; `H_R`, `G_R ∈ L¹`; the polar sets `E_R^1`, `E_R^2` from v3 Lemma A.1 (v2 Lemma B.1); `E E∫_0^{T∧τ_R}|∇F(B)|² < ∞`; existence of the local integral `J`. * **Step D** (Riemann sums): `S_n^m` is the elementary integral of `∇F_m(B(η_n))`; BDG (`p = 2`); `E sup|S_n^m - J_m|² ≤ C_{d,T} ‖∇²F_m‖²_∞ |π_n|`; `∑_n |π_n| < ∞` (v3: implied by eq. (16); v2: Assumption 2); Tonelli; `sup|D_m^R| → 0` a.s. via `H_R`; `τ_R > T` for some `R`. * **Step E**: assembly of the v2 `proposition_5_3` (removed in v3; the Lipschitz-gradient lemma below is kept).
 
 **Alignment notes.** Relocated from the v2 Proposition 5.3 files; v3 Proposition 5.4 uses the Riemann-sum/BDG part to identify the pathwise integral of the smooth approximants with $J_m$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.bdg_two`). There is a universal constant $C$ such that for every $L^{2}$ stochastic integral process $I(t) = ∫_0^t H dB$, $t ∈ [0, T]$, with continuous paths, $E \sup _{t ≤ T} |I(t)|^{2} ≤ C E ∫_0^T |H(s)|^{2} ds$.
 
-**Lemma** (`below`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.path_eq_ite`). For $u ≥ 0$, $B(u) = ω(\operatorname{proj}_{[0,T]} u)$ when $u ≤ T$, and $B(u) = 0$ otherwise.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.measurable_projIcc_eval_prod`). For $r ≥ 0$, $(u, ω) ↦ ω(\operatorname{proj}_{[0,T]} u)$ on $[0, r] × Ω$ is $𝔅([0, r]) ⊗ 𝓕_r$-measurable: it is continuous in $u$ and $𝓕_r$-measurable in $ω$.
 
-**Theorem** (`bdg_two`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.measurable_path_prod`). For $r ≥ 0$, $(u, ω) ↦ B(u)(ω)$ on $[0, r] × Ω$ is $𝔅([0, r]) ⊗ 𝓕_r$-measurable: glue $ω(\operatorname{proj} u)$ on $\{u ≤ T\}$ with $0$ on $\{u > T\}$ ($B ≡ 0$ when $T < 0$).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.isProgressive_comp_path_of_measurable`). For Borel $G$, the process $(u,ω)\mapsto G(B(u)(ω))$ is progressively measurable (compose the joint measurability of $(u,ω)\mapsto B(u)(ω)$ with $G$).
 
-**Theorem** (`path_eq_ite`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.elementaryValue_eta_ae_eq`). For each path, the elementary integrand $\sum_jg(B(t_j))1_{(t_j,t_{j+1}]}(u)$ agrees with $g(B(η(u)))$ for almost every $u\in(0,T]$ (they differ only at the partition points).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.isProgressive_comp_eta`). For continuous $g$, the process $(u,ω)\mapsto g(B(η(u))(ω))$ is progressively measurable, where $η(u)$ is the left endpoint of the interval of $π$ containing $u$.
 
-**Theorem** (`measurable_projIcc_eval_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.itoRiemannSum_eq_elementaryIntegral`). The Itô Riemann sum is the elementary integral on the grid $\min (t_j, t)$ with coefficients $g(B(t_j))$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.isL2ItoIntegral_congr_integrand`). If $H = H'$ for a.e. $u ∈ (0, t]$ on every path and $H'$ is progressive, an integral of $H$ is one of $H'$.
 
-**Theorem** (`measurable_path_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.ae_B_zero_eq`). Under $ℙ_x$ the path starts at $x$: $B(0) = x$ a.s. (each $W^i_0 = 0$ a.s.).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.memLp_comp_path_of_lipschitz`). For Lipschitz $g$ and $s\in[0,T]$, $g(B(s))$ is $𝓕_s$-measurable and belongs to $L^2(\mathbb P_x)$.
 
-**Theorem** (`isProgressive_comp_path_of_measurable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_increment_sq`). $E |B(t) - B(s)|^{2} = d (t - s)$ for $0 ≤ s ≤ t ≤ T$ ($∫⁻$ form; the second moment of a Brownian increment).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_eta_sub_sq_le`). The pathwise bound $E |B(η(u)) - B(u)|^{2} ≤ d |π|$ for $u ∈ [0, T)$.
 
-**Theorem** (`elementaryValue_eta_ae_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.measurable_sq_sub_proj`). For measurable $η : ℝ → ℝ$, the process $(u, ω) ↦ |ω(\operatorname{proj} η(u)) - ω(\operatorname{proj} u)|^{2}$ is jointly measurable on $ℝ × Ω$ ($ω(\operatorname{proj} u)$ is continuous in $u$ and measurable in $ω$; $\operatorname{proj}$ is the projection onto $[0, T]$, which agrees with $B(u)$ on $[0, T]$).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_path_eta_sub_le`). $E ∫_0^T |B(η(s)) - B(s)|^{2} ds ≤ d T |π|$ (the source of $C_{d,T} |π_n|$).
 
-**Theorem** (`isProgressive_comp_eta`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.isProgressive_comp_path`). For continuous $g$, the process $(u,ω)\mapsto g(B(u)(ω))$ is progressively measurable.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_comp_path_sq_lt_top`). $|g(y)| ≤ |g(0)| + K|y|$ and $E|B(u)|^{2} = |x|^{2} + d u$ give $E ∫_0^T |g(B(u))|^{2} du < ∞$.
 
-**Theorem** (`itoRiemannSum_eq_elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.exists_isL2ItoIntegral_of_lipschitz`). For globally Lipschitz $g$ (the paper's $∇F_m$, $F_m ∈ C^2_b$), $J_m(t) = ∫_0^t g(B(s)) dB(s)$ exists as an $L^{2}$ stochastic integral with continuous paths on $[0, T]$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.isL2ItoIntegral_itoRiemannSum_of_lipschitz`). For Lipschitz $g$ and $t\in[0,T]$, the Itô Riemann sum $S_{π}(t) = \sum_jg(B(t_j))\cdot(B(t_{j+1}\wedge t)-B(t_j\wedge t))$ is the $L^2$ Itô integral at time $t$ of $u\mapsto g(B(η(u)))$.
 
-**Theorem** (`isL2ItoIntegral_congr_integrand`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.continuousOn_itoRiemannSum`). Every path of the Itô Riemann sum $t\mapsto S_{π}(t)$ is continuous on $[0,T]$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_lipschitz_comp_sub_le`). $E ∫_0^T |g(B(η(u))) - g(B(u))|^{2} du ≤ K^{2} d T |π|$.
 
-**Theorem** (`ae_B_zero_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lintegral_sup_itoRiemannSum_sub_le`). With $∇F_m$ globally Lipschitz (constant $K$, the paper's $‖∇^{2}F_m‖_{∞}$), $E \sup _{t ≤ T} |S_n^m(t) - J_m(t)|^{2} ≤ C E ∫_0^T |∇F_m(B(η_n(s))) - ∇F_m(B(s))|^{2} ds ≤ C K^{2} E ∫_0^T |B(η_n(s)) - B(s)|^{2} ds ≤ C K^{2} d T |π_n|$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.tendsto_iSup_of_tendsto_iSup_sq`). If $\sup_{t\in S}|f_n(t)|^2\to0$, then $\sup_{t\in S}|f_n(t)|\to0$.
 
-**Theorem** (`memLp_comp_path_of_lipschitz`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.aemeasurable_iSup_Icc`). For a.s. continuous processes with measurable time slices, $\sup _{t ∈ [0, T]} |X(t)|^{2}$ is a.e.-measurable (a countable supremum over rational times a.s.).
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.riemannSum_path_eq_itoRiemannSum`). The left Riemann sum of the pathwise integral (Theorem 5.1) along $B$ equals the Itô Riemann sum $S^m_n(t)$; intervals with $t_i>t$ contribute nothing to either.
 
-**Theorem** (`lintegral_increment_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.ae_follmerIntegral_eq`). If for every $m$, $\sup _{t ≤ T} |S_n^m(t) - J_m(t)| → 0$ almost surely, then outside one null set (countably many $m$), $∫_0^t ∇F_m(B(s)) d^{π} B(s) = J_m(t)$ for every $m$ and every $t ∈ [0, T]$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_eta_sub_sq_le`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`measurable_sq_sub_proj`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_path_eta_sub_le`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`isProgressive_comp_path`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_comp_path_sq_lt_top`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_isL2ItoIntegral_of_lipschitz`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`isL2ItoIntegral_itoRiemannSum_of_lipschitz`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`continuousOn_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_lipschitz_comp_sub_le`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_sup_itoRiemannSum_sub_le`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_iSup_of_tendsto_iSup_sq`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`aemeasurable_iSup_Icc`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`riemannSum_path_eq_itoRiemannSum`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_follmerIntegral_eq`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lipschitz_gradient_of_contDiffBounded`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`brownianIto.lipschitz_gradient_of_contDiffBounded`). For $f\in C^2_b$, the gradient $∇f$ is globally Lipschitz.

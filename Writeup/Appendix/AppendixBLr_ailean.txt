@@ -1,25 +1,21 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-"For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...". With h_j continuous with compact support (AppendixBDensity.exists_continuous_approx), the smooth case (AppendixBSmoothSums.ae_tendstoUniformlyOn_continuous), eq. (41) applied to h - h_j (for the three sums: eq_41_occupation / eq_41_time / eq_41_qv) and the vanishing of the time integrals of M(h - h_j) and |h - h_j| along B (exists_polar_ae_tendsto_timeIntegral_zero) give, off a polar set, the three convergences (17), (19), (20) uniformly in t in [0, T], for h in L^r, 1 < r <= 2.
+With h_j continuous with compact support (AppendixBDensity.exists_continuous_approx), the smooth case (AppendixBSmoothSums.ae_tendstoUniformlyOn_continuous), eq. (41) applied to h - h_j (for the three sums: eq_41_occupation / eq_41_time / eq_41_qv) and the vanishing of the time integrals of M(h - h_j) and |h - h_j| along B (exists_polar_ae_tendsto_timeIntegral_zero) give, off a polar set, the three convergences (17), (19), (20) uniformly in t in [0, T], for h in L^r, 1 < r <= 2.
 
-**Theorem** (`exists_polar_ae_setLIntegral_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.exists_polar_ae_setLIntegral_lt_top`). Let $r\ge1$ and $G:ℝ^d\to[0,\infty]$ Borel with $\int G^r<\infty$. Then there is a polar set $E$ such that for every $x\notin E$, $\mathbb P_x$-almost surely $\int_0^T G(B(s))\,ds<\infty$.
 
-**Theorem** (`lintegral_enorm_rpow_ne_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_enorm_rpow_ne_top`). If $r>0$ and $h\in L^r(ℝ^d)$, then $\int|h(z)|^r\,dz<\infty$.
 
-**Theorem** (`tendstoUniformlyOn_of_approx_limsup`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendstoUniformlyOn_of_approx_limsup`). An approximation principle for uniform convergence: if $F_n$ is approximated by $F^j_n$ with $F^j_n\to F^j$ uniformly on $S$ for each $j$, the error $\sup_S|F_n - F^j_n|$ is dominated by sums $Y_{j,n}\in[0,\infty]$ with $\limsup_n Y_{j,n}\le A_j<\infty$, and $A_j\to0$ and $F^j\to F$ uniformly, then $F_n\to F$ uniformly on $S$.
 
-**Theorem** (`abs_sum_filter_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_sum_filter_sub_le`). A sum over a filtered index set of differences $a_i - b_i$ is bounded in absolute value by the total $\sum_i c_i$ of $[0,\infty]$-valued termwise bounds $|a_i-b_i|\le c_i$.
 
-**Theorem** (`abs_mul_sub_mul_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_mul_sub_mul_le`). For a weight $w\ge0$ and functions $f,g$, $|w f(y) - w g(y)| \le w\,|f-g|(y)$.
 
-**Theorem** (`integrable_mul_piece`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integrable_mul_piece`). If $\int |f|\,L_{a,b}<\infty$, then $f\,L_{a,b}$ is integrable, where $L_{a,b}$ is the occupation density of the segment from $a$ to $b$.
 
-**Theorem** (`abs_integral_mul_piece_sub_le'`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_integral_mul_piece_sub_le'`). For measurable $f,g$ and points $a,b$, if $\int|f|\,L_{a,b}<\infty$ and $\int|f-g|\,L_{a,b}<\infty$, then $\left|\int f\,L_{a,b} - \int g\,L_{a,b}\right| \le \int|f-g|\,L_{a,b}$.
 
-**Theorem** (`abs_intervalIntegral_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_intervalIntegral_sub_le`). If $f,g$ are integrable on $(0,T]$, $t\in[0,T]$ and $\int_0^T|f-g|<\infty$, then $\left|\int_0^t f - \int_0^t g\right| \le \int_0^T|f-g|$.
 
-**Theorem** (`exists_polar_ae_tendstoUniformlyOn_Lr`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr`). For 1 < r <= 2, mesh summability (16) with exponent r and h in L^r Borel, there is a polar set E such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the occupation sums of |h| are eventually finite, and, uniformly in t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (novel proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41).

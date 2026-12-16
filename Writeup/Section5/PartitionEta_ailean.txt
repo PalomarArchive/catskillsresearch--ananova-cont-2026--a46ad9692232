@@ -1,29 +1,15 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The left grid point of the proof of Proposition 5.4 (v2 Proposition 5.3): for a partition `π = {t_0 < ⋯ < t_m}` of `[0, T]`, `η(s) := t_i` for `s ∈ [t_i, t_{i+1})` (the paper's `η_n` for `π = π_n`), and `η(s) := 0` off `[0, T)`.
+**Definition** (`Partition.eta`). The left grid point of the proof of Proposition 5.4 : for a partition $π = \{t_0 < ⋯ < t_m\}$ of $[0, T]$, $η(s) := t_i$ for $s ∈ [t_i, t_{i+1})$ (the paper's $η_n$ for $π = π_n$), and $η(s) := 0$ off $[0, T)$.
 
-**Definition** (`eta`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.cells_disjoint`). Distinct cells $[t_i, t_{i+1})$ are disjoint.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.eta_of_mem_Ico`). On the $i$-th cell, $η(s) = t_i$.
 
-**Theorem** (`cells_disjoint`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.exists_mem_Ico`). The cells cover $[0, T)$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.measurable_eta`). $η$ is measurable.
 
-**Theorem** (`eta_of_mem_Ico`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.eta_le_of_mem_Ico`). For $s$ in the $i$-th cell, $0 ≤ s - η(s) ≤ |π|$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_mem_Ico`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`measurable_eta`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`eta_le_of_mem_Ico`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`eta_mem_Icc`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`Partition.eta_mem_Icc`). $η(s) ∈ [0, T]$ for every $s$.

@@ -1,9 +1,7 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The natural `σ`-algebra `𝓕_u = σ(B(v) : 0 ≤ v ≤ u)` of the canonical process on `Ω`.
+**Definition** (`IsItoIntegral.naturalSigma`). The natural $σ$-algebra $𝓕_u = σ(B(v) : 0 ≤ v ≤ u)$ of the canonical process on $Ω$.
 
-**Definition** (`naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Definition** (`IsItoIntegral.elementaryValue`). Value at time $u$ of the elementary predictable integrand $∑_j ξ_j 1_{(s_j, s_{j+1}]}(u)$.
 
-**Definition** (`elementaryValue`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`elementaryIntegral`). Stated and proved in Lean; see the source listing below.
+**Definition** (`IsItoIntegral.elementaryIntegral`). Elementary stochastic integral $∑_j ⟨ξ_j, B(s_{j+1}) - B(s_j)⟩$.

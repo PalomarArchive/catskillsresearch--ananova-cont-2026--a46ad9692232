@@ -1,41 +1,39 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
-
-The prose after Definition 4.3 of the v3 text: the finite-limit convention (3) is linear on its domain of existence; together with the triangle inequality for the Hessian seminorm this shows that `W^2_{ω,π}` is a vector subspace of `W^{2,1}(ℝ^d)`, and the Hessian of any member has finite `W^0_{ω,π}` seminorm.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
 **Alignment notes.** Placed in `Main/` rather than next to Definition 4.3 because it imports Theorem 5.1 (merging it into `Occupation/PathwiseSobolevSpace.lean` would create an import cycle).
 
-**Theorem** (`isWeakDerivative_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.isWeakDerivative_add`). If $g_1 = ∂^{α}f_1$ and $g_2 = ∂^{α}f_2$ weakly, then $g_1+g_2 = ∂^{α}(f_1+f_2)$ weakly.
 
-**Theorem** (`isWeakDerivative_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.isWeakDerivative_smul`). If $g = ∂^{α}f$ weakly and $c\inℝ$, then $cg = ∂^{α}(cf)$ weakly.
 
-**Theorem** (`memW_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.memW_add`). $W^{k,p}$ is closed under addition.
 
-**Theorem** (`memW_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.memW_smul`). $W^{k,p}$ is closed under scalar multiplication.
 
-**Theorem** (`isWeakHessian_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.isWeakHessian_add`). If $H$ and $H'$ are weak Hessians of $f$ and $g$, then $H+H'$ is a weak Hessian of $f+g$.
 
-**Theorem** (`isWeakHessian_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.isWeakHessian_smul`). If $H$ is a weak Hessian of $f$, then $cH$ is a weak Hessian of $cf$.
 
-**Theorem** (`average_ball_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.average_ball_add`). For locally integrable $f,g$: $⨍_{B(x,r)}(f+g) = ⨍_{B(x,r)}f + ⨍_{B(x,r)}g$.
 
-**Theorem** (`preciseRepresentative_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.preciseRepresentative_add`). If the precise representatives $f^*(x)$ and $g^*(x)$ exist (as limits of ball averages), then $(f+g)^*(x)$ exists and equals $f^*(x)+g^*(x)$.
 
-**Theorem** (`preciseRepresentative_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.preciseRepresentative_smul`). If $f^*(x)$ exists, then $(cf)^*(x)$ exists and equals $c\,f^*(x)$.
 
-**Theorem** (`contDiffBounded_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.contDiffBounded_add`). $C^k_b$ is closed under addition.
 
-**Theorem** (`contDiffBounded_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.contDiffBounded_smul`). $C^k_b$ is closed under scalar multiplication.
 
-**Theorem** (`gradient_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.gradient_add`). For differentiable $f,g$: $∇(f+g) = ∇f+∇g$.
 
-**Theorem** (`gradient_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.gradient_smul`). For differentiable $f$: $∇(cf) = c∇f$.
 
-**Theorem** (`smoothHessian_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.smoothHessian_add`). For $f,g\in C^2_b$: $∇^2(f+g)(x) = ∇^2f(x)+∇^2g(x)$.
 
-**Theorem** (`smoothHessian_smul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.smoothHessian_smul`). For $f\in C^2_b$: $∇^2(cf)(x) = c∇^2f(x)$.
 
-**Theorem** (`zero_mem`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3.zero_mem`). The zero function belongs to the pathwise Sobolev space $W^{2,0}_{ω,π}$.
 
-**Theorem** (`definition_4_3_subspace`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3_subspace`). **Definition 4.3** (subspace). The finite-limit convention (3) is linear on its domain of existence; together with the triangle inequality for the Hessian seminorm, $W^2_{ω,π}$ is a vector subspace of $W^{2,1}(ℝ^d)$.
 
-**Theorem** (`definition_4_3_hessian_finite`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`definition_4_3_hessian_finite`). **Definition 4.3** (finite Hessian seminorm). Let $ω ∈ Q^{π}([0,T]; ℝ^d)$ satisfy (6). The weak Hessian of any member of $W^2_{ω,π}$ has finite $W^0_{ω,π}$ seminorm.

@@ -1,19 +1,19 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-v2 numbered this bound eq. (18) (in v3, eq. (18) is the Brownian seminorm identity of Theorem 5.2). Formerly `Main/Eq18.lean`; the namespace `theorem_5_1.eq_18` is now `theorem_5_1.covBound` and the bound is `theorem_5_1.covariation_bound`.
+Formerly `Main/Eq18.lean`; the namespace `theorem_5_1.eq_18` is now `theorem_5_1.covBound` and the bound is `theorem_5_1.covariation_bound`.
 
 **Alignment notes.** Route difference. The v3 proof of Theorem 5.1 bounds the total variation of $[\nabla F_m(\omega),\omega]_\pi$ minus the trace covariation via Proposition 3.1 and $|A_\omega|\le1$. The Lean proof uses this file's bound: for $H\in C^2_b\cap W^{2,1}$ the covariation of $\nabla H(\omega)$ with $\omega$ is at most the seminorm of $\nabla^2H$, proved from uniform continuity of $\nabla^2H$ and $\int\mathcal L^{n,i}_\omega=|b-a|^2$ (constant $1$). In v2 this bound was eq. (18), derived there from the incorrect form of Theorem 2.1.
 
-**Theorem** (`abs_inner_increment_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.abs_inner_increment_le`). If $‖∇^{2}H‖ ≤ M$ on the increment ball $Q$ of $a, b$, then $|(∇H(b) - ∇H(a)) \cdot  (b - a)| ≤ M |b - a|^{2}$.
 
-**Theorem** (`le_lintegral_piece`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.le_lintegral_piece`). If $m ≤ ‖G‖$ on the increment ball $Q$ of $a, b$, then $m |b - a|^{2} ≤ ∫ |G| 𝓛^{n,i}_{ω}$.
 
-**Theorem** (`abs_inner_increment_le_lintegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.abs_inner_increment_le_lintegral`). If $∇^{2}H$ varies by at most $ε$ on the increment ball $Q$ of $a, b$ (from $a$), then $|(∇H(b) - ∇H(a)) \cdot  (b - a)| ≤ ∫ |∇^{2}H| 𝓛^{n,i}_{ω} + 2ε |b - a|^{2}$.
 
-**Theorem** (`eventually_hessian_close`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.eventually_hessian_close`). For $H ∈ C^{2}_b$ and $ε > 0$, eventually $‖∇^{2}H(z) - ∇^{2}H(ω(t_k))‖ ≤ ε$ on every increment ball of $π_n$.
 
-**Theorem** (`eventually_sum_abs_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.eventually_sum_abs_le`). For $H ∈ C^{2}_b$ and $ε > 0$, eventually $∑_k |(∇H(ω(t_{k+1})) - ∇H(ω(t_k))) \cdot  δω_k| ≤ ∫ |∇^{2}H| 𝓛^{π_n}_{ω} + ε$.
 
-**Theorem** (`abs_riemannSum_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covBound.abs_riemannSum_le`). For $H ∈ C^{2}_b$ and $t ∈ [0,T]$, $|∑_k (∇H(ω(t_{k+1} ∧ t)) - ∇H(ω(t_k ∧ t))) \cdot  (ω(t_{k+1} ∧ t) - ω(t_k ∧ t))|$ is at most the full sum $∑_k |(∇H(ω(t_{k+1})) - ∇H(ω(t_k))) \cdot  δω_k|$ plus a term $→ 0$ (the straddling interval).
 
-**Theorem** (`covariation_bound`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.covariation_bound`). For $H\in C^2_b(ℝ^d)$ and $t\in[0,T]$: $|[∇H(ω),ω]_{π}(t)|\le C_d\,\|∇^2H\|_{W^0_{ω,π}}$.

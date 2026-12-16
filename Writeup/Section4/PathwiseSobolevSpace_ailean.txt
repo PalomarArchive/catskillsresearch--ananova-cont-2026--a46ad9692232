@@ -1,19 +1,19 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The pathwise Sobolev space `W^2_{ω,π}` (Definition 4.3): the set of `F ∈ W^{2,1}(ℝ^d)` whose precise representative (3) exists and is finite at every point of `ω([0,T])`, and for which there is a sequence `(F_m)_{m ≥ 1} ⊂ C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d)` satisfying (8), with `F(ω(t))` evaluated through the precise representative. The paper states the definition for `ω ∈ Q^π` satisfying (6); the set itself makes sense for every `ω`.
+The paper states the definition for `ω ∈ Q^π` satisfying (6); the set itself makes sense for every `ω`.
 
-**Definition** (`PathwiseSobolevSpace`). Stated and proved in Lean; see the source listing below.
+**Definition** (`PathwiseSobolevSpace`). The pathwise Sobolev space $W^2_{ω,π}$ (Definition 4.3): the set of $F ∈ W^{2,1}(ℝ^d)$ whose precise representative (3) exists and is finite at every point of $ω([0,T])$, and for which there is a sequence $(F_m)_{m ≥ 1} ⊂ C^2_b(ℝ^d) ∩ W^{2,1}(ℝ^d)$ satisfying (8), with $F(ω(t))$ evaluated through the precise representative. The paper states the definition for $ω ∈ Q^{π}$ satisfying (6); the set itself makes sense for every $ω$.
 
-**Theorem** (`directions_single_add_single`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.directions_single_add_single`). For $i ≤ j$ the direction list of $e_i + e_j$ is $[e_i, e_j]$.
 
-**Theorem** (`testDeriv_single_add_single`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.testDeriv_single_add_single`). $D^{e_i + e_j} φ = ∂_i ∂_j φ$ for a smooth $φ$.
 
-**Theorem** (`integral_mul_fderiv_fderiv`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.integral_mul_fderiv_fderiv`). $∫ F ∂_u ∂_v φ = ∫ (∂_v ∂_u F) φ$ for $F ∈ C^{2}$ and a smooth compactly supported $φ$.
 
-**Theorem** (`coord_smoothHessian`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.coord_smoothHessian`). $⟨∇^{2}F(x) e_j, e_i⟩ = ∂_j ∂_i F(x)$ for $F ∈ C^{2}$.
 
-**Theorem** (`isWeakHessian_smoothHessian`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.isWeakHessian_smoothHessian`). The classical Hessian of a $C^{2}$ function is a weak Hessian.
 
-**Theorem** (`occupationSeminorm_sub_self`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.occupationSeminorm_sub_self`). For every $G$: $\|G-G\|_{W^0_{ω,π}} = 0$.
 
-**Theorem** (`contDiffBounded_subset`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`PathwiseSobolevSpace.contDiffBounded_subset`). Section 4.2: $C^2_b(ℝ^d)\cap W^{2,1}(ℝ^d)\subset W^2_{ω,π}$.

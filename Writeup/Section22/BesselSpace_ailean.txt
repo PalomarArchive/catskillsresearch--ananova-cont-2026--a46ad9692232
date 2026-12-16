@@ -1,21 +1,13 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The Bessel potential `g_α ⋆ f`, with the convention `g_0 ⋆ f = f`.
+**Definition** (`BesselSpace.potential`). The Bessel potential $g_{α} ⋆ f$, with the convention $g_0 ⋆ f = f$.
 
-**Definition** (`potential`). Stated and proved in Lean; see the source listing below.
+**Definition** (`BesselSpace`). The Bessel space $𝓛^p_{α}(ℝ^d) := \{g_{α} ⋆ f : f ∈ L^p(ℝ^d)\}$ (Definition 2.5), with functions identified up to a.e. equality.
 
-**Definition** (`BesselSpace`). Stated and proved in Lean; see the source listing below.
+**Definition** (`BesselSpace.norm`). For $α$, $p$ and $F:ℝ^d\toℝ$, the norm $\|F\|_{𝓛^p_{α}} = \|f\|_{L^p}$ where $F = g_{α}\star f$ (Definition 2.5); it is $\infty$ when $F$ is not such a potential.
 
-**Definition** (`norm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`BesselSpace.enorm_potential_le`). For $α\ne0$: $|(g_{α}\star f)(x)|\le\int|g_{α}(x-y)|\,|f(y)|\,dy$.
 
-**Theorem** (`enorm_potential_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`BesselSpace.aestronglyMeasurable_potential`). For $α>0$, if $f$ is a.e.-strongly measurable then so is $g_{α}\star f$.
 
-**Theorem** (`aestronglyMeasurable_potential`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`eLpNorm_potential_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`BesselSpace.eLpNorm_potential_le`). Young's inequality: $‖g_{α} ⋆ f‖_p ≤ ‖g_{α}‖_1 ‖f‖_p$.

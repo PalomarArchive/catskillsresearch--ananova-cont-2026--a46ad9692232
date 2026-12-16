@@ -1,19 +1,17 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
-
-Summing the one-step bounds of eq. (36) over a partition: the Markov property in expectation (`lintegral_B_heatTime`), the kernel comparison `p_σ ≤ K^{d/2} p_ρ` (`σ ≤ ρ ≤ Kσ`) and disjointness of the intervals `(16 t_i, 16 t_{i+1}]` give `∑_i E_x Φ_{Δt_i}(b_i, Δ_i B) ≤ C |π|^{a-1} ∫_0^{16T} P_s g(x) ds` (eq. (38), with `c = 16`). The paper substitutes `s = cu` and compares `p_{t_i + cu}` with `p_{c(t_i+u)}`; here `p_{t_i+s}` is compared with `p_{16 t_i + s}` directly, which avoids the change of variables.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
 **Alignment notes.** Route: the paper substitutes $s=cu$ and compares $p_{t_i+cu}$ with $p_{c(t_i+u)}$; the Lean proof compares $p_{t_i+s}$ with $p_{16t_i+s}$ and uses disjointness of the intervals $(16t_i,16t_{i+1}]$.
 
-**Theorem** (`measurable_heatSemigroup_uncurry`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_heatSemigroup_uncurry`). $(s, y) ↦ P_s g(y)$ is jointly Borel.
 
-**Theorem** (`lintegral_B_heatTime`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_B_heatTime`). Markov property in expectation, for $0 ≤ t ≤ T$: $E_x ∫_{(0,c]} P_s g(B(t)) ds = ∫_{(0,c]} P_{t+s} g(x) ds$.
 
-**Theorem** (`heatKernel_le_of_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatKernel_le_of_le`). For $0 < σ ≤ ρ ≤ K σ$, $p_{σ} ≤ K^{d/2} p_{ρ}$.
 
-**Theorem** (`heatSemigroup_le_of_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatSemigroup_le_of_le`). For $0 < σ ≤ ρ ≤ K σ$, $P_{σ} g ≤ K^{d/2} P_{ρ} g$.
 
-**Theorem** (`setLIntegral_Ioc_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.setLIntegral_Ioc_add`). For $f:ℝ\to[0,\infty]$ and $a,L\inℝ$: $\int_{(0,L]}f(a+s)\,ds = \int_{(a,a+L]}f(r)\,dr$.
 
-**Theorem** (`sum_setLIntegral_heat_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sum_setLIntegral_heat_le`). For a partition $π$ of $[0, T]$, $∑_i ∫_0^{16Δt_i} P_{t_i + s} g(x) ds ≤ 16^{d/2} ∫_0^{16T} P_s g(x) ds$.
 
-**Theorem** (`sum_lintegral_reward_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sum_lintegral_reward_le`). If a one-step reward $Φ_{τ}(y, u)$ obeys the eq.-(36)-shaped bound $∫ p_{τ}(u) Φ_{τ}(y, u) du ≤ C τ^{a-1} ∫_0^{16τ} P_s g(y) ds$ ($a ≥ 1$), then $∑_i E_x Φ_{Δt_i}(b_i, Δ_i B) ≤ 16^{d/2} C |π|^{a-1} ∫_0^{16T} P_s g(x) ds$. With $Φ = Y^a$, $g = h^a$ this is eq. (37) summed, i.e. eq. (38).

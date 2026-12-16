@@ -1,15 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Infrastructure for the proof of Theorem 5.2 (both the novel proof and the original authors' proof): under `ℙ_x`, the increment `B(t) - B(s)` has law `p_{t-s}(u) du` and is independent of `𝓕_s`, so expectations of functions of an `𝓕_s`-measurable variable and the increment factor through the Gaussian density (Fubini). This replaces conditional expectations `E_x[· | 𝓕_{t_i}]` in Appendix B by explicit integrals against `p_{Δt_i}`.
+This replaces conditional expectations `E_x[· | 𝓕_{t_i}]` in Appendix B by explicit integrals against `p_{Δt_i}`.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_heatKernel`). For each $s$, the Gaussian density $u\mapsto p_s(u)$ is Borel on $ℝ^d$.
 
-**Theorem** (`measurable_heatKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.map_toLp_pi_gaussianReal`). The image of $∏_i N(0, s)$ under $v ↦ (v_1, …, v_d) ∈ ℝ^d$ is $p_s(u) du$.
 
-**Theorem** (`map_toLp_pi_gaussianReal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.hasLaw_increment_heatKernel`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, the increment $B(t) - B(s)$ has law $p_{t-s}(u) du$, i.e. $N(0, (t-s) I_d)$.
 
-**Theorem** (`hasLaw_increment_heatKernel`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`lintegral_past_increment`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_past_increment`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, an $𝓕_s$-measurable $Z$ and a measurable $Φ ≥ 0$, $E_x Φ(Z, B(t) - B(s)) = E_x ∫ p_{t-s}(u) Φ(Z, u) du$. This is the form in which the paper's conditional expectations $E_x[\cdot  | 𝓕_{t_i^n}]$ are used.

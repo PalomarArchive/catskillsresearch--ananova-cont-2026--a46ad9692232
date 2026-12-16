@@ -1,19 +1,19 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Theorem** (`exists_isLaw`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.exists_isLaw`). For every $x\inℝ^d$, a law of $d$-dimensional Brownian motion started at $x$ exists on $Ω = C([0,T],ℝ^d)$.
 
-**Theorem** (`aemeasurable_of_aemeasurable_eval`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.aemeasurable_of_aemeasurable_eval`). A map into $C(X, Y)$ whose evaluations are all a.e.-measurable is a.e.-measurable (evaluate on a countable dense set, then pass to limits).
 
-**Theorem** (`measurableSpace_eq_comap_coe`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.measurableSpace_eq_comap_coe`). The Borel σ-algebra of $Ω = C([0, T], ℝ^d)$ is the one induced by the coordinate maps, i.e. the pull-back of the product σ-algebra on $[0, T] → ℝ^d$.
 
-**Theorem** (`ext_of_map_coe`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.ext_of_map_coe`). A measure on $Ω$ is determined by the law of the coordinate process $(B(t))_{t ∈ [0, T]}$ on the product space.
 
-**Theorem** (`map_coords_restrict`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.map_coords_restrict`). For independent real Brownian motions $W^1, …, W^d$ and a finite set of times $I$, $(W^i_s)_{i, s ∈ I}$ has law $⊗_i$ (Brownian f.d.d. on $I$).
 
-**Theorem** (`map_restrict_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.map_restrict_eq`). If $P$ is a law of Brownian motion started at $x$, its finite-dimensional distribution on $J ⊂ [0, T]$ is the image of the Brownian f.d.d. at the times $J$ under $v ↦ (x + ∑_i v^i_t e_i)_{t ∈ J}$.
 
-**Theorem** (`isLaw_unique`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.isLaw_unique`). The law of Brownian motion is unique (finite dimensional distributions determine the law on $C([0, T], ℝ^d)$).
 
-**Theorem** (`isLaw_P`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.isLaw_P`). $ℙ_x$ is the law of Brownian motion started at $x$.
 
-**Theorem** (`isProbabilityMeasure_P`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`CanonicalWienerSpace.isProbabilityMeasure_P`). $\mathbb P_x$ is a probability measure on $Ω$.

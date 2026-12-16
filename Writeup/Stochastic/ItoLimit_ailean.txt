@@ -1,53 +1,21 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Let `J_m = ∫ θ_m dB` be continuous `L²` Itô integrals whose terminal values are Cauchy in `L¹(P)`, and suppose `θ_m → θ` for `ds ⊗ dP`-a.e. `(s, ω)`. Then `∫_0^T |θ_m - θ_k|² → 0` in probability (`energy_cauchy_in_prob`: Doob's weak `L¹` inequality and the discrete-stopping energy bound), hence by Fatou `∫_0^T |θ - θ_m|² → 0` in probability and `∫_0^T |θ|² < ∞` a.s. (`energy_sub_tendsto_in_prob`, `ae_energy_lt_top`). No martingale representation theorem is used.
+Then `∫_0^T |θ_m - θ_k|² → 0` in probability (`energy_cauchy_in_prob`: Doob's weak `L¹` inequality and the discrete-stopping energy bound), hence by Fatou `∫_0^T |θ - θ_m|² → 0` in probability and `∫_0^T |θ|² < ∞` a.s. (`energy_sub_tendsto_in_prob`, `ae_energy_lt_top`). No martingale representation theorem is used.
 
-**Theorem** (`is`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.aemeasurable_section`). Time sections of a progressive process are a.e. measurable on $(0, T]$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.aemeasurable_iSup_Icc_enorm`). $\sup _{t ≤ T} |X(t)|$ is a.e. measurable for a.e. continuous $X$.
 
-**Theorem** (`aemeasurable_section`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.measure_eventually_le`). If $P(s_k)\le δ$ for all $k\ge M$, then $P(\liminf_ks_k)\le δ$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.energy_cauchy_in_prob`). **Energy of differences is Cauchy in probability** when the terminal values are Cauchy in $L^{1}$.
 
-**Theorem** (`aemeasurable_iSup_Icc_enorm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.energy_sub_tendsto_in_prob`). **Fatou in probability**: if moreover $θ_m → θ$ for $ds ⊗ dP$-a.e. $(s, ω)$, then $∫_0^T |θ - θ_m|^{2} → 0$ in probability.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.ae_energy_lt_top`). Let $J_m = \int\theta_m\,dB$ be $L^2$ Itô integrals with continuous paths whose terminal values $J_m(T)$ are Cauchy in $L^1$, and suppose $\theta_m\to\theta$ for $ds\otimes\mathbb P_x$-almost every $(s,\omega)$, with $\theta$ progressive. Then $\int_0^T|\theta|^2\,ds<\infty$ almost surely.
 
-**Theorem** (`measure_eventually_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.energy_sub_comm`). $\int_0^u|a-b|^2 = \int_0^u|b-a|^2$.
 
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.tendsto_lintegral_min`). Convergence in probability of nonnegative variables gives $E \min (X_m, K) → 0$.
 
-**Theorem** (`energy_cauchy_in_prob`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`energy_sub_tendsto_in_prob`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_energy_lt_top`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`energy_sub_comm`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_lintegral_min`). Stated and proved in Lean; see the source listing below.
-
-**Structure** (`for`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`exists_isGeneralLocalItoIntegral_limit`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`itoLimit.exists_isGeneralLocalItoIntegral_limit`). **Limits of $L^{2}$ Itô integrals.** If $J_m = ∫ θ_m dB$ are continuous $L^{2}$ Itô integrals with $J_m(T)$ Cauchy in $L^{1}(P)$ and $θ_m → θ$ for $ds ⊗ dP$-a.e. $(s, ω)$, with $θ$ progressive, then $θ$ has a general local Itô integral $J$ and $J_m → J$ uniformly on $[0, T]$ in probability.

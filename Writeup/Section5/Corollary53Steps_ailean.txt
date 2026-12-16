@@ -1,55 +1,51 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Helper lemmas for Corollary 5.3 of arXiv:2608.07365v3 (Sobolev trace along Brownian paths for the full sequence of standard mollifications `F_m = η_m * F`): the rescaled kernels `η_m`, the domination `|η_m * H - H| ≤ C M|H| + |H|` by the (global) maximal function, and the a.e. convergence `η_m * H → H` (Lebesgue differentiation).
+**Theorem** (`corollary_5_3.hasCompactSupport_of`). A standard mollifier $η$ has compact support.
 
-**Theorem** (`hasCompactSupport_of`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.exists_bound`). A standard mollifier $η$ is bounded above.
 
-**Theorem** (`exists_bound`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.contDiff_scale`). Each rescaled mollifier $η_m(x) = m^dη(mx)$ is smooth.
 
-**Theorem** (`contDiff_scale`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.hasCompactSupport_scale`). For $m\ge1$, $η_m$ has compact support.
 
-**Theorem** (`hasCompactSupport_scale`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.nonneg_scale`). $η_m\ge0$.
 
-**Theorem** (`nonneg_scale`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.support_scale`). For $m\ge1$, $\operatorname{supp}η_m\subset B(0,1/m)$.
 
-**Theorem** (`support_scale`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.integral_scale`). For $m\ge1$, $\intη_m = 1$.
 
-**Theorem** (`integral_scale`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.scale_le`). If $η\le C$, then $η_m\le Cm^d$.
 
-**Theorem** (`scale_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.lintegral_kernel_le`). A kernel supported in $B(0, δ)$ and bounded by $K$ integrates against $g ≥ 0$ to at most $K ∫_{B(x, δ)} g$.
 
-**Theorem** (`lintegral_kernel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.enorm_conv_le`). $\left|\intη_m(x-y)H(y)\,dy\right|\le\intη_m(x-y)|H(y)|\,dy$.
 
-**Theorem** (`enorm_conv_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.enorm_conv_sub_le`). For $η\le C$ and $m\ge1$: $|(η_m\star H)(x)-H(x)|\le C\,|B(0,1)|\,M_{1/m}|H-H(x)|(x)$, a local maximal average of $|H-H(x)|$ at scale $1/m$.
 
-**Theorem** (`enorm_conv_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.tendsto_one_div_nhdsGT`). $1/m\to0^+$ as $m\to\infty$.
 
-**Theorem** (`tendsto_one_div_nhdsGT`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.ae_tendsto_conv_sub`). For locally integrable $H$, $η_m * H → H$ almost everywhere, along the full sequence $m → ∞$.
 
-**Theorem** (`ae_tendsto_conv_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.exists_measurableSet_of_ae`). An almost-sure property holds on a measurable set of full probability.
 
-**Theorem** (`exists_measurableSet_of_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.ae_ae_notMem_of_null`). For every starting point, almost surely $B(s) ∉ N$ for a.e. $s ∈ (0, T]$.
 
-**Theorem** (`ae_ae_notMem_of_null`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.tendsto_setLIntegral_of_dominated`). Dominated convergence along a path: if $u_m\le G$, $\int_0^TG(B(s,ω))\,ds<\infty$ and $u_m(B(s,ω))\to u(B(s,ω))$ for a.e. $s$, then $\int_0^Tu_m(B(s,ω))\,ds\to\int_0^Tu(B(s,ω))\,ds$.
 
-**Theorem** (`tendsto_setLIntegral_of_dominated`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.qv_eq`). Any quadratic-variation structure along a Brownian path with $[⟨B, e_i⟩]_{π}(t) = t$ has $[B^i]_{π}(t) = t$ on $[0, T]$.
 
-**Structure** (`along`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.trace_eq`). Along a Brownian path, $tr[B]_{π}(t) = d t$ on $[0, T]$.
 
-**Theorem** (`qv_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.traceMeasure_restrict`). Along a Brownian path with $[B]_{π} = t I_d$, $d tr[B]_{π}$ restricted to $[0, T]$ is $d$ times Lebesgue measure on $(0, T]$.
 
-**Theorem** (`trace_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.lintegral_weightedOccupationMeasure`). $∫ f dμ_B^T = d ∫_0^T f(B(s)) ds$ for measurable $f ≥ 0$.
 
-**Theorem** (`traceMeasure_restrict`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.abs_setAverage_sub_le`). For $f$ integrable on $s$ with $0<|s|<\infty$ and $c\inℝ$: $|⨍_sf - c|\le⨍_s|f-c|$.
 
-**Theorem** (`lintegral_weightedOccupationMeasure`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.preciseRepresentative_eq_of_tendsto`). If $⨍_{B(x,r)}|F-c|\to0$ as $r\downarrow0$, then the precise representative satisfies $F^*(x) = c$.
 
-**Theorem** (`abs_setAverage_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.abs_mollify_sub_le`). For a probability density $ψ\le K$ supported in $B(0,r)$: $|(F\starψ)(x)-c|\le K\int_{B(x,r)}|F-c|$.
 
-**Theorem** (`preciseRepresentative_eq_of_tendsto`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.tendsto_mollify_of_isLebesguePoint`). If $(ψ_n)$ is an approximate identity with support in $B(0,1/(n+1))$ and $ψ_n\le C(n+1)^d$, then $(F\starψ_n)(x)\to F^*(x)$ at every Lebesgue point $x$ of $F$.
 
-**Theorem** (`abs_mollify_sub_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_mollify_of_isLebesguePoint`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_forall_path_not_mem`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`corollary_5_3.ae_forall_path_not_mem`). If $E$ is Brownian-polar, then for every starting point $x_0\notin E$, almost every path avoids $E$ at all times in $[0,T]$.

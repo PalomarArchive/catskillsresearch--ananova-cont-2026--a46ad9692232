@@ -1,53 +1,53 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-For a Borel `G` with `0 ≤ G ≤ K` the differences `D_i = k_i(G) - V_i(G)` of the conditional means `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du` and the time integrals `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` are orthogonal in `L²(P_x)`, with `E D_i² ≤ E V_i²`. The paper (before eq. (41)) treats the martingale `∑_i (V_i - k_i)` with a martingale moment inequality; here, after truncating `G` at level `K_n = |π_n|^{-1}`, plain `L²` orthogonality, Cauchy–Schwarz and Borel–Cantelli suffice.
+The paper (before eq. (41)) treats the martingale `∑_i (V_i - k_i)` with a martingale moment inequality; here, after truncating `G` at level `K_n = |π_n|^{-1}`, plain `L²` orthogonality, Cauchy–Schwarz and Borel–Cantelli suffice.
 
-**Theorem** (`measurable_timeIntegral_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_timeIntegral_naturalSigma`). $V_i(G)$ is $𝓕_{t_{i+1}}$-measurable.
 
-**Theorem** (`measurable_timeIntegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_timeIntegral`). $V_i(G)$ is measurable.
 
-**Theorem** (`measurable_heatMean_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_heatMean_naturalSigma`). $k_i(G)$ is $𝓕_u$-measurable for $u ≥ t_i$.
 
-**Theorem** (`measurable_heatMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_heatMean`). $k_i(G)$ is measurable.
 
-**Theorem** (`heatSemigroup_le_const`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatSemigroup_le_const`). If $u>0$ and $g\le K$ pointwise, then $P_ug(y)\le K$ for every $y$.
 
-**Theorem** (`timeIntegral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.timeIntegral_le`). $V_i(G) ≤ K Δt_i$ when $G ≤ K$.
 
-**Theorem** (`heatMean_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatMean_le`). $k_i(G) ≤ K Δt_i$ when $G ≤ K$.
 
-**Definition** (`timeFluct`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.timeFluct`). The real fluctuation $D_i = k_i(G) - V_i(G)$ of the time integral $V_i(G) = \int_{t_i}^{t_{i+1}}G(B(s))\,ds$ about its conditional mean $k_i(G) = \int_0^{\Delta t_i}P_uG(B(t_i))\,du$.
 
-**Theorem** (`toReal_timeIntegral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.toReal_timeIntegral_le`). $0 ≤ V_i(G) ≤ K Δt_i$ in $ℝ$.
 
-**Theorem** (`toReal_heatMean_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.toReal_heatMean_le`). $0 ≤ k_i(G) ≤ K Δt_i$ in $ℝ$.
 
-**Theorem** (`abs_timeFluct_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_timeFluct_le`). $|D_i| ≤ K Δt_i$.
 
-**Theorem** (`integral_mul_timeIntegral_eq_of_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_mul_timeIntegral_eq_of_nonneg`). $E[W V_i] = E[W k_i]$ in $ℝ$ for $𝓕_{t_i}$-measurable $W ≥ 0$, $G ≤ K < ∞$.
 
-**Theorem** (`integral_mul_timeIntegral_eq_real`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_mul_timeIntegral_eq_real`). $E[Z V_i] = E[Z k_i]$ in $ℝ$ for bounded $𝓕_{t_i}$-measurable $Z$, $G ≤ K < ∞$.
 
-**Theorem** (`measurable_timeFluct_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_timeFluct_naturalSigma`). $D_i$ is $𝓕_{t_{i+1}}$-measurable.
 
-**Theorem** (`measurable_timeFluct`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_timeFluct`). $D_i$ is measurable.
 
-**Theorem** (`integral_timeFluct_mul_timeFluct`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_timeFluct_mul_timeFluct`). $E[D_i D_j] = 0$ for $i < j$.
 
-**Theorem** (`integral_timeFluct_sq_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_timeFluct_sq_le`). $E D_i^{2} ≤ E V_i^{2}$ (since $E[k_i V_i] = E k_i^{2}$).
 
-**Theorem** (`sq_setLIntegral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sq_setLIntegral_le`). For $s\subsetℝ$ and $f\ge0$ measurable on $s$: $\left(\int_s f\right)^2\le|s|\int_sf^2$ (Cauchy–Schwarz).
 
-**Theorem** (`lintegral_timeIntegral_sq_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_timeIntegral_sq_le`). $E V_i(G)^{2} ≤ Δt_i E V_i(G^{2})$ (Cauchy–Schwarz).
 
-**Theorem** (`lintegral_sq_sum_timeFluct_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_sq_sum_timeFluct_le`). For $0 ≤ G ≤ K < ∞$, $E(∑_i D_i)^{2} ≤ |π| ∫_0^T P_s(G^{2})(x) ds$ (orthogonality, $E D_i^{2} ≤ E V_i^{2}$, Cauchy–Schwarz).
 
-**Theorem** (`min_sq_le_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.min_sq_le_rpow`). $\min (y, K)^{2} ≤ K^{2-r} y^r$ for $0 ≤ r ≤ 2$.
 
-**Theorem** (`ae_tendsto_sum_timeFluct_min`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_sum_timeFluct_min`). Truncate $G$ at levels $K_n < ∞$ with $∑_n |π_n| K_n^{2-r} < ∞$ (e.g. $K_n = |π_n|^{-1}$ under eq. (16)). If $∫_0^T P_s(G^r)(x) ds < ∞$, then $P_x$-a.s. $∑_i (k_i(G ∧ K_n) - V_i(G ∧ K_n)) → 0$.
 
-**Theorem** (`heatMean_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatMean_add`). $k_i$ is additive in $G$.
 
-**Theorem** (`heatMean_mono`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.heatMean_mono`). $k_i$ is monotone in $G$.
 
-**Theorem** (`ae_limsup_sum_heatMean_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_limsup_sum_heatMean_le`). Let $1 ≤ r ≤ 2$, truncation levels $K_n ∈ (0, ∞)$ with $∑_n K_n^{1-r} < ∞$ and $∑_n |π_n| K_n^{2-r} < ∞$, and $∫_0^T P_s(G^r)(x) ds < ∞$. Then $P_x$-a.s. $\limsup _n ∑_i k_i(G) ≤ ∫_0^T G(B(s)) ds$.

@@ -1,21 +1,17 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The truncated Hardy–Littlewood maximal function `M_R f(x) := sup_{r < R} ⨍_{B(x,r)} |f(y)| dy` (Section 2.1).
+**Definition** (`localMaximalFunction`). The truncated Hardy–Littlewood maximal function $M_R f(x) := \sup _{r < R} ⨍_{B(x,r)} |f(y)| dy$ (Section 2.1).
 
-**Definition** (`localMaximalFunction`). Stated and proved in Lean; see the source listing below.
+**Definition** (`localMaximalFunction.full`). The full maximal function $Mf := M_{\infty} f$.
 
-**Definition** (`full`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.lowerSemicontinuous_mul_measure_ball`). For a measure $ν$ on $ℝ^d$, $r>0$ and finite $c\ge0$, the function $x\mapsto c\,ν(B(x,r))$ is lower semicontinuous.
 
-**Theorem** (`lowerSemicontinuous_mul_measure_ball`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.measurable_of`). For every $R\in(0,\infty]$, $M_Rf$ is Borel measurable, being a supremum of lower semicontinuous ball averages.
 
-**Theorem** (`measurable_of`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.measurable`). $M_1f$ is Borel measurable.
 
-**Theorem** (`measurable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.measurable_full`). $Mf$ is Borel measurable.
 
-**Theorem** (`measurable_full`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.le_add`). If $|f|\le|g|+|h|$ pointwise and $g$ is measurable, then $M_1f\le M_1g+M_1h$.
 
-**Theorem** (`le_add`). Stated and proved in Lean; see the source listing below.
-
-**Class** (`of`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`congr_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`localMaximalFunction.congr_ae`). The maximal function depends only on the Lebesgue class: if $f = g$ a.e., then $M_1f = M_1g$.

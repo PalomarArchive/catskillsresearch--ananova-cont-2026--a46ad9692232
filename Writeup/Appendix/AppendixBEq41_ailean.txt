@@ -1,9 +1,9 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-`limsup_n ∑_i Y_i(h) ≤ C ∫_0^T Mh(B(s)) ds` almost surely, for each interval reward `Y_i` of eq. (36) whose one-step mean obeys eq. (37) with `a = 1`. The fluctuation step is the truncation argument of `AppendixBFluctuation` (in place of eqs. (39)–(40)); the conditional means are bounded by eq. (37) (`a = 1`), the substitution `s = 16u` and eq. (35), and then compared with the occupation integral of `Mh` by `ae_limsup_sum_heatMean_le` (in place of the paper's martingale step for `V_i(h)`).
+The fluctuation step is the truncation argument of `AppendixBFluctuation` (in place of eqs. (39)–(40)); the conditional means are bounded by eq. (37) (`a = 1`), the substitution `s = 16u` and eq. (35), and then compared with the occupation integral of `Mh` by `ae_limsup_sum_heatMean_le` (in place of the paper's martingale step for `V_i(h)`).
 
-**Theorem** (`setLIntegral_Ioc_mul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.setLIntegral_Ioc_mul`). $∫_0^{cτ} f(s) ds = c ∫_0^{τ} f(cu) du$ for $c > 0$.
 
-**Theorem** (`ofReal_truncMean_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ofReal_truncMean_le`). If the one-step mean of $Φ$ obeys eq. (37) with $a = 1$ and $g = |h|$, then $m_i ≤ 16 C C' k_i(Mh)$, with $C'$ the constant of eq. (35) for $c = 16$.
 
-**Theorem** (`eq_41`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.eq_41`). **Eq. (41)** (Theorem 5.2, Appendix B, novel proof). Let $d ≥ 1$, $1 ≤ r ≤ 2$, $h$ measurable and let $Y_i = Φ_{Δt_i}(b_i, Δ_i B)$ be an interval reward whose one-step mean obeys eq. (37) with $a = 1$, $g = |h|$ and constant $C$, and whose $r$-th moments are summable, $∑_n ∑_i E_x Y_i^r < ∞$ (eq. (38) with eq. (16)). Let $K_n ∈ (0, ∞)$ with $∑_n K_n^{1-r} < ∞$ and $∑_n |π_n| K_n^{2-r} < ∞$ (e.g. $K_n = |π_n|^{-1}$), and suppose $∫_0^T P_s((Mh)^r)(x) ds < ∞$. Then $P_x$-a.s. $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$, where $M = M_{∞}$ and $C'$ depends only on $d$.

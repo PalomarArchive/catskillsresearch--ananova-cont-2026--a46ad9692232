@@ -1,7 +1,5 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Discrete covariation `∑_k (f(ω(t_{k+1} ∧ t)) - f(ω(t_k ∧ t))) · (ω(t_{k+1} ∧ t) - ω(t_k ∧ t))` along `π_n`.
+**Definition** (`pathwiseCovariation.riemannSum`). Discrete covariation $∑_k (f(ω(t_{k+1} ∧ t)) - f(ω(t_k ∧ t))) \cdot  (ω(t_{k+1} ∧ t) - ω(t_k ∧ t))$ along $π_n$.
 
-**Definition** (`riemannSum`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`pathwiseCovariation`). Stated and proved in Lean; see the source listing below.
+**Definition** (`pathwiseCovariation`). The pathwise covariation $[f(ω), ω]_{π}(t)$ (Proposition 3.1), as the limit of the discrete covariations along $(π_n)$.

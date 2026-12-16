@@ -1,67 +1,67 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Proposition 5.4 of arXiv:2608.07365v3 drops the assumption `F ∈ W^{1,2}_loc` of v2, so `∇F(B)` need not be square integrable up to the exit times of balls and the exit-time local integral `IsLocalItoIntegral` does not apply. This file builds the standard local Itô integral of a progressive `θ` with `∫_0^T |θ|² < ∞` a.s., localized at `σ_n = inf{t : ∫_0^t |θ|² > n}` (`IsGeneralLocalItoIntegral`), reusing the `L²` theory of `Main/ItoL2Theory.lean`: * the energy `A(u) = ∫_0^u |θ|²` is an adapted, nondecreasing, left-continuous clock, and `u ≤ σ_n ↔ A(u) ≤ n` (`le_localizingTime_iff`); * existence (`exists_isGeneralLocalItoIntegral`): the stopped `L²` integrals are consistent by locality along the clock (`itoLocality.ae_forall_eq_zero_of_clock`) and glue; * uniqueness up to indistinguishability (`ae_eq_of_isGeneralLocalItoIntegral`); * an `L²` integral with continuous paths is the general local integral (`isGeneralLocalItoIntegral_of_isL2`).
+This file builds the standard local Itô integral of a progressive `θ` with `∫_0^T |θ|² < ∞` a.s., localized at `σ_n = inf{t : ∫_0^t |θ|² > n}` (`IsGeneralLocalItoIntegral`), reusing the `L²` theory of `Main/ItoL2Theory.lean`: * the energy `A(u) = ∫_0^u |θ|²` is an adapted, nondecreasing, left-continuous clock, and `u ≤ σ_n ↔ A(u) ≤ n` (`le_localizingTime_iff`); * existence (`exists_isGeneralLocalItoIntegral`): the stopped `L²` integrals are consistent by locality along the clock (`itoLocality.ae_forall_eq_zero_of_clock`) and glue; * uniqueness up to indistinguishability (`ae_eq_of_isGeneralLocalItoIntegral`); * an `L²` integral with continuous paths is the general local integral (`isGeneralLocalItoIntegral_of_isL2`).
 
-**Theorem** (`energy_of_nonpos`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_of_nonpos`). The energy vanishes at nonpositive times: $A(u,ω) = 0$ for $u\le0$.
 
-**Theorem** (`energy_mono`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_mono`). For each $ω$, the energy $u\mapsto A(u,ω)$ is nondecreasing.
 
-**Definition** (`cumul`). Stated and proved in Lean; see the source listing below.
+**Definition** (`generalLocalIto.cumul`). The cumulative integral $∫_0^u g(s, ω) ds$ of a nonnegative process.
 
-**Theorem** (`energy_eq_cumul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_eq_cumul`). The energy is the cumulative integral of $|θ|^2$: $A(u,ω) = \int_0^u|θ(s,ω)|^2\,ds$.
 
-**Theorem** (`cumul_mono`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.cumul_mono`). For each $ω$, the cumulative integral $u\mapsto\int_0^ug(s,ω)\,ds$ is nondecreasing.
 
-**Theorem** (`cumul_left`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.cumul_left`). Cumulative integrals are left-continuous: if $u>0$ and $c<\int_0^ug(s,ω)\,ds$, then $c<\int_0^vg(s,ω)\,ds$ for some $v<u$.
 
-**Theorem** (`energy_left`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_left`). The energy is left-continuous: if $u>0$ and $c<A(u,ω)$, then $c<A(v,ω)$ for some $v<u$.
 
-**Definition** (`IsProgressiveENN`). Stated and proved in Lean; see the source listing below.
+**Definition** (`generalLocalIto.IsProgressiveENN`). Progressive measurability of a nonnegative process.
 
-**Theorem** (`isProgressiveENN_enorm_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isProgressiveENN_enorm_sq`). If $θ$ is progressively measurable, so is $|θ|^2$.
 
-**Theorem** (`measurable_cumul_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.measurable_cumul_prod`). Cumulative integrals are jointly measurable on $[0, r] × Ω$ for $𝓑([0, r]) ⊗ 𝓕_r$.
 
-**Theorem** (`measurable_energy_prod`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.measurable_energy_prod`). For progressive $θ$ and $r\ge0$, the energy $(u,ω)\mapsto A(u,ω)$ is measurable on $[0,r]\timesΩ$ for $𝓑([0,r])\otimes𝓕_r$.
 
-**Theorem** (`measurable_energy`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.measurable_energy`). The energy at time $t$ is $𝓕_t$-measurable.
 
-**Theorem** (`le_localizingTime_iff`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.le_localizingTime_iff`). $u\le σ_n(ω)$ if and only if $\int_0^u|θ(s,ω)|^2\,ds\le n$.
 
-**Theorem** (`localizedIntegrand_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.localizedIntegrand_eq`). $θ(u,ω)1_{u\leσ_n(ω)}$ equals $θ(u,ω)$ if $A(u,ω)\le n$ and $0$ otherwise.
 
-**Definition** (`clockCut`). Stated and proved in Lean; see the source listing below.
+**Definition** (`generalLocalIto.clockCut`). Cutting an integrand along a clock: $θ(u) 1_{C(u) ≤ c}$.
 
-**Theorem** (`isProgressive_clockCut`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isProgressive_clockCut`). If $θ$ is progressive and the clock $C$ is measurable on $[0,r]\timesΩ$ for $𝓑([0,r])\otimes𝓕_r$ for every $r\ge0$, then the clock cut $θ\,1_{C\le c}$ is progressive for every $c\in[0,\infty]$.
 
-**Theorem** (`localizedIntegrand_eq_clockCut`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.localizedIntegrand_eq_clockCut`). The integrand stopped at $σ_n$ is the cut of $θ$ along its own energy clock at level $n$: $θ\,1_{u\leσ_n} = θ\,1_{A\le n}$.
 
-**Theorem** (`isProgressive_localizedIntegrand`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isProgressive_localizedIntegrand`). If $θ$ is progressive, so is the stopped integrand $θ\,1_{u\leσ_n}$.
 
-**Theorem** (`lintegral_cut_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.lintegral_cut_le`). A deterministic cut lemma: if $C:ℝ\to[0,\infty]$ is nondecreasing and left-continuous and $\int_0^uf\le C(u)$ for all $u$, then $\int_0^T1_{C(u)\le c}f(u)\,du\le c$.
 
-**Theorem** (`energy_localizedIntegrand_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_localizedIntegrand_le`). $∫_0^T |θ 1_{u ≤ σ_n}|^{2} ≤ n$.
 
-**Structure** (`IsClock`). Stated and proved in Lean; see the source listing below.
+**Structure** (`generalLocalIto.IsClock`). An adapted clock: jointly measurable on $[0, r] × Ω$ for $𝓑([0, r]) ⊗ 𝓕_r$, nondecreasing and left-continuous in time.
 
-**Theorem** (`isClock_cumul`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isClock_cumul`). The cumulative integral of a progressive nonnegative process is an adapted clock.
 
-**Theorem** (`isClock_energy`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isClock_energy`). For progressive $θ$, the energy $A$ is an adapted clock.
 
-**Theorem** (`IsClock.measurable_apply`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.IsClock.measurable_apply`). If $C$ is an adapted clock, then $C(t)$ is $𝓕_t$-measurable for every $t\ge0$.
 
-**Theorem** (`IsClock.ae_forall_eq_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.IsClock.ae_forall_eq_zero`). Locality of the $L^2$ Itô integral along a clock: if $I(t) = \int_0^tH\,dB$ has continuous paths, $C$ is an adapted clock and $H(u,ω) = 0$ whenever $C(u,ω)\le c$, then almost surely $I(t) = 0$ for all $t\in[0,T]$ with $C(t)\le c$.
 
-**Theorem** (`energy_clockCut_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.energy_clockCut_le`). The energy of a clock cut: if $∫_0^u |θ|^{2} ≤ C(u)$, then $∫_0^T |θ 1_{C ≤ c}|^{2} ≤ c$.
 
-**Theorem** (`lintegral_energy_clockCut_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.lintegral_energy_clockCut_lt_top`). If $C$ is an adapted clock dominating the energy of $θ$ and $c<\infty$, then $E_x\int_0^T|θ\,1_{C\le c}|^2<\infty$.
 
-**Theorem** (`ae_eq_of_clock`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.ae_eq_of_clock`). The general local integral agrees, up to the time the clock $C ≥ ∫_0^{\cdot } |θ|^{2}$ passes $c$, with the $L^{2}$ integral of the clock cut $θ 1_{C ≤ c}$.
 
-**Theorem** (`lintegral_energy_localizedIntegrand_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.lintegral_energy_localizedIntegrand_lt_top`). $E_x\int_0^T|θ(u)1_{u\leσ_n}|^2\,du<\infty$ for every $n$.
 
-**Theorem** (`exists_isGeneralLocalItoIntegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.exists_isGeneralLocalItoIntegral`). **Existence** of the general local Itô integral.
 
-**Theorem** (`ae_eq_of_isGeneralLocalItoIntegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.ae_eq_of_isGeneralLocalItoIntegral`). **Uniqueness** of the general local Itô integral up to indistinguishability.
 
-**Theorem** (`isGeneralLocalItoIntegral_of_isL2`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`generalLocalIto.isGeneralLocalItoIntegral_of_isL2`). An $L^{2}$ Itô integral with continuous paths is the general local Itô integral.

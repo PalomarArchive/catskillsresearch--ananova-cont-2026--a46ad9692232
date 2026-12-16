@@ -1,21 +1,17 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Steps of the proof of Theorem 5.1
+**Theorem** (`theorem_5_1.contDiffBounded_sub`). $C^2_b(ℝ^d)$ is closed under differences: if $F,G\in C^2_b$ then $F-G\in C^2_b$.
 
-**Theorem** (`contDiffBounded_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.gradient_smoothHessian_sub`). For $F,G\in C^2$: $∇(F-G) = ∇F-∇G$ and $∇^2(F-G) = ∇^2F-∇^2G$.
 
-**Theorem** (`gradient_smoothHessian_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.pathwiseCovariation_sub`). $[∇(F - G)(ω), ω]_{π}(t) = [∇F(ω), ω]_{π}(t) - [∇G(ω), ω]_{π}(t)$.
 
-**Theorem** (`pathwiseCovariation_sub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.isWeakDerivative_ae_unique`). Weak derivatives are unique almost everywhere: if $g$ and $g'$ are both $∂^{α}f$ weakly, then $g = g'$ a.e.
 
-**Lemma** (`of`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.isWeakHessian_ae`). A weak Hessian $H$ of $F$ is almost everywhere strongly measurable, and any two weak Hessians $H,H'$ of $F$ agree almost everywhere.
 
-**Theorem** (`isWeakDerivative_ae_unique`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.abs_covariation_sub_le`). For $C^2_b$ functions $F, G$ and a.e.-equal measurable $H, H'$, $|[∇F(ω), ω]_{π}(t) - [∇G(ω), ω]_{π}(t)| ≤ C_d (‖∇^{2}F - H‖_{W^0} + ‖∇^{2}G - H'‖_{W^0})$.
 
-**Theorem** (`isWeakHessian_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.tendsto_covariation`). The covariations along an approximating sequence form a Cauchy sequence, hence converge to $[∇F(ω), ω]_{π}(t)$.
 
-**Theorem** (`abs_covariation_sub_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_covariation`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendsto_integral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_5_1.tendsto_integral`). The pathwise integrals along an approximating sequence converge to $F(ω(t)) - F(ω(0)) - ½ [∇F(ω), ω]_{π}(t)$.

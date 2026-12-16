@@ -1,17 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-For `h ≥ 0`, `c ≥ 1` and `u > 0`, `P_{cu} h(x) ≤ C_{c,d} P_u(Mh)(x)`.
+**Theorem** (`semigroup_maximal.setLIntegral_ball_le`). Averages over balls are bounded by the maximal function, $∫_{B(y,ρ)} |h| ≤ |B(y,ρ)| Mh(y)$.
 
-**Theorem** (`setLIntegral_ball_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`semigroup_maximal.rpow_mul_pow_eq`). For $s > 0$, $(2π c s^{2})^{-d/2} s^d = (2π c)^{-d/2}$.
 
-**Theorem** (`rpow_mul_pow_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`semigroup_maximal.heatKernel_le_tsum`). With $s = √u$ and $a_k = (2π c u)^{-d/2} e^{(1 - 4^k)/(8c)}$, $p_{cu}(z - x) ≤ ∑_k a_k 1_{B(x, 2^k s)}(z)$.
 
-**Theorem** (`heatKernel_le_tsum`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`semigroup_maximal.summable_weights`). For $c>0$ the weights $(2πc)^{-d/2}e^{(1-4^k)/(8c)}(2^{k+1})^d$, $k\in\mathbb N$, are summable.
 
-**Theorem** (`summable_weights`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`semigroup_maximal`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`semigroup_maximal`). **Eq. (35)** (semigroup–maximal estimate). For $c ≥ 1$ there is $C_{c,d} < ∞$ such that for $u > 0$, (measurable) $h$ and $x ∈ ℝ^d$, $P_{cu}|h|(x) ≤ C_{c,d} P_u(M h)(x)$ (stated for $|h|$, which covers $h ≥ 0$; $d ≥ 1$).

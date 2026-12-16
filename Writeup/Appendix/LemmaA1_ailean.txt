@@ -1,11 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Lemma A.1.** For every `h ∈ L^1(ℝ^d)` there exists a polar set `E ⊂ ℝ^d` such that `∫ |h(z)| ν(|z - x|) dz < ∞` for `x ∉ E`. Consequently, for each `U > 0`, `∫_0^U P_s|h|(x) ds < ∞` for `x ∉ E` (eq. (33)).
+Consequently, for each `U > 0`, `∫_0^U P_s|h|(x) ds < ∞` for `x ∉ E` (eq. (33)).
 
-**Theorem** (`integral_heatKernel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`lemma_A_1.integral_heatKernel_le`). For every $U$ there is $C_{d,U}$ with $∫_0^U p_s(z) ds ≤ C_{d,U} ν(|z|)$ for $z ≠ 0$.
 
-**Theorem** (`potentialProfile_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`lemma_A_1.potentialProfile_nonneg`). For every $d$ and $r\ge0$, the potential profile satisfies $ν(r)\ge0$.
 
-**Theorem** (`lintegral_brownianHitting.heatSemigroup_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`lemma_A_1.lintegral_brownianHitting.heatSemigroup_le`). Let $d\ge1$, $h$ a.e.-strongly measurable, and suppose $\int_0^Up_s(z)\,ds\le C\,ν(|z|)$ for all $z\ne0$. Then for every $x_0$, $\int_0^U P_s|h|(x_0)\,ds\le C\int|h(z)|\,ν(|z-x_0|)\,dz$.
 
-**Theorem** (`lemma_A_1`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`lemma_A_1`). **Lemma A.1.** For every $h ∈ L^1(ℝ^d)$ there exists a polar set $E ⊂ ℝ^d$ such that $∫ |h(z)| ν(|z - x|) dz < ∞$ for $x ∉ E$. Consequently, for each $U > 0$, $∫_0^U P_s|h|(x) ds < ∞$ for $x ∉ E$ (eq. (33)).

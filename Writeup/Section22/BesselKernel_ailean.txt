@@ -1,35 +1,29 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The Bessel kernel `g_α` on `ℝ^d` (Definition 2.4), given by the subordination formula `g_α(x) = ((4π)^{α/2} Γ(α/2))⁻¹ ∫_0^∞ e^{-π|x|²/δ} e^{-δ/(4π)} δ^{(α-d)/2} dδ/δ` [Ste70, Ch. V §3]; its defining property `ĝ_α(ξ) = (1 + 4π²|ξ|²)^{-α/2}` is `besselKernel.fourier_eq`.
+**Definition** (`besselKernel`). The Bessel kernel $g_{α}$ on $ℝ^d$ (Definition 2.4), given by the subordination formula $g_{α}(x) = ((4π)^{α/2} Γ(α/2))^{-1} \int_0^{\infty} e^{-π|x|^2/δ} e^{-δ/(4π)} δ^{(α-d)/2}\,dδ/δ$ [Ste70, Ch. V §3]; its Fourier transform is $\hat g_{α}(ξ) = (1 + 4π^2|ξ|^2)^{-α/2}$.
 
-**Definition** (`besselKernel`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.nonneg`). For $α>0$, $g_{α}(x)\ge0$ for every $x$.
 
-**Theorem** (`nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integral_exp_slice`). For $δ > 0$, $∫_{ℝ^d} e^{-π|x|^{2}/δ} dx = δ^{d/2}$.
 
-**Theorem** (`integral_exp_slice`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integrableOn_profile`). For $α > 0$, $δ ↦ δ^{α/2 - 1} e^{-δ/(4π)}$ is integrable on $(0, ∞)$.
 
-**Theorem** (`integrableOn_profile`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integrable_uncurry`). The subordination integrand $(x, δ) ↦ e^{-π|x|^{2}/δ} e^{-δ/(4π)} δ^{(α-d)/2} / δ$ is integrable on $ℝ^d × (0, ∞)$.
 
-**Theorem** (`integrable_uncurry`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integrable`). For $α>0$, the Bessel kernel $g_{α}$ is integrable on $ℝ^d$.
 
-**Theorem** (`integrable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integral_comp_div`). For $a > 0$, $∫_0^{∞} g(δ) dδ = ∫_0^{∞} g(a/u) a/u^{2} du$.
 
-**Theorem** (`integral_comp_div`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.mul_eq_integral`). For $x ≠ 0$, with $δ = π|x|^{2}/u$, $|x|^{d-α} g_{α}(x) = ((4π)^{α/2} Γ(α/2))^{-1} π^{(α-d)/2} ∫_0^{∞} e^{-u} e^{-|x|^{2}/(4u)} u^{(d-α)/2-1} du$.
 
-**Theorem** (`mul_eq_integral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.tendsto_integral`). For $α < d$, as $x → 0$, $∫_0^{∞} e^{-u} e^{-|x|^{2}/(4u)} u^{(d-α)/2-1} du → Γ((d-α)/2)$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.asymptotic_origin`). Behaviour at the origin for $0 < α < d$: $g_{α}(x) ~ 1 / (γ(α) |x|^{d-α})$.
 
-**Theorem** (`tendsto_integral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.fourier_slice`). For $δ > 0$, $∫ e^{-2πi x\cdot ξ} e^{-π|x|^{2}/δ} dx = δ^{d/2} e^{-πδ|ξ|^{2}}$.
 
-**Theorem** (`asymptotic_origin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.fourier_fubini`). The Fourier transform of $g_{α}$ is the subordination integral of the Fourier transforms of the Gaussian slices.
 
-**Theorem** (`fourier_slice`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.integral_profile_exp`). $∫_0^{∞} e^{-δ/(4π)} δ^{(α-d)/2} δ^{-1} δ^{d/2} e^{-πδ|ξ|^{2}} dδ = (4π)^{α/2} Γ(α/2) (1 + 4π^{2}|ξ|^{2})^{-α/2}$.
 
-**Theorem** (`fourier_fubini`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`integral_profile_exp`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`fourier_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`besselKernel.fourier_eq`). Definition 2.4: the Fourier transform $\hat{g}_{α}(ξ) = ∫ g_{α}(x) e^{-2πi x\cdot ξ} dx$ equals $(1 + 4π^{2}|ξ|^{2})^{-α/2}$.

@@ -1,19 +1,17 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Theorem** (`contDiffBounded_gradient`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.contDiffBounded_gradient`). If $f\in C^2_b$, then $∇f\in C^1_b$.
 
-**Theorem** (`hessian_symm`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.hessian_symm`). For $f\in C^2$ the Hessian is symmetric: $⟨∇^2f(x)u,v⟩ = ⟨u,∇^2f(x)v⟩$.
 
-**Theorem** (`riemannSum_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.riemannSum_eq`). At time $T$ the left Riemann sum is the sum over all intervals: $\sum_k⟨g(ω(t_k)),ω(t_{k+1})-ω(t_k)⟩$.
 
-**Theorem** (`sub_eq_sum`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.sub_eq_sum`). Telescoping: $f(ω(T))-f(ω(0)) = \sum_k\big(f(ω(t_{k+1}))-f(ω(t_k))\big)$.
 
-**Theorem** (`abs_taylor2_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.abs_taylor2_le`). If $‖∇^{2}f(z) - ∇^{2}f(x)‖ ≤ ε$ on the segment $[x, y]$, then $|f(y) - f(x) - ∇f(x)\cdot (y-x) - ½⟨∇^{2}f(x)(y-x), y-x⟩| ≤ ε |y-x|^{2}$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.tendsto_hessian_left`). Let $ω$ be continuous on $[0,T]$ with quadratic variation along $π$ and satisfying (6), and let $f\in C^2_b$. Then, with $Δ_kω = ω(t_{k+1})-ω(t_k)$, $\sum_k⟨∇^2f(ω(t_k))Δ_kω,Δ_kω⟩\to\int_0^T⟨∇^2f(ω(u)),d[ω]_{π}(u)⟩$.
 
-**Theorem** (`tendsto_hessian_left`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula.tendsto_remainder`). Let $ω$ be continuous on $[0,T]$ with quadratic variation along $π$ and satisfying (6), and let $f\in C^2_b$. Then the second-order Taylor remainders vanish in the limit: $\sum_k\big(f(ω(t_{k+1}))-f(ω(t_k))-⟨∇f(ω(t_k)),Δ_kω⟩-\tfrac12⟨∇^2f(ω(t_k))Δ_kω,Δ_kω⟩\big)\to0$.
 
-**Theorem** (`tendsto_remainder`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`follmer_ito_formula`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`follmer_ito_formula`). Föllmer's pathwise Itô formula [Föl81], used in the proof of Corollary 3.2: for $f ∈ C^2_b$ the left Riemann sums converge and $f(ω(T)) = f(ω(0)) + ∫_0^T ∇f(ω) d^{π} ω + ½ ∫_0^T ⟨∇^{2}f(ω), d[ω]_{π}⟩$.

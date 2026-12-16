@@ -1,1 +1,1 @@
-Lean module `WeakPathwiseIto/Sobolev/HardyLittlewood.lean` supporting the formalization (6 declarations).
+Relates the paper's centred, truncated Hardy–Littlewood maximal function $M_1f$ (and $M_Rf$ for every $R\in(0,\infty]$) to the uncentred maximal function of the Carleson development, and deduces the strong-type $(p,p)$ bound $\int(M_1f)^p\le p\cdot 2\cdot 4^d\cdot 2^{p-1}/(p-1)\int|f|^p$ for $p>1$, also for the full maximal function $Mf = M_\infty f$.

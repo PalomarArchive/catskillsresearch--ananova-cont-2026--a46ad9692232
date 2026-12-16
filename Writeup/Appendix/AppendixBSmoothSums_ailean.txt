@@ -1,25 +1,25 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-"For each `h_j`, convergence of the three partial sums, uniformly in `t`, follows from the quadratic variation identity, ... and uniform continuity of `h_j` on compact sets." For a continuous `h` (in particular `h_j ∈ C_c^∞`) and partitions with `∑_n |π_n| < ∞`: * `∑_{t_{i+1} ≤ t} Δt_i h(b_{i+1}) → ∫_0^t h(B(s)) ds` (Riemann sums; every path); * `∑_{t_{i+1} ≤ t} |Δ_i B|^2 h(b_{i+1}) → d ∫_0^t h(B(s)) ds` (a.s., from `[B]_π = t I_d`); * `∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds` (a.s.; the discrepancy with the previous sum is at most the oscillation of `h` at the largest spatial increment times the terminal quadratic sum), all uniformly in `t ∈ [0, T]`. Only continuity of `h` is used (uniform continuity on a compact neighbourhood of the path).
+and uniform continuity of `h_j` on compact sets." For a continuous `h` (in particular `h_j ∈ C_c^∞`) and partitions with `∑_n |π_n| < ∞`: * `∑_{t_{i+1} ≤ t} Δt_i h(b_{i+1}) → ∫_0^t h(B(s)) ds` (Riemann sums; every path); * `∑_{t_{i+1} ≤ t} |Δ_i B|^2 h(b_{i+1}) → d ∫_0^t h(B(s)) ds` (a.s., from `[B]_π = t I_d`); * `∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds` (a.s.; the discrepancy with the previous sum is at most the oscillation of `h` at the largest spatial increment times the terminal quadratic sum), all uniformly in `t ∈ [0, T]`. Only continuity of `h` is used (uniform continuity on a compact neighbourhood of the path).
 
 **Alignment notes.** Uniformity in $t$ by Pólya's theorem (monotone partial sums of $h^\pm$) instead of the paper's step-function approximation; only continuity of $h$ is used.
 
-**Theorem** (`continuousOn_path`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.continuousOn_path`). Every path $ω$ of the canonical Wiener space is continuous on $[0,T]$.
 
-**Theorem** (`tendsto_mesh_of_meshSummable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendsto_mesh_of_meshSummable`). If $1<r\le2$ and $(π_n)$ satisfies the mesh summability condition (16) with exponent $r$, then $|π_n|\to0$.
 
-**Theorem** (`tendsto_sum_cells`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendsto_sum_cells`). If $|π_n|\to0$, then for every $s\in[0,T]$, $\sum_{t_{i+1}\le s}(t_{i+1}-t_i)\to s$.
 
-**Theorem** (`norm_sq_eq_sum_inner`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.norm_sq_eq_sum_inner`). For $v\inℝ^d$, $|v|^2 = \sum_j⟨v,e_j⟩^2$.
 
-**Theorem** (`ae_tendsto_sum_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_sum_sq`). With $∑_n |π_n| < ∞$, almost surely $∑_{t_{i+1} ≤ s} |Δ_i B|^2 → d s$ for every $s ∈ [0, T]$.
 
-**Theorem** (`piece_eq_zero_of_notMem`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.piece_eq_zero_of_notMem`). $𝓛_{a,b}$ vanishes off the ball $Q = \bar{B}((a+b)/2, |b-a|/2)$.
 
-**Theorem** (`norm_sub_right_le_of_mem`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.norm_sub_right_le_of_mem`). Points of $Q$ are within $|b - a|$ of $b$.
 
-**Theorem** (`abs_integral_mul_piece_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_integral_mul_piece_sub_le`). If $φ$ is continuous and $|φ(x) - φ(b)| ≤ ε$ whenever $|x - b| ≤ |b - a|$, then $|∫ φ 𝓛_{a,b} - φ(b) |b - a|^2| ≤ ε |b - a|^2$.
 
-**Theorem** (`tendstoUniformlyOn_occupation_of`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendstoUniformlyOn_occupation_of`). For a continuous path $ω$ with vanishing oscillation (6) and convergent terminal quadratic sums, and a continuous $h$, if the right-endpoint quadratic sums $∑_{t_{i+1} ≤ t} h(ω(t_{i+1})) |Δ_i ω|^2$ converge uniformly on $[0, T]$ to $G$, then so do the occupation sums $∑_{t_{i+1} ≤ t} ∫ h 𝓛^{n,i}_{ω}$.
 
-**Theorem** (`ae_tendstoUniformlyOn_continuous`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendstoUniformlyOn_continuous`). **Theorem 5.2, smooth case** (Appendix B, "for each $h_j$ ..."; novel proof): let $T > 0$, $∑_n |π_n| < ∞$ and $h$ continuous. For every starting point $x$, $P_x$-almost surely, uniformly in $t ∈ [0, T]$: $∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds$, $∑_{t_{i+1} ≤ t} Δt_i h(b_{i+1}) → ∫_0^t h(B(s)) ds$ and $∑_{t_{i+1} ≤ t} |Δ_i B|^2 h(b_{i+1}) → d ∫_0^t h(B(s)) ds$.

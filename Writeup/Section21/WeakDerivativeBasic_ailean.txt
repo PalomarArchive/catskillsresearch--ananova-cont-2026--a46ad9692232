@@ -1,11 +1,7 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Shared low-level lemmas about `IsWeakDerivative` and `IsWeakDerivative.testDeriv` (Section 2.1), factored out of `Main.Theorem51Steps` (`theorem_5_1.isWeakDerivative_ae_unique`), `Main.Remark54Sufficient` (`memLp_hessian_coord`, `memWLoc_dim_zero`) and `Sobolev.DimOne` (`testDeriv_zero`) so that those modules share one proof without importing each other.
+**Theorem** (`IsWeakDerivative.ae_unique`). Weak derivatives are unique almost everywhere (fundamental lemma of the calculus of variations).
 
-**Lemma** (`of`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`IsWeakDerivative.testDeriv_zero`). The order-$0$ test derivative is the function itself: $D^0 ψ = ψ$.
 
-**Theorem** (`ae_unique`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`testDeriv_zero`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`multiIndex_cases`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`IsWeakDerivative.multiIndex_cases`). A multi-index of order at most $1$ is either $0$ or a unit vector $e_i$.

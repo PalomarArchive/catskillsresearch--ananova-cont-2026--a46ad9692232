@@ -1,59 +1,55 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-**Novel proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`. The truncated rewards minus their means given `𝓕_{t_i}` (computed explicitly against the Gaussian increment law) are orthogonal in `L²`, with second moments bounded by `E Y_i^r` (`1 ≤ r ≤ 2`), and the part of `Y_i` above the truncation level has expectation bounded by `E Y_i^r` as well. Summability of `∑_n ∑_i E Y_i^r` (eq. (38) + eq. (16)) and Borel–Cantelli (Tonelli) then give the almost sure vanishing of the fluctuations, for any selection of intervals (e.g. `t_{i+1} ≤ t`).
+The truncated rewards minus their means given `𝓕_{t_i}` (computed explicitly against the Gaussian increment law) are orthogonal in `L²`, with second moments bounded by `E Y_i^r` (`1 ≤ r ≤ 2`), and the part of `Y_i` above the truncation level has expectation bounded by `E Y_i^r` as well. Summability of `∑_n ∑_i E Y_i^r` (eq. (38) + eq. (16)) and Borel–Cantelli (Tonelli) then give the almost sure vanishing of the fluctuations, for any selection of intervals (e.g. `t_{i+1} ≤ t`).
 
 **Alignment notes.** Novel proof only. Replaces eqs. (39)–(40): with $Y^1=\min(Y,1)$ the centred truncated rewards are orthogonal in $L^2$, $\mathbb E D_i^2\le\mathbb EY_i^r$ and $\mathbb E\sum(Y_i-Y_i^1)\le\sum\mathbb EY_i^r$, so the error is summable by eq. (16) and vanishes a.s. by Tonelli and Borel–Cantelli.
 
-**Abbreviation** (`incLaw`). Stated and proved in Lean; see the source listing below.
+**Abbreviation** (`appendix_B.incLaw`). The law $p_{τ}(u) du = N(0, τ I_d)$ of a Brownian increment over a time step $τ$.
 
-**Theorem** (`isProbabilityMeasure_incLaw`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.isProbabilityMeasure_incLaw`). $p_{τ}(u) du$ is a probability measure for $τ > 0$.
 
-**Theorem** (`integral_past_increment`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_past_increment`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, an $𝓕_s$-measurable $Z$ and a bounded measurable real $g$, $E_x g(Z, B(t) - B(s)) = E_x ∫ g(Z, u) p_{t-s}(u) du$.
 
-**Definition** (`truncReward`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.truncReward`). The reward truncated at level one, as a real number: $\min (Φ_{τ}(y, u), 1)$.
 
-**Definition** (`reward`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.reward`). The interval reward $Y_i = Φ_{Δt_i}(b_i, Δ_i B)$.
 
-**Definition** (`truncMean`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.truncMean`). The conditional mean of the truncated reward given $𝓕_{t_i}$, computed against the increment law: $m_i = ∫ \min (Φ_{Δt_i}(b_i, u), 1) p_{Δt_i}(u) du$.
 
-**Definition** (`fluct`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.fluct`). The truncated fluctuation $D_i = \min (Y_i, 1) - m_i$.
 
-**Theorem** (`truncReward_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.truncReward_nonneg`). The truncated reward is nonnegative: $\min(Φ_{τ}(y,u),1)\ge0$.
 
-**Theorem** (`truncReward_le_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.truncReward_le_one`). The truncated reward is at most one: $\min(Φ_{τ}(y,u),1)\le1$.
 
-**Theorem** (`measurable_truncReward`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_truncReward`). If every $Φ_{τ}$ is measurable, the truncated reward $(y,u)\mapsto\min(Φ_{τ}(y,u),1)$ is measurable for each $τ$.
 
-**Theorem** (`truncMean_nonneg`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.truncMean_nonneg`). The conditional mean of the truncated reward is nonnegative: $m_i\ge0$.
 
-**Theorem** (`truncMean_le_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.truncMean_le_one`). The conditional mean of the truncated reward is at most one: $m_i\le1$.
 
-**Theorem** (`abs_fluct_le_one`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_fluct_le_one`). The truncated fluctuation is bounded: $|D_i| = |\min(Y_i,1)-m_i|\le1$.
 
-**Theorem** (`measurable_truncMean_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_truncMean_naturalSigma`). If $Φ$ is measurable and $t_i\le u$, then $m_i$ is $𝓕_u$-measurable (in particular $𝓕_{t_i}$-measurable).
 
-**Theorem** (`measurable_fluct_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_fluct_naturalSigma`). If $Φ$ is measurable and $t_{i+1}\le u$, then $D_i$ is $𝓕_u$-measurable.
 
-**Theorem** (`measurable_fluct`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_fluct`). If $Φ$ is measurable, the truncated fluctuation $D_i$ is measurable.
 
-**Theorem** (`integral_truncReward_mem`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_truncReward_mem`). The conditional mean of the truncated reward lies in $[0, 1]$.
 
-**Theorem** (`integral_fluct_mul_fluct`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_fluct_mul_fluct`). For $i < j$ the truncated fluctuations are orthogonal, $E_x[D_i D_j] = 0$ (independence of $Δ_j B$ from $𝓕_{t_j}$).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_sq_sum_fluct`). For any set $S$ of intervals, $E_x (∑_{i ∈ S} D_i)^2 = ∑_{i ∈ S} E_x D_i^2$.
 
-**Theorem** (`integral_sq_sum_fluct`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ofReal_sq_integral_truncReward_le`). $(∫ f p_{τ})^2 ≤ ∫ f^2 p_{τ}$ for the truncated reward.
 
-**Theorem** (`ofReal_sq_integral_truncReward_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_fluct_sq_le`). If $Φ$ is measurable, then for every starting point $x$, $E_x D_i^2 \le 2\,E_x\min(Y_i,1)^2$.
 
-**Theorem** (`lintegral_fluct_sq_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.min_one_sq_le_rpow`). For $1\le r\le2$ and $y\in[0,\infty]$: $\min(y,1)^2\le y^r$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sub_min_one_le_rpow`). For $r\ge1$ and $y\in[0,\infty]$: $y-\min(y,1)\le y^r$.
 
-**Theorem** (`min_one_sq_le_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.measurable_reward`). If $Φ$ is measurable, the interval reward $Y_i = Φ_{Δt_i}(b_i,Δ_iB)$ is a measurable function of the path.
 
-**Theorem** (`sub_min_one_le_rpow`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`measurable_reward`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_tendsto_sum_reward_sub_truncMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_sum_reward_sub_truncMean`). Let $1 ≤ r ≤ 2$ and suppose $∑_n ∑_i E_x Y_i^r < ∞$ (this is eq. (38) combined with eq. (16)). Then for every choice of sets $S_n$ of intervals, almost surely $∑_{i ∈ S_n} Y_i - ∑_{i ∈ S_n} m_i → 0$, where $m_i = E_x[\min (Y_i, 1) | 𝓕_{t_i}]$ is computed against the Gaussian increment law. No martingale moment inequality is used: the truncated fluctuations are orthogonal in $L^{2}$ and the excess $Y_i - \min (Y_i, 1) ≤ Y_i^r$.

@@ -1,9 +1,7 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Used for the Burkholder–Davis–Gundy inequality with `p = 2` in the proof of Proposition 5.4 (v2 Proposition 5.3). Derived from the weak-type maximal inequality `MeasureTheory.maximal_ineq` by the layer-cake formula and Cauchy–Schwarz: `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`.
+Derived from the weak-type maximal inequality `MeasureTheory.maximal_ineq` by the layer-cake formula and Cauchy–Schwarz: `E (max_{k ≤ n} |M_k|)² ≤ 4 E |M_n|²`.
 
-**Theorem** (`lintegral_sq_le_of_weak_type`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`DoobL2.lintegral_sq_le_of_weak_type`). If $0 ≤ Y$, $X$ measurable, $E Y^{2} < ∞$ and $t μ(Y ≥ t) ≤ ∫_{Y ≥ t} X$ for all $t > 0$, then $E Y^{2} ≤ 4 E X^{2}$ (layer cake: $E Y^{2} = 2 ∫_0^{∞} t μ(Y ≥ t) dt ≤ 2 E[X Y] ≤ 2 ‖X‖_{2} ‖Y‖_{2}$).
 
-**Theorem** (`lintegral_sup_sq_le`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`DoobL2.lintegral_sup_sq_le`). For a real martingale $M$ with $M_k ∈ L^{2}$, $E (\max _{k ≤ n} |M_k|)^{2} ≤ 4 E |M_n|^{2}$.

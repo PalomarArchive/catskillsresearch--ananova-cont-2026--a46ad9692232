@@ -1,13 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-A real path `x` has finite quadratic variation along `π = (π_n)` (eq. (5), [Föl81]): for every `t ∈ [0, T]` the discrete quadratic variations converge to `[x]_π(t)`, and `t ↦ [x]_π(t)` is continuous and increasing on `[0, T]`.
+**Structure** (`HasScalarQuadraticVariation`). A real path $x$ has finite quadratic variation along $π = (π_n)$ (eq. (5), [Föl81]): for every $t ∈ [0, T]$ the discrete quadratic variations converge to $[x]_{π}(t)$, and $t ↦ [x]_{π}(t)$ is continuous and increasing on $[0, T]$.
 
-**Structure** (`HasScalarQuadraticVariation`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasScalarQuadraticVariation.qvExt`). $[x]_{π}$ extended constantly outside $[0, T]$, $t ↦ [x]_{π}(\max  0 (\min  t T))$, a monotone function on $ℝ$ carrying the measure $d[x]_{π}$.
 
-**Definition** (`qvExt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`HasScalarQuadraticVariation.qvExt_monotone`). The extension $t\mapsto[x]_{π}(\max(0,\min(t,T)))$ is monotone on $ℝ$.
 
-**Theorem** (`qvExt_monotone`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasScalarQuadraticVariation.stieltjesMeasure`). The Stieltjes measure $d[x]_{π}$ on $ℝ$.
 
-**Definition** (`stieltjesMeasure`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`integral`). Stated and proved in Lean; see the source listing below.
+**Definition** (`HasScalarQuadraticVariation.integral`). The Riemann–Stieltjes integral $∫_0^t g(u) d[x]_{π}(u)$.

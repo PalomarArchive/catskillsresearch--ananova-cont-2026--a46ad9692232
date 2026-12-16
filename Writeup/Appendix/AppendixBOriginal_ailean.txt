@@ -1,67 +1,61 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-This file follows the martingale argument of Ananova–Cont (v3, Appendix B) for eqs. (39)–(41): * the martingale differences `D_i(h) = Y_i(h) - E_x[Y_i(h) | 𝓕_{t_i}]` (genuine conditional expectations, `condExp`, for the filtration `𝓕_{t_0} ≤ … ≤ 𝓕_{t_m}` of the partition); * eq. (39) (`vonBahrEsseen.eq_39`), conditional Jensen (`vonBahrEsseen.lintegral_rpow_sub_condExp_le`), eq. (38) and Borel–Cantelli give eq. (40) (`appendix_B_original.eq_40`): `max_{k ≤ m(n)} |∑_{i<k} D_i(h)| → 0` almost surely; * the conditional means are identified with the explicit Gaussian integrals `E_x[Y_i | 𝓕_{t_i}] = ∫ p_{Δt_i}(u) Φ_{Δt_i}(b_i, u) du` and `E_x[V_i | 𝓕_{t_i}] = ∫_0^{Δt_i} P_u(Mh)(b_i) du`, bounded by eq. (37) (`a = 1`), `s = cu` and eq. (35): `E_x[Y_i | 𝓕_{t_i}] ≤ C E_x[V_i(h) | 𝓕_{t_i}]`, `V_i(h) = ∫_{t_i}^{t_{i+1}} Mh(B(s)) ds`; * Jensen (Hölder) `∑_i E_x V_i^r ≤ |π_n|^{r-1} E_x ∫_0^T (Mh)^r(B)`, eq. (39) and Borel–Cantelli for the martingale differences of `V_i(h)`, and the combination give eq. (41) (`appendix_B_original.eq_41`). **Route notes.** (i) eq. (39) is proved by von Bahr–Esseen + Doob `L^r` instead of discrete BDG (see `Stochastic/VonBahrEsseen.lean`); (ii) the conditional means are computed explicitly against the Gaussian increment law (Markov property, `lintegral_past_increment` and `lintegral_mul_timeIntegral_eq`) and identified with `condExp` by the defining property.
+: * the martingale differences `D_i(h) = Y_i(h) - E_x[Y_i(h) | 𝓕_{t_i}]` (genuine conditional expectations, `condExp`, for the filtration `𝓕_{t_0} ≤ … ≤ 𝓕_{t_m}` of the partition); * eq. (39) (`vonBahrEsseen.eq_39`), conditional Jensen (`vonBahrEsseen.lintegral_rpow_sub_condExp_le`), eq. (38) and Borel–Cantelli give eq. (40) (`appendix_B_original.eq_40`): `max_{k ≤ m(n)} |∑_{i<k} D_i(h)| → 0` almost surely; * the conditional means are identified with the explicit Gaussian integrals `E_x[Y_i | 𝓕_{t_i}] = ∫ p_{Δt_i}(u) Φ_{Δt_i}(b_i, u) du` and `E_x[V_i | 𝓕_{t_i}] = ∫_0^{Δt_i} P_u(Mh)(b_i) du`, bounded by eq. (37) (`a = 1`), `s = cu` and eq. (35): `E_x[Y_i | 𝓕_{t_i}] ≤ C E_x[V_i(h) | 𝓕_{t_i}]`, `V_i(h) = ∫_{t_i}^{t_{i+1}} Mh(B(s)) ds`; * Jensen (Hölder) `∑_i E_x V_i^r ≤ |π_n|^{r-1} E_x ∫_0^T (Mh)^r(B)`, eq. (39) and Borel–Cantelli for the martingale differences of `V_i(h)`, and the combination give eq. (41) (`appendix_B_original.eq_41`). **Route notes.** (i) eq. (39) is proved by von Bahr–Esseen + Doob `L^r` instead of discrete BDG (see `Stochastic/VonBahrEsseen.lean`); (ii) the conditional means are computed explicitly against the Gaussian increment law (Markov property, `lintegral_past_increment` and `lintegral_mul_timeIntegral_eq`) and identified with `condExp` by the defining property.
 
 **Alignment notes.** Original authors' proof. Genuine conditional expectations (Mathlib `condExp`) along the partition filtration; $\mathbb E_x[Y_i|\mathcal F_{t_i}]$ is identified with the explicit Gaussian integral via the Markov property; eq. (40) is stated for a general interval reward; indices beyond $m(n)$ are padded with $0$.
 
-**Theorem** (`ae_tendsto_sup_sum_sub_condExp`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.ae_tendsto_sup_sum_sub_condExp`). Let, for each $n$, $X^n_i$ be $𝓕^n_{i+1}$-measurable and in $L^r$, $1 < r ≤ 2$, with $∑_n ∑_{i<m(n)} E|X^n_i|^r < ∞$. Then the martingale differences $D^n_i = X^n_i - E[X^n_i | 𝓕^n_i]$ satisfy $\max _{k ≤ m(n)} |∑_{i<k} D^n_i| → 0$ almost surely (eq. (39), conditional Jensen, Borel–Cantelli).
 
-**Theorem** (`condExp_toReal_ae_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.condExp_toReal_ae_eq`). Identification of a conditional expectation by its defining property: if $M$ is $𝓖$-measurable and $∫_A Y = ∫_A M$ for all $A ∈ 𝓖$, $E Y < ∞$, then $E[Y | 𝓖] = M$ a.s. (as real numbers).
 
-**Theorem** (`enorm_toReal_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.enorm_toReal_le`). For every $t\in[0,\infty]$, the extended norm of the real number obtained from $t$ (with $\infty\mapsto 0$) is at most $t$.
 
-**Theorem** (`le_one_add_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.le_one_add_rpow`). For $a\in[0,\infty]$ and $p\ge1$, $a \le 1 + a^p$.
 
-**Theorem** (`lintegral_ne_top_of_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.lintegral_ne_top_of_rpow`). On a probability space, if $Y\ge0$ is measurable, $p\ge1$ and $E\,Y^p<\infty$, then $E\,Y<\infty$, since $E\,Y \le 1 + E\,Y^p$.
 
-**Theorem** (`memLp_toReal_of_lintegral_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.memLp_toReal_of_lintegral_rpow`). If $Y:Ω\to[0,\infty]$ is measurable, $r>0$ and $E\,Y^r<\infty$, then the real random variable $Y$ (with $\infty\mapsto0$) lies in $L^r$.
 
-**Theorem** (`rpow_setLIntegral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.rpow_setLIntegral_le`). Hölder's inequality on a set: for $s\subsetℝ$, $f:ℝ\to[0,\infty]$ measurable on $s$ and $r>1$, $\left(\int_s f\right)^r \le |s|^{r-1}\int_s f^r$, where $|s|$ is the Lebesgue measure of $s$.
 
-**Definition** (`partFiltration`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B_original.partFiltration`). The filtration $𝓕_{t_0} ≤ 𝓕_{t_1} ≤ … ≤ 𝓕_{t_m}$ of a partition (constant from $i = m$ on).
 
-**Theorem** (`partFiltration_of_lt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.partFiltration_of_lt`). For a partition $π$ and $i<m$, the $i$-th σ-algebra of the partition filtration is $𝓕^{π}_i = 𝓕_{t_i}$.
 
-**Theorem** (`partFiltration_succ_of_lt`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.partFiltration_succ_of_lt`). For $i<m$, $𝓕^{π}_{i+1} = 𝓕_{t_{i+1}}$.
 
-**Definition** (`finSeq`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B_original.finSeq`). A family indexed by the intervals of $π$, extended by $0$ to all $i ∈ ℕ$.
 
-**Theorem** (`sum_range_eq_sum_fin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.sum_range_eq_sum_fin`). If $F:\mathbb N\to M$ agrees with $g$ on the interval indices $i<m$ of $π$ (values in an additive commutative monoid $M$), then $\sum_{i<m}F(i) = \sum_{i\in\mathrm{Fin}\,m} g(i)$.
 
-**Theorem** (`finSeq_fin`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.finSeq_fin`). On an interval index $i<m$, the extension by zero of a family $(f_i)_{i<m}$ takes the value $f_i$.
 
-**Theorem** (`stronglyMeasurable_finSeq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.stronglyMeasurable_finSeq`). If each $f_i$ is $𝓕_{t_{i+1}}$-measurable, then the extension by zero $(f_i)_{i\in\mathbb N}$ is adapted to the shifted partition filtration: its $i$-th term is $𝓕^{π}_{i+1}$-measurable for every $i\in\mathbb N$.
 
-**Theorem** (`memLp_finSeq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.memLp_finSeq`). If every $f_i$, $i<m$, lies in $L^p(μ)$, then every term of the extension by zero lies in $L^p(μ)$.
 
-**Definition** (`rewardSeq`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B_original.rewardSeq`). $Y_i$ as a sequence of real random variables (eq. (36)).
 
-**Definition** (`timeSeq`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B_original.timeSeq`). $V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds$ as a sequence of real random variables.
 
-**Definition** (`rewardMean`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B_original.rewardMean`). The conditional mean $E_x[Y_i | 𝓕_{t_i}] = ∫ p_{Δt_i}(u) Φ_{Δt_i}(b_i, u) du$ (Markov property).
 
-**Theorem** (`measurable_reward_naturalSigma`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.measurable_reward_naturalSigma`). If $Φ_{τ}$ is measurable for each $τ$, the interval reward $Y_i = Φ_{Δt_i}(b_i, Δ_iB)$ is $𝓕_{t_{i+1}}$-measurable.
 
-**Theorem** (`measurable_rewardMean`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.measurable_rewardMean`). The conditional mean is $𝓕_{t_i}$-measurable.
 
-**Theorem** (`setLIntegral_reward_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.setLIntegral_reward_eq`). For a starting point $x$, measurable $Φ$, a partition $π$, $i<m$ and $A\in𝓕_{t_i}$: $\int_A Y_i\,d\mathbb P_x = \int_A E_x[Y_i\mid𝓕_{t_i}]\,d\mathbb P_x$, where the conditional mean is an explicit integral against the Gaussian transition kernel (Markov property).
 
-**Theorem** (`setLIntegral_timeIntegral_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.setLIntegral_timeIntegral_eq`). For measurable $G\ge0$ and $A\in𝓕_{t_i}$: $\int_A V_i(G)\,d\mathbb P_x = \int_A\int_0^{Δt_i} P_uG(b_i)\,du\,d\mathbb P_x$, where $V_i(G) = \int_{t_i}^{t_{i+1}}G(B(s))\,ds$ and $P_u$ is the heat semigroup.
 
-**Theorem** (`rewardMean_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.rewardMean_le`). If the one-step mean of $Φ$ obeys eq. (37) with $a = 1$ and $g = |h|$, then $E_x[Y_i | 𝓕_{t_i}] ≤ C C' ∫_0^{Δt_i} P_u(Mh)(b_i) du$ (substitution $s = 16u$ and eq. (35)); $C'$ depends only on $d$.
 
-**Theorem** (`lintegral_ne_top_of_tsum`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.lintegral_ne_top_of_tsum`). If $\sum_n\sum_i\int F_{n,i}\,dμ<\infty$ for nonnegative $F_{n,i}$, then each $\int F_{n,i}\,dμ$ is finite.
 
-**Theorem** (`ofReal_abs_le_iSup`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.ofReal_abs_le_iSup`). For a real sequence $(a_k)$ and $m\in\mathbb N$, $|a_m| \le \max_{k\le m}|a_k|$.
 
-**Theorem** (`eq_40`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.eq_40`). **Eq. (40)** (fluctuation-vanishes; Theorem 5.2, Appendix B, original authors' proof). Let $1 < r ≤ 2$ and let $Y_i = Φ_{Δt_i}(b_i, Δ_i B)$ be an interval reward with $∑_n ∑_i E_x Y_i^r < ∞$ (eq. (38) with eq. (16); finite outside a polar set by Lemma A.1). Then the martingale differences $D_i(h) = Y_i - E_x[Y_i | 𝓕_{t_i}]$ satisfy, $P_x$-a.s., $\max _{k ≤ m(n)} |∑_{i<k} D_i(h)| → 0$. Proof: eq. (39), conditional Jensen, Borel–Cantelli.
 
-**Theorem** (`timeIntegral_rpow_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.timeIntegral_rpow_le`). For $T\ge0$, measurable $G\ge0$, $r>1$, a partition $π$ and $i<m$: $V_i(G)^r \le |π|^{r-1}\,V_i(G^r)$ pathwise, by Hölder's inequality on $[t_i,t_{i+1}]$.
 
-**Theorem** (`eq_41`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B_original.eq_41`). **Eq. (41)** (occupation-domination; Theorem 5.2, Appendix B, **original authors' proof**), in its general reward form: for $d ≥ 1$, $T > 0$ there is $C' < ∞$ (depending only on $d$) such that, under eq. (37) ($a = 1$), $∑_n ∑_i E_x Y_i^r < ∞$, $∑_n |π_n|^{r-1} < ∞$ and $E_x ∫_0^T (Mh)^r(B) < ∞$, $P_x$-a.s. $\limsup _n ∑_i Y_i(h) ≤ C C' ∫_0^T Mh(B(s)) ds$. Route (paper): $Y_i = D_i(h) + E_x[Y_i | 𝓕_{t_i}]$, eq. (40); $E_x[Y_i | 𝓕_{t_i}] ≤ C E_x[V_i(h) | 𝓕_{t_i}]$; Jensen $∑_i E_x V_i^r ≤ |π_n|^{r-1} E_x ∫_0^T (Mh)^r(B)$, eq. (39) + Borel–Cantelli for the martingale differences of $V_i(h)$, and $∑_i V_i(h) ≤ ∫_0^T Mh(B)$.

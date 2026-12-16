@@ -1,29 +1,21 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Following [BH93, Thm 3]: take `Q` the closed ball with diameter `[x, y]`, so `diam Q ≤ |x - y|`, apply Theorem 2.1 on `Q` and bound the local Riesz potentials by Lemma 2.2 ([BH93, Lemma 3]). Theorem 2.1 needs `x, y` to be Lebesgue points; when the relevant maximal functions are finite this holds (Poincaré on balls makes the ball averages Cauchy), and when one is infinite the right-hand side is `∞`.
+Theorem 2.1 needs `x, y` to be Lebesgue points; when the relevant maximal functions are finite this holds (Poincaré on balls makes the ball averages Cauchy), and when one is infinite the right-hand side is `∞`.
 
-**Theorem** (`closedBall_midpoint`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.closedBall_midpoint`). For $x\ne y$, the closed ball about $\tfrac{x+y}2$ of radius $\tfrac12|x-y|$ is a ball in the sense of Lemma 2.2 and contains both $x$ and $y$.
 
-**Theorem** (`lintegral_kernel_le_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.lintegral_kernel_le_maximal`). For $α>0$ there is $C$ such that for every cube or ball $Q$, integrable $g$, $x\in Q$ and $R\ge\operatorname{diam}Q$: $\int_Q|g(z)|\,|x-z|^{α-d}\,dz\le C\,R^{α}\,M_Rg(x)$.
 
-**Theorem** (`lintegral_ball_potential_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.lintegral_ball_potential_le`). For $d\ge1$ there is $C$ with $\int_{B(c,r)}\int_{B(c,r)}|g(z)|\,|y-z|^{1-d}\,dz\,dy\le C\,r\int_{B(c,r)}|g|$ for every ball and every a.e. strongly measurable $g$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.lintegral_abs_sub_average_ball_le`). Poincaré inequality on balls: for $d\ge1$ there is $C$ such that, for $f\in W^{1,1}$ with weak gradient $G$, $\int_{B(c,r)}|f-⨍_{B(c,r)}f|\le C\,r\int_{B(c,r)}|G|$.
 
-**Theorem** (`lintegral_abs_sub_average_ball_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.abs_average_sub_average_le`). For $d\ge1$ there is $C$ such that, for $f\in W^{1,1}$ with weak gradient $G$ and $0<s\le r\le2s$: $|⨍_{B(x,s)}f-⨍_{B(x,r)}f|\le C\,r\,⨍_{B(x,r)}|G|$.
 
-**Theorem** (`abs_average_sub_average_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.abs_average_sub_average_le_maximal`). For $d\ge1$ there is $C$ such that, for $f\in W^{1,1}$ with weak gradient $G$, $0<s\le r<R$: $|⨍_{B(x,s)}f-⨍_{B(x,r)}f|\le C\,r\,M_RG(x)$.
 
-**Theorem** (`abs_average_sub_average_le_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.isLebesguePoint_of_maximal_lt_top`). For $d\ge1$, for $f\in W^{1,1}$ with weak gradient $G$: if $M_RG(x)<\infty$ for some $R>0$, then $x$ is a Lebesgue point of $f$.
 
-**Theorem** (`isLebesguePoint_of_maximal_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.maximal_lt_top_of_isLebesguePoint`). If every coordinate of $G$ is locally integrable and $x$ is a Lebesgue point of each of them, then $M_RG(x)<\infty$ for some $R>0$.
 
-**Definition** (`set`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`maximal_lt_top_of_isLebesguePoint`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`maximal_coord_hessian_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_3.maximal_coord_hessian_le`). The maximal function of the $i$-th row $z\mapsto\sum_j(H(z)e_j)^ie_j$ of $H$ is dominated by that of $H$: $M_R(H_{i\cdot})(x)\le M_RH(x)$.

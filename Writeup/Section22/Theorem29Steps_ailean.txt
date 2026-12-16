@@ -1,55 +1,41 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-`k = 0`: `(0, p)`-null sets are the Lebesgue-null sets, and non-Lebesgue points of an `L^p` function form a null set (Lebesgue differentiation). `k ≥ 1`: by Theorem 2.6, `F = g_k ⋆ f` a.e. with `f ∈ L^p`; approximate `f` by continuous compactly supported `f_j` with `‖f - f_j‖_p ≤ 4^{-j}`; `M_1(g_k ⋆ |u|) ≤ g_k ⋆ M_1|u|` and the Hardy–Littlewood bound give the capacitary weak-type estimate `B_{k,p}({M_1(g_k ⋆ |u|) > λ}) ≤ C λ^{-p} ‖u‖_p^p`; the sets `S_j = {M_1(g_k ⋆ |f - f_j|) > 2^{-j}}` have summable capacities, so `limsup S_j` is null; off it, `M_1|F - F_j|(x) → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a Lebesgue point.
+`k ≥ 1`: by Theorem 2.6, `F = g_k ⋆ f` a.e. with `f ∈ L^p`; approximate `f` by continuous compactly supported `f_j` with `‖f - f_j‖_p ≤ 4^{-j}`; `M_1(g_k ⋆ |u|) ≤ g_k ⋆ M_1|u|` and the Hardy–Littlewood bound give the capacitary weak-type estimate `B_{k,p}({M_1(g_k ⋆ |u|) > λ}) ≤ C λ^{-p} ‖u‖_p^p`; the sets `S_j = {M_1(g_k ⋆ |f - f_j|) > 2^{-j}}` have summable capacities, so `limsup S_j` is null; off it, `M_1|F - F_j|(x) → 0` with `F_j = g_k ⋆ f_j` continuous, so `x` is a Lebesgue point.
 
-**Theorem** (`volume_nonLebesgue_eq_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.volume_nonLebesgue_eq_zero`). The non-Lebesgue points of a locally integrable function form a Lebesgue-null set.
 
-**Theorem** (`isNull_zero_of_volume_eq_zero`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.isNull_zero_of_volume_eq_zero`). Lebesgue-null sets are $(0, p)$-null ($g_0 ⋆ h = h$; take $h = 1$ on a Borel null superset).
 
-**Theorem** (`isLebesguePoint_congr_ae`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.isLebesguePoint_congr_ae`). If $F = F'$ almost everywhere, then $x$ is a Lebesgue point of $F$ iff it is one of $F'$.
 
-**Theorem** (`exists_potential_rep`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.exists_potential_rep`). For $k ≥ 1$, $F ∈ W^{k,p}$ is $g_k ⋆ f$ a.e. for some $f ∈ L^p$.
 
-**Theorem** (`exists_continuous_approx`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.exists_continuous_approx`). $f ∈ L^p$, $p < ∞$, is approximated by continuous compactly supported $f_j$ with $‖f - f_j‖_p ≤ 4^{-j}$.
 
-**Theorem** (`continuous_potential`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.continuous_potential`). For $k\ge1$ and continuous compactly supported $f$, the potential $g_k\star f$ is continuous.
 
-**Theorem** (`localMaximal_potential_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.localMaximal_potential_le`). For $u ∈ L^p$, $p > 1$, $M_1(g_k ⋆ u)(x) ≤ (g_k ⋆ M_1|u|)(x)$ (Fubini: averages commute with convolution; $M_1|u|$ is finite a.e.).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.besselCapacity_superlevel_le`). For measurable $h ≥ 0$ and $λ > 0$, $B_{α,p}(\{g_{α} ⋆ h > λ\}) ≤ λ^{-p} ‖h‖_p^p$ ($h/λ$ is feasible).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.besselCapacity_maximal_superlevel_le`). Capacitary weak-type estimate: for $k\ge1$ and $p>1$ there is $C$ such that for every $u\in L^p$ and every $\lambda>0$, $B_{k,p}(\{M_1(g_k\star u)>\lambda\})\le C\,\lambda^{-p}\,\|u\|_p^p$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.isNull_limsup_of_summable`). If $∑_j B_{α,p}(S_j) < ∞$ then $\limsup _j S_j$ is $(α, p)$-null (countable subadditivity).
 
-**Theorem** (`besselCapacity_superlevel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.isLebesguePoint_of_tendsto_maximal`). If continuous $F_j$ satisfy $M_1|F-F_j|(x)\to0$, then $x$ is a Lebesgue point of $F$, with value $\lim_jF_j(x)$.
 
-**Theorem** (`besselCapacity_maximal_superlevel_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.proof_zero`). Theorem 2.9 for $k=0$: for $F\in L^p$, the set of non-Lebesgue points of $F$ is Lebesgue-null, hence $(0,p)$-null.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.potential_sub_approx_ae`). For $k ≥ 1$, $f ∈ L^p$ and continuous compactly supported $f_j$, $g_k ⋆ f - g_k ⋆ f_j = g_k ⋆ (f - f_j)$ a.e.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.besselCapacity_superlevel_approx_le`). With $S_j = \{M_1(g_k ⋆ f - g_k ⋆ f_j) > 2^{-j}\}$ and $‖f - f_j‖_p ≤ 4^{-j}$, $B_{k,p}(S_j) ≤ C (2^{-p})^j$ ($M_1$ depends only on the a.e. class, and the capacitary maximal inequality gives $C 2^{jp} 4^{-jp} = C (2^{-p})^j$).
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.tsum_besselCapacity_superlevel_lt_top`). The capacities $B_{k,p}(S_j)$ of the sets $S_j = \{M_1(g_k\star f-g_k\star f_j)>2^{-j}\}$ have a finite sum (geometric series with ratio $2^{-p}<1$).
 
-**Theorem** (`isNull_limsup_of_summable`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.isLebesguePoint_of_not_mem_limsup`). If $x ∉ \limsup  S_j$ then eventually $M_1(g_k ⋆ f - F_j)(x) ≤ 2^{-j} → 0$ with $F_j = g_k ⋆ f_j$ continuous, so $x$ is a Lebesgue point of $g_k ⋆ f$.
 
-**Theorem** (`isLebesguePoint_of_tendsto_maximal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.nonLebesgue_subset_limsup`). If $F = g_k\star f$ a.e., every non-Lebesgue point of $F$ lies in $\limsup_jS_j$, where $S_j = \{M_1(g_k\star f - g_k\star f_j)>2^{-j}\}$.
 
-**Definition** (`hi`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.proof_pos`). Theorem 2.9 for $k\ge1$: for $F\in W^{k,p}$, $1<p<\infty$, the set of non-Lebesgue points of $F$ is $(k,p)$-null; it is contained in $\limsup_jS_j$, whose capacities are summable.
 
-**Theorem** (`proof_zero`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`potential_sub_approx_ae`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`besselCapacity_superlevel_approx_le`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tsum_besselCapacity_superlevel_lt_top`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`isLebesguePoint_of_not_mem_limsup`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`nonLebesgue_subset_limsup`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`proof_pos`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`proof`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`theorem_2_9.proof`). **Theorem 2.9.** For $d,k\in\mathbb N$, $1<p<\infty$ and $F\in W^{k,p}(ℝ^d)$, the set $\{x : x\text{ is not a Lebesgue point of }F\}$ is $(k,p)$-null.

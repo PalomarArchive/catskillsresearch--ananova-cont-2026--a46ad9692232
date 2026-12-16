@@ -1,5 +1,3 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-The weak Laplacian `ΔF = tr ∇²F = ∑_i ∂_i∂_i F` of a function with weak Hessian `H`, evaluated through a chosen representative `H` (Proposition 5.4 of arXiv:2608.07365v3).
-
-**Definition** (`weakLaplacian`). Stated and proved in Lean; see the source listing below.
+**Definition** (`weakLaplacian`). The weak Laplacian $ΔF(z) = tr H(z) = ∑_i ⟨H(z) e_i, e_i⟩$ computed from a version $H$ of the weak Hessian of $F$.

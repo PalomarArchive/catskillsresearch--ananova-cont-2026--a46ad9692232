@@ -1,17 +1,11 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Deterministic tools for the step "for each `h_j`, convergence of the three partial sums, uniformly in `t`" of Appendix B. If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative sums `W_n(s) = ∑_{t_{i+1} ≤ s} w_i → c s` for every `s ∈ [0, T]`, then for every `g` continuous on `[0, T]`, `∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g` uniformly in `t ∈ [0, T]`. With `w_i = Δt_i` (`c = 1`) these are the Riemann sums of the paper; with `w_i = |Δ_i B|^2` (`c = d`, Brownian quadratic variation) they are the weighted quadratic sums. Uniformity in `t` comes from monotonicity in `t` for `g ≥ 0` (Pólya's theorem, `tendstoUniformlyOn_of_monotoneOn`) instead of the paper's step-function approximation.
+If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative sums `W_n(s) = ∑_{t_{i+1} ≤ s} w_i → c s` for every `s ∈ [0, T]`, then for every `g` continuous on `[0, T]`, `∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g` uniformly in `t ∈ [0, T]`. With `w_i = Δt_i` (`c = 1`) these are the Riemann sums of the paper; with `w_i = |Δ_i B|^2` (`c = d`, Brownian quadratic variation) they are the weighted quadratic sums. Uniformity in `t` comes from monotonicity in `t` for `g ≥ 0` (Pólya's theorem, `tendstoUniformlyOn_of_monotoneOn`) instead of the paper's step-function approximation.
 
-**Theorem** (`tendstoUniformlyOn_of_monotoneOn`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendstoUniformlyOn_of_monotoneOn`). Functions monotone on $[0, T]$ converging pointwise on $[0, T]$ to a continuous limit converge uniformly on $[0, T]$.
 
-**Theorem** (`abs_grid_sub_integral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_grid_sub_integral_le`). With the grid $s_k = k t / K$, if $g$ varies by at most $η$ over distances $≤ t / K$ on $[0, t]$, then $|∑_{k<K} g(s_{k+1}) (c s_{k+1} - c s_k) - c ∫_0^t g| ≤ |c| t η$.
 
-**Theorem** (`tendsto_sum_weighted`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendsto_sum_weighted`). If nonnegative cell weights have cumulative sums $∑_{t_{i+1} ≤ s} w_i → c s$ for every $s ∈ [0, T]$ and $g$ is continuous on $[0, T]$, then $∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g$ for $t ∈ [0, T]$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`tendstoUniformlyOn_sum_weighted`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendstoUniformlyOn_sum_weighted`). Let $w^n_i\ge0$ be weights such that $\sum_{t^n_{i+1}\le s} w^n_i\to c\,s$ for every $s\in[0,T]$, and let $g$ be continuous on $[0,T]$. Then $\sum_{t^n_{i+1}\le t} g(t^n_{i+1})\,w^n_i\to c\int_0^t g(s)\,ds$ uniformly in $t\in[0,T]$ (by Pólya-type arguments applied to $g^+$ and $g^-$).

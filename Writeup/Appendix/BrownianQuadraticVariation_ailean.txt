@@ -1,33 +1,29 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-v3, Section 5.2: if `∑_n |π_n| < ∞` then Brownian paths belong to `Q^π([0,T]; ℝ^d)` with `[B]_π(t) = t I_d`, almost surely for every starting point.
+**Theorem** (`appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top`). If $∑_n E X_n < ∞$ for nonnegative $X_n$, then $∑_n X_n < ∞$ almost surely, hence $X_n → 0$ almost surely.
 
-**Theorem** (`ae_tendsto_zero_of_tsum_lintegral_lt_top`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_pow_four_gaussianReal`). $∫ x^{4} dN(0, v) = 3 v^{2}$ (the fourth derivative at $0$ of the moment generating function $\exp (v t^{2} / 2)$).
 
-**Theorem** (`integral_pow_four_gaussianReal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.integral_sq_sub_sq_gaussianReal`). $∫ (x^{2} - v)^{2} dN(0, v) = 2 v^{2}$ (from $E x^{2} = v$, $E x^{4} = 3 v^{2}$).
 
-**Theorem** (`integral_sq_sub_sq_gaussianReal`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.hasLaw_inner_increment`). Under $ℙ_x$, for $0 ≤ s < t ≤ T$, $⟨B(t) - B(s), a⟩ ∼ N(0, |a|^{2} (t - s))$ (Lemma A.1's $(t - s)^{-1/2}(B(t) - B(s)) ∼ N(0, I_d)$ and the image of the standard Gaussian under $⟨\cdot , a⟩$).
 
-**Theorem** (`hasLaw_inner_increment`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sum_sq_gap_le`). $∑_{t_{i+1} ≤ t} Δt_i^{2} ≤ |π| T$.
 
-**Theorem** (`sum_sq_gap_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_discreteQV_sub_sq_le`). For a fixed direction $a$ and $t ∈ [0, T]$, $E |∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩^{2} - |a|^{2} ∑_{t_{i+1} ≤ t} Δt|^{2} = 2|a|^{4} ∑ Δt^{2} ≤ 2|a|^{4} T |π|$.
 
-**Theorem** (`lintegral_discreteQV_sub_sq_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sum_telescope`). $∑_i (φ(t_{i+1}) - φ(t_i)) = φ(T) - φ(0)$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.abs_sum_cells_sub_le`). The cells of $π$ ending by $t$ cover $[0, t]$ up to one cell, $|∑_{t_{i+1} ≤ t} Δt - t| ≤ |π|$.
 
-**Theorem** (`sum_telescope`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tendsto_forall_of_rat`). Monotone functions converging at the rationals of $[0, T]$ and at $T$ to a continuous limit converge at every $t ∈ [0, T]$.
 
-**Theorem** (`abs_sum_cells_sub_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.monotone_discreteQV`). For a partition $π$ and a real path $x$, $t\mapsto\sum_{t_{i+1}\le t}(x(t_{i+1})-x(t_i))^2$ is nondecreasing.
 
-**Theorem** (`tendsto_forall_of_rat`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_discreteQV_inner_at`). For $∑_n |π_n| < ∞$ and $t ∈ [0, T]$, almost surely $∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩^{2} → |a|^{2} t$ (Borel–Cantelli from the variance bound, and the cells ending by $t$ sum to $t$ up to $|π_n|$).
 
-**Theorem** (`monotone_discreteQV`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_discreteQV_inner`). With $∑_n |π_n| < ∞$, almost surely $∑_{t_{i+1} ≤ t} ⟨ΔB, a⟩^{2} → |a|^{2} t$ for every $t ∈ [0, T]$ (Borel–Cantelli via the variance bound, then all $t$ by monotonicity).
 
-**Theorem** (`ae_tendsto_discreteQV_inner_at`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.norm_basisVec_add_sq`). For $i,j<d$: $|e_i+e_j|^2 = 2 + 2δ_{ij}$.
 
-**Theorem** (`ae_tendsto_discreteQV_inner`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`norm_basisVec_add_sq`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_hasQuadraticVariation`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_hasQuadraticVariation`). If $∑_n |π_n| < ∞$, then for every starting point $x$, almost surely $B ∈ Q^{π}([0,T]; ℝ^d)$ with $[B]_{π}(t) = t I_d$.

@@ -1,17 +1,15 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-Helper results for Proposition 5.4 of arXiv:2608.07365v3 (relation with the Föllmer-Protter formula). This file holds the pathwise part, eq. (25): along Brownian paths the generalized covariation of Theorem 5.1 is the time integral of the weak Laplacian, `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22) (Corollary 5.3) and `[B]_π(t) = t I_d`.
+This file holds the pathwise part, eq. (25): along Brownian paths the generalized covariation of Theorem 5.1 is the time integral of the weak Laplacian, `[∇F(B), B]_π(t) = ∫_0^t ΔF(B(s)) ds`, obtained from eq. (13) (trace representation), eq. (22) (Corollary 5.3) and `[B]_π(t) = t I_d`.
 
-**Theorem** (`stieltjesMeasure_restrict`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.stieltjesMeasure_restrict`). A scalar quadratic variation $[x]_{π}(t) = c t$ on $[0, T]$ has Stieltjes measure $c$ times Lebesgue measure on $(0, T]$.
 
-**Definition** (`have`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.integral_eq`). $∫_0^t g d[x]_{π} = c ∫_0^t g(u) du$ when $[x]_{π}(t) = c t$.
 
-**Theorem** (`integral_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.norm_basisVec_add_sq`). $|e_i + e_j|^2 = 4$ if $i = j$ and $2$ otherwise.
 
-**Theorem** (`norm_basisVec_add_sq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.matrixIntegral_eq`). Along a Brownian path with $[B]_{π} = t I_d$ the matrix Stieltjes integral is $∫_0^t ⟨G(u), d[B]_{π}(u)⟩ = ∑_i ∫_0^t G_{ii}(u) du$.
 
-**Theorem** (`matrixIntegral_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.weakCovariation_eq_of`). For a fixed Brownian path carrying the full quadratic variation $[B]_{π} = t I_d$ and an approximating sequence whose Hessians converge in $L^1(μ)$ to $H$, the generalized covariation equals $∫_0^t ΔF(B(s)) ds$.
 
-**Theorem** (`weakCovariation_eq_of`). Stated and proved in Lean; see the source listing below.
-
-**Theorem** (`ae_weakCovariation_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`proposition_5_4.ae_weakCovariation_eq`). **Proposition 5.4, eq. (25)** (pathwise part). Under the hypotheses of Corollary 5.3, off a polar set of starting points, for every Borel version $H$ of the weak Hessian, $P_x$-a.s. the standard mollifications form an approximating sequence along $B$ and $[∇F(B), B]_{π}(t) = ∫_0^t ΔF(B(s)) ds$ for all $t ∈ [0, T]$.

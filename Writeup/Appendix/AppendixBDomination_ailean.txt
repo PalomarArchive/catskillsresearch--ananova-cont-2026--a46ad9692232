@@ -1,23 +1,23 @@
-The following is an AI-generated mathematical-English account of every declaration in this Lean module, written from the Lean source and its docstrings.
+The following is an AI-generated mathematical-English account of every declaration in this Lean module, translated from its Lean statement (binders, hypotheses and conclusion) and its docstring.
 
-For a Borel `G ≥ 0` let `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` and `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du`. The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
+The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
 
 **Alignment notes.** Novel proof only. The paper's $k_i=\mathbb E_x[V_i|\mathcal F_{t_i}]$ is replaced by the explicit kernel integral, and the martingale step for $V_i(Mh)$ by truncation at $K_n=|\pi_n|^{-1}$ ($L^2$ for the bounded part, a first-moment bound for the rest).
 
-**Theorem** (`lintegral_heatKernel_mul_add`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_heatKernel_mul_add`). Translation form of the heat semigroup, $∫ p_u(v) G(y + v) dv = P_u G(y)$.
 
-**Definition** (`timeIntegral`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.timeIntegral`). The time integral $V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds$ over the $i$-th interval.
 
-**Definition** (`heatMean`). Stated and proved in Lean; see the source listing below.
+**Definition** (`appendix_B.heatMean`). The conditional mean, given $\mathcal F_{t_i}$, of the time integral $V_i(G) = \int_{t_i}^{t_{i+1}} G(B(s))\,ds$: $k_i(G) = \int_0^{\Delta t_i} P_u G(B(t_i))\,du$.
 
-**Theorem** (`lintegral_mul_timeIntegral`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_mul_timeIntegral`). For $0 ≤ s$, $τ > 0$, $s + τ ≤ T$, an $𝓕_s$-measurable $Z ≥ 0$ and Borel $G ≥ 0$, $E_x[Z ∫_s^{s+τ} G(B(r)) dr] = E_x[Z ∫_0^{τ} P_u G(B(s)) du]$.
 
-**Theorem** (`lintegral_mul_timeIntegral_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_mul_timeIntegral_eq`). For a starting point $x$, a partition $π$, $i<m$, an $𝓕_{t_i}$-measurable $Z\ge0$ and Borel $G\ge0$: $E_x[Z\,V_i(G)] = E_x[Z\,k_i(G)]$, i.e. $k_i(G)$ is the conditional mean of $V_i(G)$ given $𝓕_{t_i}$.
 
-**Theorem** (`sum_timeIntegral_le`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.sum_timeIntegral_le`). The intervals of a partition are disjoint subsets of $(0, T]$, so $∑_i V_i(G) ≤ ∫_0^T G(B(s)) ds$.
 
-**Theorem** (`lintegral_timeIntegral_eq`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.lintegral_timeIntegral_eq`). For $T\ge0$ and Borel $g\ge0$: $E_x\int_0^T g(B(s))\,ds = \int_0^T P_sg(x)\,ds$.
 
-**Theorem** (`tsub_le_rpow_mul_rpow`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.tsub_le_rpow_mul_rpow`). For $0<K<\infty$, $r\ge1$ and $y\in[0,\infty]$: $(y-K)^+ \le K^{1-r}y^r$.
 
-**Theorem** (`ae_tendsto_sum_heatMean_tsub`). Stated and proved in Lean; see the source listing below.
+**Theorem** (`appendix_B.ae_tendsto_sum_heatMean_tsub`). For levels $K_n ∈ (0, ∞)$ with $∑_n K_n^{1-r} < ∞$ and $∫_0^T P_s(G^r)(x) ds < ∞$, almost surely $∑_i k_i((G - K_n)^+) → 0$.
