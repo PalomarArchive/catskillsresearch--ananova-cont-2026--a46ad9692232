@@ -78,6 +78,10 @@ public import WeakPathwiseIto.Appendix.LemmaC1
 public import WeakPathwiseIto.Main.Proposition55Steps
 public import WeakPathwiseIto.Main.Proposition55Covariation
 public import WeakPathwiseIto.Main.Remark56
+public import WeakPathwiseIto.Stochastic.GeneralLocalIto
+public import WeakPathwiseIto.Stochastic.IsGeneralLocalItoIntegral
+public import WeakPathwiseIto.Stochastic.ItoLocality
+public import WeakPathwiseIto.Stochastic.ItoIncrement
 public import WeakPathwiseIto.Main.WeakCovariation
 public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Occupation.ApproximatingSequence
