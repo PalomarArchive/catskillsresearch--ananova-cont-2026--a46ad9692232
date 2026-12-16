@@ -12,7 +12,7 @@ public import WeakPathwiseIto.Sobolev.IsWeakDerivative
 
 Shared low-level lemmas about `IsWeakDerivative` and `IsWeakDerivative.testDeriv` (Section 2.1),
 factored out of `Main.Theorem51Steps` (`theorem_5_1.isWeakDerivative_ae_unique`),
-`Main.Remark54Sufficient` (`memLp_hessian_coord`, `memWLoc_dim_zero`) and `Main.Remark54DimOne`
+`Main.Remark54Sufficient` (`memLp_hessian_coord`, `memWLoc_dim_zero`) and `Sobolev.DimOne`
 (`testDeriv_zero`) so that those modules share one proof without importing each other.
 -/
 

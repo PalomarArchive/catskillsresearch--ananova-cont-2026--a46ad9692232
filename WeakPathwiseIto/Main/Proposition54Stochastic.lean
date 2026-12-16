@@ -7,7 +7,6 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Main.Proposition54Steps
 public import WeakPathwiseIto.Stochastic.ItoRiemannSums
-public import WeakPathwiseIto.Main.Proposition53Assembly
 public import WeakPathwiseIto.Stochastic.ItoLimit
 public import WeakPathwiseIto.Appendix.AppendixBLr
 public import WeakPathwiseIto.Appendix.AppendixBDomination

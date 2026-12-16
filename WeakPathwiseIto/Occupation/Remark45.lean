@@ -8,7 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Occupation.Remark44
 public import WeakPathwiseIto.Occupation.DiscreteLocalTime
 public import WeakPathwiseIto.Main.Theorem51
-public import WeakPathwiseIto.Main.Remark54DimOne
+public import WeakPathwiseIto.Sobolev.DimOne
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Sobolev.WeakDerivReal
 
@@ -449,7 +449,7 @@ namespace WeakPathwiseIto
 
 namespace remark_4_5
 
-open remark_5_4.dim_one
+open dimOne
 
 variable {T : ℝ}
 
@@ -804,7 +804,7 @@ end remark_4_5
 
 variable {T : ℝ} {π : ℕ → Partition T} {ω : ℝ → Rd 1}
 
-open remark_5_4.dim_one in
+open dimOne in
 /-- **Remark 4.5** (one-dimensional case, left sums and covariation sums). For `d = 1` and
 `F ∈ W^2_{ω,π}` (continuous representative, `W^{2,1}(ℝ) ⊂ C^1(ℝ)`, so `∇F = F'` is the classical
 derivative), the integral and covariation of Theorem 5.1 agree with the usual limits of left sums and

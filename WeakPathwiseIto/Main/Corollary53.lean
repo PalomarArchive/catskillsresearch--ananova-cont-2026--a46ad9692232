@@ -7,8 +7,7 @@ module
 public import Mathlib
 public import WeakPathwiseIto.Main.Corollary53Steps
 public import WeakPathwiseIto.Main.Corollary53Mollify
-public import WeakPathwiseIto.Main.Theorem52Steps
-public import WeakPathwiseIto.Main.Theorem52PathSteps
+public import WeakPathwiseIto.Stochastic.BrownianLaw
 public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Main.Theorem51Trace
 public import WeakPathwiseIto.Sobolev.Theorem21Second
@@ -181,7 +180,7 @@ theorem corollary_5_3 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ
       (∀ k : ℕ, occupationSeminorm π (CanonicalWienerSpace.path ω) (ur (k + 1)) =
         ENNReal.ofReal (d * ∫ s in (0 : ℝ)..T, |ur (k + 1) (CanonicalWienerSpace.B s ω)|)) := by
     have hk := ae_all_iff.2 fun k => h3 k x (hx3 k)
-    filter_upwards [corollary_5_3.ae_path_zero hT.le x, corollary_5_3.ae_forall_path_not_mem hE1 x,
+    filter_upwards [brownianIto.ae_path_zero hT.le x, corollary_5_3.ae_forall_path_not_mem hE1 x,
       hG2 x hx2, corollary_5_3.ae_ae_notMem_of_null hT.le hN x, hk] with ω h0 hpos hGfin hNs hk'
     refine ⟨fun t ht => ?_, hGfin, hNs, fun k => (hk' k).2.1.2⟩
     rcases ht.1.eq_or_lt with h | h

@@ -866,7 +866,7 @@ theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : �
     appendix_B.ae_tendsto_discreteQV_inner hT hsum x (Rd.basisVec i + Rd.basisVec j)
   have h6' := ae_all_iff.2 fun j => h6 j x (hx6 j)
   filter_upwards [hAae, htr H hH hHs, hq1, hq2, appendix_B.ae_hasQuadraticVariation hT hsum x,
-    corollary_5_3.ae_path_zero hT.le x, h4 x hx4, h5 x hx5, h6', h7 x hx7,
+    brownianIto.ae_path_zero hT.le x, h4 x hx4, h5 x hx5, h6', h7 x hx7,
     ae_forall_notMem_of_null x π hN] with ω hωA htrω hq1ω hq2ω hQVω h0 h4ω h5ω h6ω h7ω hNω
   intro hcont
   have hω := appendix_B.continuousOn_path ω

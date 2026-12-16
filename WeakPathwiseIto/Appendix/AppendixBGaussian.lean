@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
+public import WeakPathwiseIto.Stochastic.BrownianLaw
 public import WeakPathwiseIto.Bessel.HittingSteps
 public import WeakPathwiseIto.Main.ItoL2Theory
 
@@ -83,7 +83,7 @@ theorem hasLaw_increment_heatKernel (x : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst :
       fun ω' => WithLp.toLp 2 fun i => Y i ω' := by
     funext ω'
     simp only [Function.comp, hgdef]
-    rw [lemma_A_1.B_ofCoords _ _ _ htI, lemma_A_1.B_ofCoords _ _ _ hsI, add_sub_add_left_eq_sub,
+    rw [brownianIto.B_ofCoords _ _ _ htI, brownianIto.B_ofCoords _ _ _ hsI, add_sub_add_left_eq_sub,
       ← Finset.sum_sub_distrib]
     ext j
     simp [Rd.basisVec, hY, Finset.sum_apply, Pi.single_apply]

@@ -5,7 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
-public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
+public import WeakPathwiseIto.Stochastic.BrownianLaw
 public import WeakPathwiseIto.Smooth.HasQuadraticVariation
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation
 public import WeakPathwiseIto.Bessel.WienerLawExists
@@ -122,7 +122,7 @@ theorem hasLaw_inner_increment (x a : Rd d) {s t : ℝ} (hs : 0 ≤ s) (hst : s 
         ⟪CanonicalWienerSpace.path ω t - CanonicalWienerSpace.path ω s, a⟫)
       (ProbabilityTheory.gaussianReal 0 (‖a‖ ^ 2 * (t - s)).toNNReal)
       (CanonicalWienerSpace.P (T := T) x) := by
-  have hZ := lemma_A_1.hasLaw_increment (T := T) x hs hst ht
+  have hZ := brownianIto.hasLaw_increment (T := T) x hs hst ht
   set c : ℝ := (t - s) ^ (1 / 2 : ℝ) with hc
   have hc0 : 0 < c := Real.rpow_pos_of_pos (sub_pos.2 hst) _
   set L : StrongDual ℝ (Rd d) := innerSL ℝ a
@@ -212,7 +212,7 @@ theorem lintegral_discreteQV_sub_sq_le (x a : Rd d) (π : Partition T) {t : ℝ}
     rw [← integral_sq_sub_sq_gaussianReal]
     exact this
   have hind : iIndepFun Y P := by
-    have := (lemma_A_1.iIndepFun_increments (T := T) x π).comp g fun i => by
+    have := (brownianIto.iIndepFun_increments (T := T) x π).comp g fun i => by
       simp only [hg]; fun_prop
     exact this
   have hvar : variance (∑ i ∈ S, Y i) P = ∑ i ∈ S, 2 * (σ i : ℝ) ^ 2 := by

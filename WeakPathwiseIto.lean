@@ -3,18 +3,14 @@ Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
 Released under Apache-2.0 license as described in file LICENSE.
 -/
 module
-public import WeakPathwiseIto.Appendix.GaussianMoment
 public import WeakPathwiseIto.Appendix.HeatKernel
-public import WeakPathwiseIto.Appendix.NormalizedQuadraticDensity
+public import WeakPathwiseIto.Stochastic.BrownianLaw
 public import WeakPathwiseIto.Appendix.LemmaA1
 public import WeakPathwiseIto.Appendix.SemigroupMaximal
 public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 public import WeakPathwiseIto.Appendix.LemmaA1Steps
-public import WeakPathwiseIto.Appendix.LemmaB2
-public import WeakPathwiseIto.Appendix.LemmaB2Steps
 public import WeakPathwiseIto.Appendix.PotentialProfile
 public import WeakPathwiseIto.Basic.ContDiffBounded
-public import WeakPathwiseIto.Basic.FunctionOscillation
 public import WeakPathwiseIto.Basic.IsCubeOrBall
 public import WeakPathwiseIto.Basic.Partition
 public import WeakPathwiseIto.Basic.Rd
@@ -39,34 +35,23 @@ public import WeakPathwiseIto.Bessel.WienerLawExists
 public import WeakPathwiseIto.Bessel.Young
 public import WeakPathwiseIto.Main.BalancedPartitions
 public import WeakPathwiseIto.Main.MeshSummability
-public import WeakPathwiseIto.Main.GeometricMeshDecay
 public import WeakPathwiseIto.Main.IsItoIntegral
-public import WeakPathwiseIto.Main.ExitTime
 public import WeakPathwiseIto.Main.ItoRiemannSum
 public import WeakPathwiseIto.Main.PartitionEta
 public import WeakPathwiseIto.Main.IsProgressive
-public import WeakPathwiseIto.Main.IsLocalItoIntegral
 public import WeakPathwiseIto.Main.IsL2ItoIntegral
-public import WeakPathwiseIto.Main.Proposition53
 public import WeakPathwiseIto.Stochastic.BrownianIncrements
 public import WeakPathwiseIto.Main.DoobL2
 public import WeakPathwiseIto.Main.ItoL2Theory
 public import WeakPathwiseIto.Stochastic.ItoRiemannSums
-public import WeakPathwiseIto.Main.Proposition53Assembly
-public import WeakPathwiseIto.Main.Remark54
-public import WeakPathwiseIto.Main.Remark54DimOne
-public import WeakPathwiseIto.Main.Remark54Sufficient
-public import WeakPathwiseIto.Main.Remark54NotImplied
+public import WeakPathwiseIto.Sobolev.DimOne
 public import WeakPathwiseIto.Main.Theorem51CovariationBound
 public import WeakPathwiseIto.Main.SmoothItoAt
 public import WeakPathwiseIto.Main.Theorem51Steps
 public import WeakPathwiseIto.Main.Theorem51Trace
 public import WeakPathwiseIto.Main.Definition43Subspace
 public import WeakPathwiseIto.Main.Corollary53Mollify
-public import WeakPathwiseIto.Main.Theorem52Steps
-public import WeakPathwiseIto.Main.Theorem52PathSteps
 public import WeakPathwiseIto.Main.Theorem51
-public import WeakPathwiseIto.Main.Theorem52V2
 public import WeakPathwiseIto.Main.Theorem52
 public import WeakPathwiseIto.Sobolev.StandardMollification
 public import WeakPathwiseIto.Main.Corollary53Steps
@@ -96,10 +81,8 @@ public import WeakPathwiseIto.Main.WeakPathwiseIntegral
 public import WeakPathwiseIto.Occupation.ApproximatingSequence
 public import WeakPathwiseIto.Occupation.DiscreteLocalTime
 public import WeakPathwiseIto.Occupation.DiscreteOccupationDensity
-public import WeakPathwiseIto.Occupation.DiscreteSeminorm
 public import WeakPathwiseIto.Occupation.IncrementBall
 public import WeakPathwiseIto.Occupation.Lemma42
-public import WeakPathwiseIto.Occupation.NormalizedQuadraticDensity
 public import WeakPathwiseIto.Occupation.OccupationConstant
 public import WeakPathwiseIto.Occupation.OccupationSeminorm
 public import WeakPathwiseIto.Occupation.PathwiseSobolevSpace
@@ -139,9 +122,6 @@ public import WeakPathwiseIto.Sobolev.Lemma22
 public import WeakPathwiseIto.Sobolev.LocalMaximalFunction
 public import WeakPathwiseIto.Sobolev.HardyLittlewood
 public import WeakPathwiseIto.Sobolev.MemW
-public import WeakPathwiseIto.Sobolev.MemW2Plus
-public import WeakPathwiseIto.Sobolev.MemW2PlusS
-public import WeakPathwiseIto.Sobolev.MemWLoc
 public import WeakPathwiseIto.Sobolev.PreciseRepresentative
 public import WeakPathwiseIto.Sobolev.Theorem21First
 public import WeakPathwiseIto.Sobolev.Theorem21Second

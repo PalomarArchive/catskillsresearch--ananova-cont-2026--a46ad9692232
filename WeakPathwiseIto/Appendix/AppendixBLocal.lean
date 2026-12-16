@@ -5,6 +5,7 @@ Released under Apache-2.0 license as described in file LICENSE.
 module
 
 public import Mathlib
+public import WeakPathwiseIto.Occupation.OccupationSeminorm
 public import WeakPathwiseIto.Appendix.AppendixBLr
 
 /-!

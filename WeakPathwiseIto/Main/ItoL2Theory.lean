@@ -8,8 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Stochastic.BrownianIncrements
 public import WeakPathwiseIto.Main.IsL2ItoIntegral
 public import WeakPathwiseIto.Main.DoobL2
-public import WeakPathwiseIto.Main.Theorem52PathSteps
-
+public import WeakPathwiseIto.Stochastic.BrownianLaw
 /-! # The standard `L²` Itô integral used in the proof of Proposition 5.3
 
 The paper invokes the standard `L²` stochastic integral (for the stopped integrals `J^R`, for
@@ -578,7 +577,6 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
     · exact ofReal_integral_eq_lintegral_ofReal (hξint j) (hξnn j)
     · exact lintegral_congr fun ω => (hsqn (ξ j ω)).symm
   rw [hL, hBoch, hconv, hR]
-
 
 /-- **Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`.
 
@@ -1895,7 +1893,7 @@ theorem continuousOn_elementaryIntegral_min {k : ℕ} {s : Fin (k + 1) → ℝ}
     {ξ : Fin k → CanonicalWienerSpace d T → Rd d} (ω : CanonicalWienerSpace d T) :
     ContinuousOn (fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω)
       (Icc 0 T) := by
-  have hp := corollary_5_3.continuousOn_path ω
+  have hp := brownianIto.continuousOn_path ω
   have hmin : ∀ c : ℝ, ContinuousOn (fun t => CanonicalWienerSpace.path ω (min c t)) (Icc 0 T) := by
     intro c
     by_cases hc : c < 0
@@ -1949,22 +1947,6 @@ theorem isL2ItoIntegral_elementary (x : Rd d) {t : ℝ} (ht : t ∈ Icc 0 T) {k 
     exact tendsto_const_nhds
   · simp only [hIeq, sub_self, eLpNorm_zero]
     exact tendsto_const_nhds
-
-/-- **Subgoal** (L2.E, Doob for elementary processes): for an adapted elementary `H` on a grid
-of `[0, T]`, `E sup_{t ≤ T} |∫_0^t H dB|² ≤ 4 E ∫_0^T |H|²`. -/
-theorem lintegral_sup_elementary_le (x : Rd d) {k : ℕ} {s : Fin (k + 1) → ℝ}
-    (hs : Monotone s) (hs0 : s 0 = 0) (hsT : s (Fin.last k) = T)
-    {ξ : Fin k → CanonicalWienerSpace d T → Rd d}
-    (hξ : ∀ j, Measurable[IsItoIntegral.naturalSigma d T (s j.castSucc)] (ξ j))
-    (hξ2 : ∀ j, MemLp (ξ j) 2 (CanonicalWienerSpace.P (T := T) x)) :
-    ∫⁻ ω, (⨆ t ∈ Icc 0 T, ‖IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ ω‖ₑ ^ 2)
-        ∂CanonicalWienerSpace.P (T := T) x ≤
-      4 * ∫⁻ ω, (∫⁻ u in Ioc 0 T, ‖IsItoIntegral.elementaryValue s ξ u ω‖ₑ ^ 2)
-        ∂CanonicalWienerSpace.P (T := T) x := by
-  exact lintegral_sup_sq_le x (H := IsItoIntegral.elementaryValue s ξ)
-      (I := fun t => IsItoIntegral.elementaryIntegral (fun j => min (s j) t) ξ)
-      (fun _ ht => isL2ItoIntegral_elementary x ht hs hs0 (hsT ▸ ht.2) hsT.le hξ hξ2)
-      (Eventually.of_forall fun ω => continuousOn_elementaryIntegral_min ω)
 
 /-- **Subgoal** (L2.E, Borel–Cantelli along a fast subsequence): if
 `E sup_{t ≤ T} |X_{k+1}(t) - X_k(t)|² ≤ 8^{-k}`, then almost surely `X_k` converges uniformly
@@ -2133,7 +2115,6 @@ theorem isL2ItoIntegral_sub (x : Rd d) {H H' : ℝ → CanonicalWienerSpace d T 
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => bot_le) hb
     simpa using hL.add hL'
 
-
 /-- **Subgoal** (L2.Eb, Doob for differences of elementary processes): for two adapted
 elementary integrands on grids of `[0, T]`, `E sup_t |X_t - X'_t|² ≤ 4 E∫_0^T |V - V'|²`. -/
 theorem lintegral_sup_elementary_sub_le (x : Rd d) {k k' : ℕ} {s : Fin (k + 1) → ℝ}
@@ -2163,7 +2144,6 @@ theorem lintegral_sup_elementary_sub_le (x : Rd d) {k k' : ℕ} {s : Fin (k + 1)
     Eventually.of_forall fun ω =>
       (continuousOn_elementaryIntegral_min ω).sub (continuousOn_elementaryIntegral_min ω)
   exact lintegral_sup_sq_le x hI hc
-
 
 /-- **Subgoal** (L2.E, continuous version): the `L²` integral process has a version with
 continuous paths on `[0, T]` (elementary integral processes are continuous; Doob's `L²`
