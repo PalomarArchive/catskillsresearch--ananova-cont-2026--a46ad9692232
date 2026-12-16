@@ -97,6 +97,7 @@ public import WeakPathwiseIto.Appendix.AppendixBSmooth
 public import WeakPathwiseIto.Appendix.AppendixBSmoothSums
 public import WeakPathwiseIto.Appendix.AppendixBDensity
 public import WeakPathwiseIto.Appendix.AppendixBLr
+public import WeakPathwiseIto.Appendix.AppendixBLocal
 public import WeakPathwiseIto.Occupation.WeightedOccupationMeasure
 public import WeakPathwiseIto.Smooth.Corollary32
 public import WeakPathwiseIto.Smooth.DiscreteQuadraticVariation

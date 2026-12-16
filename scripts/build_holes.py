@@ -188,6 +188,7 @@ VERIFIED: set[str] = {
     "Appendix.AppendixBSmoothSums",
     "Appendix.AppendixBDensity",
     "Appendix.AppendixBLr",
+    "Appendix.AppendixBLocal",
     "Main.MeshSummability",
     "Main.Definition43Subspace",
     "Occupation.Remark44Integrability",
@@ -284,6 +285,7 @@ PAPER_LABEL: dict[str, str] = {
     "Appendix.AppendixBSmoothSums": "Theorem 5.2 / App. B the three sums for continuous h, novel proof",
     "Appendix.AppendixBDensity": "Theorem 5.2 / App. B density step tools, novel proof (subgoals)",
     "Appendix.AppendixBLr": "Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+    "Appendix.AppendixBLocal": "Theorem 5.2 / App. B localization to L^p_loc and eq. (18), novel proof",
     "Main.Remark54": "Remark 5.4",
 }
 
