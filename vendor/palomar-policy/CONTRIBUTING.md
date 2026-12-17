@@ -35,7 +35,8 @@ Before a submission can be registered, it must satisfy two kinds of check:
 1. Mechanical verification found that Comparator accepts the recorded Solution
    declarations as implementations or proofs of the recorded Challenge
    declarations, using only the permitted axioms. The exported proof is checked
-   by Lean's kernel and by the independent NanoDa kernel checker.
+   by Lean's kernel and by an independent second kernel: con-ron, or con-leche
+   when con-ron cannot decide.
 2. An AI editorial review identified no blocking problem in the alignment
    between each recorded formal statement and its informal description, or in
    the requirement that the result have a plausible research audience.
@@ -203,9 +204,24 @@ corrections retain their registered source and are not retroactively rejected.
   That closed file contains exactly the fields `schema_version` and `minimum`.
   It neither selects nor pins trusted tools. The verifier derives the
   `lean4export` release tag from the submitted Lean version, resolves that tag
-  once to an exact commit, and records the commit; the renderer does the same
-  for Verso. Comparator, NanoDa, and Landrun use fixed verifier pins. The
-  mechanical and render reports record every exact revision used.
+  once to an exact commit, and records the commit. Comparator, NanoDa, con-ron,
+  con-leche and Landrun use fixed verifier pins. The mechanical and render reports record
+  every exact revision used.
+- Palomar guarantees its Challenge rendering fixes only on the Lean versions
+  in the support window, recorded in `verso-toolchains.json` in the
+  PalomarSubmission repository:
+  - the two most recent stable Lean releases;
+  - the most recent release candidate, unless a stable release is as new;
+  - the Lean version of Mathlib's `master` branch;
+  - the Lean version of Tau Ceti's `main` branch.
+
+  The window moves as Lean, Mathlib, and Tau Ceti release. It does not limit
+  which versions are accepted: any version from the minimum above is
+  verified and rendered. A version outside the window renders on a
+  best-effort basis (section 8). If its rendering stops on a known Verso bug,
+  the render fails with `toolchain.render_unsupported` and names the window's
+  versions; update `lean-toolchain` and the dependencies to one of them and
+  submit the new commit.
 - The project root must contain exactly one of `lakefile.toml` and
   `lakefile.lean`. The Lakefile must be a regular file no larger than 1 MiB. A
   TOML Lakefile must be valid TOML.
@@ -242,7 +258,12 @@ The Challenge should be short and readable:
 
 Choose module names that remain unambiguous, and keep their source files in the
 committed project source tree. Submitted `.lake` directories are discarded
-before verification and must not be used to hold these files.
+before verification and must not be used to hold these files. The first
+component of the Challenge and Solution module names must not be the name of a
+top-level module or directory in any dependency: Lake searches dependencies
+first, so a module named, for example, `Solution` in a project that depends on
+another `Solution` would resolve to the dependency's file. Verification refuses
+such a module, and asks for it to be renamed.
 
 #### Mechanical requirements
 
@@ -250,10 +271,14 @@ before verification and must not be used to hold these files.
   names. Every component must match `[A-Za-z_][A-Za-z0-9_']*`.
 - Palomar asks Lake for its ordered source paths and selects the first regular,
   non-symlink source file matching each module. Each selected file must lie
-  inside the Lean project.
+  inside the Lean project and outside any `.lake` directory.
 - The Challenge has a hard limit of 100 KiB and 1,000 lines. A Challenge over
   32 KiB or 300 lines receives a mechanical warning because it is harder to
   audit.
+- Each file of the rendered Challenge page must be at most 8 MiB. The page
+  carries type information for every identifier, so it is much larger than the
+  Challenge source; a Challenge whose page exceeds the limit fails verification
+  and should be split or trimmed.
 
 ### 2.3 Comparator configuration
 
@@ -290,9 +315,9 @@ no larger than 1 MiB. It has four required keys:
   `Classical.choice`.
 - `enable_nanoda` is accepted for Comparator compatibility but is intentionally
   non-authoritative. Its submitted value is ignored, and the field may be
-  absent. Palomar always writes a separate protected configuration with NanoDa
-  enabled. Requiring authors to maintain this switch would add an intake
-  barrier without changing what Palomar executes.
+  absent. Palomar always writes a separate protected configuration and runs
+  the independent checkers itself. Requiring authors to maintain this switch
+  would add an intake barrier without changing what Palomar executes.
 - Deliberate holes in Challenge declarations are allowed. Comparator must
   confirm that every proved Solution declaration does not depend on `sorryAx`,
   `Lean.ofReduceBool`, a custom axiom, or an unnamed missing definition.
@@ -332,11 +357,11 @@ set separately from the smaller set used by the Challenge.
 - The submitted repository and any separately named substantive formalisation
   must not contain Git submodules. A dependency may contain an inert submodule
   gitlink only because Palomar never initializes or reads it and the native
-  archive fork retains the exact gitlink.
+  archive copy retains the exact gitlink.
 - Git LFS pointers are rejected in the submitted repository, every dependency,
   and any separately named substantive formalisation. Registrable source must be
   fully present in ordinary Git objects so the complete consumed source graph
-  can be preserved in native GitHub forks.
+  can be preserved in `PalomarArchive`.
 - Do not commit compiled Lean or native build output outside `.lake`. The
   verifier rejects files with compiled-artifact suffixes including `.olean`,
   `.ilean`, `.a`, `.bc`, `.dll`, `.dylib`, `.o`, `.obj`, `.so`, and `.trace`,
@@ -354,8 +379,8 @@ The licence file and `project.license` in `formalization.yaml` must identify
 the same unambiguous standard SPDX licence, and that licence must permit
 Palomar's own uses of the submission:
 
-- noncommercial redistribution of the verbatim source, including the native
-  public forks in [`PalomarArchive`](https://github.com/PalomarArchive)
+- noncommercial redistribution of the verbatim source, including the public
+  archive copies in [`PalomarArchive`](https://github.com/PalomarArchive)
   described in section 8;
 - display of the Challenge statement, including the HTML rendering described
   in section 8;
@@ -720,6 +745,7 @@ important assumptions and computational components. The reviewer compares it
 with the Solution source; a plausible proof of the same theorem is not enough.
 
 [submission-repo]: https://github.com/PalomarRegistry/PalomarSubmission
+[verso-fork]: https://github.com/PalomarRegistry/verso
 [leiden-human-authorship]: https://leidendeclaration.ai/#human-authorship
 
 ## 4. Confirm that you are authorised to submit
@@ -766,18 +792,19 @@ substantive repository at the exact declared commit. It then:
    source outside the permitted set;
 4. protects that compiled Challenge module from replacement by project build
    output;
-5. writes a protected Comparator configuration with NanoDa enabled outside
-   every sandbox-writable directory;
+5. writes a protected Comparator configuration outside every
+   sandbox-writable directory;
 6. runs Comparator without network access or credentials using that protected
    configuration; and
-7. requires every exported proof to pass Lean's kernel and replay through the
-   pinned NanoDa kernel.
+7. requires every exported proof to pass Lean's kernel and a second,
+   independent kernel: con-ron, or con-leche from the same release when
+   con-ron runs out of time or reaches one of its size limits.
 
-The runner additionally attempts con-ron after those mandatory checks pass.
-Known support and capacity declines are recorded without claiming con-ron
-acceptance; actual rejection or an unknown checker error still blocks the run.
-The entry names only the independent kernels that accepted its exact export.
-This advisory replay is controlled by Palomar, not by a submitter option.
+Any rejection blocks the run. NanoDa then replays the proof as an advisory
+check: its acceptance is recorded, and if it fails on a size limit, a stack
+overflow or its time or memory cap, the report says so and the run still
+passes. The entry names only the independent kernels that accepted its exact
+export. These replays are controlled by Palomar, not by a submitter option.
 Technical Maintainers can update the checker independently through a reviewed,
 checksum-pinned official release. Mechanical evidence records that release and
 the actual executable digest; the submitted compiler and mandatory checks stay
@@ -918,6 +945,17 @@ The required checks examine:
 If an informal proof account is present in any eligible narrative location, an
 additional check compares it with the actual Solution proof and its imports.
 
+The checks run in this order: classification; literature and research
+interest; metadata; statement alignment; definition fidelity; the proof
+account where there is one. Each later check sees the findings of the earlier
+ones, so a criticism is reported once, by the first check that establishes it.
+A research-interest score below the minimum always leads to `rejected`, so
+the review stops there: the remaining checks are not run, and the review gives
+the outcome, the classification and research-interest findings, and a summary
+of why. A rejected submission therefore receives no assessment of its metadata,
+statements, definitions, or proof account. A submitter who strengthens the
+result and resubmits receives a full review of the new commit.
+
 Each check uses one of three machine-readable outcomes:
 
 - `neutral`: the check identified no material problem;
@@ -955,6 +993,10 @@ One exception, or these anchors would forbid what section 3 permits: a source
 disclosed as unconfirmable, precisely stated, is not an "unverified claim" for
 the `3` anchor, and does not by itself hold literature below 4. It cannot
 support a `5`, which requires an account somebody else can check.
+
+Production review runs without network access, so the `literature` score is the
+reviewer's assessment of the submitted account from the evidence supplied and
+its own knowledge of the field. No literature search is performed.
 
 No score is published. They decide the outcome; the five above are kept in a
 private file beside the database entry and the rest stay in the private review,
@@ -1021,7 +1063,9 @@ the submission is marked `review-failed`. That is an operational state, not a
 review outcome about the submission; Palomar may investigate and rerun it.
 
 Every review includes a summary, author-facing findings, any requested
-changes, private scores and audit notes, and a machine-readable report.
+changes, private scores and audit notes, and a machine-readable report. A
+review that stopped after a research-interest rejection has no scores for the
+checks that did not run.
 
 ## 8. Privacy, registration, and rendering
 
@@ -1048,12 +1092,13 @@ identifies whoever you write into it.
 On registration, Palomar archives a redacted copy of the review beside the
 record; [the protocol specification][specification] says what that copy carries
 and what is held back. It also creates
-or reuses native public forks in
-[`PalomarArchive`](https://github.com/PalomarArchive) for the submitted
+or reuses public archive repositories in
+[`PalomarArchive`](https://github.com/PalomarArchive), holding only the
+preserved commits and their history, for the submitted
 repository, every pinned Git dependency, and any separately recorded
 substantive formalisation. Every registered commit receives an immutable,
 record-specific preservation tag. Registration stops before publishing a
-database change if any source, fork, tag, or read-back check fails. The reviewer
+database change if any source, archive repository, tag, or read-back check fails. The reviewer
 model identifiers, exact source commit, mechanical workflow run, exact policy
 commit, and source-preservation receipt also become public. Submitting grants
 Palomar permission to quote the submitted metadata in the review report and
@@ -1072,7 +1117,16 @@ applicable law requires more than that.
 
 After the review identifies no blocking problem and registration consent is
 recorded, Palomar renders the pinned Challenge source with Verso for display
-before opening the database change.
+before opening the database change. Verso must be built with the submission's
+own Lean, so each Lean version gets its own Verso. Every version in the support
+window (section 6) renders with a pinned commit of Palomar's fork,
+[PalomarRegistry/verso][verso-fork], which is upstream's release for that version
+plus every upstream rendering fix that the release predates. Fork branches are
+never retired: a version that leaves the window keeps rendering with its branch
+and the fixes it has, so it never renders worse than before; only fixes added
+later are no longer guaranteed for it. Any other accepted version renders with
+upstream's plain Verso release for it, on a best-effort basis, and a render that
+stops on a known Verso bug asks the submitter to move to a version in the window.
 Rendering compiles submitted Lean, so it runs
 under the same restrictions as verification: no network access and no
 credentials. The commit-pinned GitHub file remains the authoritative source. A
