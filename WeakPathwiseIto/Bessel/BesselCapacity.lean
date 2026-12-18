@@ -857,7 +857,7 @@ theorem one_two_of_two_p_low (hd : d ≤ 2) {p : ℝ} (hp : 1 < p) {S : Set (Rd 
 /-! ### `(2,1)`-null sets are `(1,2)`-null: the Adams–Meyers duality route
 
 Divergence from the paper (flagged): Ananova–Cont cite [AM71, Thm. 1] for `p = 1`, but
-Adams–Meyers (Indiana Univ. Math. J. 22 (1973), `sources/ADAMS-BesselPotentialsInclusion-1973.pdf`)
+Adams–Meyers (Indiana Univ. Math. J. 22 (1973))
 treat only `1 < p < ∞`, and at `p = 1` the Hausdorff-content comparison fails (their
 Prop. 3.1, p. 890). We instead assemble their Cor. 2.2 (p. 885) at `p = 2`, `k = g_1`, with
 the boundedness principle Thm. 2.3 (pp. 883–884) and the duality `B_{2,1} ≥ mass`
@@ -865,7 +865,7 @@ the boundedness principle Thm. 2.3 (pp. 883–884) and the duality `B_{2,1} ≥ 
 written as `g_1 ⋆ (g_1 ⋆ μ)` (AM's `k_1 ⋆ (k_2 ⋆ μ)^{1/(p-1)}` at `p = 2`) so that no value
 of a kernel at the origin is ever used. Steps S4 and S6 follow N. G. Meyers, "A theory of
 capacities for potentials of functions in Lebesgue classes", Math. Scand. 26 (1970) 255–292
-(`sources/meyers1970.pdf`), whose theorems AM Props. 1.1–1.10 restate (Prop. 1.4 = Thm. 8,
+(Math. Scand. 26 (1970), 255–292), whose theorems AM Props. 1.1–1.10 restate (Prop. 1.4 = Thm. 8,
 1.8 = Thm. 13, 1.9 = Thm. 16 and Corollary, 1.10 = Corollary 2 to Thm. 9). -/
 
 /-- The potential of a measure, `(g_β ⋆ μ)(z) = ∫ g_β(z - y) dμ(y) ∈ [0, ∞]` ([AM71] §1). -/

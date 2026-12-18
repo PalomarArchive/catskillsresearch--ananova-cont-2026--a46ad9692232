@@ -5,7 +5,7 @@ for the WeakPathwiseIto writeup scaffold.
 Revised to arXiv:2608.07365v3 (https://arxiv.org/abs/2608.07365v3). Each
 PAPER_BOXES entry quotes, verbatim, the passage of v3 that the module
 formalizes. Page numbers are those of the v3 PDF compiled from
-sources/arXiv-2608.07365v3; each ref gives the TeX file and line range of
+arXiv:2608.07365v3 (https://arxiv.org/abs/2608.07365v3); each ref gives the TeX file and line range of
 the quoted passage. The only edits to the authors' TeX are non-printing or
 presentational: comments and labels are dropped; \\eqref, \\ref and \\cite
 are replaced by the printed numbers and bibliography labels of v3; the
@@ -61,7 +61,7 @@ SECTION_BLURBS = {
         "in $W^2_{\\omega,\\pi}$ with the trace of the weak Hessian (Theorem 5.1, "
         "eqs. (9)–(15)); mesh summability (16); convergence of weighted "
         "occupation measures along Brownian paths (Theorem 5.2, eqs. (17)–(20), "
-        "formalized twice: a novel proof and the original authors' proof); the "
+        "formalized twice: an alternative proof developed for this formalization and the original authors' proof); the "
         "Sobolev trace along Brownian paths (Corollary 5.3); the relation with "
         "the Föllmer–Protter formula (Proposition 5.4); convergence of pathwise "
         "Riemann sums under Assumption 1 (Proposition 5.5) and Remark 5.6. The "
@@ -72,7 +72,7 @@ SECTION_BLURBS = {
         "estimates (eqs. (31)–(35), Lemmas A.1 and A.2), the proof of "
         "Theorem 5.2 (eqs. (36)–(41)), and endpoint estimates for Brownian "
         "paths (Lemma C.1). Appendix B is formalized along two routes: the "
-        "novel proof (truncation, $L^2$ orthogonality and Borel–Cantelli) and "
+        "alternative proof (truncation, $L^2$ orthogonality and Borel–Cantelli; novelty in the literature unknown) and "
         "the original authors' proof (martingale $L^r$ moments and Doob's "
         "$L^r$ inequality)."
     ),
@@ -160,7 +160,7 @@ MODULE_TITLES = {
     "Main/Theorem51Steps": "Theorem 5.1: proof steps",
     "Main/Theorem51": "Theorem 5.1",
     "Main/MeshSummability": "Mesh summability (eq. (16))",
-    "Main/Theorem52": "Theorem 5.2: the novel proof",
+    "Main/Theorem52": "Theorem 5.2: the alternative proof",
     "Main/Theorem52Original": "Theorem 5.2: the original authors' proof",
     "Main/Corollary53Mollify": "Corollary 5.3: mollification",
     "Main/Corollary53Steps": "Corollary 5.3: proof steps",
@@ -191,10 +191,10 @@ MODULE_TITLES = {
     "Appendix/AppendixBGaussian": "Gaussian increments and independence of the past",
     "Appendix/AppendixBMoments": "One-step moment bounds (eq. (36))",
     "Appendix/AppendixBSums": "Summed moment bounds (eqs. (37)–(38))",
-    "Appendix/AppendixBFluctuation": "Novel proof: the fluctuation step (in place of (39)–(40))",
-    "Appendix/AppendixBTimeFluct": "Novel proof: fluctuation of time integrals",
-    "Appendix/AppendixBDomination": "Novel proof: time integrals along the partition",
-    "Appendix/AppendixBEq41": "Novel proof: the domination (41)",
+    "Appendix/AppendixBFluctuation": "Alternative proof: the fluctuation step (in place of (39)–(40))",
+    "Appendix/AppendixBTimeFluct": "Alternative proof: fluctuation of time integrals",
+    "Appendix/AppendixBDomination": "Alternative proof: time integrals along the partition",
+    "Appendix/AppendixBEq41": "Alternative proof: the domination (41)",
     "Appendix/AppendixBEq41Rewards": "The domination (41) for the three interval rewards",
     "Appendix/AppendixBSmooth": "Weighted right-endpoint sums for continuous integrands",
     "Appendix/AppendixBSmoothSums": "The three sums for a continuous integrand",
@@ -218,7 +218,7 @@ MODULE_TITLES = {
 
 
 NOVEL_EASIER = (
-    "Why the novel route is easier to formalize: Mathlib has Chebyshev's "
+    "Why the alternative route is easier to formalize: Mathlib has Chebyshev's "
     "inequality, the Borel–Cantelli lemma, Tonelli's theorem and the second "
     "moments of independent Gaussian increments, but no discrete "
     "Burkholder–Davis–Gundy or von Bahr–Esseen inequality in $L^r$, "
@@ -347,9 +347,17 @@ ALIGNMENT = {
         "the v2 Assumption 2 (geometric mesh decay) by this condition."
     ),
     "Main/Theorem52": (
-        "This is the **novel proof**, developed for this formalization; it "
+        "This is an **alternative proof**, developed for this formalization "
+        "(its novelty in the literature is unknown); it "
         "verifies the v3 statement of Theorem 5.2, not the authors' argument "
-        "(which is verified separately by `theorem_5_2_original`). Readings: a "
+        "(which is verified separately by `theorem_5_2_original`). In the shared "
+        "reward argument (`appendix_B.occReward`, `appendix_B.Eq41Statement`, "
+        "`appendix_B.theorem_5_2_of_eq_41`), the first interval reward integrates "
+        "$|h|$ (and $h$ in eq. (17)) against the weighted density "
+        "$\\mathcal L^{n,i}_B(z)=c_d(|z-B(t_i)|^{2-d}+|z-B(t_{i+1})|^{2-d})\\,\\mathbf 1_{Q_{n,i}}(z)$ "
+        "in eq. (7), supported on the closed ball $Q_{n,i}$ whose diameter is "
+        "the Brownian increment from $B(t_i)$ to $B(t_{i+1})$ (and $0$ when "
+        "$B(t_i)=B(t_{i+1})$). Readings: a "
         "finite-valued $h\\in L^p_{\\rm loc}$ is a Borel function "
         "$h:\\mathbb R^d\\to\\mathbb R$ whose truncations to every closed ball lie in "
         "$L^p$; $d\\ge1$ is explicit; “$<\\infty$” in (18) is the integrability "
@@ -366,17 +374,24 @@ ALIGNMENT = {
     ),
     "Main/Theorem52Original": (
         "This is the **original authors' proof**: it follows v3 Appendix B "
-        "step by step and so verifies the authors' argument, while the novel "
+        "step by step and so verifies the authors' argument, while the alternative "
         "proof verifies the statement independently. The statement is "
         "definitionally identical to `theorem_5_2` (checked by `rfl`), and the "
-        "proof uses none of the novel proof's truncation lemmas. Differences "
+        "proof uses none of the alternative proof's truncation lemmas. As in the "
+        "shared reward argument (`appendix_B.occReward`, `appendix_B.Eq41Statement`, "
+        "`appendix_B.theorem_5_2_of_eq_41`), the first interval reward integrates "
+        "$|h|$ (and $h$ in eq. (17)) against the weighted density "
+        "$\\mathcal L^{n,i}_B(z)=c_d(|z-B(t_i)|^{2-d}+|z-B(t_{i+1})|^{2-d})\\,\\mathbf 1_{Q_{n,i}}(z)$ "
+        "in eq. (7), supported on the closed ball $Q_{n,i}$ whose diameter is "
+        "the Brownian increment from $B(t_i)$ to $B(t_{i+1})$ (and $0$ when "
+        "$B(t_i)=B(t_{i+1})$). Differences "
         "from the paper's text: eq. (39) is proved with the von Bahr–Esseen "
         "inequality ($\\mathbb E|\\sum D_i|^r\\le2\\sum\\mathbb E|D_i|^r$) plus Doob's "
         "$L^r$ inequality, constant $2(r/(r-1))^r$, where the paper uses the "
         "discrete BDG inequality and $(\\sum D_i^2)^{r/2}\\le\\sum|D_i|^r$ (Mathlib has "
         "neither; von Bahr–Esseen is shorter); “by conditional Jensen” is "
         "realised as $\\|X-\\mathbb E[X|\\mathcal G]\\|_r\\le2\\|X\\|_r$; and the final "
-        "density/localization step is shared with the novel proof "
+        "density/localization step is shared with the alternative proof "
         "(continuous compactly supported $h_j$, Pólya for uniformity in $t$)."
     ),
     "Main/Corollary53": (
@@ -425,10 +440,21 @@ ALIGNMENT = {
         "$E_i=F(b_{i+1})-F(b_i)-\\tfrac12\\langle\\nabla F(b_i)+\\nabla F(b_{i+1}),\\Delta_iB\\rangle$, "
         "instead of $R_n(F,\\cdot)\\to\\tfrac12\\int\\Delta F(B)$: the smooth trapezoid "
         "errors vanish by uniform continuity of $\\nabla^2F_m$ and bounded quadratic "
-        "variation, the first error by continuity of $F(B(\\cdot))$, and the others "
-        "by the remainders of eq. (30); the paper's $\\tau_n(t)$ is replaced by a "
-        "straddling-interval split; smooth sums converge uniformly by Pólya "
-        "rather than step functions."
+        "variation. On the first interval $[0,t_1^n]$ ($b_0^n=x$, $b_1^n=B(t_1^n)$), "
+        "continuity of $\\tilde F(B(\\cdot))$ at $t=0$ (from Proposition 5.4) controls "
+        "$\\tilde F(b_1^n)-\\tilde F(x)\\to0$ and finiteness of $G(x)$ controls "
+        "$\\langle G(x),b_1^n-x\\rangle\\to0$, while the right-endpoint gradient term "
+        "$\\langle G(b_1^n),b_1^n-x\\rangle$ is controlled by a Taylor estimate based at "
+        "the right endpoint $b_1^n$ (`tendsto_first_taylor`, via Theorem 2.1 and Lemma 2.2), "
+        "finiteness of the Hessian potential at $x$ (Lemma A.1), and the weighted "
+        "right-endpoint convergence $|b_1^n-x|^2 M|\\nabla^2F|(b_1^n)\\to0$ from "
+        "Theorem 5.2 eq. (20). The remaining intervals $i\\ge1$ are controlled by the "
+        "remainders of eq. (30). The paper's $\\tau_n(t)$ is replaced by a "
+        "straddling-interval split: continuity of $\\tilde F(B(\\cdot))$ on $[0,T]$ "
+        "(uniform continuity on $[0,T]$) with vanishing mesh $|\\pi_n|\\to0$ shows that "
+        "the straddling increment $\\sum_{t_k^n<t<t_{k+1}^n}(\\tilde F(B(t))-\\tilde F(B(t_k^n)))$ "
+        "over the interval straddling the evaluation time $t$ vanishes uniformly on $[0,T]$. "
+        "Smooth sums converge uniformly by Pólya rather than step functions."
     ),
     "Main/Proposition55Steps": (
         "First interval: both Taylor remainders are bounded with the $I_Q$ form "
@@ -454,14 +480,14 @@ ALIGNMENT = {
         "and uses disjointness of the intervals $(16t_i,16t_{i+1}]$."
     ),
     "Appendix/AppendixBFluctuation": (
-        "Novel proof only. Replaces eqs. (39)–(40): with $Y^1=\\min(Y,1)$ the "
+        "Alternative proof only. Replaces eqs. (39)–(40): with $Y^1=\\min(Y,1)$ the "
         "centred truncated rewards are orthogonal in $L^2$, "
         "$\\mathbb E D_i^2\\le\\mathbb EY_i^r$ and $\\mathbb E\\sum(Y_i-Y_i^1)\\le\\sum\\mathbb EY_i^r$, "
         "so the error is summable by eq. (16) and vanishes a.s. by Tonelli and "
         "Borel–Cantelli."
     ),
     "Appendix/AppendixBDomination": (
-        "Novel proof only. The paper's $k_i=\\mathbb E_x[V_i|\\mathcal F_{t_i}]$ "
+        "Alternative proof only. The paper's $k_i=\\mathbb E_x[V_i|\\mathcal F_{t_i}]$ "
         "is replaced by the explicit kernel integral, and the martingale step for "
         "$V_i(Mh)$ by truncation at $K_n=|\\pi_n|^{-1}$ ($L^2$ for the bounded part, "
         "a first-moment bound for the rest)."
@@ -489,7 +515,7 @@ ALIGNMENT = {
         "Readings: the limsup in $\\mathbb R$ is stated together with eventual "
         "boundedness; $M_2$ is a supremum over $n\\ge1$; “finite-valued” means "
         "$g:\\mathbb R^d\\to\\mathbb R$; $d\\ge1$ is explicit. Route: right endpoints "
-        "from eq. (20); left endpoints through the novel truncation and "
+        "from eq. (20); left endpoints through the alternative truncation and "
         "$L^2$-orthogonality step instead of the martingale inequality (39)–(40)."
     ),
     "Stochastic/ItoLocality": (
@@ -577,7 +603,7 @@ $$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds.\tag{41}$$
 The constants are independent of $h$."""),
     ],
     "Appendix/AppendixBFluctuation": [
-        _box(27, r"""Appendix B, eqs. (39)–(40), replaced in the novel proof (AppendixB.tex ll. 45–54)""",
+        _box(27, r"""Appendix B, eqs. (39)–(40), replaced in the alternative proof (AppendixB.tex ll. 45–54)""",
              r"""The variables $D_i(h)=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$ are martingale differences. For $1<r\leq2$, the discrete martingale moment inequality gives
 $$\mathbb E_x\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|^r
 \leq C_r\sum_i\mathbb E_x|D_i(h)|^r.\tag{39}$$

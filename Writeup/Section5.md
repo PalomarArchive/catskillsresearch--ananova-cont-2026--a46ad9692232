@@ -1,6 +1,6 @@
 # Ananova–Cont §5 Change of variable formulas
 
-Paper §5 (v3 pp. 17–24) is the main body: the pathwise Itô formula in $W^2_{\omega,\pi}$ with the trace of the weak Hessian (Theorem 5.1, eqs. (9)–(15)); mesh summability (16); convergence of weighted occupation measures along Brownian paths (Theorem 5.2, eqs. (17)–(20), formalized twice: a novel proof and the original authors' proof); the Sobolev trace along Brownian paths (Corollary 5.3); the relation with the Föllmer–Protter formula (Proposition 5.4); convergence of pathwise Riemann sums under Assumption 1 (Proposition 5.5) and Remark 5.6. The $L^2$ Itô-integral infrastructure inherited from v2 is also here.
+Paper §5 (v3 pp. 17–24) is the main body: the pathwise Itô formula in $W^2_{\omega,\pi}$ with the trace of the weak Hessian (Theorem 5.1, eqs. (9)–(15)); mesh summability (16); convergence of weighted occupation measures along Brownian paths (Theorem 5.2, eqs. (17)–(20), formalized twice: an alternative proof developed for this formalization and the original authors' proof); the Sobolev trace along Brownian paths (Corollary 5.3); the relation with the Föllmer–Protter formula (Proposition 5.4); convergence of pathwise Riemann sums under Assumption 1 (Proposition 5.5) and Remark 5.6. The $L^2$ Itô-integral infrastructure inherited from v2 is also here.
 
 @import "Section5.svg" {code_block=false, caption="Module dependencies within Ananova–Cont §5 Change of variable formulas"}
 
@@ -13,7 +13,7 @@ Subsections follow Lean import order; labels are mathematical English.
 - [The weak pathwise integral (eq. (11))](Section5/WeakPathwiseIntegral.md)
 - [Theorem 5.1: proof steps](Section5/Theorem51Steps.md)
 - [Corollary 5.3: mollification](Section5/Corollary53Mollify.md)
-- [Theorem 5.2: the novel proof](Section5/Theorem52.md)
+- [Theorem 5.2: the alternative proof](Section5/Theorem52.md)
 - [Corollary 5.3: proof steps](Section5/Corollary53Steps.md)
 - [Theorem 5.1: the trace of the weak Hessian](Section5/Theorem51Trace.md)
 - [Corollary 5.3](Section5/Corollary53.md)

@@ -9,13 +9,13 @@ public import WeakPathwiseIto.Appendix.AppendixBFluctuation
 public import WeakPathwiseIto.Bessel.SecondMoment
 
 /-!
-# Theorem 5.2 (v3), Appendix B: time integrals along the partition (novel proof, toward eq. (41))
+# Theorem 5.2 (v3), Appendix B: time integrals along the partition (alternative proof, toward eq. (41))
 
 For a Borel `G ≥ 0` let `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` and
 `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du`. The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the
 explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus
 independence of one increment at each time `t_i + u`). It is the input of the comparison
-`∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
+`∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the alternative proof of eq. (41).
 -/
 
 @[expose] public section
@@ -163,7 +163,7 @@ theorem lintegral_timeIntegral_eq (x : Rd d) (hT : 0 ≤ T) {g : Rd d → ℝ≥
   exact setLIntegral_congr_fun measurableSet_Ioc fun r hr =>
     brownianHitting.lintegral_B_eq_heatSemigroup hr.1 hr.2 hg x
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation of large values):
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation of large values):
 `(y - K)^+ ≤ K^{1-r} y^r` for `0 < K < ∞`, `r ≥ 1`. -/
 theorem tsub_le_rpow_mul_rpow {K : ℝ≥0∞} (hK0 : K ≠ 0) (hKt : K ≠ ⊤) {r : ℝ} (hr : 1 ≤ r)
     (y : ℝ≥0∞) : y - K ≤ K ^ (1 - r) * y ^ r := by
@@ -180,7 +180,7 @@ theorem tsub_le_rpow_mul_rpow {K : ℝ≥0∞} (hK0 : K ≠ 0) (hKt : K ≠ ⊤)
     _ ≤ K ^ (1 - r) * y ^ r :=
         mul_le_mul' (ENNReal.rpow_le_rpow_of_nonpos (by linarith) hy.le) le_rfl
 
-/-- **Subgoal** (Theorem 5.2, novel proof, large values): for levels `K_n ∈ (0, ∞)` with
+/-- **Subgoal** (Theorem 5.2, alternative proof, large values): for levels `K_n ∈ (0, ∞)` with
 `∑_n K_n^{1-r} < ∞` and `∫_0^T P_s(G^r)(x) ds < ∞`, almost surely
 `∑_i k_i((G - K_n)^+) → 0`. -/
 theorem ae_tendsto_sum_heatMean_tsub (x : Rd d) (hT : 0 ≤ T) (π : ℕ → Partition T) {r : ℝ}

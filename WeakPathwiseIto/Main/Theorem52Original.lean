@@ -17,9 +17,9 @@ the **original authors' proof** of Ananova–Cont (v3, Appendix B): the martinga
 (`vonBahrEsseen.eq_39`), conditional Jensen and Borel–Cantelli (eq. (40), `appendix_B_original.eq_40`),
 and the conditional-mean domination with the martingale step for `V_i(h)` (eq. (41),
 `appendix_B_original.eq_41`). The density step (approximation by `h_j ∈ C_c`) and the localization
-to `L^p_loc` are shared with the novel proof (`appendix_B.theorem_5_2_of_eq_41`), which takes eq. (41)
+to `L^p_loc` are shared with the alternative proof (`appendix_B.theorem_5_2_of_eq_41`), which takes eq. (41)
 as a hypothesis; `theorem_5_2_original` supplies it by the original route, so its proof does not use
-the novel truncation argument (`appendix_B.eq_41`).
+the alternative truncation argument (`appendix_B.eq_41`).
 -/
 
 @[expose] public section

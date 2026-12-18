@@ -1,14 +1,17 @@
 This repository's original Lean, scripts, and author-written documentation
 are licensed under the Apache License, Version 2.0 (see LICENSE).
 
-Third-party source material (not Apache-2.0)
---------------------------------------------
+Third-party source material
+---------------------------
 
-`sources/2608.07365v2.pdf` reproduces Anna Ananova and Rama Cont, *A pathwise
-Ito formula for weakly differentiable functions*, arXiv:2608.07365v2.
-Copyright remains with the authors / rights holders. Included only as the cited
-primary source for this formalization. Palomar and other redistributors must
-not treat it as licensed under Apache-2.0.
+No copies of third-party publications are bundled in this repository snapshot.
+The formalized primary source — Anna Ananova and Rama Cont, *A pathwise Ito
+formula for weakly differentiable functions*, arXiv:2608.07365v3
+(https://arxiv.org/abs/2608.07365v3, distributed by arXiv under the arXiv.org
+perpetual, non-exclusive license to distribute,
+http://arxiv.org/licenses/nonexclusive-distrib/1.0/) — and all cited background
+literature are referenced by arXiv identifier, DOI, or URL only. Copyright in
+all cited publications remains with their respective authors and rights holders.
 
 Vendored code under `vendor/` keeps its own licence (see each directory's
 LICENSE and `vendor/SOURCES`). Lake dependencies (Mathlib and its

@@ -283,7 +283,7 @@ theorem heatSemigroup_eq_zero_of_eq_zero {s : ℝ} (hs : 0 < s) {g : Rd d → �
 `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence "polar" in the
 paper's sense is the same as "contained in a Borel polar set" (Fukushima's sense of a polar set
 being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact
-wording ([Fuk93] = LNM 1563, pp. 21–53) is not yet checked: the source is not in `sources/`.
+wording ([Fuk93] = LNM 1563, pp. 21–53) is checked against the printed text (pp. 24–25).
 Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with
 `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ`
 (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths

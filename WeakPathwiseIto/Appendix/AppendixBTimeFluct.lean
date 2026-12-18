@@ -8,7 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Appendix.AppendixBDomination
 
 /-!
-# Theorem 5.2 (v3), Appendix B: fluctuation of time integrals (novel proof, toward eq. (41))
+# Theorem 5.2 (v3), Appendix B: fluctuation of time integrals (alternative proof, toward eq. (41))
 
 For a Borel `G` with `0 ≤ G ≤ K` the differences `D_i = k_i(G) - V_i(G)` of the conditional means
 `k_i(G) = ∫_0^{Δt_i} P_u G(b_i) du` and the time integrals `V_i(G) = ∫_{t_i}^{t_{i+1}} G(B(s)) ds` are
@@ -331,7 +331,7 @@ theorem lintegral_timeIntegral_sq_le (x : Rd d) (π : Partition T) (i : Fin π.m
     (hG.comp (hBu.comp (measurable_id.prodMk measurable_const))).aemeasurable
   rwa [Real.volume_Ioc] at h
 
-/-- **Subgoal** (Theorem 5.2, Appendix B, novel proof): for `0 ≤ G ≤ K < ∞`,
+/-- **Subgoal** (Theorem 5.2, Appendix B, alternative proof): for `0 ≤ G ≤ K < ∞`,
 `E(∑_i D_i)² ≤ |π| ∫_0^T P_s(G²)(x) ds` (orthogonality, `E D_i² ≤ E V_i²`, Cauchy–Schwarz). -/
 theorem lintegral_sq_sum_timeFluct_le (x : Rd d) (π : Partition T) {G : Rd d → ℝ≥0∞}
     {K : ℝ≥0∞} (hG : Measurable G) (hGK : ∀ z, G z ≤ K) (hK : K ≠ ⊤) :
@@ -413,7 +413,7 @@ theorem min_sq_le_rpow {r : ℝ} (hr0 : 0 ≤ r) (hr2 : r ≤ 2) (K y : ℝ≥0�
             ENNReal.rpow_two]
       _ ≤ K ^ (2 - r) * y ^ r := mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hy hr0)
 
-/-- **Subgoal** (Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral
+/-- **Subgoal** (Theorem 5.2, Appendix B, alternative proof, bounded part of the time-integral
 comparison): truncate `G` at levels `K_n < ∞` with `∑_n |π_n| K_n^{2-r} < ∞` (e.g. `K_n = |π_n|^{-1}`
 under eq. (16)). If `∫_0^T P_s(G^r)(x) ds < ∞`, then `P_x`-a.s.
 `∑_i (k_i(G ∧ K_n) - V_i(G ∧ K_n)) → 0`. -/
@@ -490,7 +490,7 @@ theorem heatMean_mono {f g : Rd d → ℝ≥0∞} (hfg : ∀ z, f z ≤ g z) (π
   unfold heatMean brownianHitting.heatSemigroup
   exact lintegral_mono fun u => lintegral_mono fun z => mul_le_mul' le_rfl (hfg z)
 
-/-- **Subgoal** (Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G)` is asymptotically dominated
+/-- **Subgoal** (Theorem 5.2, Appendix B, alternative proof: `∑_i k_i(G)` is asymptotically dominated
 by the occupation integral). Let `1 ≤ r ≤ 2`, truncation levels `K_n ∈ (0, ∞)` with
 `∑_n K_n^{1-r} < ∞` and `∑_n |π_n| K_n^{2-r} < ∞`, and `∫_0^T P_s(G^r)(x) ds < ∞`. Then `P_x`-a.s.
 `limsup_n ∑_i k_i(G) ≤ ∫_0^T G(B(s)) ds`. -/

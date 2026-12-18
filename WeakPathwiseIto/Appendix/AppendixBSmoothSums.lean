@@ -219,7 +219,7 @@ theorem tendstoUniformlyOn_occupation_of {π : ℕ → Partition T} {ω : ℝ �
         ∫ z, h z * piece (ω ((π n).left i)) (ω ((π n).right i)) z| := abs_sub_le _ _ _
     _ < ε := by linarith
 
-/-- **Theorem 5.2, smooth case** (Appendix B, "for each `h_j` ..."; novel proof): let `T > 0`,
+/-- **Theorem 5.2, smooth case** (Appendix B, "for each `h_j` ..."; alternative proof): let `T > 0`,
 `∑_n |π_n| < ∞` and `h` continuous. For every starting point `x`, `P_x`-almost surely, uniformly in
 `t ∈ [0, T]`:
 `∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds`,

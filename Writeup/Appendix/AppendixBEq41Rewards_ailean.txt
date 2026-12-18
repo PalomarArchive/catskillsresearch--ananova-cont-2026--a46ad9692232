@@ -6,13 +6,13 @@ For `h ∈ L^r`, `1 < r ≤ 2`, and partitions with eq. (16), there is a polar s
 
 **Definition** (`appendix_B.qvReward`). The right-endpoint quadratic reward of eq. (36), $Φ_{τ}(y, u) = |u|^2 |h(y + u)|$.
 
-**Theorem** (`appendix_B.reward_occReward`). For the occupation reward, $Y_i = \int|h(z)|\,L^{n,i}_B(z)\,dz$, where $L^{n,i}_B$ is the occupation density of the segment from $B(t_i)$ to $B(t_{i+1})$.
+**Theorem** (`appendix_B.reward_occReward`). For the occupation reward, $Y_i = \int|h(z)|\,L^{n,i}_B(z)\,dz$, where $L^{n,i}_B(z)=c_d(|z-B(t_i)|^{2-d}+|z-B(t_{i+1})|^{2-d})\,\mathbf 1_{Q_{n,i}}(z)$ is the weighted density in eq. (7) supported on the ball whose diameter is the Brownian increment from $B(t_i)$ to $B(t_{i+1})$.
 
 **Theorem** (`appendix_B.reward_timeReward`). For the time reward, $Y_i = (t_{i+1}-t_i)\,|h(B(t_{i+1}))|$.
 
 **Theorem** (`appendix_B.reward_qvReward`). The quadratic reward is $|Δ_i B|^2 |h(b_{i+1})|$.
 
-**Theorem** (`appendix_B.piece_eq_zero_sub`). Translation invariance of segment occupation densities: for $y,u,z\inℝ^d$, $L_{y,y+u}(z) = L_{0,u}(z-y)$.
+**Theorem** (`appendix_B.piece_eq_zero_sub`). Translation invariance of the single-increment weighted densities in eq. (7): for $y,u,z\inℝ^d$, $L_{y,y+u}(z) = L_{0,u}(z-y)$.
 
 **Theorem** (`appendix_B.measurable_occReward`). If $h$ is Borel, then for each $τ$ the occupation reward $(y,u)\mapsto\int|h|\,L_{y,y+u}$ is Borel on $ℝ^d\timesℝ^d$.
 
@@ -28,22 +28,22 @@ For `h ∈ L^r`, `1 < r ≤ 2`, and partitions with eq. (16), there is a polar s
 
 **Theorem** (`appendix_B.tsum_ofReal_mesh_rpow_ne_top`). $∑_n c |π_n|^{r-1} < ∞$ (the shift of the summation index in the mesh summability condition is harmless).
 
-**Definition** (`appendix_B.Eq41Statement`). The statement of eq. (41) in the general reward form (Theorem 5.2, Appendix B), shared by the novel proof and the original authors' proof: there is $C' < ∞$ (depending only on $d$) such that for every $x$, every sequence of partitions with $∑_n |π_n|^{r-1} < ∞$ ($1 < r ≤ 2$), every interval reward $Y_i = Φ_{Δt_i}(b_i, Δ_i B)$ whose one-step mean obeys eq. (37) with $a = 1$, $g = |h|$ and constant $C$, with $∑_n ∑_i E_x Y_i^r < ∞$ (eq. (38)) and $∫_0^T P_s((Mh)^r)(x) ds < ∞$, $P_x$-a.s. $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$.
+**Definition** (`appendix_B.Eq41Statement`). The statement of eq. (41) in the general reward form (Theorem 5.2, Appendix B), shared by the alternative proof and the original authors' proof: there is $C' < ∞$ (depending only on $d$) such that for every $x$, every sequence of partitions with $∑_n |π_n|^{r-1} < ∞$ ($1 < r ≤ 2$), every interval reward $Y_i = Φ_{Δt_i}(b_i, Δ_i B)$ whose one-step mean obeys eq. (37) with $a = 1$, $g = |h|$ and constant $C$, with $∑_n ∑_i E_x Y_i^r < ∞$ (eq. (38)) and $∫_0^T P_s((Mh)^r)(x) ds < ∞$, $P_x$-a.s. $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$.
 
-**Theorem** (`appendix_B.eq_41_statement`). **Eq. (41)** in its general reward form, obtained from the novel proof of the estimate (41) applied with $K_n = |π_n|^{-1}$.
+**Theorem** (`appendix_B.eq_41_statement`). **Eq. (41)** in its general reward form, obtained from the alternative proof of the estimate (41) applied with $K_n = |π_n|^{-1}$.
 
 **Theorem** (`appendix_B.eq_41_of_moments_of`). **Eq. (41)** from the one-step bounds (from any proof of eq. (41) in its general reward form). Let $d ≥ 1$, $T > 0$, $1 < r ≤ 2$, $π$ with eq. (16), $h ∈ L^r$ Borel, and let the reward $Φ$ obey eq. (37) for $a = 1$ (constant $C$) and for $a = r$ (constant $C_{2}$). Then there is a polar set $E$ such that for $x ∉ E$, $P_x$-a.s., $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$, where $C'$ depends only on $d$.
 
-**Theorem** (`appendix_B.eq_41_of_moments`). **Eq. (41)** from the one-step bounds (novel proof). Let $d ≥ 1$, $T > 0$, $1 < r ≤ 2$, $π$ with eq. (16), $h ∈ L^r$ Borel, and let the reward $Φ$ obey eq. (37) for $a = 1$ (constant $C$) and for $a = r$ (constant $C_{2}$). Then there is a polar set $E$ such that for $x ∉ E$, $P_x$-a.s., $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$, where $C'$ depends only on $d$.
+**Theorem** (`appendix_B.eq_41_of_moments`). **Eq. (41)** from the one-step bounds (alternative proof). Let $d ≥ 1$, $T > 0$, $1 < r ≤ 2$, $π$ with eq. (16), $h ∈ L^r$ Borel, and let the reward $Φ$ obey eq. (37) for $a = 1$ (constant $C$) and for $a = r$ (constant $C_{2}$). Then there is a polar set $E$ such that for $x ∉ E$, $P_x$-a.s., $\limsup _n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds$, where $C'$ depends only on $d$.
 
 **Theorem** (`appendix_B.eq_41_occupation_of`). **Eq. (41)** for the occupation sums (from any proof of eq. (41) in its general reward form): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds$.
 
-**Theorem** (`appendix_B.eq_41_occupation`). **Eq. (41)** for the occupation sums (novel proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds$.
+**Theorem** (`appendix_B.eq_41_occupation`). **Eq. (41)** for the occupation sums (alternative proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds$.
 
 **Theorem** (`appendix_B.eq_41_time_of`). **Eq. (41)** for the right-endpoint time sums (from any proof of eq. (41) in its general reward form): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.
 
-**Theorem** (`appendix_B.eq_41_time`). **Eq. (41)** for the right-endpoint time sums (novel proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.
+**Theorem** (`appendix_B.eq_41_time`). **Eq. (41)** for the right-endpoint time sums (alternative proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.
 
 **Theorem** (`appendix_B.eq_41_qv_of`). **Eq. (41)** for the right-endpoint quadratic sums (from any proof of eq. (41) in its general reward form): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.
 
-**Theorem** (`appendix_B.eq_41_qv`). **Eq. (41)** for the right-endpoint quadratic sums (novel proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.
+**Theorem** (`appendix_B.eq_41_qv`). **Eq. (41)** for the right-endpoint quadratic sums (alternative proof): there is $C < ∞$ (depending only on $d$) such that for $1 < r ≤ 2$, $π$ with eq. (16) and Borel $h ∈ L^r$, outside a polar set $E_h$ of starting points, almost surely $\limsup _n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds$.

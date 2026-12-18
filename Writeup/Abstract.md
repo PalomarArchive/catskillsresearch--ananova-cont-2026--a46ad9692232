@@ -19,8 +19,9 @@ Föllmer–Protter formula with a general local Itô integral (Proposition 5.4);
 convergence of pathwise Riemann sums (Proposition 5.5) and Remark 5.6; and
 Lemmas A.1, A.2 and C.1 with Appendix B.
 
-Theorem 5.2 is proved twice. The **novel proof** (`theorem_5_2`), developed
-for this formalization, uses truncation, $L^2$ orthogonality, Chebyshev and
+Theorem 5.2 is proved twice. An **alternative proof** (`theorem_5_2`),
+developed for this formalization (whose novelty in the literature is
+unknown), uses truncation, $L^2$ orthogonality, Chebyshev and
 Borel–Cantelli, and verifies the statement. The **original authors' proof**
 (`theorem_5_2_original`, with the identical statement) follows Appendix B's
 martingale $L^r$ argument with Doob's $L^r$ inequality, and verifies the

@@ -57,7 +57,7 @@ there exists a polar set E_h such that, for every x not in E_h, almost surely:
 (19) sum_{t_{i+1} <= t} Delta t_i h(b_{i+1}) -> int_0^t h(B(s)) ds and
 (20) sum_{t_{i+1} <= t} |Delta_i B|^2 h(b_{i+1}) -> d int_0^t h(B(s)) ds, uniformly in t in [0, T].
 
-Proof: the **novel proof** developed for this formalization (truncation / L^2 / Borel-Cantelli),
+Proof: an **alternative proof** developed for this formalization (truncation / L^2 / Borel-Cantelli; novelty in the literature unknown),
 not the paper's Appendix B argument; see the module docstring. The statement matches
 Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers a
 BDG-free route which is shorter because it

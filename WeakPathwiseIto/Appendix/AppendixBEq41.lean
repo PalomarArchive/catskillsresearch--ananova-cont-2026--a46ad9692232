@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Appendix.AppendixBTimeFluct
 public import WeakPathwiseIto.Appendix.SemigroupMaximal
 
 /-!
-# Theorem 5.2 (v3), Appendix B, eq. (41) (novel proof)
+# Theorem 5.2 (v3), Appendix B, eq. (41) (alternative proof)
 
 `limsup_n ∑_i Y_i(h) ≤ C ∫_0^T Mh(B(s)) ds` almost surely, for each interval reward `Y_i` of
 eq. (36) whose one-step mean obeys eq. (37) with `a = 1`. The fluctuation step is the truncation
@@ -106,7 +106,7 @@ theorem ofReal_truncMean_le (hd : 0 < d) :
         unfold heatMean
         ring
 
-/-- **Eq. (41)** (Theorem 5.2, Appendix B, novel proof). Let `d ≥ 1`, `1 ≤ r ≤ 2`, `h` measurable
+/-- **Eq. (41)** (Theorem 5.2, Appendix B, alternative proof). Let `d ≥ 1`, `1 ≤ r ≤ 2`, `h` measurable
 and let `Y_i = Φ_{Δt_i}(b_i, Δ_i B)` be an interval reward whose one-step mean obeys eq. (37) with
 `a = 1`, `g = |h|` and constant `C`, and whose `r`-th moments are summable,
 `∑_n ∑_i E_x Y_i^r < ∞` (eq. (38) with eq. (16)). Let `K_n ∈ (0, ∞)` with `∑_n K_n^{1-r} < ∞` and

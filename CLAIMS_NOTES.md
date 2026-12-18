@@ -6,7 +6,7 @@ closed and verified.
 
 ## Definition 2.8 (Brownian-polar) vs [Fuk93]
 
-Approved claims line (source checked: `sources/fukushima1993.pdf`, pp. 24–25):
+Approved claims line (checked against M. Fukushima, LNM 1563, 1993, pp. 24–25):
 
 * Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
   equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
@@ -26,7 +26,7 @@ Approved claims line (source checked: `sources/fukushima1993.pdf`, pp. 24–25):
 ## P3 (finite energy forces hitting with positive probability)
 
 * Reference checked: Mörters–Peres, *Brownian Motion*, draft of 25 May 2008
-  (`sources/bmbook.pdf`), Theorem 8.23, statement p. 228, proof pp. 228–230 (lower bound by a
+  (draft of 25 May 2008), Theorem 8.23, statement p. 228, proof pp. 228–230 (lower bound by a
   second-moment / Paley–Zygmund argument). The proof is correct in its own setting (minor soft
   spots: Prop 8.21's harmonic-measure bounds are justified only for cases (1), (3); the final
   "lim" should be a liminf).

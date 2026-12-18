@@ -10,10 +10,10 @@ With h_j continuous with compact support (AppendixBDensity.exists_continuous_app
 
 **Theorem** (`appendix_B.abs_mul_sub_mul_le`). For a weight $w\ge0$ and functions $f,g$, $|w f(y) - w g(y)| \le w\,|f-g|(y)$.
 
-**Theorem** (`appendix_B.integrable_mul_piece`). If $\int |f|\,L_{a,b}<\infty$, then $f\,L_{a,b}$ is integrable, where $L_{a,b}$ is the occupation density of the segment from $a$ to $b$.
+**Theorem** (`appendix_B.integrable_mul_piece`). If $\int |f|\,L_{a,b}<\infty$, then $f\,L_{a,b}$ is integrable, where $L_{a,b}$ is the weighted density in eq. (7) supported on the ball with diameter $[a,b]$.
 
 **Theorem** (`appendix_B.abs_integral_mul_piece_sub_le'`). For measurable $f,g$ and points $a,b$, if $\int|f|\,L_{a,b}<\infty$ and $\int|f-g|\,L_{a,b}<\infty$, then $\left|\int f\,L_{a,b} - \int g\,L_{a,b}\right| \le \int|f-g|\,L_{a,b}$.
 
 **Theorem** (`appendix_B.abs_intervalIntegral_sub_le`). If $f,g$ are integrable on $(0,T]$, $t\in[0,T]$ and $\int_0^T|f-g|<\infty$, then $\left|\int_0^t f - \int_0^t g\right| \le \int_0^T|f-g|$.
 
-**Theorem** (`appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr`). For 1 < r <= 2, mesh summability (16) with exponent r and h in L^r Borel, there is a polar set E such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the occupation sums of |h| are eventually finite, and, uniformly in t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (novel proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41).
+**Theorem** (`appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr`). For 1 < r <= 2, mesh summability (16) with exponent r and h in L^r Borel, there is a polar set E such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the occupation sums of |h| are eventually finite, and, uniformly in t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (alternative proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41).

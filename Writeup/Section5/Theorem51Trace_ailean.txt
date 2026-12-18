@@ -1,6 +1,6 @@
 **Theorem** (`theorem_5_1.exists_norm_le`). A path continuous on $[0,T]$ is bounded there: there is $R\ge0$ with $|ω(t)|\le R$ for all $t\in[0,T]$.
 
-**Theorem** (`theorem_5_1.piece_eq_zero_of_lt_norm`). If $|a|,|b|\le R$ and $|x|>2R$, the segment occupation density $𝓛_{a,b}(x)$ vanishes.
+**Theorem** (`theorem_5_1.piece_eq_zero_of_lt_norm`). If $|a|,|b|\le R$ and $|x|>2R$, the single-increment weighted density $𝓛_{a,b}(x)$ in eq. (7) (supported on the ball with diameter $[a,b]$) vanishes.
 
 **Theorem** (`theorem_5_1.density_eq_zero_of_lt_norm`). If $|ω(t)|\le R$ on $[0,T]$, then for every partition $p$ the discrete occupation density $L^p_{ω}(x)$ vanishes for $|x|>2R$.
 

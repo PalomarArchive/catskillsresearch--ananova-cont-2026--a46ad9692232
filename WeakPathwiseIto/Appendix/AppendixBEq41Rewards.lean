@@ -13,7 +13,7 @@ public import WeakPathwiseIto.Main.MeshSummability
 public import WeakPathwiseIto.Sobolev.HardyLittlewood
 
 /-!
-# Theorem 5.2 (v3), Appendix B, eq. (41) for the three interval rewards (novel proof)
+# Theorem 5.2 (v3), Appendix B, eq. (41) for the three interval rewards (alternative proof)
 
 The general `appendix_B.eq_41` is specialised to the three rewards of eq. (36),
 `Y_i(h) = ∫ h L^{n,i}`, `Δt_i h(b_{i+1})` and `|Δ_i B|^2 h(b_{i+1})` (for `h ≥ 0`; for a real
@@ -162,7 +162,7 @@ theorem tsum_ofReal_mesh_rpow_ne_top {π : ℕ → Partition T} {r : ℝ} (hπ :
   exact ENNReal.ofReal_ne_top
 
 /-- The statement of eq. (41) in the general reward form (Theorem 5.2, Appendix B), shared by the
-novel proof (`eq_41_statement`) and the original authors' proof (`appendix_B_original.eq_41`):
+alternative proof (`eq_41_statement`) and the original authors' proof (`appendix_B_original.eq_41`):
 there is `C' < ∞` (depending only on `d`) such that for every `x`, every sequence of partitions with
 `∑_n |π_n|^{r-1} < ∞` (`1 < r ≤ 2`), every interval reward `Y_i = Φ_{Δt_i}(b_i, Δ_i B)` whose one-step
 mean obeys eq. (37) with `a = 1`, `g = |h|` and constant `C`, with `∑_n ∑_i E_x Y_i^r < ∞` (eq. (38)) and
@@ -183,7 +183,7 @@ def Eq41Statement (d : ℕ) (T : ℝ) : Prop :=
         ENNReal.ofReal C * C' *
           ∫⁻ s in Ioc 0 T, localMaximalFunction.full h (CanonicalWienerSpace.B s ω)
 
-/-- **Eq. (41)** in the form `Eq41Statement`, by the novel proof (`appendix_B.eq_41` with
+/-- **Eq. (41)** in the form `Eq41Statement`, by the alternative proof (`appendix_B.eq_41` with
 `K_n = |π_n|^{-1}`). -/
 theorem eq_41_statement (hd : 0 < d) (hT : 0 < T) : Eq41Statement d T := by
   obtain ⟨C', hC', h41⟩ := eq_41 (T := T) hd
@@ -270,7 +270,7 @@ theorem eq_41_of_moments_of (h41 : Eq41Statement d T) (hT : 0 < T) :
   exact h41 x π hr hr2 (by simpa using tsum_ofReal_mesh_rpow_ne_top hπ zero_le_one) hΦ hh hb1 hsum
     (hU₂ T hT x hx₂).ne
 
-/-- **Eq. (41)** from the one-step bounds (novel proof; wrapper of `eq_41_of_moments_of`). Let `d ≥ 1`, `T > 0`, `1 < r ≤ 2`, `π`
+/-- **Eq. (41)** from the one-step bounds (alternative proof; wrapper of `eq_41_of_moments_of`). Let `d ≥ 1`, `T > 0`, `1 < r ≤ 2`, `π`
 with eq. (16), `h ∈ L^r` Borel, and let the reward `Φ` obey eq. (37) for `a = 1` (constant `C`) and
 for `a = r` (constant `C₂`). Then there is a polar set `E` such that for `x ∉ E`, `P_x`-a.s.,
 `limsup_n ∑_i Y_i ≤ C C' ∫_0^T Mh(B(s)) ds`, where `C'` depends only on `d`. -/
@@ -319,7 +319,7 @@ theorem eq_41_occupation_of (h41 : Eq41Statement d T) (hT : 0 < T) :
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_occReward] using hω
 
-/-- **Eq. (41)** for the occupation sums (novel proof): there is `C < ∞` (depending only on `d`)
+/-- **Eq. (41)** for the occupation sums (alternative proof): there is `C < ∞` (depending only on `d`)
 such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set `E_h` of
 starting points, almost surely
 `limsup_n ∑_i ∫ |h(z)| L_B^{n,i}(z) dz ≤ C ∫_0^T Mh(B(s)) ds`. -/
@@ -364,7 +364,7 @@ theorem eq_41_time_of (h41 : Eq41Statement d T) (hT : 0 < T) :
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_timeReward] using hω
 
-/-- **Eq. (41)** for the right-endpoint time sums (novel proof): there is `C < ∞` (depending only
+/-- **Eq. (41)** for the right-endpoint time sums (alternative proof): there is `C < ∞` (depending only
 on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
 `E_h` of starting points, almost surely
 `limsup_n ∑_i Δt_i |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/
@@ -410,7 +410,7 @@ theorem eq_41_qv_of (h41 : Eq41Statement d T) (hT : 0 < T) :
   filter_upwards [hx x hx'] with ω hω
   simpa only [reward_qvReward] using hω
 
-/-- **Eq. (41)** for the right-endpoint quadratic sums (novel proof): there is `C < ∞` (depending
+/-- **Eq. (41)** for the right-endpoint quadratic sums (alternative proof): there is `C < ∞` (depending
 only on `d`) such that for `1 < r ≤ 2`, `π` with eq. (16) and Borel `h ∈ L^r`, outside a polar set
 `E_h` of starting points, almost surely
 `limsup_n ∑_i |Δ_i B|^2 |h(b_{i+1})| ≤ C ∫_0^T Mh(B(s)) ds`. -/

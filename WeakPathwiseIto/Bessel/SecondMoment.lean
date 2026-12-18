@@ -16,7 +16,7 @@ compact `K` carries a nonzero finite measure `μ` with `‖g_1 ⋆ μ‖_2 < ∞
 at positive times with positive probability. The paper gives no proof (it cites [Fuk93, p. 25]).
 
 We follow the lower-bound half of the proof of [MP, Thm 8.23] (P. Mörters, Y. Peres, *Brownian
-Motion*, draft of May 25 2008, `sources/bmbook.pdf`, pp. 228–230), step by step:
+Motion*, draft of May 25 2008, pp. 228–230), step by step:
 * MP1: the occupation variable `Z_ε = ∫∫ 1{B(t) ∈ B(y,ε)} / h_ε(0,y) dt dν(y)`;
 * MP2: its first moment (`E_0 Z_ε = 1`);
 * MP3: symmetrization `E Z_ε² = 2 E ∫∫_{s<t}`;

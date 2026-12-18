@@ -1,6 +1,6 @@
-The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the novel proof of eq. (41).
+The paper uses `k_i = E_x[V_i | 𝓕_{t_i}]`; here this is the explicit identity `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0` (Tonelli plus independence of one increment at each time `t_i + u`). It is the input of the comparison `∑_i k_i(G)(b_i) → ∫_0^T G(B(s)) ds` used in the alternative proof of eq. (41).
 
-**Alignment notes.** Novel proof only. The paper's $k_i=\mathbb E_x[V_i|\mathcal F_{t_i}]$ is replaced by the explicit kernel integral, and the martingale step for $V_i(Mh)$ by truncation at $K_n=|\pi_n|^{-1}$ ($L^2$ for the bounded part, a first-moment bound for the rest).
+**Alignment notes.** Alternative proof only. The paper's $k_i=\mathbb E_x[V_i|\mathcal F_{t_i}]$ is replaced by the explicit kernel integral, and the martingale step for $V_i(Mh)$ by truncation at $K_n=|\pi_n|^{-1}$ ($L^2$ for the bounded part, a first-moment bound for the rest).
 
 **Theorem** (`appendix_B.lintegral_heatKernel_mul_add`). Translation form of the heat semigroup, $∫ p_u(v) G(y + v) dv = P_u G(y)$.
 

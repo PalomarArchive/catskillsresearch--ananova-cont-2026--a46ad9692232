@@ -750,9 +750,12 @@ representative G of ∇F agreeing with the precise representative at Lebesgue po
 polar set E such that for x ∉ E, P_x-a.s., if t ↦ F(B(t)) is continuous on [0, T] then
 C_n → [∇F(B), B]_π and S_n → ∫_0^· ∇F(B) d^π B uniformly on [0, T] (eq. (direct-integral), by
 the trapezoid decomposition S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors), Theorem 5.1
-and the continuity of F(B(·))). The continuity of F(B(·)) is what the paper takes from
-eq. (weak-Brownian-Ito) of Proposition 5.4; it is used only for the first interval
-(F(b_1^n) → F(x)). -/
+and the continuity of F(B(·))). Continuity of F(B(·)) on [0, T] (supplied by Proposition 5.4) controls both the straddling
+interval t_k < t < t_{k+1} uniformly in t (`tendstoUniformlyOn_straddle`) and the function
+increment F(b_1^n) → F(x) on the first interval; the right-endpoint gradient term
+⟨G(b_1^n), b_1^n - x⟩ in the first trapezoid error is controlled by the right-endpoint Taylor
+estimate (`tendsto_first_taylor`), finiteness of the Hessian potential at x (Lemma A.1), and
+Theorem 5.2 eq. (20) applied to M|∇²F|. -/
 theorem exists_polar_ae_tendstoUniformlyOn_cov (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
     (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)

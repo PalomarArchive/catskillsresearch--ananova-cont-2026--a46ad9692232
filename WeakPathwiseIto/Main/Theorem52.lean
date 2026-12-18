@@ -12,7 +12,7 @@ public import WeakPathwiseIto.Appendix.AppendixBLocal
 
 arXiv:2608.07365v3, Section 5.2, Theorem 5.2 (eqs. (17)-(20)), proved in Appendix B.
 
-This file holds the **novel proof** developed for this formalization (truncation / L^2 /
+This file holds an **alternative proof** developed for this formalization (whose novelty in the literature is unknown; truncation / L^2 /
 Borel-Cantelli), not the paper's Appendix B argument (discrete martingale L^r moment
 inequalities, eqs. (39)-(40)). The route: eq. (36) one-step moments, eqs. (37)-(38), the
 fluctuation step by truncation at level 1 and exact L^2 orthogonality, eq. (41) via truncation of
@@ -34,7 +34,7 @@ variable {d : ℕ} {T : ℝ}
 
 /-- **Subgoal** (Theorem 5.2 from eq. (41)): the conclusion of Theorem 5.2 (eqs. (17)–(20)) follows from
 eq. (41) in the form `Eq41Statement d T` by the density step and the localization of Appendix B
-(shared by the novel proof `theorem_5_2` and the original authors' proof `theorem_5_2_original`). -/
+(shared by the alternative proof `theorem_5_2` and the original authors' proof `theorem_5_2_original`). -/
 theorem appendix_B.theorem_5_2_of_eq_41 (h41 : appendix_B.Eq41Statement d T) (hT : 0 < T) {p : ℝ} (hp : 1 < p) {π : ℕ → Partition T}
     (hπ : MeshSummable π (min p 2)) {h : Rd d → ℝ} (hm : Measurable h)
     (hh : ∀ R : ℝ, MemLp ((Metric.closedBall (0 : Rd d) R).indicator h) (ENNReal.ofReal p)) :
@@ -86,7 +86,7 @@ there exists a polar set E_h such that, for every x not in E_h, almost surely:
 (19) sum_{t_{i+1} <= t} Delta t_i h(b_{i+1}) -> int_0^t h(B(s)) ds and
 (20) sum_{t_{i+1} <= t} |Delta_i B|^2 h(b_{i+1}) -> d int_0^t h(B(s)) ds, uniformly in t in [0, T].
 
-Proof: the **novel proof** developed for this formalization (truncation / L^2 / Borel-Cantelli),
+Proof: an **alternative proof** developed for this formalization (truncation / L^2 / Borel-Cantelli; novelty in the literature unknown),
 not the paper's Appendix B argument; see the module docstring. The statement matches
 Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers a
 BDG-free route which is shorter because it

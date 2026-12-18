@@ -30,8 +30,13 @@ they do not involve `G`, so they are independent of the representative
 The proof (`proposition_5_5.ae_tendstoUniformlyOn`) uses only `M₂ < ∞` (Remark 5.6), which follows
 from Assumption 1 (`proposition_5_5.bddAbove_ratios_of_balanced`). eq. (direct-integral) is derived
 from eq. (direct-covariation) by the trapezoid decomposition
-`S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors)` together with Theorem 5.1 and the
-continuity of `F(B(·))` from Proposition 5.4 (see `exists_polar_ae_tendstoUniformlyOn_cov`).
+`S_n = F(B(t)) - F(x) - (straddling increment) - ½ C_n - ∑ (trapezoid errors)` together with
+Theorem 5.1 (see `exists_polar_ae_tendstoUniformlyOn_cov`): continuity of `F(B(·))` on `[0, T]`
+(from Proposition 5.4) controls the straddling interval `t_k < t < t_{k+1}` uniformly in `t` and
+controls `F(b_1^n) - F(x)` on the first interval, while the right-endpoint gradient term in the
+first trapezoid error is controlled by a Taylor estimate based at `b_1^n`, finiteness of the
+Hessian potential at `x` (Lemma A.1), and the weighted right-endpoint convergence
+`|b_1^n - x|^2 M|∇²F|(b_1^n) → 0` from Theorem 5.2 eq. (20).
 -/
 
 @[expose] public section
@@ -48,8 +53,10 @@ variable {d : ℕ} {T : ℝ}
 namespace proposition_5_5
 
 /-- **Proposition 5.5** under `M₂ = sup_{n, i ≥ 1} Δt_i^n/Δt_{i-1}^n < ∞` (the hypothesis the proof
-actually uses, Remark 5.6): eqs. (direct-integral) and (direct-covariation). The continuity of
-`F(B(·))` needed for the first interval and for `F(B(τ_n t)) → F(B(t))` comes from Proposition 5.4. -/
+actually uses, Remark 5.6): eqs. (direct-integral) and (direct-covariation). Continuity of `F(B(·))` on `[0, T]` comes from Proposition 5.4 and controls both the
+straddling interval `t_k < t < t_{k+1}` uniformly in `t` and the increment `F(b_1^n) - F(x)` on
+the first interval (the first right-endpoint gradient term is controlled via a right-endpoint
+Taylor estimate, finiteness of the Hessian potential at `x`, and Theorem 5.2 eq. (20)). -/
 theorem ae_tendstoUniformlyOn (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
     (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)

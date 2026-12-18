@@ -8,7 +8,7 @@ Mathlib [@mathlib2020; @gh-mathlib4], the proofs in Ananova and Cont,
 arXiv:2608.07365v3** [@AnanovaCont2026v3]
 (<https://arxiv.org/abs/2608.07365v3>). Page references in the green boxes
 are to the v3 PDF compiled from the authors' LaTeX source in
-`sources/arXiv-2608.07365v3/`, and line references are to those `.tex`
+arXiv:2608.07365v3 (`https://arxiv.org/abs/2608.07365v3`), and line references are to its `.tex`
 files. An earlier version of this library and report formalized v2
 [@AnanovaCont2026].
 
@@ -76,7 +76,7 @@ Docstrings of relocated files state their v2 origin.
 
 ## Sources, software and prior formalizations
 
-The evidence-chain papers gathered for the formalization are in `sources/`:
+No copies of third-party publications are bundled in this repository snapshot; the primary source and evidence-chain literature are cited by arXiv identifier, DOI, or URL:
 
 - the paper itself, v3 TeX source [@AnanovaCont2026v3] and v2 PDF
   [@AnanovaCont2026];
@@ -248,8 +248,8 @@ general (non-$L^2$) stochastic integral.
 **Theorem 5.2: two proofs.** Both have the same Lean statement (checked by
 `rfl`).
 
-- The **novel proof**, `theorem_5_2` (`Main/Theorem52.lean` and the Appendix B
-  files marked “novel proof”), was developed for this formalization. It keeps
+- An **alternative proof**, `theorem_5_2` (`Main/Theorem52.lean` and the Appendix B
+  files marked “alternative proof”), was developed for this formalization (its novelty in the literature is unknown). It keeps
   eqs. (36)–(38), but replaces the martingale moment inequality (39) and its
   consequence (40) by truncation: each interval reward is cut at level $1$,
   the centred truncated rewards are orthogonal in $L^2$, and the untruncated
@@ -262,8 +262,8 @@ general (non-$L^2$) stochastic integral.
   by explicit integrals against the Gaussian density $p_{\Delta t_i}(u)\,du$.
   This route is easier because it reduces every probabilistic estimate to
   bounded variables, where $L^2$ orthogonality of increments, which Mathlib
-  supports directly, does the work of the $L^r$ martingale inequality. The
-  novel proof verifies the statement of Theorem 5.2 independently of the
+  supports directly, does the work of the $L^r$ martingale inequality. This
+  alternative proof verifies the statement of Theorem 5.2 independently of the
   authors' argument.
 - The **original authors' proof**, `theorem_5_2_original`
   (`Main/Theorem52Original.lean`, `Appendix/AppendixBOriginal.lean`), follows
@@ -278,9 +278,9 @@ general (non-$L^2$) stochastic integral.
   $2(r/(r-1))^r$, where the paper uses discrete BDG and
   $(\sum D_i^2)^{r/2}\le\sum|D_i|^r$; von Bahr–Esseen needs only an elementary
   pointwise inequality. “By conditional Jensen” becomes
-  $\|X-\mathbb E[X|\mathcal G]\|_r\le2\|X\|_r$. It uses none of the novel
+  $\|X-\mathbb E[X|\mathcal G]\|_r\le2\|X\|_r$. It uses none of the alternative
   proof's truncation lemmas, and so verifies the authors' argument.
-- **Shared final step.** Both proofs share the density and localization
+- **Shared reward and final step.** In both proofs, the first interval reward (`appendix_B.occReward`, feeding `appendix_B.Eq41Statement` and `appendix_B.theorem_5_2_of_eq_41`) integrates $|h|$ (and $h$ in eq. (17)) against the weighted density $\mathcal L^{n,i}_B(z)=c_d(|z-B(t_i)|^{2-d}+|z-B(t_{i+1})|^{2-d})\,\mathbf 1_{Q_{n,i}}(z)$ from equation (7), which is supported on the closed ball $Q_{n,i}$ whose diameter is the Brownian increment from $B(t_i)$ to $B(t_{i+1})$ (set to $0$ when $B(t_i)=B(t_{i+1})$). Both proofs also share the density and localization
   step, which differs from the paper: the approximants $h_j$ are continuous
   with compact support (paper: $C^\infty_c$), with $\sum_j\int|h-h_j|^r<\infty$
   and $F=\sum_j(M|h-h_j|)^r$ in place of $\sum_j\|h-h_j\|_r<\infty$ and
@@ -306,14 +306,28 @@ without forming the paper's $Y$, and the a.s. uniformly convergent
 subsequence comes from an explicit Borel–Cantelli argument.
 
 **Proposition 5.5.** Eq. (28) is proved by a trapezoid decomposition: with
-$E_i=F(b_{i+1})-F(b_i)-\tfrac12\langle\nabla F(b_i)+\nabla F(b_{i+1}),\Delta_iB\rangle$,
-$S_n(t)=F(B(t))-F(x)-(\text{straddling term})-\tfrac12C_n(t)-\sum E_i$, so only
-$\sum|E_i|\to0$ is needed. The smooth part vanishes by uniform continuity of
-$\nabla^2F_m$ and bounded quadratic variation, the first interval by continuity
-of $F(B(\cdot))$ (from Proposition 5.4), and the rest by the remainder bounds
-of eq. (30) and Lemma C.1 along a deterministic subsequence. The paper instead
-proves $R_n(F,\cdot)\to\tfrac12\int\Delta F(B)$ and uses $\tau_n(t)$. Lemma C.1's
-left-endpoint sums also use the novel truncation step instead of (39)–(40).
+$E_i=\tilde F(b_{i+1})-\tilde F(b_i)-\tfrac12\langle G(b_i)+G(b_{i+1}),\Delta_iB\rangle$,
+$S_n(t)=\tilde F(B(t))-\tilde F(x)-(\text{straddling term})-\tfrac12C_n(t)-\sum E_i$, so only
+$\sum|E_i|\to0$ and uniform vanishing of the straddling term are needed. On the
+interval straddling the evaluation time $t$ ($t_k^n<t<t_{k+1}^n$), continuity
+of $t\mapsto\tilde F(B(t))$ on the compact interval $[0,T]$ (from Proposition 5.4)
+and vanishing mesh $|\pi_n|\to0$ show that the straddling increment
+$\sum_{t_k^n<t<t_{k+1}^n}(\tilde F(B(t))-\tilde F(B(t_k^n)))$ (at most one term)
+tends to $0$ uniformly in $t\in[0,T]$. For the trapezoid errors, the smooth
+part vanishes by uniform continuity of $\nabla^2F_m$ and bounded quadratic
+variation. On the first interval $[0,t_1^n]$ ($b_0^n=x$, $b_1^n=B(t_1^n)$),
+continuity of $\tilde F(B(\cdot))$ at $t=0$ controls $\tilde F(b_1^n)-\tilde F(x)\to0$
+and finiteness of $G(x)$ controls $\langle G(x),b_1^n-x\rangle\to0$, while the
+right-endpoint gradient term $\langle G(b_1^n),b_1^n-x\rangle$ is controlled
+by a Taylor estimate based at the right endpoint $b_1^n$ (`tendsto_first_taylor`,
+using Theorem 2.1 and Lemma 2.2 at $b_1^n$), finiteness of the Hessian potential
+$\int|\nabla^2F(z)|\,\Phi_d(|z-x|)\,dz<\infty$ at the starting point $x$ (Lemma A.1),
+and the weighted right-endpoint convergence $|b_1^n-x|^2 M|\nabla^2F|(b_1^n)\to0$
+from Theorem 5.2 eq. (20) applied to $M|\nabla^2F|$ at $t=t_1^n\to0$. The
+remaining intervals $i\ge1$ are controlled by the remainder bounds of eq. (30)
+and Lemma C.1 along a deterministic subsequence. The paper instead proves
+$R_n(F,\cdot)\to\tfrac12\int\Delta F(B)$ and uses $\tau_n(t)$. Lemma C.1's
+left-endpoint sums also use the alternative truncation step instead of (39)–(40).
 
 **Other results.** Theorem 5.1 uses a direct covariation bound for $C^2_b$
 functions (`Main/Theorem51CovariationBound.lean`) instead of the total-variation
@@ -330,7 +344,7 @@ Relative to the paper, the formalization contributes:
 
 - the identification of the false second estimate of Theorem 2.1 in v2,
   now corrected in v3;
-- a second, independent proof of Theorem 5.2 (the novel proof), and a
+- a second, independent proof of Theorem 5.2 (an alternative proof developed for this formalization, whose novelty in the literature is unknown), and a
   machine-checked version of the authors' Appendix B argument;
 - a construction of the general local Itô integral with locality and a
   limit theorem that avoids martingale representation;

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T06:46:08Z",
+ "updated": "2026-12-18T10:20:34Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v3",
  "sorryCount": 0,
  "counts": {
@@ -48,7 +48,7 @@
    "label": "AppendixBDensity",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B density step tools, novel proof (subgoals)",
+   "paper": "Theorem 5.2 / App. B density step tools, alternative proof (subgoals)",
    "file": "WeakPathwiseIto/Appendix/AppendixBDensity.lean",
    "sorryCount": 0,
    "holes": [],
@@ -177,7 +177,7 @@
    "label": "AppendixBDomination",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B time integrals toward eq. (41), novel proof (subgoals)",
+   "paper": "Theorem 5.2 / App. B time integrals toward eq. (41), alternative proof (subgoals)",
    "file": "WeakPathwiseIto/Appendix/AppendixBDomination.lean",
    "sorryCount": 0,
    "holes": [],
@@ -209,7 +209,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, large values",
+   "paper": "subgoal of Theorem 5.2, alternative proof, large values",
    "parentGoal": "Appendix.AppendixBDomination",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBDomination.lean",
@@ -220,7 +220,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, large values): for levels `K_n ∈ (0, ∞)` with `∑_n K_n^{1-r} < ∞` and `∫_0^T P_s(G^r)(x) ds < ∞`, almost surely `∑_i k_i((G - K_n)^+) → 0`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, large values): for levels `K_n ∈ (0, ∞)` with `∑_n K_n^{1-r} < ∞` and `∫_0^T P_s(G^r)(x) ds < ∞`, almost surely `∑_i k_i((G - K_n)^+) → 0`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -240,7 +240,7 @@
     "Stochastic.BrownianIncrements::brownianIto.measurable_B"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.ae_tendsto_sum_heatMean_tsub — subgoal of Theorem 5.2, novel proof, large values (in Appendix.AppendixBDomination) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.ae_tendsto_sum_heatMean_tsub — subgoal of Theorem 5.2, alternative proof, large values (in Appendix.AppendixBDomination) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBDomination::appendix_B.lintegral_heatKernel_mul_add",
@@ -419,7 +419,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation of large values",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation of large values",
    "parentGoal": "Appendix.AppendixBDomination",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBDomination.lean",
@@ -430,7 +430,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation of large values): `(y - K)^+ ≤ K^{1-r} y^r` for `0 < K < ∞`, `r ≥ 1`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation of large values): `(y - K)^+ ≤ K^{1-r} y^r` for `0 < K < ∞`, `r ≥ 1`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -442,14 +442,14 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.tsub_le_rpow_mul_rpow — subgoal of Theorem 5.2, novel proof, truncation of large values (in Appendix.AppendixBDomination) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.tsub_le_rpow_mul_rpow — subgoal of Theorem 5.2, alternative proof, truncation of large values (in Appendix.AppendixBDomination) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBEq41",
    "label": "AppendixBEq41",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B eq. (41), novel proof",
+   "paper": "Theorem 5.2 / App. B eq. (41), alternative proof",
    "file": "WeakPathwiseIto/Appendix/AppendixBEq41.lean",
    "sorryCount": 0,
    "holes": [],
@@ -548,7 +548,7 @@
    "label": "AppendixBEq41Rewards",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B eq. (41) for the three rewards, novel proof",
+   "paper": "Theorem 5.2 / App. B eq. (41) for the three rewards, alternative proof",
    "file": "WeakPathwiseIto/Appendix/AppendixBEq41Rewards.lean",
    "sorryCount": 0,
    "holes": [],
@@ -980,7 +980,7 @@
    "label": "AppendixBFluctuation",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B fluctuations, novel proof (subgoals)",
+   "paper": "Theorem 5.2 / App. B fluctuations, alternative proof (subgoals)",
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
    "sorryCount": 0,
    "holes": [],
@@ -1026,7 +1026,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1037,7 +1037,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1053,7 +1053,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.abs_fluct_le_one — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.abs_fluct_le_one — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.ae_tendsto_sum_reward_sub_truncMean",
@@ -1061,7 +1061,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, replaces eqs. (39",
+   "paper": "subgoal of Theorem 5.2, alternative proof, replaces eqs. (39",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1072,7 +1072,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, replaces eqs. (39)-(40)): let `1 ≤ r ≤ 2` and suppose `∑_n ∑_i E_x Y_i^r < ∞` (this is eq. (38) combined with eq. (16)). Then for every choice of sets `S_n` of intervals, almost surely `∑_{i ∈ S_n} Y_i - ∑_{i ∈ S_n} m_i → 0`, where `m_i = E_x[min(Y_i, 1) | 𝓕_{t_i}]` is computed against the Gaussian increment law (`truncMean`). No martingale moment inequality is used: the truncated fluctuations are orthogonal in `L²` and the excess `Y_i - min(Y_i, 1) ≤ Y_i^r`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, replaces eqs. (39)-(40)): let `1 ≤ r ≤ 2` and suppose `∑_n ∑_i E_x Y_i^r < ∞` (this is eq. (38) combined with eq. (16)). Then for every choice of sets `S_n` of intervals, almost surely `∑_{i ∈ S_n} Y_i - ∑_{i ∈ S_n} m_i → 0`, where `m_i = E_x[min(Y_i, 1) | 𝓕_{t_i}]` is computed against the Gaussian increment law (`truncMean`). No martingale moment inequality is used: the truncated fluctuations are orthogonal in `L²` and the excess `Y_i - min(Y_i, 1) ≤ Y_i^r`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1093,7 +1093,7 @@
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.ae_tendsto_sum_reward_sub_truncMean — subgoal of Theorem 5.2, novel proof, replaces eqs. (39 (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.ae_tendsto_sum_reward_sub_truncMean — subgoal of Theorem 5.2, alternative proof, replaces eqs. (39 (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.integral_fluct_mul_fluct",
@@ -1101,7 +1101,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, orthogonality",
+   "paper": "subgoal of Theorem 5.2, alternative proof, orthogonality",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1112,7 +1112,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, orthogonality): for `i < j` the truncated fluctuations are orthogonal, `E_x[D_i D_j] = 0` (independence of `Δ_j B` from `𝓕_{t_j}`).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, orthogonality): for `i < j` the truncated fluctuations are orthogonal, `E_x[D_i D_j] = 0` (independence of `Δ_j B` from `𝓕_{t_j}`).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1133,7 +1133,7 @@
     "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.integral_fluct_mul_fluct — subgoal of Theorem 5.2, novel proof, orthogonality (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.integral_fluct_mul_fluct — subgoal of Theorem 5.2, alternative proof, orthogonality (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.integral_past_increment",
@@ -1178,7 +1178,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, orthogonality",
+   "paper": "subgoal of Theorem 5.2, alternative proof, orthogonality",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1189,7 +1189,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, orthogonality): for any set `S` of intervals, `E_x (∑_{i ∈ S} D_i)^2 = ∑_{i ∈ S} E_x D_i^2`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, orthogonality): for any set `S` of intervals, `E_x (∑_{i ∈ S} D_i)^2 = ∑_{i ∈ S} E_x D_i^2`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1205,7 +1205,7 @@
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.integral_sq_sum_fluct — subgoal of Theorem 5.2, novel proof, orthogonality (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.integral_sq_sum_fluct — subgoal of Theorem 5.2, alternative proof, orthogonality (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.integral_truncReward_mem",
@@ -1213,7 +1213,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1224,7 +1224,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation): the conditional mean of the truncated reward lies in `[0, 1]`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation): the conditional mean of the truncated reward lies in `[0, 1]`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1239,7 +1239,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.integral_truncReward_mem — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.integral_truncReward_mem — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.isProbabilityMeasure_incLaw",
@@ -1281,7 +1281,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, second moments",
+   "paper": "subgoal of Theorem 5.2, alternative proof, second moments",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1292,7 +1292,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, second moments): `E_x D_i^2 ≤ 2 E_x min(Y_i, 1)^2`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, second moments): `E_x D_i^2 ≤ 2 E_x min(Y_i, 1)^2`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1311,7 +1311,7 @@
     "Stochastic.BrownianIncrements::brownianIto.measurable_B"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.lintegral_fluct_sq_le — subgoal of Theorem 5.2, novel proof, second moments (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.lintegral_fluct_sq_le — subgoal of Theorem 5.2, alternative proof, second moments (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.measurable_fluct",
@@ -1319,7 +1319,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1330,7 +1330,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1344,7 +1344,7 @@
     "Main.ItoL2Theory::itoL2.naturalSigma_le"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.measurable_fluct — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.measurable_fluct — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.measurable_fluct_naturalSigma",
@@ -1352,7 +1352,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1363,7 +1363,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1378,7 +1378,7 @@
     "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.measurable_fluct_naturalSigma — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.measurable_fluct_naturalSigma — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.measurable_reward",
@@ -1418,7 +1418,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1429,7 +1429,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1443,7 +1443,7 @@
     "Main.ItoL2Theory::itoL2.measurable_B_naturalSigma"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.measurable_truncMean_naturalSigma — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.measurable_truncMean_naturalSigma — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.measurable_truncReward",
@@ -1451,7 +1451,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1462,7 +1462,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1474,7 +1474,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.measurable_truncReward — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.measurable_truncReward — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.min_one_sq_le_rpow",
@@ -1482,7 +1482,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1493,7 +1493,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation): `min(y, 1)^2 ≤ y^r` for `r ≤ 2`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation): `min(y, 1)^2 ≤ y^r` for `r ≤ 2`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1505,7 +1505,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.min_one_sq_le_rpow — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.min_one_sq_le_rpow — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.ofReal_sq_integral_truncReward_le",
@@ -1513,7 +1513,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, Jensen",
+   "paper": "subgoal of Theorem 5.2, alternative proof, Jensen",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1524,7 +1524,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, Jensen): `(∫ f p_τ)^2 ≤ ∫ f^2 p_τ` for the truncated reward.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, Jensen): `(∫ f p_τ)^2 ≤ ∫ f^2 p_τ` for the truncated reward.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1541,7 +1541,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.ofReal_sq_integral_truncReward_le — subgoal of Theorem 5.2, novel proof, Jensen (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.ofReal_sq_integral_truncReward_le — subgoal of Theorem 5.2, alternative proof, Jensen (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.sub_min_one_le_rpow",
@@ -1549,7 +1549,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1560,7 +1560,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation): `y - min(y, 1) ≤ y^r` for `r ≥ 1`.",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation): `y - min(y, 1) ≤ y^r` for `r ≥ 1`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1572,7 +1572,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.sub_min_one_le_rpow — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.sub_min_one_le_rpow — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.truncMean_le_one",
@@ -1580,7 +1580,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1591,7 +1591,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1606,7 +1606,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.truncMean_le_one — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.truncMean_le_one — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.truncMean_nonneg",
@@ -1614,7 +1614,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1625,7 +1625,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1638,7 +1638,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.truncMean_nonneg — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.truncMean_nonneg — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.truncReward_le_one",
@@ -1646,7 +1646,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1657,7 +1657,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1669,7 +1669,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.truncReward_le_one — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.truncReward_le_one — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBFluctuation::appendix_B.truncReward_nonneg",
@@ -1677,7 +1677,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, novel proof, truncation",
+   "paper": "subgoal of Theorem 5.2, alternative proof, truncation",
    "parentGoal": "Appendix.AppendixBFluctuation",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBFluctuation.lean",
@@ -1688,7 +1688,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, novel proof, truncation).",
+   "doc": "**Subgoal** (Theorem 5.2, alternative proof, truncation).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -1700,7 +1700,7 @@
     "Appendix.BrownianQuadraticVariation"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.truncReward_nonneg — subgoal of Theorem 5.2, novel proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.truncReward_nonneg — subgoal of Theorem 5.2, alternative proof, truncation (in Appendix.AppendixBFluctuation) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBGaussian",
@@ -1876,7 +1876,7 @@
    "label": "AppendixBLocal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B localization to L^p_loc and eq. (18), novel proof",
+   "paper": "Theorem 5.2 / App. B localization to L^p_loc and eq. (18), alternative proof",
    "file": "WeakPathwiseIto/Appendix/AppendixBLocal.lean",
    "sorryCount": 0,
    "holes": [],
@@ -1971,7 +1971,7 @@
    "label": "AppendixBLr",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+   "paper": "Theorem 5.2 / App. B the three sums for h in L^r, alternative proof",
    "file": "WeakPathwiseIto/Appendix/AppendixBLr.lean",
    "sorryCount": 0,
    "holes": [],
@@ -2003,7 +2003,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof",
    "parentGoal": "Appendix.AppendixBLr",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBLr.lean",
@@ -2027,7 +2027,7 @@
     "Occupation.DiscreteOccupationDensity::discreteOccupationDensity.piece_nonneg"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.abs_integral_mul_piece_sub_le' — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.abs_integral_mul_piece_sub_le' — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBLr::appendix_B.abs_intervalIntegral_sub_le",
@@ -2035,7 +2035,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof",
    "parentGoal": "Appendix.AppendixBLr",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBLr.lean",
@@ -2057,7 +2057,7 @@
     "Appendix.AppendixBDensity"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.abs_intervalIntegral_sub_le — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.abs_intervalIntegral_sub_le — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBLr::appendix_B.abs_mul_sub_mul_le",
@@ -2065,7 +2065,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof",
    "parentGoal": "Appendix.AppendixBLr",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBLr.lean",
@@ -2087,7 +2087,7 @@
     "Appendix.AppendixBDensity"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.abs_mul_sub_mul_le — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.abs_mul_sub_mul_le — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBLr::appendix_B.abs_sum_filter_sub_le",
@@ -2170,7 +2170,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, Appendix B, density step: the three convergences for h in L^r). For 1 < r <= 2, mesh summability (16) with exponent r and h in L^r Borel, there is a polar set E such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the occupation sums of |h| are eventually finite, and, uniformly in t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (novel proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41).",
+   "doc": "**Subgoal** (Theorem 5.2, Appendix B, density step: the three convergences for h in L^r). For 1 < r <= 2, mesh summability (16) with exponent r and h in L^r Borel, there is a polar set E such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the occupation sums of |h| are eventually finite, and, uniformly in t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (alternative proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -2203,7 +2203,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof",
+   "paper": "subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof",
    "parentGoal": "Appendix.AppendixBLr",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBLr.lean",
@@ -2227,7 +2227,7 @@
     "Occupation.DiscreteOccupationDensity::discreteOccupationDensity.piece_nonneg"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.integrable_mul_piece — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.integrable_mul_piece — subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof (in Appendix.AppendixBLr) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBLr::appendix_B.lintegral_enorm_rpow_ne_top",
@@ -3562,7 +3562,7 @@
    "label": "AppendixBSmoothSums",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B the three sums for continuous h, novel proof",
+   "paper": "Theorem 5.2 / App. B the three sums for continuous h, alternative proof",
    "file": "WeakPathwiseIto/Appendix/AppendixBSmoothSums.lean",
    "sorryCount": 0,
    "holes": [],
@@ -3702,7 +3702,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2 / App. B the three sums for continuous h, novel proof",
+   "paper": "subgoal of Theorem 5.2 / App. B the three sums for continuous h, alternative proof",
    "parentGoal": "Appendix.AppendixBSmoothSums",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBSmoothSums.lean",
@@ -3726,7 +3726,7 @@
     "Main.MeshSummability"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.norm_sq_eq_sum_inner — subgoal of Theorem 5.2 / App. B the three sums for continuous h, novel proof (in Appendix.AppendixBSmoothSums) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.norm_sq_eq_sum_inner — subgoal of Theorem 5.2 / App. B the three sums for continuous h, alternative proof (in Appendix.AppendixBSmoothSums) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBSmoothSums::appendix_B.norm_sub_right_le_of_mem",
@@ -4151,7 +4151,7 @@
    "label": "AppendixBTimeFluct",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), novel proof (subgoals)",
+   "paper": "Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), alternative proof (subgoals)",
    "file": "WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean",
    "sorryCount": 0,
    "holes": [],
@@ -4231,7 +4231,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G",
+   "paper": "subgoal of Theorem 5.2, Appendix B, alternative proof: `∑_i k_i(G",
    "parentGoal": "Appendix.AppendixBTimeFluct",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean",
@@ -4242,7 +4242,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G)` is asymptotically dominated by the occupation integral). Let `1 ≤ r ≤ 2`, truncation levels `K_n ∈ (0, ∞)` with `∑_n K_n^{1-r} < ∞` and `∑_n |π_n| K_n^{2-r} < ∞`, and `∫_0^T P_s(G^r)(x) ds < ∞`. Then `P_x`-a.s. `limsup_n ∑_i k_i(G) ≤ ∫_0^T G(B(s)) ds`.",
+   "doc": "**Subgoal** (Theorem 5.2, Appendix B, alternative proof: `∑_i k_i(G)` is asymptotically dominated by the occupation integral). Let `1 ≤ r ≤ 2`, truncation levels `K_n ∈ (0, ∞)` with `∑_n K_n^{1-r} < ∞` and `∑_n |π_n| K_n^{2-r} < ∞`, and `∫_0^T P_s(G^r)(x) ds < ∞`. Then `P_x`-a.s. `limsup_n ∑_i k_i(G) ≤ ∫_0^T G(B(s)) ds`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4260,7 +4260,7 @@
     "Appendix.AppendixBTimeFluct::appendix_B.timeIntegral_le"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.ae_limsup_sum_heatMean_le — subgoal of Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.ae_limsup_sum_heatMean_le — subgoal of Theorem 5.2, Appendix B, alternative proof: `∑_i k_i(G (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBTimeFluct::appendix_B.ae_tendsto_sum_timeFluct_min",
@@ -4268,7 +4268,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral comparison",
+   "paper": "subgoal of Theorem 5.2, Appendix B, alternative proof, bounded part of the time-integral comparison",
    "parentGoal": "Appendix.AppendixBTimeFluct",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean",
@@ -4279,7 +4279,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral comparison): truncate `G` at levels `K_n < ∞` with `∑_n |π_n| K_n^{2-r} < ∞` (e.g. `K_n = |π_n|^{-1}` under eq. (16)). If `∫_0^T P_s(G^r)(x) ds < ∞`, then `P_x`-a.s. `∑_i (k_i(G ∧ K_n) - V_i(G ∧ K_n)) → 0`.",
+   "doc": "**Subgoal** (Theorem 5.2, Appendix B, alternative proof, bounded part of the time-integral comparison): truncate `G` at levels `K_n < ∞` with `∑_n |π_n| K_n^{2-r} < ∞` (e.g. `K_n = |π_n|^{-1}` under eq. (16)). If `∫_0^T P_s(G^r)(x) ds < ∞`, then `P_x`-a.s. `∑_i (k_i(G ∧ K_n) - V_i(G ∧ K_n)) → 0`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4294,7 +4294,7 @@
     "Appendix.BrownianQuadraticVariation::appendix_B.ae_tendsto_zero_of_tsum_lintegral_lt_top"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.ae_tendsto_sum_timeFluct_min — subgoal of Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral comparison (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.ae_tendsto_sum_timeFluct_min — subgoal of Theorem 5.2, Appendix B, alternative proof, bounded part of the time-integral comparison (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBTimeFluct::appendix_B.heatMean_add",
@@ -4577,7 +4577,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Theorem 5.2, Appendix B, novel proof",
+   "paper": "subgoal of Theorem 5.2, Appendix B, alternative proof",
    "parentGoal": "Appendix.AppendixBTimeFluct",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean",
@@ -4588,7 +4588,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2, Appendix B, novel proof): for `0 ≤ G ≤ K < ∞`, `E(∑_i D_i)² ≤ |π| ∫_0^T P_s(G²)(x) ds` (orthogonality, `E D_i² ≤ E V_i²`, Cauchy–Schwarz).",
+   "doc": "**Subgoal** (Theorem 5.2, Appendix B, alternative proof): for `0 ≤ G ≤ K < ∞`, `E(∑_i D_i)² ≤ |π| ∫_0^T P_s(G²)(x) ds` (orthogonality, `E D_i² ≤ E V_i²`, Cauchy–Schwarz).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -4610,7 +4610,7 @@
     "Bessel.WienerLawExists::CanonicalWienerSpace.isProbabilityMeasure_P"
    ],
    "blockers": [],
-   "detail": "proved: appendix_B.lintegral_sq_sum_timeFluct_le — subgoal of Theorem 5.2, Appendix B, novel proof (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: appendix_B.lintegral_sq_sum_timeFluct_le — subgoal of Theorem 5.2, Appendix B, alternative proof (in Appendix.AppendixBTimeFluct) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.AppendixBTimeFluct::appendix_B.lintegral_timeIntegral_sq_le",
@@ -7190,7 +7190,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma C.1, martingale step, novel route",
+   "paper": "subgoal of Lemma C.1, martingale step, alternative route",
    "parentGoal": "Appendix.LemmaC1",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaC1.lean",
@@ -7201,7 +7201,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma C.1, martingale step, novel route): for `1 ≤ r ≤ 2`, `π` with eq. (16), `M₂ < ∞` and `g ∈ L^r` Borel, outside a polar set, almost surely `∑_{i ≥ 1} |Δ_i B|² |g(b_i)| - ∑_{i ≥ 1} m_i → 0` (`m_i` the truncated conditional means). The moment sum `∑_n ∑_i E_x Y_i^r` is bounded as in the paper (`Δt_i ≤ M₂ Δt_{i-1}` and eq. (38) for the right-endpoint time rewards), but the martingale moment inequality is replaced by the truncation and `L²`-orthogonality argument of the novel proof of Theorem 5.2 (`ae_tendsto_sum_reward_sub_truncMean`).",
+   "doc": "**Subgoal** (Lemma C.1, martingale step, alternative route): for `1 ≤ r ≤ 2`, `π` with eq. (16), `M₂ < ∞` and `g ∈ L^r` Borel, outside a polar set, almost surely `∑_{i ≥ 1} |Δ_i B|² |g(b_i)| - ∑_{i ≥ 1} m_i → 0` (`m_i` the truncated conditional means). The moment sum `∑_n ∑_i E_x Y_i^r` is bounded as in the paper (`Δt_i ≤ M₂ Δt_{i-1}` and eq. (38) for the right-endpoint time rewards), but the martingale moment inequality is replaced by the truncation and `L²`-orthogonality argument of the alternative proof of Theorem 5.2 (`ae_tendsto_sum_reward_sub_truncMean`).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -7239,7 +7239,7 @@
     "Main.Theorem52"
    ],
    "blockers": [],
-   "detail": "proved: lemma_C_1.exists_polar_ae_tendsto_fluct — subgoal of Lemma C.1, martingale step, novel route (in Appendix.LemmaC1) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_C_1.exists_polar_ae_tendsto_fluct — subgoal of Lemma C.1, martingale step, alternative route (in Appendix.LemmaC1) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaC1::lemma_C_1.heatSemigroup_one",
@@ -18291,7 +18291,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence \"polar\" in the paper's sense is the same as \"contained in a Borel polar set\" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact wording ([Fuk93] = LNM 1563, pp. 21–53) is not yet checked: the source is not in `sources/`. Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ` (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths `θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and `ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all `x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes.",
+   "doc": "**Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence \"polar\" in the paper's sense is the same as \"contained in a Borel polar set\" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact wording ([Fuk93] = LNM 1563, pp. 21–53) is checked against the printed text (pp. 24–25). Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ` (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths `θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and `ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all `x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -36840,7 +36840,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Proposition 5.5, eq. (direct-covariation), under M₂ < ∞ (Remark 5.6) and given continuity of F(B(·))). Under the hypotheses of Corollary 5.3, with M₂ < ∞ and a finite-valued representative G of ∇F agreeing with the precise representative at Lebesgue points, there is a polar set E such that for x ∉ E, P_x-a.s., if t ↦ F(B(t)) is continuous on [0, T] then C_n → [∇F(B), B]_π and S_n → ∫_0^· ∇F(B) d^π B uniformly on [0, T] (eq. (direct-integral), by the trapezoid decomposition S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors), Theorem 5.1 and the continuity of F(B(·))). The continuity of F(B(·)) is what the paper takes from eq. (weak-Brownian-Ito) of Proposition 5.4; it is used only for the first interval (F(b_1^n) → F(x)).",
+   "doc": "**Subgoal** (Proposition 5.5, eq. (direct-covariation), under M₂ < ∞ (Remark 5.6) and given continuity of F(B(·))). Under the hypotheses of Corollary 5.3, with M₂ < ∞ and a finite-valued representative G of ∇F agreeing with the precise representative at Lebesgue points, there is a polar set E such that for x ∉ E, P_x-a.s., if t ↦ F(B(t)) is continuous on [0, T] then C_n → [∇F(B), B]_π and S_n → ∫_0^· ∇F(B) d^π B uniformly on [0, T] (eq. (direct-integral), by the trapezoid decomposition S_n = F(B(τ_n t)) - F(x) - ½ C_n - ∑ (trapezoid errors), Theorem 5.1 and the continuity of F(B(·))). Continuity of F(B(·)) on [0, T] (supplied by Proposition 5.4) controls both the straddling interval t_k < t < t_{k+1} uniformly in t (`tendstoUniformlyOn_straddle`) and the function increment F(b_1^n) → F(x) on the first interval; the right-endpoint gradient term ⟨G(b_1^n), b_1^n - x⟩ in the first trapezoid error is controlled by the right-endpoint Taylor estimate (`tendsto_first_taylor`), finiteness of the Hessian potential at x (Lemma A.1), and Theorem 5.2 eq. (20) applied to M|∇²F|.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -40744,7 +40744,7 @@
    "label": "Theorem52",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "Theorem 5.2 (v3, eqs. (17)-(20)), novel proof",
+   "paper": "Theorem 5.2 (v3, eqs. (17)-(20)), alternative proof",
    "file": "WeakPathwiseIto/Main/Theorem52.lean",
    "sorryCount": 0,
    "holes": [],
@@ -40779,7 +40779,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.2 from eq. (41)): the conclusion of Theorem 5.2 (eqs. (17)–(20)) follows from eq. (41) in the form `Eq41Statement d T` by the density step and the localization of Appendix B (shared by the novel proof `theorem_5_2` and the original authors' proof `theorem_5_2_original`).",
+   "doc": "**Subgoal** (Theorem 5.2 from eq. (41)): the conclusion of Theorem 5.2 (eqs. (17)–(20)) follows from eq. (41) in the form `Eq41Statement d T` by the density step and the localization of Appendix B (shared by the alternative proof `theorem_5_2` and the original authors' proof `theorem_5_2_original`).",
    "axioms": [
     "propext",
     "Classical.choice",

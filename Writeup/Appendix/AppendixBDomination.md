@@ -1,4 +1,4 @@
-# Novel proof: time integrals along the partition
+# Alternative proof: time integrals along the partition
 
 @import "AppendixBDomination_math.txt" {code_block=false}
 

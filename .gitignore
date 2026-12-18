@@ -28,3 +28,6 @@ arxiv_with_code.md
 lean-listings/
 figures/
 Writeup/_lean_extract.json
+
+# Local third-party reference copies (not redistributed)
+sources/

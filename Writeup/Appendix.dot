@@ -13,11 +13,11 @@ digraph Appendix {
   "Appendix/AppendixBMoments" [label="One-step moment bounds (eq.\n(36))", URL="Appendix/AppendixBMoments.md", tooltip="WeakPathwiseIto/Appendix/AppendixBMoments.lean"];
   "Appendix/AppendixBSums" [label="Summed moment bounds (eqs.\n(37)–(38))", URL="Appendix/AppendixBSums.md", tooltip="WeakPathwiseIto/Appendix/AppendixBSums.lean"];
   "Appendix/BrownianQuadraticVariation" [label="Brownian quadratic variation\nunder summable meshes", URL="Appendix/BrownianQuadraticVariation.md", tooltip="WeakPathwiseIto/Appendix/BrownianQuadraticVariation.lean"];
-  "Appendix/AppendixBFluctuation" [label="Novel proof: the fluctuation\nstep (in place of (39)–(40))", URL="Appendix/AppendixBFluctuation.md", tooltip="WeakPathwiseIto/Appendix/AppendixBFluctuation.lean"];
-  "Appendix/AppendixBDomination" [label="Novel proof: time integrals\nalong the partition", URL="Appendix/AppendixBDomination.md", tooltip="WeakPathwiseIto/Appendix/AppendixBDomination.lean"];
-  "Appendix/AppendixBTimeFluct" [label="Novel proof: fluctuation of\ntime integrals", URL="Appendix/AppendixBTimeFluct.md", tooltip="WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean"];
+  "Appendix/AppendixBFluctuation" [label="Alternative proof: the\nfluctuation step (in place\nof (39)–(40))", URL="Appendix/AppendixBFluctuation.md", tooltip="WeakPathwiseIto/Appendix/AppendixBFluctuation.lean"];
+  "Appendix/AppendixBDomination" [label="Alternative proof: time\nintegrals along the\npartition", URL="Appendix/AppendixBDomination.md", tooltip="WeakPathwiseIto/Appendix/AppendixBDomination.lean"];
+  "Appendix/AppendixBTimeFluct" [label="Alternative proof:\nfluctuation of time\nintegrals", URL="Appendix/AppendixBTimeFluct.md", tooltip="WeakPathwiseIto/Appendix/AppendixBTimeFluct.lean"];
   "Appendix/SemigroupMaximal" [label="The semigroup–maximal\nestimate (35)", URL="Appendix/SemigroupMaximal.md", tooltip="WeakPathwiseIto/Appendix/SemigroupMaximal.lean"];
-  "Appendix/AppendixBEq41" [label="Novel proof: the domination\n(41)", URL="Appendix/AppendixBEq41.md", tooltip="WeakPathwiseIto/Appendix/AppendixBEq41.lean"];
+  "Appendix/AppendixBEq41" [label="Alternative proof: the\ndomination (41)", URL="Appendix/AppendixBEq41.md", tooltip="WeakPathwiseIto/Appendix/AppendixBEq41.lean"];
   "Appendix/LemmaA1Steps" [label="Lemma A.1: proof steps", URL="Appendix/LemmaA1Steps.md", tooltip="WeakPathwiseIto/Appendix/LemmaA1Steps.lean"];
   "Appendix/LemmaA1" [label="Lemma A.1", URL="Appendix/LemmaA1.md", tooltip="WeakPathwiseIto/Appendix/LemmaA1.lean"];
   "Appendix/AppendixBEq41Rewards" [label="The domination (41) for the\nthree interval rewards", URL="Appendix/AppendixBEq41Rewards.md", tooltip="WeakPathwiseIto/Appendix/AppendixBEq41Rewards.lean"];

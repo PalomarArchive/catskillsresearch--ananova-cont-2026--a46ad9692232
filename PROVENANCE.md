@@ -113,6 +113,20 @@ must live in `scripts/`; they are byte-for-byte copies of
 | `scripts/palomar_preflight.sh` | `catskillsresearch/palomar-preflight` `examples/project-wrapper.sh` at `cd89b1336ad1f189f44dd6facd2634ce8a9a4447`, and lyasoff2016 `scripts/palomar_preflight.sh` at `3376bd2b8c18cab4322ca5b1db46d7fc477eed1a` |
 | `AGENTS.md`, `README.md`, `NOTICE`, `COMPARATOR.md`, `formalization.yaml`, `.gitignore` | Structure of the xodarev2026 files at `0e1f1f3b0739fdf472511da2207599ab11085660`; content rewritten for this paper |
 
-## Literature followed for proofs
+## Literature cited (not bundled)
 
-- B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf> — Theorems 1–3 and Lemmas 2–3, followed for Theorem 2.1, Lemma 2.2 and Theorem 2.3 (cited by the paper as [BH93]). Kept locally at `sources/BojarskiHajlasz1993.pdf` (git-ignored, not redistributed).
+No copies of third-party publications are bundled in this repository snapshot.
+Both arXiv:2608.07365v2 and arXiv:2608.07365v3 are distributed by arXiv under the
+arXiv.org perpetual, non-exclusive license to distribute
+(<http://arxiv.org/licenses/nonexclusive-distrib/1.0/>), which grants distribution
+rights to arXiv rather than third-party archival redistribution, and the cited
+journal articles and book draft are copyrighted works. All cited publications are
+therefore referenced by URL, arXiv identifier, or DOI only:
+
+- Anna Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable functions*, arXiv:2608.07365v3, <https://arxiv.org/abs/2608.07365v3> (earlier version v2: <https://arxiv.org/abs/2608.07365v2>).
+- B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf> — Theorems 1–3 and Lemmas 2–3, followed for Theorem 2.1, Lemma 2.2 and Theorem 2.3 (cited by the paper as [BH93]).
+- D. R. Adams, N. G. Meyers and W. P. Ziemer, *Bessel potentials. Inclusion relations among classes of exceptional sets*, Indiana Univ. Math. J. 22 (1973), 873–905.
+- D. R. Adams, *On the existence of capacitary strong type estimates in R^n*, Pacific J. Math. 52 (1974), 1–5.
+- N. G. Meyers, *A theory of capacities for potentials of functions in Lebesgue classes*, Math. Scand. 26 (1970), 255–292.
+- M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms*, Lecture Notes in Mathematics 1563, Springer (1993), 21–53.
+- P. Mörters and Y. Peres, *Brownian Motion*, draft of 25 May 2008, Theorem 8.23 (adapted in `Bessel/SecondMoment.lean`).

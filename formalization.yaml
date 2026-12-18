@@ -16,8 +16,9 @@ project:
     pathwise integral and covariation and the change-of-variable formula (Theorem 5.1);
     for Brownian motion under the mesh summability condition (16), convergence of the
     discrete weighted occupation measures against L^p_loc functions outside a polar set
-    of starting points (Theorem 5.2, proved twice: a novel truncation / Borel–Cantelli
-    proof and the original authors' Appendix B martingale proof), the Sobolev trace
+    of starting points (Theorem 5.2, proved twice: an alternative truncation / Borel–Cantelli
+    proof developed for this formalization (whose novelty in the literature is unknown)
+    and the original authors' Appendix B martingale proof), the Sobolev trace
     W^{2,p} ∩ W^{2,1} ⊂ W^2_{B,π} almost surely (Corollary 5.3), the identification of
     the pathwise integral with the Itô integral and of the covariation with the time
     integral of the weak Laplacian (Proposition 5.4), and, for balanced partitions, the
@@ -84,7 +85,7 @@ sources:
     relationship: background
     note: >-
       Followed for Theorems 2.1 and 2.3, Lemma 2.2 and the precise representative
-      (cited by the paper as [BH93]). Local copy at sources/BojarskiHajlasz1993.pdf.
+      (cited by the paper as [BH93]).
   - title: Bessel potentials. Inclusion relations among classes of exceptional sets
     authors:
       - David R. Adams
@@ -97,8 +98,7 @@ sources:
     pages: 873–905
     relationship: background
     note: >-
-      Cited in connection with Bessel capacities. Local copy at
-      sources/ADAMS-BesselPotentialsInclusion-1973.pdf.
+      Cited in connection with Bessel capacities.
   - title: On the existence of capacitary strong type estimates in R^n
     authors:
       - David R. Adams
@@ -108,7 +108,7 @@ sources:
     volume: '52'
     pages: 1–5
     relationship: background
-    note: Cited in connection with Bessel capacities. Local copy at sources/adams1974.pdf.
+    note: Cited in connection with Bessel capacities.
   - title: A theory of capacities for potentials of functions in Lebesgue classes
     authors:
       - Norman G. Meyers
@@ -120,7 +120,6 @@ sources:
     relationship: background
     note: >-
       Used for the equilibrium measure and the B_{1,2}–B_{2,1} comparison.
-      Local copy at sources/meyers1970.pdf.
   - title: >-
       Two topics related to Dirichlet forms: quasi everywhere convergences and
       additive functionals
@@ -135,7 +134,6 @@ sources:
     note: >-
       Cited by the paper for Definition 2.8 and “polar iff (1,2)-polar”; checked
       against the printed text (the reference does not contain that equivalence).
-      Local copy at sources/fukushima1993.pdf.
   - title: Brownian Motion
     authors:
       - Peter Mörters
@@ -145,7 +143,6 @@ sources:
     relationship: background
     note: >-
       Draft of 25 May 2008. Theorem 8.23 is adapted in Bessel/SecondMoment.lean.
-      Local copy at sources/bmbook.pdf.
 
 automation:
   methods:
@@ -176,8 +173,8 @@ status:
     Corollary 3.2; Lemma 4.2, Definition 4.3 (subspace claim) and Remarks 4.4 and 4.5;
     Theorems 5.1 and 5.2, Corollary 5.3, Propositions 5.4 and 5.5 and Remark 5.6;
     Lemmas A.1, A.2 and C.1 and the Appendix B estimates (35)–(41). Theorem 5.2 has two
-    proofs with the same statement: theorem_5_2 (a novel proof by truncation, Chebyshev
-    and Borel–Cantelli) and theorem_5_2_original (the original authors' Appendix B
+    proofs with the same statement: theorem_5_2 (an alternative proof developed for this formalization by truncation,
+    Chebyshev and Borel–Cantelli; its novelty in the literature is unknown) and theorem_5_2_original (the original authors' Appendix B
     argument: martingale moment inequality and Doob's L^r maximal inequality). The v2
     results that v3 removed or renumbered (v2 Proposition 5.3, Remark 5.4, Assumption 2,
     Lemmas B.1 and B.2) are no longer stated; v2 Lemma B.1 is v3 Lemma A.1. The
@@ -189,7 +186,7 @@ status:
     Unfinished (`sorry`) declarations were removed from vendored BrownianMotion on
     2026-12-02 (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The
     Lake dependency carleson still contains unfinished proofs in modules this project does
-    not import. Packaging follows the Challenge / Solution / comparator.json pattern. The
+    not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. No copies of third-party publications are bundled in this snapshot. The
     informal proof account is the writeup WeakPathwiseIto.pdf (sources in Writeup/), revised
     to v3, which also records the modelling choices (the Bojarski–Hajłasz form of the second
     estimate of Theorem 2.1; F evaluated through its precise representative in Theorem 5.1,
@@ -244,7 +241,7 @@ status:
     paper_ref: Theorem 5.2
     kind: statement
     note: >-
-      eqs. (17)–(20); novel proof (truncation, Chebyshev, Borel–Cantelli). The statement
+      eqs. (17)–(20); alternative proof developed for this formalization (truncation, Chebyshev, Borel–Cantelli; novelty in the literature unknown). The statement
       matches Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers
       a BDG-free route which is shorter because it
       builds on existing Mathlib results.

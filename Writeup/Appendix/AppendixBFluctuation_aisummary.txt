@@ -1,1 +1,1 @@
-**Novel proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`.
+**Alternative proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`.

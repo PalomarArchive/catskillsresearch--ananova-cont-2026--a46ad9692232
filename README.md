@@ -41,13 +41,12 @@ Toolchain: Lean `v4.36.0-rc1` (see `lean-toolchain`), Mathlib pin in `lakefile.t
 
 | Path | Content |
 |------|---------|
-| `sources/` | Source paper and evidence-chain PDFs |
 | `WeakPathwiseIto/Basic/` | `ℝ^d`, partitions, `C^k_b`, Hessian, oscillation |
 | `WeakPathwiseIto/Sobolev/` | §2.1: weak derivatives, `W^{k,p}`, `W^{2+s,p}`, precise representatives, maximal functions; Thm 2.1, Lemma 2.2, Thm 2.3 |
 | `WeakPathwiseIto/Bessel/` | §2.2: Bessel kernel / space / capacity, Wiener space, polar sets; Thm 2.6, Thm 2.9 |
 | `WeakPathwiseIto/Smooth/` | §3: quadratic variation along partitions, Föllmer integral, covariation; Prop 3.1, Cor 3.2 |
 | `WeakPathwiseIto/Occupation/` | §4: discrete occupation densities, seminorm, `𝓦²_{ω,π}` (Def 4.3); Lemma 4.2, Remarks 4.4–4.5 |
-| `WeakPathwiseIto/Main/` | §5: weak pathwise integral and covariation, mesh summability (16), Assumption 1; Thm 5.1, Thm 5.2 (novel and original proofs), Cor 5.3, Prop 5.4, Prop 5.5, Remark 5.6 |
+| `WeakPathwiseIto/Main/` | §5: weak pathwise integral and covariation, mesh summability (16), Assumption 1; Thm 5.1, Thm 5.2 (alternative and original proofs), Cor 5.3, Prop 5.4, Prop 5.5, Remark 5.6 |
 | `WeakPathwiseIto/Stochastic/` | Brownian increments and law, general local Itô integral, Doob L^r, von Bahr–Esseen (infrastructure for Prop 5.4 and the original proof of Thm 5.2) |
 | `WeakPathwiseIto/Appendix/` | Lemmas A.1, A.2 and C.1, and the Appendix B estimates (35)–(41) |
 | `WeakPathwiseItoComparator/` | Palomar Challenge (generated) and Solution |
@@ -90,7 +89,7 @@ and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 |------|------|
 | [`WeakPathwiseItoComparator/Challenge.lean`](WeakPathwiseItoComparator/Challenge.lean) | statement of record: one self-contained Mathlib-only file (the definitions the statements reach, then the compared theorems with `sorry`; `python3 scripts/gen_challenge.py`) |
 | [`WeakPathwiseItoComparator/Solution.lean`](WeakPathwiseItoComparator/Solution.lean) | Imports the library |
-| [`comparator.json`](comparator.json) | Compared theorems (Theorem 5.1, Theorem 5.2 in both proofs, Corollary 5.3, Propositions 5.4 and 5.5) |
+| [`comparator.json`](comparator.json) | Compared theorems: Theorem 5.1's change-of-variable identity and the existence and independence of the two limits (`theorem_5_1`, `theorem_5_1_tendsto`, `theorem_5_1_unique`; the weak-Hessian trace and its norm identity, total-variation convergence, and the Stieltjes representation of covariation are library results outside the Comparator selection), Theorem 5.2 in both proofs (`theorem_5_2`, `theorem_5_2_original`), Corollary 5.3, Proposition 5.4, and Proposition 5.5 |
 | [`formalization.yaml`](formalization.yaml) | Palomar project metadata |
 | [`PROVENANCE.md`](PROVENANCE.md) | Provenance |
 

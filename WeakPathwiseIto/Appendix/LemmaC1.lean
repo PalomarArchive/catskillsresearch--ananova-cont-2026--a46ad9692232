@@ -27,7 +27,7 @@ martingale differences `D_i = g(b_i)(|Δ_i B|² - d Δt_i)`, whose `r`-th moment
 `C M₂^r ∑_{i ≥ 1} (Δt_{i-1})^r E_x g(b_i)^r` and eq. (38) for the right-endpoint time sums; then
 `∑_{i ≥ 1} Δt_i g(b_i) ≤ M₂ ∑_{i ≥ 0} Δt_i g(b_{i+1})` and eq. (19); localization to balls for
 `p > 2`. Difference: the martingale moment inequality (39)-(40) + Borel–Cantelli step is replaced
-by the truncation / `L²`-orthogonality / Borel–Cantelli argument of the novel proof of Theorem 5.2
+by the truncation / `L²`-orthogonality / Borel–Cantelli argument of the alternative proof of Theorem 5.2
 (only the upper bound `E[|Δ_i B|² g(b_i) | 𝓕_{t_i}] ≤ d Δt_i g(b_i)` for the truncated means is used),
 and the `i = 0` term of the moment sum is bounded directly (`b_0 = x`).
 -/
@@ -179,12 +179,12 @@ theorem lintegral_reward_rpow_le (hg : Measurable g) (x : Rd d) (π : Partition 
         mul_le_mul' le_rfl (lintegral_sq_rpow_le hτ hr0 hr2)
     _ = _ := mul_comm _ _
 
-/-- **Subgoal** (Lemma C.1, martingale step, novel route): for `1 ≤ r ≤ 2`, `π` with eq. (16), `M₂ < ∞`
+/-- **Subgoal** (Lemma C.1, martingale step, alternative route): for `1 ≤ r ≤ 2`, `π` with eq. (16), `M₂ < ∞`
 and `g ∈ L^r` Borel, outside a polar set, almost surely
 `∑_{i ≥ 1} |Δ_i B|² |g(b_i)| - ∑_{i ≥ 1} m_i → 0` (`m_i` the truncated conditional means). The
 moment sum `∑_n ∑_i E_x Y_i^r` is bounded as in the paper (`Δt_i ≤ M₂ Δt_{i-1}` and eq. (38) for the
 right-endpoint time rewards), but the martingale moment inequality is replaced by the truncation and
-`L²`-orthogonality argument of the novel proof of Theorem 5.2 (`ae_tendsto_sum_reward_sub_truncMean`). -/
+`L²`-orthogonality argument of the alternative proof of Theorem 5.2 (`ae_tendsto_sum_reward_sub_truncMean`). -/
 theorem exists_polar_ae_tendsto_fluct (hT : 0 < T) {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2)
     {π : ℕ → Partition T} (hπ : MeshSummable π r) (hM : BddAbove (successiveRatioBound.ratios π))
     (hg : Measurable g) (hgr : ∫⁻ z, ‖g z‖ₑ ^ r ≠ ∞) :

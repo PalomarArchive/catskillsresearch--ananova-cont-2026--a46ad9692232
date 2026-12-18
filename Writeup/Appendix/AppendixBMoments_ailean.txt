@@ -12,7 +12,7 @@ With `lintegral_past_increment` these give the paper's conditional bound `E_x[Y_
 
 **Theorem** (`appendix_B.lintegral_qvReward_le`). For $h ≥ 0$ Borel and $0 ≤ a ≤ 2$, $∫ p_{τ}(u) (|u|^2 h(y + u))^a du ≤ C τ^{a-1} ∫_0^{16τ} P_s(h^a)(y) ds$.
 
-**Theorem** (`appendix_B.measurable_piece`). For $a,b\inℝ^d$, the segment occupation density $𝓛_{a,b}$ is Borel.
+**Theorem** (`appendix_B.measurable_piece`). For $a,b\inℝ^d$, the single-increment weighted density $𝓛_{a,b}$ in eq. (7) (supported on the ball with diameter $[a,b]$) is Borel.
 
 **Theorem** (`appendix_B.measurable_piece_zero_uncurry`). The map $(u,w)\mapsto𝓛_{0,u}(w)$ is jointly Borel on $ℝ^d\timesℝ^d$.
 

@@ -2,7 +2,7 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-16T06:46:08Z  
+**Updated:** 2026-12-18T10:20:34Z  
 **`sorry` occurrences:** 0 · 0 open · 0 blocked · 1593 done + 0 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 125} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1468} · 0 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8770/holes.html
 | Status | Module | Paper | `sorry` | Holes |
 |---|---|---|---|---|
 | done | `Main.Theorem51` | Theorem 5.1 | 0 |  |
-| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), novel proof | 0 |  |
+| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), alternative proof | 0 |  |
 | done | `Main.Theorem52Original` | Theorem 5.2 (v3, eqs. (17)-(20)), original authors' proof | 0 |  |
 | done | `Main.Corollary53` | Corollary 5.3 (v3, eqs. (21)-(22)): Sobolev trace along Brownian paths | 0 |  |
 | done | `Main.Proposition54` | Proposition 5.4 (Follmer-Protter): eqs. (gradient-integrability), (stochastic-identification), (Laplacian-identification), (weak-Brownian-Ito) | 0 |  |
@@ -37,13 +37,13 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.AppendixBDensity::appendix_B.exists_continuous_approx` | subgoal of Appendix B, density step | 0 |
 | done | `Appendix.AppendixBDensity::appendix_B.exists_polar_ae_tendsto_timeIntegral_zero` | subgoal of Appendix B, density step: time integrals of the errors vanish | 0 |
 | done | `Appendix.AppendixBDensity::appendix_B.tendstoUniformlyOn_of_approx` | subgoal of Appendix B, density step, the `ε/3` argument | 0 |
-| done | `Appendix.AppendixBDomination::appendix_B.ae_tendsto_sum_heatMean_tsub` | subgoal of Theorem 5.2, novel proof, large values | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.ae_tendsto_sum_heatMean_tsub` | subgoal of Theorem 5.2, alternative proof, large values | 0 |
 | done | `Appendix.AppendixBDomination::appendix_B.lintegral_heatKernel_mul_add` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral` | subgoal of Theorem 5.2, Appendix B: Markov property for time integrals | 0 |
 | done | `Appendix.AppendixBDomination::appendix_B.lintegral_mul_timeIntegral_eq` | subgoal of Theorem 5.2, Appendix B: `E_x[Z V_i] = E_x[Z k_i]` for `𝓕_{t_i}`-measurable `Z ≥ 0`; the paper's `E_x[V_i | 𝓕_{t_i}] = k_i` | 0 |
 | done | `Appendix.AppendixBDomination::appendix_B.lintegral_timeIntegral_eq` | subgoal of Theorem 5.2, Appendix B: Tonelli and the Markov property | 0 |
 | done | `Appendix.AppendixBDomination::appendix_B.sum_timeIntegral_le` | subgoal of Theorem 5.2, Appendix B | 0 |
-| done | `Appendix.AppendixBDomination::appendix_B.tsub_le_rpow_mul_rpow` | subgoal of Theorem 5.2, novel proof, truncation of large values | 0 |
+| done | `Appendix.AppendixBDomination::appendix_B.tsub_le_rpow_mul_rpow` | subgoal of Theorem 5.2, alternative proof, truncation of large values | 0 |
 | done | `Appendix.AppendixBEq41::appendix_B.ofReal_truncMean_le` | subgoal of Theorem 5.2, Appendix B: conditional means, before eq. (41 | 0 |
 | done | `Appendix.AppendixBEq41::appendix_B.setLIntegral_Ioc_mul` | subgoal of Theorem 5.2, Appendix B: the substitution `s = cu` | 0 |
 | done | `Appendix.AppendixBEq41Rewards::appendix_B.exists_polar_setLIntegral_heatSemigroup_lt_top` | subgoal of Lemma A.1 for `[0, ∞]`-valued functions | 0 |
@@ -57,39 +57,39 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.AppendixBEq41Rewards::appendix_B.reward_qvReward` | subgoal of eq. (36 | 0 |
 | done | `Appendix.AppendixBEq41Rewards::appendix_B.reward_timeReward` | subgoal of eq. (36 | 0 |
 | done | `Appendix.AppendixBEq41Rewards::appendix_B.tsum_ofReal_mesh_rpow_ne_top` | subgoal of eq. (16 | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.abs_fluct_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.ae_tendsto_sum_reward_sub_truncMean` | subgoal of Theorem 5.2, novel proof, replaces eqs. (39 | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.integral_fluct_mul_fluct` | subgoal of Theorem 5.2, novel proof, orthogonality | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.abs_fluct_le_one` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.ae_tendsto_sum_reward_sub_truncMean` | subgoal of Theorem 5.2, alternative proof, replaces eqs. (39 | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_fluct_mul_fluct` | subgoal of Theorem 5.2, alternative proof, orthogonality | 0 |
 | done | `Appendix.AppendixBFluctuation::appendix_B.integral_past_increment` | subgoal of Theorem 5.2, Appendix B: independence of the past, Bochner form | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.integral_sq_sum_fluct` | subgoal of Theorem 5.2, novel proof, orthogonality | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.integral_truncReward_mem` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_sq_sum_fluct` | subgoal of Theorem 5.2, alternative proof, orthogonality | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.integral_truncReward_mem` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
 | done | `Appendix.AppendixBFluctuation::appendix_B.isProbabilityMeasure_incLaw` | subgoal of Theorem 5.2, Appendix B | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.lintegral_fluct_sq_le` | subgoal of Theorem 5.2, novel proof, second moments | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct_naturalSigma` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.lintegral_fluct_sq_le` | subgoal of Theorem 5.2, alternative proof, second moments | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_fluct_naturalSigma` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
 | done | `Appendix.AppendixBFluctuation::appendix_B.measurable_reward` | subgoal of Theorem 5.2, Appendix B: measurability of the interval rewards | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncMean_naturalSigma` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncReward` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.min_one_sq_le_rpow` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.ofReal_sq_integral_truncReward_le` | subgoal of Theorem 5.2, novel proof, Jensen | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.sub_min_one_le_rpow` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_nonneg` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_le_one` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
-| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_nonneg` | subgoal of Theorem 5.2, novel proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncMean_naturalSigma` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.measurable_truncReward` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.min_one_sq_le_rpow` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.ofReal_sq_integral_truncReward_le` | subgoal of Theorem 5.2, alternative proof, Jensen | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.sub_min_one_le_rpow` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_le_one` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncMean_nonneg` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_le_one` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
+| done | `Appendix.AppendixBFluctuation::appendix_B.truncReward_nonneg` | subgoal of Theorem 5.2, alternative proof, truncation | 0 |
 | done | `Appendix.AppendixBGaussian::appendix_B.hasLaw_increment_heatKernel` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
 | done | `Appendix.AppendixBGaussian::appendix_B.lintegral_past_increment` | subgoal of Theorem 5.2, Appendix B: independence of the past and Fubini | 0 |
 | done | `Appendix.AppendixBGaussian::appendix_B.map_toLp_pi_gaussianReal` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
 | done | `Appendix.AppendixBGaussian::appendix_B.measurable_heatKernel` | subgoal of Theorem 5.2, Appendix B: Gaussian increments | 0 |
 | done | `Appendix.AppendixBLocal::appendix_B.exists_polar_ae_tendstoUniformlyOn_loc` | subgoal of Theorem 5.2, localization | 0 |
 | done | `Appendix.AppendixBLocal::appendix_B.occupationSeminorm_eq_of_tendsto` | subgoal of eq. (18 | 0 |
-| done | `Appendix.AppendixBLr::appendix_B.abs_integral_mul_piece_sub_le'` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
-| done | `Appendix.AppendixBLr::appendix_B.abs_intervalIntegral_sub_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
-| done | `Appendix.AppendixBLr::appendix_B.abs_mul_sub_mul_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_integral_mul_piece_sub_le'` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_intervalIntegral_sub_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.abs_mul_sub_mul_le` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof | 0 |
 | done | `Appendix.AppendixBLr::appendix_B.abs_sum_filter_sub_le` | subgoal of finite sums | 0 |
 | done | `Appendix.AppendixBLr::appendix_B.exists_polar_ae_setLIntegral_lt_top` | subgoal of Appendix B, density step | 0 |
 | done | `Appendix.AppendixBLr::appendix_B.exists_polar_ae_tendstoUniformlyOn_Lr` | subgoal of Theorem 5.2, Appendix B, density step: the three convergences for h in L^r | 0 |
-| done | `Appendix.AppendixBLr::appendix_B.integrable_mul_piece` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |
+| done | `Appendix.AppendixBLr::appendix_B.integrable_mul_piece` | subgoal of Theorem 5.2 / App. B the three sums for h in L^r, alternative proof | 0 |
 | done | `Appendix.AppendixBLr::appendix_B.lintegral_enorm_rpow_ne_top` | subgoal of L^r membership as a finite lintegral | 0 |
 | done | `Appendix.AppendixBLr::appendix_B.tendstoUniformlyOn_of_approx_limsup` | subgoal of Appendix B, density step, the eps/3 argument with eq. (41 | 0 |
 | done | `Appendix.AppendixBMoments::appendix_B.heatKernel_nonneg` | subgoal of Theorem 5.2, Appendix B, eq. (36 | 0 |
@@ -131,7 +131,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.AppendixBSmoothSums::appendix_B.abs_integral_mul_piece_sub_le` | subgoal of Appendix B, smooth case, right-endpoint comparison | 0 |
 | done | `Appendix.AppendixBSmoothSums::appendix_B.ae_tendsto_sum_sq` | subgoal of Brownian quadratic variation, trace | 0 |
 | done | `Appendix.AppendixBSmoothSums::appendix_B.continuousOn_path` | subgoal of Appendix B: Brownian paths are continuous on `[0, T]` | 0 |
-| done | `Appendix.AppendixBSmoothSums::appendix_B.norm_sq_eq_sum_inner` | subgoal of Theorem 5.2 / App. B the three sums for continuous h, novel proof | 0 |
+| done | `Appendix.AppendixBSmoothSums::appendix_B.norm_sq_eq_sum_inner` | subgoal of Theorem 5.2 / App. B the three sums for continuous h, alternative proof | 0 |
 | done | `Appendix.AppendixBSmoothSums::appendix_B.norm_sub_right_le_of_mem` | subgoal of eq. (7 | 0 |
 | done | `Appendix.AppendixBSmoothSums::appendix_B.piece_eq_zero_of_notMem` | subgoal of eq. (7 | 0 |
 | done | `Appendix.AppendixBSmoothSums::appendix_B.tendstoUniformlyOn_occupation_of` | subgoal of Appendix B, smooth case: occupation sums vs right-endpoint quadratic sums | 0 |
@@ -145,8 +145,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.AppendixBSums::appendix_B.sum_lintegral_reward_le` | subgoal of Theorem 5.2, Appendix B, eqs. (37 | 0 |
 | done | `Appendix.AppendixBSums::appendix_B.sum_setLIntegral_heat_le` | subgoal of Theorem 5.2, Appendix B, eq. (38 | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.abs_timeFluct_le` | subgoal of Theorem 5.2, Appendix B | 0 |
-| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_limsup_sum_heatMean_le` | subgoal of Theorem 5.2, Appendix B, novel proof: `∑_i k_i(G | 0 |
-| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_tendsto_sum_timeFluct_min` | subgoal of Theorem 5.2, Appendix B, novel proof, bounded part of the time-integral comparison | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_limsup_sum_heatMean_le` | subgoal of Theorem 5.2, Appendix B, alternative proof: `∑_i k_i(G | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.ae_tendsto_sum_timeFluct_min` | subgoal of Theorem 5.2, Appendix B, alternative proof, bounded part of the time-integral comparison | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_add` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_le` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.heatMean_mono` | subgoal of Theorem 5.2, Appendix B | 0 |
@@ -155,7 +155,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.AppendixBTimeFluct::appendix_B.integral_mul_timeIntegral_eq_real` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_mul_timeFluct` | subgoal of Theorem 5.2, Appendix B, orthogonality | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.integral_timeFluct_sq_le` | subgoal of Theorem 5.2, Appendix B | 0 |
-| done | `Appendix.AppendixBTimeFluct::appendix_B.lintegral_sq_sum_timeFluct_le` | subgoal of Theorem 5.2, Appendix B, novel proof | 0 |
+| done | `Appendix.AppendixBTimeFluct::appendix_B.lintegral_sq_sum_timeFluct_le` | subgoal of Theorem 5.2, Appendix B, alternative proof | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.lintegral_timeIntegral_sq_le` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean` | subgoal of Theorem 5.2, Appendix B | 0 |
 | done | `Appendix.AppendixBTimeFluct::appendix_B.measurable_heatMean_naturalSigma` | subgoal of Theorem 5.2, Appendix B | 0 |
@@ -225,7 +225,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le` | subgoal of Lemma A.2 proof, "absorbing the polynomial into the Gaussian" | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_heatKernel_le` | subgoal of Lemma A.2 proof, Gaussian absorption with the cut-off `|u| ≥ |z|` | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.w4` | subgoal of Lemma A.2 | 0 |
-| done | `Appendix.LemmaC1::lemma_C_1.exists_polar_ae_tendsto_fluct` | subgoal of Lemma C.1, martingale step, novel route | 0 |
+| done | `Appendix.LemmaC1::lemma_C_1.exists_polar_ae_tendsto_fluct` | subgoal of Lemma C.1, martingale step, alternative route | 0 |
 | done | `Appendix.LemmaC1::lemma_C_1.heatSemigroup_one` | subgoal of Lemma C.1 | 0 |
 | done | `Appendix.LemmaC1::lemma_C_1.leftQvReward` | subgoal of Lemma C.1 | 0 |
 | done | `Appendix.LemmaC1::lemma_C_1.lintegral_reward_rpow_le` | subgoal of Lemma C.1, `E_x|D_i|^r` bound | 0 |
@@ -1638,7 +1638,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Theorem51CovariationBound` | Theorem 5.1 proof: |[grad H(omega),omega]_pi(t)| <= C_d ||Hess H||_{W^0} for C^2_b H | 0 |  |
 | done | `Main.Theorem51Steps` |  | 0 |  |
 | done | `Main.Theorem51Trace` |  | 0 |  |
-| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), novel proof | 0 |  |
+| done | `Main.Theorem52` | Theorem 5.2 (v3, eqs. (17)-(20)), alternative proof | 0 |  |
 | done | `Main.Theorem52Original` | Theorem 5.2 (v3, eqs. (17)-(20)), original authors' proof | 0 |  |
 | done | `Main.WeakCovariation` | Eq. (12) | 0 |  |
 | done | `Main.WeakPathwiseIntegral` | Eq. (11) | 0 |  |
@@ -1647,20 +1647,20 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 
 | Status | Module | Paper | `sorry` | Blocked by |
 |---|---|---|---|---|
-| done | `Appendix.AppendixBDensity` | Theorem 5.2 / App. B density step tools, novel proof (subgoals) | 0 |  |
-| done | `Appendix.AppendixBDomination` | Theorem 5.2 / App. B time integrals toward eq. (41), novel proof (subgoals) | 0 |  |
-| done | `Appendix.AppendixBEq41` | Theorem 5.2 / App. B eq. (41), novel proof | 0 |  |
-| done | `Appendix.AppendixBEq41Rewards` | Theorem 5.2 / App. B eq. (41) for the three rewards, novel proof | 0 |  |
-| done | `Appendix.AppendixBFluctuation` | Theorem 5.2 / App. B fluctuations, novel proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBDensity` | Theorem 5.2 / App. B density step tools, alternative proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBDomination` | Theorem 5.2 / App. B time integrals toward eq. (41), alternative proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBEq41` | Theorem 5.2 / App. B eq. (41), alternative proof | 0 |  |
+| done | `Appendix.AppendixBEq41Rewards` | Theorem 5.2 / App. B eq. (41) for the three rewards, alternative proof | 0 |  |
+| done | `Appendix.AppendixBFluctuation` | Theorem 5.2 / App. B fluctuations, alternative proof (subgoals) | 0 |  |
 | done | `Appendix.AppendixBGaussian` | Theorem 5.2 / App. B Gaussian increments (subgoals) | 0 |  |
-| done | `Appendix.AppendixBLocal` | Theorem 5.2 / App. B localization to L^p_loc and eq. (18), novel proof | 0 |  |
-| done | `Appendix.AppendixBLr` | Theorem 5.2 / App. B the three sums for h in L^r, novel proof | 0 |  |
+| done | `Appendix.AppendixBLocal` | Theorem 5.2 / App. B localization to L^p_loc and eq. (18), alternative proof | 0 |  |
+| done | `Appendix.AppendixBLr` | Theorem 5.2 / App. B the three sums for h in L^r, alternative proof | 0 |  |
 | done | `Appendix.AppendixBMoments` | Theorem 5.2 / App. B eq. (36) (subgoals) | 0 |  |
 | done | `Appendix.AppendixBOriginal` | Theorem 5.2 original authors' proof: App. B eqs. (40) (fluctuation-vanishes) and (41) (occupation-domination) by the martingale route | 0 |  |
 | done | `Appendix.AppendixBSmooth` | Theorem 5.2 / App. B weighted right-endpoint sums, uniformly in t (subgoals) | 0 |  |
-| done | `Appendix.AppendixBSmoothSums` | Theorem 5.2 / App. B the three sums for continuous h, novel proof | 0 |  |
+| done | `Appendix.AppendixBSmoothSums` | Theorem 5.2 / App. B the three sums for continuous h, alternative proof | 0 |  |
 | done | `Appendix.AppendixBSums` | Theorem 5.2 / App. B eqs. (37)-(38) (subgoals) | 0 |  |
-| done | `Appendix.AppendixBTimeFluct` | Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), novel proof (subgoals) | 0 |  |
+| done | `Appendix.AppendixBTimeFluct` | Theorem 5.2 / App. B time-integral fluctuations and limsup bound toward eq. (41), alternative proof (subgoals) | 0 |  |
 | done | `Appendix.BrownianQuadraticVariation` |  | 0 |  |
 | done | `Appendix.HeatKernel` | Eqs. (32), (34), (35) | 0 |  |
 | done | `Appendix.LemmaA1` | Lemma A.1 | 0 |  |

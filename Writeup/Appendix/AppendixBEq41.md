@@ -1,4 +1,4 @@
-# Novel proof: the domination (41)
+# Alternative proof: the domination (41)
 
 @import "AppendixBEq41_math.txt" {code_block=false}
 

@@ -9,9 +9,9 @@ public import WeakPathwiseIto.Appendix.AppendixBSums
 public import WeakPathwiseIto.Appendix.BrownianQuadraticVariation
 
 /-!
-# Theorem 5.2 (v3), Appendix B: the fluctuation step (novel proof)
+# Theorem 5.2 (v3), Appendix B: the fluctuation step (alternative proof)
 
-**Novel proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale
+**Alternative proof** step of Theorem 5.2 replacing eqs. (39)-(40): instead of the discrete martingale
 moment inequality of the paper, the interval rewards `Y_i` are truncated at level `1`. The truncated
 rewards minus their means given `𝓕_{t_i}` (computed explicitly against the Gaussian increment law)
 are orthogonal in `L²`, with second moments bounded by `E Y_i^r` (`1 ≤ r ≤ 2`), and the part of
@@ -112,26 +112,26 @@ section trunc
 
 variable {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem truncReward_nonneg (τ : ℝ) (q : Rd d × Rd d) : 0 ≤ truncReward Φ τ q :=
   ENNReal.toReal_nonneg
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem truncReward_le_one (τ : ℝ) (q : Rd d × Rd d) : truncReward Φ τ q ≤ 1 := by
   unfold truncReward
   exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simp)
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem measurable_truncReward (hΦ : ∀ τ, Measurable (Φ τ)) (τ : ℝ) :
     Measurable (truncReward Φ τ) :=
   ((hΦ τ).min measurable_const).ennreal_toReal
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem truncMean_nonneg (π : Partition T) (i : Fin π.m) (ω : CanonicalWienerSpace d T) :
     0 ≤ truncMean Φ π i ω :=
   integral_nonneg fun _ => truncReward_nonneg _ _
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem truncMean_le_one (π : Partition T) (i : Fin π.m) (ω : CanonicalWienerSpace d T) :
     truncMean Φ π i ω ≤ 1 := by
   have := isProbabilityMeasure_incLaw (d := d) (sub_pos.2 (π.left_lt_right i))
@@ -143,7 +143,7 @@ theorem truncMean_le_one (π : Partition T) (i : Fin π.m) (ω : CanonicalWiener
   simp only [probReal_univ, mul_one, Real.norm_eq_abs] at h
   exact (le_abs_self _).trans h
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem abs_fluct_le_one (π : Partition T) (i : Fin π.m) (ω : CanonicalWienerSpace d T) :
     |fluct Φ π i ω| ≤ 1 := by
   unfold fluct
@@ -157,7 +157,7 @@ theorem abs_fluct_le_one (π : Partition T) (i : Fin π.m) (ω : CanonicalWiener
   have h4 := truncMean_le_one (Φ := Φ) π i ω
   rw [abs_le]; constructor <;> linarith
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem measurable_truncMean_naturalSigma (hΦ : ∀ τ, Measurable (Φ τ)) (π : Partition T)
     (i : Fin π.m) {u : ℝ} (hu : π.left i ≤ u) :
     Measurable[IsItoIntegral.naturalSigma d T u] (truncMean Φ π i) := by
@@ -166,7 +166,7 @@ theorem measurable_truncMean_naturalSigma (hΦ : ∀ τ, Measurable (Φ τ)) (π
     (measurable_truncReward hΦ _).stronglyMeasurable.integral_prod_right'
   exact hin.measurable.comp (itoL2.measurable_B_naturalSigma (π.t_mem _) hu)
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem measurable_fluct_naturalSigma (hΦ : ∀ τ, Measurable (Φ τ)) (π : Partition T)
     (i : Fin π.m) {u : ℝ} (hu : π.right i ≤ u) :
     Measurable[IsItoIntegral.naturalSigma d T u] (fluct Φ π i) := by
@@ -176,7 +176,7 @@ theorem measurable_fluct_naturalSigma (hΦ : ∀ τ, Measurable (Φ τ)) (π : P
   exact ((measurable_truncReward hΦ _).comp (hb.prodMk (hr.sub hb))).sub
     (measurable_truncMean_naturalSigma hΦ π i hl)
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation). -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation). -/
 theorem measurable_fluct (hΦ : ∀ τ, Measurable (Φ τ)) (π : Partition T) (i : Fin π.m) :
     Measurable (fluct Φ π i) :=
   (measurable_fluct_naturalSigma hΦ π i le_rfl).mono (itoL2.naturalSigma_le _) le_rfl
@@ -187,7 +187,7 @@ section fluct
 
 variable {Φ : ℝ → Rd d × Rd d → ℝ≥0∞}
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation): the conditional mean of the truncated
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation): the conditional mean of the truncated
 reward lies in `[0, 1]`. -/
 theorem integral_truncReward_mem {τ : ℝ} (hτ : 0 < τ) (y : Rd d) :
     0 ≤ ∫ u, truncReward Φ τ (y, u) ∂incLaw d τ ∧ ∫ u, truncReward Φ τ (y, u) ∂incLaw d τ ≤ 1 := by
@@ -200,7 +200,7 @@ theorem integral_truncReward_mem {τ : ℝ} (hτ : 0 < τ) (y : Rd d) :
   simp only [probReal_univ, mul_one, Real.norm_eq_abs] at h
   exact (le_abs_self _).trans h
 
-/-- **Subgoal** (Theorem 5.2, novel proof, orthogonality): for `i < j` the truncated
+/-- **Subgoal** (Theorem 5.2, alternative proof, orthogonality): for `i < j` the truncated
 fluctuations are orthogonal, `E_x[D_i D_j] = 0` (independence of `Δ_j B` from `𝓕_{t_j}`). -/
 theorem integral_fluct_mul_fluct (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π : Partition T)
     {i j : Fin π.m} (hij : i < j) :
@@ -267,7 +267,7 @@ theorem integral_fluct_mul_fluct (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (
     _ = _ := key
     _ = 0 := (integral_congr_ae (Eventually.of_forall h2)).trans (integral_zero _ _)
 
-/-- **Subgoal** (Theorem 5.2, novel proof, orthogonality): for any set `S` of intervals,
+/-- **Subgoal** (Theorem 5.2, alternative proof, orthogonality): for any set `S` of intervals,
 `E_x (∑_{i ∈ S} D_i)^2 = ∑_{i ∈ S} E_x D_i^2`. -/
 theorem integral_sq_sum_fluct (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π : Partition T)
     (S : Finset (Fin π.m)) :
@@ -293,7 +293,7 @@ theorem integral_sq_sum_fluct (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π 
   · intro hi'
     exact absurd hi hi'
 
-/-- **Subgoal** (Theorem 5.2, novel proof, Jensen): `(∫ f p_τ)^2 ≤ ∫ f^2 p_τ` for the truncated
+/-- **Subgoal** (Theorem 5.2, alternative proof, Jensen): `(∫ f p_τ)^2 ≤ ∫ f^2 p_τ` for the truncated
 reward. -/
 theorem ofReal_sq_integral_truncReward_le (hΦ : ∀ τ, Measurable (Φ τ)) {τ : ℝ} (hτ : 0 < τ)
     (y : Rd d) :
@@ -322,7 +322,7 @@ theorem ofReal_sq_integral_truncReward_le (hΦ : ∀ τ, Measurable (Φ τ)) {τ
       (hfm.pow_const 2).ennreal_ofReal]
   rfl
 
-/-- **Subgoal** (Theorem 5.2, novel proof, second moments): `E_x D_i^2 ≤ 2 E_x min(Y_i, 1)^2`. -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, second moments): `E_x D_i^2 ≤ 2 E_x min(Y_i, 1)^2`. -/
 theorem lintegral_fluct_sq_le (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π : Partition T)
     (i : Fin π.m) :
     ∫⁻ ω, ENNReal.ofReal (fluct Φ π i ω ^ 2) ∂CanonicalWienerSpace.P (T := T) x ≤
@@ -377,7 +377,7 @@ theorem lintegral_fluct_sq_le (hΦ : ∀ τ, Measurable (Φ τ)) (x : Rd d) (π 
 
 end fluct
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation): `min(y, 1)^2 ≤ y^r` for `r ≤ 2`. -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation): `min(y, 1)^2 ≤ y^r` for `r ≤ 2`. -/
 theorem min_one_sq_le_rpow {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2) (y : ℝ≥0∞) :
     min y 1 ^ 2 ≤ y ^ r := by
   rcases le_total y 1 with hy | hy
@@ -386,7 +386,7 @@ theorem min_one_sq_le_rpow {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2) (y : ℝ≥
   · rw [min_eq_right hy, one_pow]
     exact ENNReal.one_le_rpow hy (by linarith)
 
-/-- **Subgoal** (Theorem 5.2, novel proof, truncation): `y - min(y, 1) ≤ y^r` for `r ≥ 1`. -/
+/-- **Subgoal** (Theorem 5.2, alternative proof, truncation): `y - min(y, 1) ≤ y^r` for `r ≥ 1`. -/
 theorem sub_min_one_le_rpow {r : ℝ} (hr1 : 1 ≤ r) (y : ℝ≥0∞) : y - min y 1 ≤ y ^ r := by
   rcases le_total y 1 with hy | hy
   · rw [min_eq_left hy, tsub_self]
@@ -405,7 +405,7 @@ theorem measurable_reward (hΦ : ∀ τ, Measurable (Φ τ)) (π : Partition T) 
   (hΦ _).comp ((brownianIto.measurable_B _).prodMk
     ((brownianIto.measurable_B _).sub (brownianIto.measurable_B _)))
 
-/-- **Subgoal** (Theorem 5.2, novel proof, replaces eqs. (39)-(40)): let `1 ≤ r ≤ 2` and suppose
+/-- **Subgoal** (Theorem 5.2, alternative proof, replaces eqs. (39)-(40)): let `1 ≤ r ≤ 2` and suppose
 `∑_n ∑_i E_x Y_i^r < ∞` (this is eq. (38) combined with eq. (16)). Then for every choice of sets
 `S_n` of intervals, almost surely
 `∑_{i ∈ S_n} Y_i - ∑_{i ∈ S_n} m_i → 0`, where `m_i = E_x[min(Y_i, 1) | 𝓕_{t_i}]` is computed

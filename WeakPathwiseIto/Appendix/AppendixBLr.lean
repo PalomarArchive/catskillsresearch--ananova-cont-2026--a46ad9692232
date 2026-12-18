@@ -8,7 +8,7 @@ public import Mathlib
 public import WeakPathwiseIto.Appendix.AppendixBDensity
 
 /-!
-# Theorem 5.2 (v3), Appendix B: the three convergences for h in L^r (novel proof)
+# Theorem 5.2 (v3), Appendix B: the three convergences for h in L^r (alternative proof)
 
 "For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...". With
 h_j continuous with compact support (AppendixBDensity.exists_continuous_approx), the smooth case
@@ -165,7 +165,7 @@ such that for x not in E, P_x-a.s., s -> h(B(s)) is integrable on (0, T], the oc
 sums of |h| are eventually finite, and, uniformly in
 t in [0, T], (17) the occupation sums converge to d int_0^t h(B), (19) the right-endpoint Riemann
 sums converge to int_0^t h(B), (20) the quadratic-variation-weighted sums converge to
-d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (novel
+d int_0^t h(B). Eq. (41) enters only through the hypothesis h41 : Eq41Statement d T (alternative
 proof: eq_41_statement; original authors' proof: appendix_B_original.eq_41). -/
 theorem exists_polar_ae_tendstoUniformlyOn_Lr (h41 : Eq41Statement d T) (hT : 0 < T) {r : ℝ} (hr1 : 1 < r)
     (hr2 : r ≤ 2) {π : ℕ → Partition T} (hπ : MeshSummable π r) {h : Rd d → ℝ}

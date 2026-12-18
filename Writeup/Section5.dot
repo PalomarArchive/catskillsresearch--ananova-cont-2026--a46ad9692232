@@ -13,7 +13,7 @@ digraph Section5 {
   "Main/WeakPathwiseIntegral" [label="The weak pathwise integral\n(eq. (11))", URL="Section5/WeakPathwiseIntegral.md", tooltip="WeakPathwiseIto/Main/WeakPathwiseIntegral.lean"];
   "Main/Theorem51Steps" [label="Theorem 5.1: proof steps", URL="Section5/Theorem51Steps.md", tooltip="WeakPathwiseIto/Main/Theorem51Steps.lean"];
   "Main/Corollary53Mollify" [label="Corollary 5.3: mollification", URL="Section5/Corollary53Mollify.md", tooltip="WeakPathwiseIto/Main/Corollary53Mollify.lean"];
-  "Main/Theorem52" [label="Theorem 5.2: the novel proof", URL="Section5/Theorem52.md", tooltip="WeakPathwiseIto/Main/Theorem52.lean"];
+  "Main/Theorem52" [label="Theorem 5.2: the alternative\nproof", URL="Section5/Theorem52.md", tooltip="WeakPathwiseIto/Main/Theorem52.lean"];
   "Main/Corollary53Steps" [label="Corollary 5.3: proof steps", URL="Section5/Corollary53Steps.md", tooltip="WeakPathwiseIto/Main/Corollary53Steps.lean"];
   "Main/Theorem51Trace" [label="Theorem 5.1: the trace of\nthe weak Hessian", URL="Section5/Theorem51Trace.md", tooltip="WeakPathwiseIto/Main/Theorem51Trace.lean"];
   "Main/Corollary53" [label="Corollary 5.3", URL="Section5/Corollary53.md", tooltip="WeakPathwiseIto/Main/Corollary53.lean"];

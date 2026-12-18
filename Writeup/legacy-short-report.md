@@ -233,8 +233,8 @@ own text.
 
 # Literature
 
-* [Fuk93]: M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms* (Varenna, 1992), Lecture Notes in Math. 1563, Springer, 1993, pp. 21–53 (`sources/fukushima1993.pdf`). Cited by the paper for Definition 2.8 and "polar iff (1,2)-polar"; it defines only $(r,p)$-polar sets $C_{r,p}(N)=0$ (p. 24).
-* [MP]: P. Mörters and Y. Peres, *Brownian Motion*, draft of 25 May 2008 (`sources/bmbook.pdf`), Theorem 8.23; its second-moment argument is adapted (fixed horizon, every $d$, Bessel capacity $B_{1,2}$) in `Bessel/SecondMoment.lean`.
+* [Fuk93]: M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms* (Varenna, 1992), Lecture Notes in Math. 1563, Springer, 1993, pp. 21–53. Cited by the paper for Definition 2.8 and "polar iff (1,2)-polar"; it defines only $(r,p)$-polar sets $C_{r,p}(N)=0$ (p. 24).
+* [MP]: P. Mörters and Y. Peres, *Brownian Motion*, draft of 25 May 2008, Theorem 8.23; its second-moment argument is adapted (fixed horizon, every $d$, Bessel capacity $B_{1,2}$) in `Bessel/SecondMoment.lean`.
 * [BH93]: B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf>. Source of Theorem 2.1 / Lemma 2.2 (its Lemma 3) / Theorem 2.3 (its Theorem 3) and of the
   precise representative (its (1), (4)); followed for the proofs. Not redistributed here.
 * [Carleson]: F. van Doorn et al., *Formalization of a generalized Carleson's theorem* (Lean 4),

@@ -9,7 +9,7 @@ public import WeakPathwiseIto.Occupation.OccupationSeminorm
 public import WeakPathwiseIto.Appendix.AppendixBLr
 
 /-!
-# Theorem 5.2 (v3), Appendix B: localization to L^p_loc and eq. (18) (novel proof)
+# Theorem 5.2 (v3), Appendix B: localization to L^p_loc and eq. (18) (alternative proof)
 
 For h in L^p_loc (every truncation h 1_{closedBall 0 R} in L^p), r = min(p, 2): each truncation
 lies in L^r (finite-measure support), AppendixBLr applies to every h_R (R in N), and since the

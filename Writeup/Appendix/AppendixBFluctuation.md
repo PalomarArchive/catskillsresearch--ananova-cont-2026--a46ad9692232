@@ -1,4 +1,4 @@
-# Novel proof: the fluctuation step (in place of (39)–(40))
+# Alternative proof: the fluctuation step (in place of (39)–(40))
 
 @import "AppendixBFluctuation_math.txt" {code_block=false}
 

@@ -1,4 +1,4 @@
-# Novel proof: fluctuation of time integrals
+# Alternative proof: fluctuation of time integrals
 
 @import "AppendixBTimeFluct_math.txt" {code_block=false}
 

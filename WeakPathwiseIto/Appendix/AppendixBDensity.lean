@@ -10,7 +10,7 @@ public import WeakPathwiseIto.Appendix.AppendixBSmoothSums
 public import WeakPathwiseIto.Appendix.AppendixBDomination
 
 /-!
-# Theorem 5.2 (v3), Appendix B: the density step (novel proof), tools
+# Theorem 5.2 (v3), Appendix B: the density step (alternative proof), tools
 
 "For general `h ∈ L^r(ℝ^d)`, choose `h_j` such that `∑_j ‖h - h_j‖_{L^r} < ∞` ... the time integrals of
 both `M|h - h_j|` and `|h - h_j|` along `B` tend to zero ... ". Route: `h_j` continuous with compact
