@@ -15,9 +15,10 @@ results Theorem 5.1, Theorem 5.2 and Proposition 5.3, are fully proved: the proj
 `Quot.sound`). The proof-hole board `holes.html` (`python3 scripts/build_holes.py`) shows every
 node done.
 
-Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
-equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
-contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
+v3 cites [Fuk93] for Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$)
+and justifies the equivalence "$E$ polar iff $(1,2)$-polar" for Borel sets via [FOT11, Thm. 4.2.1]
+and [AH96, §§2.5–2.6]. (v2 attributed both to [Fuk93, p. 25].) Fukushima 1993
+contains no such hitting-probability notion: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
 probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
 proof of the equivalence for arbitrary $E\subset\mathbb R^d$
 (`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
@@ -216,13 +217,15 @@ own text.
   `Sobolev/HardyLittlewood.lean` is a two-lemma bridge: $M_1 f \le M f$ pointwise, and the
   resulting bound $\int (M_1 f)^p \le 2^p \frac{p}{p-1} 4^d \int |f|^p$ (Carleson's constant
   `CMB (2^d) p` raised to the power $p$).
-* Section 3 defines the mesh as $\sup\{|t_{i+1}-t_i|, i = 1,\dots,m(n)-1\}$ (omitting the first
-  interval), while Assumption 1 uses $\max_i$; we use $\max_i$ throughout (the Section 3 mesh
-  is only used in the remark that $|\pi_n|\to 0$ implies (6)).
+* The v3 Section 3 mesh $|\pi_n| := \sup\{|t_{i+1}^n-t_i^n|, i = 0,\dots,m(n)-1\}$ indexes the gaps
+  from $i = 0$ and so includes the first interval $[0,t_1^n]$, and Lean's `Partition.mesh`
+  includes it too; the mesh summability (16) in Theorem 5.2, Corollary 5.3 and Propositions
+  5.4 and 5.5 therefore constrains every interval, the first included.
 
-* Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
-  equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
-  contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
+* v3 cites [Fuk93] for Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$)
+  and justifies the equivalence "$E$ polar iff $(1,2)$-polar" for Borel sets via [FOT11, Thm. 4.2.1]
+  and [AH96, §§2.5–2.6]. (v2 attributed both to [Fuk93, p. 25].) Fukushima 1993
+  contains no such hitting-probability notion: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
   probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
   proof of the equivalence for arbitrary $E\subset\mathbb R^d$
   (`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
@@ -233,7 +236,7 @@ own text.
 
 # Literature
 
-* [Fuk93]: M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms* (Varenna, 1992), Lecture Notes in Math. 1563, Springer, 1993, pp. 21–53. Cited by the paper for Definition 2.8 and "polar iff (1,2)-polar"; it defines only $(r,p)$-polar sets $C_{r,p}(N)=0$ (p. 24).
+* [Fuk93]: M. Fukushima, *Two topics related to Dirichlet forms: quasi everywhere convergences and additive functionals*, in *Dirichlet Forms* (Varenna, 1992), Lecture Notes in Math. 1563, Springer, 1993, pp. 21–53. Cited by v3 for Definition 2.8 (v2 also cited it for "polar iff (1,2)-polar"); it defines only $(r,p)$-polar sets $C_{r,p}(N)=0$ (p. 24).
 * [MP]: P. Mörters and Y. Peres, *Brownian Motion*, draft of 25 May 2008, Theorem 8.23; its second-moment argument is adapted (fixed horizon, every $d$, Bessel capacity $B_{1,2}$) in `Bessel/SecondMoment.lean`.
 * [BH93]: B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf>. Source of Theorem 2.1 / Lemma 2.2 (its Lemma 3) / Theorem 2.3 (its Theorem 3) and of the
   precise representative (its (1), (4)); followed for the proofs. Not redistributed here.

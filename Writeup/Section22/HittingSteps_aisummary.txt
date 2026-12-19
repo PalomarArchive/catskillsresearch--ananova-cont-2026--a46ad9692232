@@ -1,1 +1,1 @@
-The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar [Fuk93, p.
+The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar" (v2 cited [Fuk93, p. 25]; v3 justifies it for Borel sets via [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]).

@@ -76,7 +76,7 @@ Let `ω ∈ C([0,T]; ℝ^d) ∩ Q_π` with (6) and `𝓛^{π_n}_ω ⇀ ℓ^{ω,�
 
 **Theorem** (`remark_4_4.isNull_singleton`). For $d ≥ 2$ every singleton is $(1,2)$-polar, $B_{1,2}(\{x\}) = 0$. Test functions $h_n(y) = a_n^{-1} v_n(x - y)$: $g_1 ⋆ h_n(x) ≥ 1$ and $‖h_n‖_{2}^{2} = a_n^{-1} → 0$.
 
-**Theorem** (`remark_4_4.isBrownianPolar_singleton`). For $d ≥ 2$, $T > 0$, singletons are polar for Brownian motion (Definition 2.8 via [Fuk93, p. 25]).
+**Theorem** (`remark_4_4.isBrownianPolar_singleton`). For $d ≥ 2$, $T > 0$, singletons are polar for Brownian motion (Definition 2.8, cited by v3 to [Fuk93]).
 
 **Theorem** (`remark_4_4.remark_4_4_brownian_range_null`). **Remark 4.4** (Brownian range): for $d ≥ 2$ and $T > 0$, the Brownian range $B([0,T])$ has Lebesgue measure zero $ℙ_x$-almost surely, for every starting point $x$ (singletons are polar, then Fubini over $(ω, y)$).
 

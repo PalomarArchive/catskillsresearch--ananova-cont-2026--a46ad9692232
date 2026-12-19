@@ -16,8 +16,9 @@ public import WeakPathwiseIto.Main.IsItoIntegral
 /-!
 # Breakdown of [Fuk93, Thm 4.2.1] for Brownian motion
 
-The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar
-[Fuk93, p. 25]". The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is
+The paper (Section 2.2, after Definition 2.8) uses: "`E` is polar iff `E` is `(1, 2)`-polar"
+(v2 cited [Fuk93, p. 25]; v3 justifies it for Borel sets via [FOT11, Thm. 4.2.1]
+and [AH96, §§2.5–2.6]). The direction `B_{1,2}(E) = 0 ⇒ ℙ_y(hit E) = 0` for Lebesgue-a.e. `y` is
 `IsBrownianPolar.ae_hitting_eq_zero_of_isNull`; the passage to every starting point is
 `IsBrownianPolar.of_ae_hitting_eq_zero`. This file follows the Dirichlet-form proof for
 Brownian motion (generator `Δ/2`, form `𝓔(u,u) = ½∫|∇u|²`, `𝓔_1 = 𝓔 + (·,·)_{L²}`):

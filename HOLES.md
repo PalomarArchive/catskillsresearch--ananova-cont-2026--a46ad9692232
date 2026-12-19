@@ -2,7 +2,7 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-18T10:20:34Z  
+**Updated:** 2026-12-19T15:56:49Z  
 **`sorry` occurrences:** 0 · 0 open · 0 blocked · 1593 done + 0 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 125} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1468} · 0 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
@@ -527,7 +527,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.hitAfter_eq_empty_of_lt` | subgoal of Thm 4.2.1 route, B1 | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.hitProb_le_of_subset_isOpen` | subgoal of Thm 4.2.1 route, A1 | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.iUnion` | subgoal of Definition 2.8, countable unions | 0 |
-| done | `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull` | subgoal of Definition 2.8, [Fuk93, p. 25] | 0 |
+| done | `Bessel.IsBrownianPolar::IsBrownianPolar.iff_isNull` | subgoal of Definition 2.8, polar iff `(1, 2 | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar` | subgoal of [Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar_of_measurableSet` | subgoal of [Fuk93, Thm 4.2.1] route, P4; the Borel case | 0 |
 | done | `Bessel.IsBrownianPolar::IsBrownianPolar.measure_hitAfter_eq_zero` | subgoal of Thm 4.2.1 route, B2; Markov property at time `s` | 0 |

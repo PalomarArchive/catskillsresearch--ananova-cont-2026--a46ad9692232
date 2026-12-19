@@ -1,6 +1,6 @@
 # Ananova–Cont §2.2 Bessel characterization, capacity and polar sets
 
-Paper §2.2 (v3 pp. 7–8) introduces the Bessel kernel and Bessel potential spaces, the capacity $B_{\alpha,p}$, the canonical Wiener space, and polar sets (Definition 2.8), together with Theorems 2.6 and 2.9. The equivalence of polarity and $B_{1,2}$-nullity is proved here; the paper's citation of Fukushima for that equivalence does not support it (see the Introduction).
+Paper §2.2 (v3 pp. 7–8) introduces the Bessel kernel and Bessel potential spaces, the capacity $B_{\alpha,p}$, the canonical Wiener space, and polar sets (Definition 2.8), together with Theorems 2.6 and 2.9. The equivalence of polarity and $B_{1,2}$-nullity is proved here for arbitrary sets; v3 cites [Fuk93] for Definition 2.8 and justifies the equivalence for Borel sets through [FOT11] and [AH96] (see the Introduction).
 
 @import "Section22.svg" {code_block=false, caption="Module dependencies within Ananova–Cont §2.2 Bessel characterization, capacity and polar sets"}
 

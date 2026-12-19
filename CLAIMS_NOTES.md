@@ -8,10 +8,12 @@ closed and verified.
 
 Approved claims line (checked against M. Fukushima, LNM 1563, 1993, pp. 24–25):
 
-* Definition 2.8 ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$) and the
-  equivalence "$E$ polar iff $(1,2)$-polar" are attributed to [Fuk93, p. 25]. Fukushima 1993
-  contains neither: it defines only $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-
-  probability notion. We keep the paper's Definition 2.8 and give a new, mechanically checked
+* v3 cites [Fuk93] for the probabilistic definition of a polar set, Definition 2.8
+  ($E$ polar iff $\mathbb P_x(B_t\in E$ for some $t>0)=0$ for all $x$). For the equivalence
+  "$E$ polar iff $(1,2)$-polar", v3 justifies it for Borel sets through the Dirichlet-form
+  capacity of [FOT11, Thm. 4.2.1 and §4.2] and the dual characterisation of Bessel capacity
+  [AH96, §§2.5–2.6]. (v2 attributed both to [Fuk93, p. 25]; Fukushima 1993 defines only
+  $(r,p)$-polar sets, $C_{r,p}(N)=0$ (p. 24), with no hitting-probability notion.) We keep the paper's Definition 2.8 and give a new, mechanically checked
   proof of the equivalence for arbitrary $E\subset\mathbb R^d$
   (`Bessel.IsBrownianPolar.iff_isNull`), via a Borel-hull lemma, Choquet capacitability, an
   equilibrium-measure finite-energy step, and a second-moment hitting bound adapted from

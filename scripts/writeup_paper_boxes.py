@@ -39,8 +39,9 @@ SECTION_BLURBS = {
         "potential spaces, the capacity $B_{\\alpha,p}$, the canonical Wiener "
         "space, and polar sets (Definition 2.8), together with Theorems 2.6 "
         "and 2.9. The equivalence of polarity and $B_{1,2}$-nullity is proved "
-        "here; the paper's citation of Fukushima for that equivalence does "
-        "not support it (see the Introduction)."
+        "here for arbitrary sets; v3 cites [Fuk93] for Definition 2.8 and "
+        "justifies the equivalence for Borel sets through [FOT11] and [AH96] "
+        "(see the Introduction)."
     ),
     "Section3": (
         "Paper §3 (v3 pp. 9–10) treats continuous paths of finite quadratic "
@@ -321,8 +322,14 @@ ALIGNMENT = {
         "\\int_{-R}^R|F''|$, so no uniform-continuity argument is needed."
     ),
     "Basic/Partition": (
-        "Section 3 defines the mesh as a supremum that omits the first interval, "
-        "while Assumption 1 uses $\\max_i$. We use $\\max_i$ throughout. "
+        "The v3 definition of the mesh in Section 3, "
+        "$|\\pi_n| := \\sup\\{|t_{i + 1}^n - t_i^n|, i = 0, \\ldots, m(n)-1 \\}$, "
+        "indexes the gaps from $i=0$ and so includes the first interval "
+        "$[0,t_1^n]$, and `Partition.mesh`, the supremum over all $i<m$, "
+        "includes it too. The mesh summability condition (16) used in "
+        "Theorem 5.2, Corollary 5.3 and Propositions 5.4 and 5.5 therefore "
+        "constrains every interval, the first included, in v3 and in Lean alike. "
+        "For a finite partition the supremum equals $\\max_i$. "
         "Sequences of partitions are indexed by $\\mathbb N$ and conditions are "
         "imposed for $n\\ge1$."
     ),

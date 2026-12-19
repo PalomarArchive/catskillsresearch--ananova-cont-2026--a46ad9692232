@@ -684,7 +684,7 @@ these dimensions, so Fubini's theorem implies that the Brownian range has Lebesg
 
 * singletons are (1,2)-polar for d ≥ 2 (test functions h = min(g_1, n)·1_ball / a_n, with
   a_n = ‖min(g_1,n)·1_ball‖₂² → ∞ because g_1(z) ≍ |z|^{1-d} and |z|^{2-2d} is not
-  integrable near 0 for d ≥ 2), hence Brownian-polar (Definition 2.8, [Fuk93, p. 25]);
+  integrable near 0 for d ≥ 2), hence Brownian-polar (Definition 2.8, cited by v3 to [Fuk93]);
 * Fubini over (ω, y) gives Leb(B([0,T])) = 0, ℙ_x-a.s.
 -/
 
@@ -909,7 +909,7 @@ theorem isNull_singleton (hd : 2 ≤ d) (x : Rd d) : besselCapacity.IsNull d 1 2
   exact (hlim.eventually (lt_mem_nhds ENNReal.one_lt_top)).mono fun n hn => hbound n hn
 
 /-- **Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for `d ≥ 2`, `T > 0`, singletons are polar
-for Brownian motion (Definition 2.8 via [Fuk93, p. 25], `IsBrownianPolar.iff_isNull`). -/
+for Brownian motion (Definition 2.8, cited by v3 to [Fuk93], via `IsBrownianPolar.iff_isNull`). -/
 theorem isBrownianPolar_singleton {T : ℝ} (hT : 0 < T) (hd : 2 ≤ d) (x : Rd d) :
     IsBrownianPolar d T {x} :=
   (IsBrownianPolar.iff_isNull hT _).2 (isNull_singleton hd x)

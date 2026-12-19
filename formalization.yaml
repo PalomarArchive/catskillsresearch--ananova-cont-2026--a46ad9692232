@@ -132,8 +132,41 @@ sources:
     pages: 21–53
     relationship: background
     note: >-
-      Cited by the paper for Definition 2.8 and “polar iff (1,2)-polar”; checked
-      against the printed text (the reference does not contain that equivalence).
+      Cited by v3 for the probabilistic definition of a polar set (Definition 2.8).
+      v3 does not cite it for the equivalence “polar iff (1,2)-polar”: for that
+      equivalence, for Borel sets, v3 cites Fukushima–Oshima–Takeda (Dirichlet-form
+      capacity) and Adams–Hedberg (dual characterisation of Bessel capacity); see the
+      next two entries. The formalization proves the equivalence in Lean for
+      arbitrary E subset of R^d (Bessel.IsBrownianPolar.iff_isNull), by its own
+      route: a Borel hull, Choquet capacitability, a finite-energy equilibrium
+      measure and a second-moment hitting bound.
+  - title: Dirichlet Forms and Symmetric Markov Processes
+    authors:
+      - Masatoshi Fukushima
+      - Yoichi Oshima
+      - Masayoshi Takeda
+    type: book
+    venue: De Gruyter, 2nd edition
+    year: 2011
+    relationship: background
+    note: >-
+      Cited by v3 ([FOT11, Theorem 4.2.1 and Section 4.2]) for the equivalence,
+      for Borel sets, of Brownian polarity and vanishing capacity for the
+      Dirichlet form of Brownian motion.
+  - title: Function Spaces and Potential Theory
+    authors:
+      - David R. Adams
+      - Lars Inge Hedberg
+    type: book
+    venue: Grundlehren der mathematischen Wissenschaften 314, Springer
+    year: 1996
+    relationship: background
+    note: >-
+      Cited by v3 ([AH96, Sections 2.5-2.6]) for the dual characterisation of
+      Bessel capacity, used to identify vanishing Dirichlet-form capacity with
+      vanishing B_{1,2}-capacity for Borel sets. Adams–Hedberg Thm 2.2.7 (minimax)
+      is the literature route for the finite-energy step, which the formalization
+      instead proves with Meyers' equilibrium measures.
   - title: Brownian Motion
     authors:
       - Peter Mörters
@@ -186,7 +219,17 @@ status:
     Unfinished (`sorry`) declarations were removed from vendored BrownianMotion on
     2026-12-02 (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The
     Lake dependency carleson still contains unfinished proofs in modules this project does
-    not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. No copies of third-party publications are bundled in this snapshot. The
+    not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. No full copy of the source paper or of any other third-party publication is
+    bundled in this snapshot; full publications are cited by arXiv identifier, DOI or
+    URL. The snapshot does contain short verbatim excerpts from arXiv:2608.07365v3:
+    the writeup sources (scripts/writeup_paper_boxes.py and the generated Writeup/
+    files) and WeakPathwiseIto.pdf quote passages of v3, including the statements of
+    its theorems, propositions and definitions such as the full statement of Theorem
+    5.2, for comparison with the Lean statements. These quoted passages remain
+    third-party material of the paper's authors under the arXiv non-exclusive
+    distribution license (http://arxiv.org/licenses/nonexclusive-distrib/1.0/) and
+    are excluded from the Apache-2.0 license, which covers the original Lean
+    formalization, scripts and original exposition (see NOTICE and PROVENANCE.md). The
     informal proof account is the writeup WeakPathwiseIto.pdf (sources in Writeup/), revised
     to v3, which also records the modelling choices (the Bojarski–Hajłasz form of the second
     estimate of Theorem 2.1; F evaluated through its precise representative in Theorem 5.1,

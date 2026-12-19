@@ -282,7 +282,8 @@ theorem heatSemigroup_eq_zero_of_eq_zero {s : ℝ} (hs : 0 < s) {g : Rd d → �
 /-- **Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set
 `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence "polar" in the
 paper's sense is the same as "contained in a Borel polar set" (Fukushima's sense of a polar set
-being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact
+being contained in a nearly Borel set never hit), so the equivalence for Borel sets
+(v3: [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]) extends to arbitrary sets. Fukushima's exact
 wording ([Fuk93] = LNM 1563, pp. 21–53) is checked against the printed text (pp. 24–25).
 Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with
 `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ`
@@ -362,7 +363,8 @@ theorem exists_borel_hull_isBrownianPolar {S : Set (Rd d)}
 /-- **Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar
 set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential
 `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no
-proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers
+proof; v3 justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and
+[AH96, §§2.5–2.6], and the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers
 Borel sets; P0 (`exists_borel_hull_isBrownianPolar`) puts any polar `S` inside a Borel polar
 `B`, so Definition 2.8 agrees with Fukushima's notion, and `S ⊆ B` with `B` null finishes. -/
 theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianPolar d T S) :
@@ -371,8 +373,10 @@ theorem isNull_of_isBrownianPolar (hT : 0 < T) {S : Set (Rd d)} (h : IsBrownianP
   have hBn := isNull_of_isBrownianPolar_of_measurableSet hT hBm hB
   exact le_antisymm ((besselCapacity.mono hSB).trans hBn.le) bot_le
 
-/-- **Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is
-`(1, 2)`-polar. -/
+/-- **Subgoal** (Definition 2.8, polar iff `(1, 2)`-polar). For `T > 0` and an arbitrary
+`S ⊆ ℝ^d`, `S` is Brownian-polar iff `S` is `(1, 2)`-polar. v3 cites [Fuk93] for
+Definition 2.8 and justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and
+[AH96, §§2.5–2.6]; this Lean proof covers arbitrary sets. -/
 theorem iff_isNull (hT : 0 < T) (S : Set (Rd d)) :
     IsBrownianPolar d T S ↔ besselCapacity.IsNull d 1 2 S := by
   refine ⟨isNull_of_isBrownianPolar hT, fun h => ?_⟩

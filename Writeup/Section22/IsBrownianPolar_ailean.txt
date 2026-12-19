@@ -32,10 +32,10 @@
 
 **Theorem** (`IsBrownianPolar.heatSemigroup_eq_zero_of_eq_zero`). If $(P_s g)(x_{0}) = 0$ for one $x_{0}$ then $g = 0$ a.e. (as $p_s > 0$), hence $(P_s g)(x) = 0$ for every $x$.
 
-**Theorem** (`IsBrownianPolar.exists_borel_hull_isBrownianPolar`). A polar set $S$ (Definition 2.8, outer probability) is contained in a Borel polar set. Hence "polar" in the paper's sense is the same as "contained in a Borel polar set" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies.
+**Theorem** (`IsBrownianPolar.exists_borel_hull_isBrownianPolar`). A polar set $S$ (Definition 2.8, outer probability) is contained in a Borel polar set. Hence "polar" in the paper's sense is the same as "contained in a Borel polar set" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), so the equivalence for Borel sets (v3: [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]) extends to arbitrary sets.
 
-**Theorem** (`IsBrownianPolar.isNull_of_isBrownianPolar`). For $T>0$, every Brownian-polar set is $(1,2)$-null, i.e. has Bessel capacity $B_{1,2}$ zero. (The paper gives no proof and cites [Fuk93, p. 25]; the argument follows Fukushima and Adams–Hedberg: if $B_{1,2}(K)>0$ for a compact $K\subset S$, the equilibrium potential $\mathbb P_y(\text{hit }K)$ is positive on a set of positive measure; capacitability extends this to Borel sets, and every polar set lies in a Borel polar set.)
+**Theorem** (`IsBrownianPolar.isNull_of_isBrownianPolar`). For $T>0$, every Brownian-polar set is $(1,2)$-null, i.e. has Bessel capacity $B_{1,2}$ zero. (The paper gives no proof; v3 justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]; the argument follows Fukushima and Adams–Hedberg: if $B_{1,2}(K)>0$ for a compact $K\subset S$, the equilibrium potential $\mathbb P_y(\text{hit }K)$ is positive on a set of positive measure; capacitability extends this to Borel sets, and every polar set lies in a Borel polar set.)
 
-**Theorem** (`IsBrownianPolar.iff_isNull`). [Fuk93, p. 25]: $E$ is polar iff $E$ is $(1, 2)$-polar.
+**Theorem** (`IsBrownianPolar.iff_isNull`). For $T>0$ and an arbitrary $E\subset\mathbb R^d$, $E$ is Brownian-polar iff $E$ is $(1, 2)$-polar. v3 cites [Fuk93] for Definition 2.8 and justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]; this Lean proof covers arbitrary sets.
 
 **Theorem** (`IsBrownianPolar.iUnion`). A countable union of Brownian-polar sets is Brownian-polar.

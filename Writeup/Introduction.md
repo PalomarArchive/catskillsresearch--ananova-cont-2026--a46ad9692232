@@ -76,7 +76,7 @@ Docstrings of relocated files state their v2 origin.
 
 ## Sources, software and prior formalizations
 
-No copies of third-party publications are bundled in this repository snapshot; the primary source and evidence-chain literature are cited by arXiv identifier, DOI, or URL:
+No full copy of a third-party publication (PDF or LaTeX source) is bundled in this repository snapshot; full publications are cited by arXiv identifier, DOI, or URL. The snapshot does contain short verbatim excerpts from arXiv:2608.07365v3: the green boxes of this writeup, generated from `scripts/writeup_paper_boxes.py` into the `Writeup/*_math.txt` files, quote passages of v3, including the statements of its theorems, propositions, lemmas, corollaries and definitions (for example the full statement of Theorem 5.2), for comparison with the Lean statements. These quoted passages remain third-party material of the paper's authors, distributed under the arXiv.org perpetual, non-exclusive license to distribute (<http://arxiv.org/licenses/nonexclusive-distrib/1.0/>), and are excluded from this repository's Apache-2.0 license, which covers the original Lean formalization, scripts and original exposition (see `NOTICE` and `PROVENANCE.md`). The cited literature:
 
 - the paper itself, v3 TeX source [@AnanovaCont2026v3] and v2 PDF
   [@AnanovaCont2026];
@@ -175,8 +175,19 @@ silent assumption $d\ge 1$, not a change to a paper statement. Where a
 lemma such as `setIntegral_closedBall_eq_ball` needs $d>0$ for the sphere
 to be null, that hypothesis is stated.
 
-**Mesh.** Section 3 defines the mesh as a supremum that omits the first
-interval, while Assumption 1 uses $\max_i$. We use $\max_i$ throughout.
+**Mesh.** The v3 definition of the mesh in Section 3 and the Lean definition
+`Partition.mesh` both include the first interval. v3 sets
+$|\pi_n| := \sup\{|t_{i + 1}^n - t_i^n|, i = 0, \ldots, m(n)-1 \}$, whose index
+starts at $i=0$, so the first interval $[t_0^n,t_1^n]=[0,t_1^n]$ is included;
+Lean defines the mesh as the supremum of $t_{i+1}-t_i$ over all $i<m$, which
+likewise includes $i=0$. Including the first interval matters: if it were
+omitted, a sequence of partitions could satisfy the mesh summability condition
+(16) while its first interval kept a fixed positive length and only the later
+intervals shrank. Theorem 5.2 and its consequences Corollary 5.3 and
+Propositions 5.4 and 5.5 assume (16) with this mesh, so their scope is the
+same in v3 and in Lean: the summability condition constrains every interval of
+each partition, the first included. For a finite partition the supremum equals
+the maximum, so Lean writes the mesh as $\max_i$.
 
 **Corollary 3.2** carries hypothesis (6). Section 3 states that in the
 sequel a sequence of partitions is fixed and (6) is assumed, so this is a

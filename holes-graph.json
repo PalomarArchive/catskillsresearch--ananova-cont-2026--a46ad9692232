@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:20:34Z",
+ "updated": "2026-12-19T15:56:49Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v3",
  "sorryCount": 0,
  "counts": {
@@ -18291,7 +18291,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence \"polar\" in the paper's sense is the same as \"contained in a Borel polar set\" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), and [Fuk93, p. 25] applies. Fukushima's exact wording ([Fuk93] = LNM 1563, pp. 21–53) is checked against the printed text (pp. 24–25). Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ` (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths `θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and `ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all `x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes.",
+   "doc": "**Subgoal** (P0; Borel hull, so Definition 2.8 and Fukushima's notion coincide): a polar set `S` (Definition 2.8, outer probability) is contained in a Borel polar set. Hence \"polar\" in the paper's sense is the same as \"contained in a Borel polar set\" (Fukushima's sense of a polar set being contained in a nearly Borel set never hit), so the equivalence for Borel sets (v3: [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]) extends to arbitrary sets. Fukushima's exact wording ([Fuk93] = LNM 1563, pp. 21–53) is checked against the printed text (pp. 24–25). Sketch: from `x₀ = 0`, P0a gives compact sets of paths `K_n`, avoiding `S` at positive times, with `ℙ_0(K_nᶜ) < 1/n`. Let `R = ⋃_{n,m} {ω(t) : ω ∈ K_n, t ≥ 1/(m+1)}` (σ-compact) and `B = Rᶜ` (a `G_δ`, so Borel), so `S ⊆ B`. For `s = 1/(m+1)` put `A = ⋂_n (θ_s K_n)ᶜ` (Borel). Paths `θ_s ω`, `ω ∈ K_n`, only visit `R`, so hitting `B` during `[0, T-s]` lies in `A`, and `ℙ_0(θ_s⁻¹ A) ≤ ℙ_0(K_nᶜ) → 0`. By P0c, `(P_s ℙ_·(A))(0) = 0`; by P0d, `ℙ_x(θ_s⁻¹ A) = 0` for all `x`, and visiting `B` at times in `[s, T]` lies in `θ_s⁻¹ A`. A union over `m` finishes.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -18650,7 +18650,7 @@
    "kind": "subgoal",
    "section": "Bessel",
    "sectionTitle": "§2.2 Bessel potentials, capacity, polar sets",
-   "paper": "subgoal of Definition 2.8, [Fuk93, p. 25]",
+   "paper": "subgoal of Definition 2.8, polar iff `(1, 2",
    "parentGoal": "Bessel.IsBrownianPolar",
    "tagged": true,
    "file": "WeakPathwiseIto/Bessel/IsBrownianPolar.lean",
@@ -18661,7 +18661,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Definition 2.8, [Fuk93, p. 25]). [Fuk93, p. 25]: `E` is polar iff `E` is `(1, 2)`-polar.",
+   "doc": "**Subgoal** (Definition 2.8, polar iff `(1, 2)`-polar). For `T > 0` and an arbitrary `S ⊆ ℝ^d`, `S` is Brownian-polar iff `S` is `(1, 2)`-polar. v3 cites [Fuk93] for Definition 2.8 and justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]; this Lean proof covers arbitrary sets.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -18681,7 +18681,7 @@
     "Bessel.SecondMoment"
    ],
    "blockers": [],
-   "detail": "proved: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, [Fuk93, p. 25] (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: IsBrownianPolar.iff_isNull — subgoal of Definition 2.8, polar iff `(1, 2 (in Bessel.IsBrownianPolar) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Bessel.IsBrownianPolar::IsBrownianPolar.isNull_of_isBrownianPolar",
@@ -18700,7 +18700,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no proof, only [Fuk93, p. 25], so the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers Borel sets; P0 (`exists_borel_hull_isBrownianPolar`) puts any polar `S` inside a Borel polar `B`, so Definition 2.8 agrees with Fukushima's notion, and `S ⊆ B` with `B` null finishes.",
+   "doc": "**Subgoal** ([Fuk93, Thms 4.1.2, 4.2.1], polar sets have capacity zero): for `T > 0`, a polar set is `(1,2)`-null (if `B_{1,2}(K) > 0` for a compact `K ⊂ S`, the equilibrium potential `ℙ_y(hit K)` is positive on a set of positive measure; capacitability). The paper gives no proof; v3 justifies the equivalence for Borel sets via [FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6], and the steps P1–P4 follow Fukushima and Adams–Hedberg. P4 covers Borel sets; P0 (`exists_borel_hull_isBrownianPolar`) puts any polar `S` inside a Borel polar `B`, so Definition 2.8 agrees with Fukushima's notion, and `S ⊆ B` with `B` null finishes.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -43730,7 +43730,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for `d ≥ 2`, `T > 0`, singletons are polar for Brownian motion (Definition 2.8 via [Fuk93, p. 25], `IsBrownianPolar.iff_isNull`).",
+   "doc": "**Subgoal** (Remark 4.4, singletons polar for d ≥ 2): for `d ≥ 2`, `T > 0`, singletons are polar for Brownian motion (Definition 2.8, cited by v3 to [Fuk93], via `IsBrownianPolar.iff_isNull`).",
    "axioms": [
     "propext",
     "Classical.choice",

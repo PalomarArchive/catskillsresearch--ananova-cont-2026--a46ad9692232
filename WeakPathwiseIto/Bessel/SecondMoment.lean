@@ -13,7 +13,8 @@ public import WeakPathwiseIto.Bessel.HittingSteps
 
 Step P3 of the polar-implies-null chain (`IsBrownianPolar.isNull_of_isBrownianPolar`): if a
 compact `K` carries a nonzero finite measure `μ` with `‖g_1 ⋆ μ‖_2 < ∞`, Brownian motion hits `K`
-at positive times with positive probability. The paper gives no proof (it cites [Fuk93, p. 25]).
+at positive times with positive probability. The paper gives no proof (v3 justifies the equivalence for Borel sets via
+[FOT11, Thm. 4.2.1] and [AH96, §§2.5–2.6]).
 
 We follow the lower-bound half of the proof of [MP, Thm 8.23] (P. Mörters, Y. Peres, *Brownian
 Motion*, draft of May 25 2008, pp. 228–230), step by step:
