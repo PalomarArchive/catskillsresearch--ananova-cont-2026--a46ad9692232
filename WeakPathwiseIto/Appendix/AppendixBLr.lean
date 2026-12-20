@@ -10,7 +10,8 @@ public import WeakPathwiseIto.Appendix.AppendixBDensity
 /-!
 # Theorem 5.2 (v3), Appendix B: the three convergences for h in L^r (alternative proof)
 
-"For general h in L^r(R^d), choose h_j such that sum_j ||h - h_j||_{L^r} < infinity ...". With
+In Appendix B a general h in L^r(R^d) is handled by approximation with functions h_j whose
+L^r errors are summable. With
 h_j continuous with compact support (AppendixBDensity.exists_continuous_approx), the smooth case
 (AppendixBSmoothSums.ae_tendstoUniformlyOn_continuous), eq. (41) applied to h - h_j (for the three
 sums: eq_41_occupation / eq_41_time / eq_41_qv) and the vanishing of the time integrals of

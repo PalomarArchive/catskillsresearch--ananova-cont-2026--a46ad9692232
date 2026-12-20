@@ -13,8 +13,8 @@ Formerly `Main/Remark54DimOne.lean` (v2 Remark 5.4, dimension one). Only the tra
 Remark 4.5's left-sum proof needs are kept (v3 dead-code step); namespace `dimOne` (was
 `remark_5_4.dim_one`). The v2 route description follows.
 
-v2 paper (Remark 5.4, removed in v3): "In dimension one, this corresponds to requiring that `F` be locally
-absolutely continuous with `F' ∈ L²_loc(ℝ)`."
+v2 paper (Remark 5.4, removed in v3): for `d = 1` the condition amounts to `F` being locally
+absolutely continuous with square-integrable derivative on compact sets.
 
 Route. `Rd 1 ≅ ℝ` through `v ↦ v⁰ = Rd.coord 0 v` (measure preserving, test functions and
 first-order test derivatives correspond). (⇐) a locally absolutely continuous `G` satisfies the

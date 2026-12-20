@@ -12,8 +12,9 @@ public import WeakPathwiseIto.Main.MeshSummability
 /-!
 # Theorem 5.2 (v3), Appendix B: the three sums for a continuous integrand
 
-"For each `h_j`, convergence of the three partial sums, uniformly in `t`, follows from the quadratic
-variation identity, ... and uniform continuity of `h_j` on compact sets." For a continuous `h`
+In Appendix B, the convergence (uniform in `t`) of the three partial sums for each approximating
+function `h_j` rests on the quadratic variation identity and on uniform continuity of `h_j` on
+compact sets. For a continuous `h`
 (in particular `h_j ∈ C_c^∞`) and partitions with `∑_n |π_n| < ∞`:
 * `∑_{t_{i+1} ≤ t} Δt_i h(b_{i+1}) → ∫_0^t h(B(s)) ds` (Riemann sums; every path);
 * `∑_{t_{i+1} ≤ t} |Δ_i B|^2 h(b_{i+1}) → d ∫_0^t h(B(s)) ds` (a.s., from `[B]_π = t I_d`);
@@ -219,7 +220,7 @@ theorem tendstoUniformlyOn_occupation_of {π : ℕ → Partition T} {ω : ℝ �
         ∫ z, h z * piece (ω ((π n).left i)) (ω ((π n).right i)) z| := abs_sub_le _ _ _
     _ < ε := by linarith
 
-/-- **Theorem 5.2, smooth case** (Appendix B, "for each `h_j` ..."; alternative proof): let `T > 0`,
+/-- **Theorem 5.2, smooth case** (Appendix B, the continuous-integrand step; alternative proof): let `T > 0`,
 `∑_n |π_n| < ∞` and `h` continuous. For every starting point `x`, `P_x`-almost surely, uniformly in
 `t ∈ [0, T]`:
 `∑_{t_{i+1} ≤ t} ∫ h L_B^{n,i} → d ∫_0^t h(B(s)) ds`,

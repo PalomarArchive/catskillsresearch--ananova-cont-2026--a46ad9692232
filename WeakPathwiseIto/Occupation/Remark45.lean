@@ -248,8 +248,8 @@ theorem remark_4_5.weakLpTendsto_posPart {d : ℕ} {r : ℝ≥0∞} (hr : 1 < r)
   remark_4_5.weakLpTendsto_congr (fun _ => EventuallyEq.rfl)
     ((remark_4_5.ae_nonneg_of_weakLpTendsto hr hf h).mono fun _x hx => (max_eq_left hx).symm) h
 
-/-- **Remark 4.5** (convergence and seminorm). For `d = 1`, if for some `r ∈ (1, ∞]` both
-discrete local-time sequences converge to the same terminal local time,
+/-- **Remark 4.5** (convergence and seminorm). For `d = 1`, if some `r ∈ (1, ∞]` is such that the two
+discrete local-time sequences have a common weak limit `ℓ_T`,
 `λ^{n,±}_T ⇀ ℓ_T` in `L^r(ℝ)`, then `𝓛^{π_n}_ω ⇀ ℓ_T` in `L^r(ℝ)` and
 `‖h‖_{W^0_{ω,π}} = ∫ |h(u)| ℓ_T(u) du` for `h ∈ L^{r'}(ℝ)`. -/
 theorem remark_4_5_seminorm (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
@@ -807,8 +807,8 @@ variable {T : ℝ} {π : ℕ → Partition T} {ω : ℝ → Rd 1}
 open dimOne in
 /-- **Remark 4.5** (one-dimensional case, left sums and covariation sums). For `d = 1` and
 `F ∈ W^2_{ω,π}` (continuous representative, `W^{2,1}(ℝ) ⊂ C^1(ℝ)`, so `∇F = F'` is the classical
-derivative), the integral and covariation of Theorem 5.1 agree with the usual limits of left sums and
-covariation sums along `π`: for `t ∈ [0,T]`,
+derivative), the integral and covariation of Theorem 5.1 coincide with the ordinary limits of the left Riemann
+sums and of the covariation sums along `π`: for `t ∈ [0,T]`,
 `∑_k F'(ω(t_k ∧ t))(ω(t_{k+1} ∧ t) - ω(t_k ∧ t)) → ∫_0^t ∇F(ω) d^π ω` and
 `∑_k (F'(ω(t_{k+1} ∧ t)) - F'(ω(t_k ∧ t)))(ω(t_{k+1} ∧ t) - ω(t_k ∧ t)) → [∇F(ω), ω]_π(t)`. -/
 theorem remark_4_5_left_sums (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)

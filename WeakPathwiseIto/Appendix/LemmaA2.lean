@@ -42,8 +42,8 @@ variable {d : ℕ}
 theorem occupationConstant_nonneg (d : ℕ) : 0 ≤ occupationConstant d := by
   unfold occupationConstant; positivity
 
-/-- **Subgoal** (Lemma A.2 proof, "the ball with diameter `[0,u]` is contained in
-`B̄(0,|u|)`"): on `Q(0,u)`, `|z| ≤ |u|` and `|z - u| ≤ |u|`. -/
+/-- **Subgoal** (Lemma A.2 proof, the support ball of the increment density lies inside the closed
+ball of radius `|u|` about the origin): on `Q(0,u)`, `|z| ≤ |u|` and `|z - u| ≤ |u|`. -/
 theorem norm_le_of_mem {u z : Rd d} (hz : z ∈ incrementBall 0 u) : ‖z‖ ≤ ‖u‖ ∧ ‖z - u‖ ≤ ‖u‖ := by
   have hm : midpoint ℝ (0 : Rd d) u = (2 : ℝ)⁻¹ • u := by
     rw [midpoint_eq_smul_add, zero_add, invOf_eq_inv]
@@ -58,7 +58,7 @@ theorem norm_le_of_mem {u z : Rd d} (hz : z ∈ incrementBall 0 u) : ‖z‖ ≤
       _ ≤ ‖z - (2 : ℝ)⁻¹ • u‖ + ‖(2 : ℝ)⁻¹ • u‖ := norm_sub_le _ _
       _ ≤ ‖u‖ := by linarith
 
-/-- **Subgoal** (Lemma A.2 proof, "using the definition of `L_{0,u}`"): `L_{0,u}(z)` vanishes
+/-- **Subgoal** (Lemma A.2 proof, from the explicit formula for `L_{0,u}`): `L_{0,u}(z)` vanishes
 unless `|z| ≤ |u|` and `|z - u| ≤ |u|`, where it is `c_d (|z|^{2-d} + |z - u|^{2-d})`. -/
 theorem piece_zero_le (u z : Rd d) :
     piece 0 u z ≤ if ‖z‖ ≤ ‖u‖ ∧ ‖z - u‖ ≤ ‖u‖ then
@@ -79,7 +79,7 @@ theorem piece_zero_le (u z : Rd d) :
     · rw [indicator_of_mem hz, sub_zero, ite_eq_left (norm_le_of_mem hz)]
     · rw [indicator_of_notMem hz]; exact hrhs
 
-/-- **Subgoal** (Lemma A.2 proof, "absorbing the polynomial into the Gaussian"): for `x ≥ 0` and
+/-- **Subgoal** (Lemma A.2 proof, a polynomial factor is dominated by a Gaussian): for `x ≥ 0` and
 `0 ≤ β ≤ 2`, `x^β e^{-x/4} ≤ 32`. -/
 theorem rpow_mul_exp_le {x β : ℝ} (hx : 0 ≤ x) (hβ0 : 0 ≤ β) (hβ2 : β ≤ 2) :
     x ^ β * Real.exp (-x / 4) ≤ 32 := by
@@ -185,7 +185,7 @@ theorem integral_ball_rpow {ρ : ℝ} (hρ : 0 < ρ) :
       rw [← mul_assoc, ← Real.rpow_natCast ρ d, ← Real.rpow_add hρ,
         show (d : ℝ) + (2 - d) = ((2 : ℕ) : ℝ) by push_cast; ring, Real.rpow_natCast]
 
-/-- **Subgoal** (Lemma A.2 proof, "for `d ≥ 2` the last integral is uniformly bounded", in
+/-- **Subgoal** (Lemma A.2 proof, in dimensions `d ≥ 2` the remaining integral admits a bound independent of the parameters, in
 scaled form): `∫ |z - u|^{2-d} e^{-|u|²/(8τ)} du ≤ τ (∫_{B(0,1)} |v|^{2-d} dv + (8π)^{d/2})`. -/
 theorem lintegral_rpow_mul_exp_le (hd : 2 ≤ d) {τ : ℝ} (hτ : 0 < τ) (z : Rd d) :
     ∫⁻ u, ENNReal.ofReal (‖z - u‖ ^ (2 - (d : ℝ))) * ENNReal.ofReal (Real.exp (-‖u‖ ^ 2 / (8 * τ))) ≤
@@ -293,7 +293,7 @@ theorem lower_far {τ : ℝ} (hτ : 0 < τ) (z : Rd d) :
         mul_le_mul' le_rfl (setLIntegral_mono' measurableSet_Icc hpt)
     _ ≤ _ := mul_le_mul' le_rfl (lintegral_mono_set hsub)
 
-/-- **Subgoal** (Lemma A.2 proof, lower bound near the origin, "integrate over `[|z|², 2|z|²]`"):
+/-- **Subgoal** (Lemma A.2 proof, lower bound near the origin, integration over the time window `[|z|², 2|z|²]`):
 for `0 < |z|`, `2|z|² ≤ 16τ`: `|z|^{2-d} ≤ (4π)^{d/2} e^{1/2} ∫_0^{16τ} p_s(z) ds`. -/
 theorem lower_near {τ : ℝ} {z : Rd d} (hz : 0 < ‖z‖) (hzτ : 2 * ‖z‖ ^ 2 ≤ 16 * τ) :
     ENNReal.ofReal (‖z‖ ^ (2 - (d : ℝ))) ≤ ENNReal.ofReal ((4 * Real.pi) ^ ((d : ℝ) / 2) * Real.exp (1 / 2)) *

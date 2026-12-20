@@ -142,7 +142,7 @@ $Q\cap B(x,r)$ still converge to the precise representative.
 
 **Representatives.** Where v3 evaluates a Sobolev function pointwise it uses
 the precise representative (3), and so does the Lean code (`preciseRepresentative`).
-“Any finite-valued Borel representative” of a gradient, Hessian or Laplacian
+Any finite-valued Borel representative of a gradient, Hessian or Laplacian
 is read as any measurable function of that type that is a weak derivative;
 Hessians are fixed strongly measurable versions where a Lean type needs one.
 Theorem 5.2's “finite-valued $h\in L^p_{\rm loc}$” is a Borel function
@@ -239,7 +239,7 @@ the skeleton, not the hypotheses, of [@MP, Thm 8.23].
 
 **Remarks 4.4 and 4.5** are stated for $r\in(1,\infty]$ (weak-$*$ at
 $r=\infty$). Remark 4.5 reads $F$ as its continuous representative, and
-“whenever both pathwise constructions apply” as the hypothesis that the
+the proviso that both pathwise constructions apply as the hypothesis that the
 Davis–Obłój–Siorpaes formula holds with the same pathwise integral.
 
 ## Proof routes that differ from the paper
@@ -285,7 +285,7 @@ general (non-$L^2$) stochastic integral.
   $\mathbb E|\sum D_i|^r\le2\sum\mathbb E|D_i|^r$ plus Doob, constant
   $2(r/(r-1))^r$, where the paper uses discrete BDG and
   $(\sum D_i^2)^{r/2}\le\sum|D_i|^r$; von Bahr–Esseen needs only an elementary
-  pointwise inequality. “By conditional Jensen” becomes
+  pointwise inequality. The conditional Jensen step becomes
   $\|X-\mathbb E[X|\mathcal G]\|_r\le2\|X\|_r$. It uses none of the alternative
   proof's truncation lemmas, and so verifies the authors' argument.
 - **Shared reward and final step.** In both proofs, the first interval reward (`appendix_B.occReward`, feeding `appendix_B.Eq41Statement` and `appendix_B.theorem_5_2_of_eq_41`) integrates $|h|$ (and $h$ in eq. (17)) against the weighted density $\mathcal L^{n,i}_B(z)=c_d(|z-B(t_i)|^{2-d}+|z-B(t_{i+1})|^{2-d})\,\mathbf 1_{Q_{n,i}}(z)$ from equation (7), which is supported on the closed ball $Q_{n,i}$ whose diameter is the Brownian increment from $B(t_i)$ to $B(t_{i+1})$ (set to $0$ when $B(t_i)=B(t_{i+1})$). Both proofs also share the density and localization

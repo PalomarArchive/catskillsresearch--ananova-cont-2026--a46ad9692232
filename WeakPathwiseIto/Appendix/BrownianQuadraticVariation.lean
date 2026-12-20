@@ -14,8 +14,8 @@ public import WeakPathwiseIto.Stochastic.BrownianIncrements
 /-!
 # Brownian quadratic variation under summable mesh (Section 5.2, Appendix B)
 
-v3, Section 5.2: if `∑_n |π_n| < ∞` then Brownian paths belong to `Q^π([0,T]; ℝ^d)` with
-`[B]_π(t) = t I_d`, almost surely for every starting point.
+v3, Section 5.2: if `∑_n |π_n| < ∞`, then for every starting point the Brownian path lies in
+`Q^π([0,T]; ℝ^d)` and has quadratic variation `[B]_π(t) = t I_d`, almost surely.
 -/
 
 @[expose] public section

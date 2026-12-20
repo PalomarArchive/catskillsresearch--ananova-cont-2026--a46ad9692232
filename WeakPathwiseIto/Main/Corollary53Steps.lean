@@ -255,8 +255,8 @@ theorem exists_measurableSet_of_ae {Ω : Type*} [MeasurableSpace Ω] {P : Measur
   by_contra h
   exact hω (subset_toMeasurable _ _ h)
 
-/-- **Subgoal** (Corollary 5.3, "Brownian motion spends zero Lebesgue time in each fixed
-Lebesgue-null set"): for every starting point, almost surely `B(s) ∉ N` for a.e. `s ∈ (0, T]`. -/
+/-- **Subgoal** (Corollary 5.3, a Brownian path visits a fixed Lebesgue-null
+set only on a Lebesgue-null set of times): for every starting point, almost surely `B(s) ∉ N` for a.e. `s ∈ (0, T]`. -/
 theorem ae_ae_notMem_of_null (hT : 0 ≤ T) {N : Set (Rd d)} (hN : volume N = 0) (x : Rd d) :
     ∀ᵐ ω ∂CanonicalWienerSpace.P (T := T) x, ∀ᵐ s ∂(volume.restrict (Ioc 0 T)),
       CanonicalWienerSpace.B s ω ∉ N := by

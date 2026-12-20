@@ -2,7 +2,7 @@
 
 File-level inventory of Lean modules. A module is **done** only if it is listed in `VERIFIED` in `scripts/build_holes.py`, all hard import-deps are done, **and** the file contains no `sorry`. A subgoal is **done** exactly when `sorryAx` is not among its `#print axioms` (recorded by `scripts/axioms_check.py` in `holes-axioms.json`); it is **open** if its own body has `sorry`, and **blocked** if it uses `sorry` only through lemmas it cites.
 
-**Updated:** 2026-12-19T15:56:49Z  
+**Updated:** 2026-12-20T14:22:29Z  
 **`sorry` occurrences:** 0 · 0 open · 0 blocked · 1593 done + 0 provisional (goals + subgoals) · goals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 125} · subgoals {'open': 0, 'blocked': 0, 'provisional': 0, 'done': 1468} · 0 file(s) with `sorry`.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; open the file directly).
@@ -212,17 +212,17 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Appendix.LemmaA2::lemma_A_2.integral_ball_rpow` | subgoal of Lemma A.2 proof, scaling of `∫_{B(0,ρ | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.le_majorant` | subgoal of Lemma A.2 | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.lintegral_exp_neg` | subgoal of Lemma A.2 proof, Gaussian integral | 0 |
-| done | `Appendix.LemmaA2::lemma_A_2.lintegral_rpow_mul_exp_le` | subgoal of Lemma A.2 proof, "for `d ≥ 2` the last integral is uniformly bounded", in scaled form | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lintegral_rpow_mul_exp_le` | subgoal of Lemma A.2 proof, in dimensions `d ≥ 2` the remaining integral admits a bound independent of the parameters, in scaled form | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.lower_far` | subgoal of Lemma A.2 proof, lower bound on `[8τ, 16τ]` | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.lower_far'` | subgoal of Lemma A.2 | 0 |
-| done | `Appendix.LemmaA2::lemma_A_2.lower_near` | subgoal of Lemma A.2 proof, lower bound near the origin, "integrate over `[|z|², 2|z|²]`" | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.lower_near` | subgoal of Lemma A.2 proof, lower bound near the origin, integration over the time window `[|z|², 2|z|²]` | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.lower_rpow` | subgoal of Lemma A.2, `d ≥ 2` | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.majorant` | subgoal of Lemma A.2 | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.measurable_majorant` | subgoal of Lemma A.2 | 0 |
-| done | `Appendix.LemmaA2::lemma_A_2.norm_le_of_mem` | subgoal of Lemma A.2 proof, "the ball with diameter `[0,u]` is contained in `B̄(0,|u| | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.norm_le_of_mem` | subgoal of Lemma A.2 proof, the support ball of the increment density lies inside the closed ball of radius `|u|` about the origin | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.occupationConstant_nonneg` | subgoal of Lemma A.2 proof, `c_d ≥ 0` | 0 |
-| done | `Appendix.LemmaA2::lemma_A_2.piece_zero_le` | subgoal of Lemma A.2 proof, "using the definition of `L_{0,u}`" | 0 |
-| done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le` | subgoal of Lemma A.2 proof, "absorbing the polynomial into the Gaussian" | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.piece_zero_le` | subgoal of Lemma A.2 proof, from the explicit formula for `L_{0,u}` | 0 |
+| done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le` | subgoal of Lemma A.2 proof, a polynomial factor is dominated by a Gaussian | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.rpow_mul_heatKernel_le` | subgoal of Lemma A.2 proof, Gaussian absorption with the cut-off `|u| ≥ |z|` | 0 |
 | done | `Appendix.LemmaA2::lemma_A_2.w4` | subgoal of Lemma A.2 | 0 |
 | done | `Appendix.LemmaC1::lemma_C_1.exists_polar_ae_tendsto_fluct` | subgoal of Lemma C.1, martingale step, alternative route | 0 |
@@ -854,7 +854,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Corollary53Mollify::corollary_5_3.tendsto_eLpNorm_mollify_sub` | subgoal of Corollary 5.3 proof, `tendsto_mollify_hessian`, step 3: mollification converges in `L^p`, `‖ψ_n ⋆ f - f‖_p → 0` | 0 |
 | done | `Main.Corollary53Steps::corollary_5_3.abs_mollify_sub_le` | subgoal of Corollary 5.3 proof, mollification at Lebesgue points: `|F * ψ(x | 0 |
 | done | `Main.Corollary53Steps::corollary_5_3.abs_setAverage_sub_le` | subgoal of Corollary 5.3 proof, mollification at Lebesgue points: `|⨍_s f - c| ≤ ⨍_s |f - c|` | 0 |
-| done | `Main.Corollary53Steps::corollary_5_3.ae_ae_notMem_of_null` | subgoal of Corollary 5.3, "Brownian motion spends zero Lebesgue time in each fixed Lebesgue-null set" | 0 |
+| done | `Main.Corollary53Steps::corollary_5_3.ae_ae_notMem_of_null` | subgoal of Corollary 5.3, a Brownian path visits a fixed Lebesgue-null set only on a Lebesgue-null set of times | 0 |
 | done | `Main.Corollary53Steps::corollary_5_3.ae_forall_path_not_mem` | subgoal of Corollary 5.3 proof, Brownian motion does not enter a polar set at positive times | 0 |
 | done | `Main.Corollary53Steps::corollary_5_3.ae_tendsto_conv_sub` | subgoal of Corollary 5.3, Lebesgue differentiation | 0 |
 | done | `Main.Corollary53Steps::corollary_5_3.contDiff_scale` | subgoal of Corollary 5.3 | 0 |
@@ -888,8 +888,8 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Main.Definition43Subspace::definition_4_3.isWeakHessian_smul` | subgoal of Definition 4.3 prose: weak Hessians are homogeneous | 0 |
 | done | `Main.Definition43Subspace::definition_4_3.memW_add` | subgoal of Definition 4.3 prose: `W^{k,p}` is closed under addition | 0 |
 | done | `Main.Definition43Subspace::definition_4_3.memW_smul` | subgoal of Definition 4.3 prose: `W^{k,p}` is closed under scalar multiplication | 0 |
-| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_add` | subgoal of Definition 4.3 prose: the finite-limit convention (3 | 0 |
-| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_smul` | subgoal of Definition 4.3 prose: the finite-limit convention (3 | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_add` | subgoal of Definition 4.3 prose: the precise-value convention (3 | 0 |
+| done | `Main.Definition43Subspace::definition_4_3.preciseRepresentative_smul` | subgoal of Definition 4.3 prose: the precise-value convention (3 | 0 |
 | done | `Main.Definition43Subspace::definition_4_3.smoothHessian_add` | subgoal of Definition 4.3 prose: the Hessian of `C^2_b` functions is additive | 0 |
 | done | `Main.Definition43Subspace::definition_4_3.smoothHessian_smul` | subgoal of Definition 4.3 prose: the Hessian of `C^2_b` functions is homogeneous | 0 |
 | done | `Main.Definition43Subspace::definition_4_3.zero_mem` | subgoal of Definition 4.3 prose: `0 ∈ W^2_{ω,π}` | 0 |
@@ -1238,7 +1238,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Occupation.Remark45::remark_4_5.weakLpTendsto_posPart` | subgoal of Remark 4.5, positive part | 0 |
 | done | `Occupation.Remark45::remark_4_5_term_eq` | subgoal of Remark 4.5, identity off the endpoints | 0 |
 | done | `Occupation.WeightedOccupationMeasure::weightedOccupationMeasure.integral_eq` | subgoal of Lemma 4.2 | 0 |
-| done | `Smooth.Corollary32::corollary_3_2.pathwiseCovariation_eq` | subgoal of Corollary 3.2 proof, "by Proposition 3.1" | 0 |
+| done | `Smooth.Corollary32::corollary_3_2.pathwiseCovariation_eq` | subgoal of Corollary 3.2 proof, via Proposition 3.1 | 0 |
 | done | `Smooth.FollmerItoFormula::follmer_ito_formula` | subgoal of Corollary 3.2 proof, [Föl81] | 0 |
 | done | `Smooth.FollmerItoFormula::follmer_ito_formula.abs_taylor2_le` | subgoal of [Föl81] proof: second-order Taylor remainder | 0 |
 | done | `Smooth.FollmerItoFormula::follmer_ito_formula.contDiffBounded_gradient` | subgoal of [Föl81] proof: `∇f ∈ C^1_b` for `f ∈ C^2_b` | 0 |
@@ -1499,7 +1499,7 @@ Each helper a goal depends on is its own board node `Module::Name`. Label it by 
 | done | `Stochastic.VonBahrEsseen::vonBahrEsseen.integral_rpow_sum_le` | subgoal of eq. (39 | 0 |
 | done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq` | subgoal of eq. (39 | 0 |
 | done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq_eLpNorm` | subgoal of eq. (39 | 0 |
-| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_rpow_sub_condExp_le` | subgoal of Appendix B, "by conditional Jensen" | 0 |
+| done | `Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_rpow_sub_condExp_le` | subgoal of Appendix B, via the conditional form of Jensen's inequality | 0 |
 | done | `Stochastic.VonBahrEsseen::vonBahrEsseen.martingale_sum` | subgoal of eq. (39 | 0 |
 | done | `Stochastic.VonBahrEsseen::vonBahrEsseen.measurable_signedPow` | subgoal of eq. (39 | 0 |
 

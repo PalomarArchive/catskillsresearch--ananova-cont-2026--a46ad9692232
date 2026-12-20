@@ -1,1 +1,1 @@
-The prose after Definition 4.3 of the v3 text: the finite-limit convention (3) is linear on its domain of existence; together with the triangle inequality for the Hessian seminorm this shows that `W^2_{ω,π}` is a vector subspace of `W^{2,1}(ℝ^d)`, and the Hessian of any member has finite `W^0_{ω,π}` seminorm.
+The paragraph following Definition 4.3 in v3 notes that the precise-value convention (3) respects linear combinations wherever those values exist.

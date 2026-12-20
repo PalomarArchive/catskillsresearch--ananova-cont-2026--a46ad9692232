@@ -44,7 +44,7 @@ theorem isBrownianPolar_of_nonpos {T : ℝ} (hT : T ≤ 0) (S : Set (Rd d)) :
     exact absurd (ht.trans_le (t.2.2.trans hT)) (lt_irrefl 0)
   rw [this, measure_empty]
 
-/-- **Subgoal** (Lemma A.1, `d ≤ 1`): "the case `d = 1` is trivial since `ν ≡ 1`" (and `ℝ⁰` is a
+/-- **Subgoal** (Lemma A.1, `d ≤ 1`): the one-dimensional case is immediate (and `ℝ⁰` is a
 point, where `ν(0) = 0`), so `E = ∅` works. -/
 theorem lintegral_lt_top_of_le_one (hd : d ≤ 1) {h : Rd d → ℝ} (hh : Integrable h) (x₀ : Rd d) :
     ∫⁻ x, ‖h x‖ₑ * ENNReal.ofReal (potentialProfile d ‖x - x₀‖) < ⊤ := by

@@ -37,14 +37,14 @@ namespace WeakPathwiseIto
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Corollary 5.3** (Sobolev trace along Brownian paths). Let `π` satisfy eq. (16) and let
-`F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`. Then there exists a polar set `E_F` such that for
-every `x ∉ E_F`, `F ∈ W^2_{B,π}` almost surely under `ℙ_x`. More precisely, for every `x ∉ E_F`
-there exists `A_x ∈ 𝓑(Ω)` with `ℙ_x(A_x) = 1` such that the sequence of standard mollifications
-`F_m = η_m * F` satisfies (8) on `A_x` (for every version `∇²F` of the weak Hessian), with `F`
-evaluated using its precise representative (3). We have
-`𝒯_{B,π}(∇²F) = ∇²F` in `L^1(μ_B^T)` (22) on `A_x`, where any finite-valued Borel representative
-of the weak Hessian may be used on the right-hand side (for each fixed representative, on
+/-- **Corollary 5.3** (Sobolev trace along Brownian paths). Assume that `π` meets the mesh
+condition (16), and take `F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)` with `1 < p < ∞`. Then some polar set
+`E_F` has the property that, for each starting point `x ∉ E_F`, `F ∈ W^2_{B,π}` holds `ℙ_x`-almost
+surely. More precisely, every such `x` admits an event `A_x ∈ 𝓑(Ω)` of full `ℙ_x`-probability on
+which the standard mollifications `F_m = η_m * F` obey (8) (for every version `∇²F` of the weak
+Hessian), values of `F` being those of its precise representative (3). On `A_x` one has the trace
+identity (22), `𝒯_{B,π}(∇²F) = ∇²F` in `L^1(μ_B^T)`, whose right-hand side may be evaluated with
+any finite-valued Borel version of the weak Hessian (for each fixed representative, on
 `A_x` up to a `ℙ_x`-null set): `∇²F` is `μ_B^T`-integrable, `∇²F_m → ∇²F` in `L^1(μ_B^T)`, and so
 every `L^1(μ_B^T)`-limit of `∇²F_m` (in particular the trace of Theorem 5.1) equals `∇²F`
 `μ_B^T`-a.e. -/

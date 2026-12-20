@@ -582,10 +582,9 @@ theorem lintegral_elementaryIntegral_sq (x : Rd d) {k : ℕ} {s : Fin (k + 1) �
 
 The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô
 theory is only ever applied to random variables, namely elementary integrals of
-"a predictable step process" (v2 paper, proof of Proposition 5.3: "Since the integrand is a
-predictable step process") and the stochastic integrals of the Borel integrand
-`∇F(B(s))` ("Choose a finite-valued Borel representative of ∇F"; "Therefore the stopped
-stochastic integral ... is well defined"). Correspondingly `IsL2ItoIntegral` requires
+predictable step integrands (v2 paper, proof of Proposition 5.3) and the stochastic integrals of
+the Borel integrand `∇F(B(s))`, where the paper first picks a finite-valued Borel representative
+of `∇F` and then notes that the stopped stochastic integral is well defined. Correspondingly `IsL2ItoIntegral` requires
 `MemLp I 2` and measurable `ξ`. Without it the statement is false, since Mathlib sets
 `eLpNorm f 2 μ = ∞` for non-a.e.-strongly-measurable `f`. -/
 theorem eLpNorm_two_sq {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → ℝ)

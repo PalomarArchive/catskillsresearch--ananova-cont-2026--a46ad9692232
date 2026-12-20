@@ -10,11 +10,12 @@ public import WeakPathwiseIto.Main.Proposition55
 /-!
 # Remark 5.6
 
-Remark 5.6 of arXiv:2608.07365v3: the proof of Proposition 5.5 uses balancedness of the partition
-(Assumption 1, eq. (27)) only to control the left endpoint terms in eq. (endpoint-control); it
-suffices that `M₂ := sup_{n, i ≥ 1} Δt_i^n / Δt_{i-1}^n < ∞`, and no condition on the ratio of
-successive mesh sizes is imposed. For the right endpoint sums and for the generalized integral of
-Proposition 5.4, neither restriction is needed.
+Remark 5.6 of arXiv:2608.07365v3: in the proof of Proposition 5.5, balancedness of the partition
+(Assumption 1, eq. (27)) enters only when the left endpoint contributions in eq. (endpoint-control)
+are estimated, and the weaker bound `M₂ := sup_{n, i ≥ 1} Δt_i^n / Δt_{i-1}^n < ∞` is enough
+there; successive meshes need not satisfy any restriction on `|π_{n+1}|/|π_n|`. Neither
+balancedness nor the bound on `M₂` is needed for the right endpoint sums, nor for the generalized
+integral of Proposition 5.4.
 
 The pieces formalized here:
 
@@ -68,7 +69,7 @@ theorem remark_5_6_endpoint_control (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 
 
 /-- **Remark 5.6** (main statement): Proposition 5.5 (eqs. (direct-integral) and
 (direct-covariation)) holds with Assumption 1 replaced by `M₂ := sup_{n, i ≥ 1} Δt_i^n/Δt_{i-1}^n < ∞`
-(no condition on the ratio of successive mesh sizes `|π_{n+1}|/|π_n|` is imposed). -/
+(successive meshes need not satisfy any restriction on `|π_{n+1}|/|π_n|`). -/
 theorem remark_5_6 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))
     (hM : BddAbove (successiveRatioBound.ratios π)) {η : Rd d → ℝ} (hη : IsStandardMollifier η)
@@ -95,8 +96,8 @@ theorem remark_5_6 (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
   proposition_5_5.ae_tendstoUniformlyOn hd hT hp hπ hM hη hFp hF1 hG hGm hGv hH hHs
 
 /-- **Remark 5.6** (eq. (direct-covariation) with `M₂ < ∞` in place of Assumption 1). Under the
-hypotheses of Corollary 5.3 and `M₂ < ∞`, for a finite-valued Borel representative `G` of `∇F`
-agreeing with its precise representative at Lebesgue points, off a polar set of starting points,
+hypotheses of Corollary 5.3 and `M₂ < ∞`, for a Borel representative `G` of `∇F` that is finite-valued
+and coincides with the precise representative at every Lebesgue point, off a polar set of starting points,
 almost surely `sup_{t ≤ T} |C_n(t) - [∇F(B), B]_π(t)| → 0`. -/
 theorem remark_5_6_covariation (hd : 0 < d) (hT : 0 < T) {p : ℝ} (hp : 1 < p)
     {π : ℕ → Partition T} (hπ : MeshSummable π (min p 2))

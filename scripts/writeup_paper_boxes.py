@@ -315,7 +315,7 @@ ALIGNMENT = {
     ),
     "Occupation/Remark45": (
         "Two readings are made explicit: $F$ is its continuous representative, "
-        "and “whenever both pathwise constructions apply” is the hypothesis "
+        "and the proviso that both pathwise constructions apply is read as the hypothesis "
         "that the Davis–Obłój–Siorpaes formula holds with the same pathwise "
         "integral. Route note for the v3 left-sum statement: absolute continuity "
         "of $F'$ is derived from scratch (see `Sobolev/WeakDerivReal.lean`); the "
@@ -397,7 +397,7 @@ ALIGNMENT = {
         "inequality ($\\mathbb E|\\sum D_i|^r\\le2\\sum\\mathbb E|D_i|^r$) plus Doob's "
         "$L^r$ inequality, constant $2(r/(r-1))^r$, where the paper uses the "
         "discrete BDG inequality and $(\\sum D_i^2)^{r/2}\\le\\sum|D_i|^r$ (Mathlib has "
-        "neither; von Bahr–Esseen is shorter); “by conditional Jensen” is "
+        "neither; von Bahr–Esseen is shorter); the conditional Jensen step is "
         "realised as $\\|X-\\mathbb E[X|\\mathcal G]\\|_r\\le2\\|X\\|_r$; and the final "
         "density/localization step is shared with the alternative proof "
         "(continuous compactly supported $h_j$, Pólya for uniformity in $t$)."
@@ -405,7 +405,7 @@ ALIGNMENT = {
     "Main/Corollary53": (
         "Readings: $\\eta$ is any standard mollifier (smooth, nonnegative, "
         "supported in the unit ball, integral one), which is stronger than one "
-        "fixed bump; “any finite-valued Borel representative” in eq. (21) is "
+        "fixed bump; the freedom to use any finite-valued Borel representative in eq. (21) is "
         "read for each fixed strongly measurable weak Hessian $H$, almost surely "
         "on $A_x$, as in the paper's proof; eq. (8) on $A_x$ holds simultaneously "
         "for all versions because the seminorm ignores null sets; "
@@ -438,7 +438,7 @@ ALIGNMENT = {
     "Main/Proposition55": (
         "Readings: a finite-valued Borel representative of $\\nabla F$ is a "
         "measurable $G$ with $G$ a weak gradient (measurability made explicit); "
-        "“agreeing with its precise representative at Lebesgue points” is "
+        "agreement of $G$ with its precise representative at Lebesgue points is "
         "required at points where every coordinate of $G$ is a Lebesgue point; "
         "the polar set may depend on $G$ and $H$ (the paper chooses the "
         "representative first); independence of the representative is the "
@@ -504,8 +504,8 @@ ALIGNMENT = {
         "Shared by both proofs. Approximants $h_j$ are continuous with compact "
         "support (Mathlib's density of $C_c$ in $L^r$) instead of $C^\\infty_c$; "
         "$G=\\sum_jM|h-h_j|$ is replaced by $F=\\sum_j(M|h-h_j|)^r$ with Lemma A.1, so "
-        "no Minkowski inequality for series is needed and “Brownian motion spends "
-        "zero time in null sets” is not used."
+        "no Minkowski inequality for series is needed, and neither is the fact that "
+        "Brownian motion spends no Lebesgue time in a null set."
     ),
     "Appendix/AppendixBSmoothSums": (
         "Uniformity in $t$ by Pólya's theorem (monotone partial sums of $h^\\pm$) "

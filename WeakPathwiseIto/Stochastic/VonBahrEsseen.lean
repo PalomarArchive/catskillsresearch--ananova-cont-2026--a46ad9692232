@@ -342,7 +342,7 @@ theorem lintegral_enorm_rpow_eq_eLpNorm {f : Ω → ℝ} {r : ℝ} (hr : 0 < r)
   rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simp [hr]) ENNReal.ofReal_ne_top hf,
     ENNReal.toReal_ofReal hr.le, ← ENNReal.rpow_mul, one_div_mul_cancel hr.ne', ENNReal.rpow_one]
 
-/-- **Subgoal** (Appendix B, "by conditional Jensen"): for `X ∈ L^r`, `r ≥ 1`,
+/-- **Subgoal** (Appendix B, via the conditional form of Jensen's inequality): for `X ∈ L^r`, `r ≥ 1`,
 `E|X - E[X | 𝓖]|^r ≤ 2^r E|X|^r`. -/
 theorem lintegral_rpow_sub_condExp_le [IsFiniteMeasure μ] {m : MeasurableSpace Ω} {X : Ω → ℝ}
     {r : ℝ} (hr : 1 ≤ r) (hX : MemLp X (ENNReal.ofReal r) μ) :

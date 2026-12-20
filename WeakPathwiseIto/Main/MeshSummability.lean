@@ -33,7 +33,7 @@ theorem mesh_le (p : Partition T) : p.mesh ≤ T :=
     simp only [Partition.left, Partition.right]
     linarith) p.nonneg
 
-/-- **Subgoal** (Section 5.2, after eq. (16): "in particular `∑_n |π_n| < ∞`"): for
+/-- **Subgoal** (Section 5.2, after eq. (16): summability of the mesh sizes `∑_n |π_n|`): for
 `1 < r ≤ 2`, mesh summability implies summability of the mesh sizes. -/
 theorem summable_mesh {r : ℝ} (h : MeshSummable π r) (hr : 1 < r) (hr2 : r ≤ 2) :
     Summable fun n => (π (n + 1)).mesh := by

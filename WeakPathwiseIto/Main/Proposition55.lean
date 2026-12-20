@@ -13,8 +13,8 @@ public import WeakPathwiseIto.Main.BalancedPartitions
 # Proposition 5.5 (convergence of pathwise Riemann sums)
 
 Proposition 5.5 of arXiv:2608.07365v3 (`prop:direct-sums`). Under the assumptions of
-Corollary 5.3 and Assumption 1 (balanced partitions, eq. (27)), for a finite-valued Borel
-representative `G` of `∇F` agreeing with its precise representative at Lebesgue points, there is a
+Corollary 5.3 and Assumption 1 (balanced partitions, eq. (27)), take a Borel representative `G` of `∇F` that is
+finite-valued and coincides with the precise representative at every Lebesgue point; then there is a
 polar set `E` such that for every `x ∉ E`, almost surely,
 
 * eq. (direct-integral): `sup_{t ≤ T} |S_n(t) - ∫_0^t ∇F(B) d^π B| → 0`,
@@ -146,8 +146,8 @@ end proposition_5_5
 /-- **Proposition 5.5** (arXiv:2608.07365v3, `prop:direct-sums`). Under the assumptions of
 Corollary 5.3 (`0 < d`, `0 < T`, `1 < p`, the mesh summability (16) with `r = min(p, 2)`, a standard
 mollifier `η`, `F ∈ W^{2,p} ∩ W^{2,1}`), suppose in addition that `π` satisfies Assumption 1
-(balanced partitions, eq. (27)). Let `G` be a finite-valued Borel representative of `∇F` agreeing
-with its precise representative at Lebesgue points, and define
+(balanced partitions, eq. (27)). Let `G` be a Borel representative of `∇F` that is finite-valued and coincides
+with the precise representative at every Lebesgue point, and define
 `S_n(t) = ∑_{t_{i+1} ≤ t} G(b_i)·Δ_i B` and `C_n(t) = ∑_{t_{i+1} ≤ t} (G(b_{i+1}) - G(b_i))·Δ_i B`
 (completed partition intervals). Then there is a polar set `E` such that, for every `x ∉ E`,
 almost surely (with `∫_0^· ∇F(B) d^π B` and `[∇F(B), B]_π` the limits of Theorem 5.1 along the

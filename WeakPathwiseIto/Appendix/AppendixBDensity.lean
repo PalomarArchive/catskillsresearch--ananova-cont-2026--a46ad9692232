@@ -12,8 +12,9 @@ public import WeakPathwiseIto.Appendix.AppendixBDomination
 /-!
 # Theorem 5.2 (v3), Appendix B: the density step (alternative proof), tools
 
-"For general `h ∈ L^r(ℝ^d)`, choose `h_j` such that `∑_j ‖h - h_j‖_{L^r} < ∞` ... the time integrals of
-both `M|h - h_j|` and `|h - h_j|` along `B` tend to zero ... ". Route: `h_j` continuous with compact
+Appendix B treats a general `h ∈ L^r(ℝ^d)` by approximating it with functions `h_j` whose `L^r`
+errors form a convergent series, and then uses that the time integrals along `B` of `M|h - h_j|`
+and of `|h - h_j|` vanish in the limit. Route: `h_j` continuous with compact
 support (Mathlib's density of `C_c` in `L^r`; the smooth-case step only needs continuity), with
 `∑_j ∫ |h - h_j|^r < ∞`. Instead of `G = ∑_j M|h - h_j| ∈ L^r` we use `F = ∑_j f_j^r` with
 `∫ F = ∑_j ∫ f_j^r < ∞` (no Minkowski inequality for series needed): off a polar set

@@ -679,8 +679,9 @@ end WeakPathwiseIto
 /-!
 # Remark 4.4 (v3, last paragraph): the Brownian range is Lebesgue-null for d ≥ 2
 
-"This is the case almost surely for Brownian motion in dimension d ≥ 2: singletons are polar in
-these dimensions, so Fubini's theorem implies that the Brownian range has Lebesgue measure zero."
+For Brownian motion in dimension `d ≥ 2` this holds almost surely: in these dimensions every
+singleton is polar, and Fubini's theorem then shows that the range of the Brownian path is a
+Lebesgue-null set.
 
 * singletons are (1,2)-polar for d ≥ 2 (test functions h = min(g_1, n)·1_ball / a_n, with
   a_n = ‖min(g_1,n)·1_ball‖₂² → ∞ because g_1(z) ≍ |z|^{1-d} and |z|^{2-2d} is not

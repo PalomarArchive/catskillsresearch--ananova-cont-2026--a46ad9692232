@@ -25,8 +25,8 @@ def riemannSum {T : ℝ} {d : ℕ} (π : Partition T) (g : Rd d → Rd d) (ω : 
 
 end follmerIntegral
 
-/-- The pathwise (Föllmer) integral `∫_0^t g(ω) d^π ω`, defined as the limit of left Riemann
-sums along `(π_n)` (Corollary 3.2, [Föl81]). -/
+/-- The pathwise (Föllmer) integral `∫_0^t g(ω) d^π ω`, given by the limit, along `(π_n)`, of the
+left Riemann sums (Corollary 3.2, [Föl81]). -/
 def follmerIntegral {T : ℝ} {d : ℕ} (π : ℕ → Partition T) (g : Rd d → Rd d) (ω : ℝ → Rd d)
     (t : ℝ) : ℝ :=
   limUnder atTop fun n => follmerIntegral.riemannSum (π n) g ω t

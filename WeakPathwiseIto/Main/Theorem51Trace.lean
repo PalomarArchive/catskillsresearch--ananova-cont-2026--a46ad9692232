@@ -80,8 +80,8 @@ theorem ae_norm_le {π : ℕ → Partition T} {ω : ℝ → Rd d} (hω : Continu
   exact (ae_restrict_iff' measurableSet_Icc).2 (Eventually.of_forall fun t ht => hR t ht)
 
 /-- **Subgoal** (Theorem 5.1 proof, eq. (15)): for continuous `h`,
-`‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_ω`, by Lemma 4.2, since the measures `L^{π_n}_ω(z) dz` have
-supports in a common compact set. -/
+`‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_ω`, by Lemma 4.2, since a single compact set contains the
+support of every measure `L^{π_n}_ω(z) dz`. -/
 theorem occupationSeminorm_eq_lintegral {π : ℕ → Partition T} {ω : ℝ → Rd d}
     (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
     (hosc : pathOscillation.Vanishes ω π) {E : Type*} [NormedAddCommGroup E] {h : Rd d → E}

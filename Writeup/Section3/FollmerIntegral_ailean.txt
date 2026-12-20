@@ -1,3 +1,3 @@
 **Definition** (`follmerIntegral.riemannSum`). Left Riemann sum $∑_k ⟨g(ω(t_k ∧ t)), ω(t_{k+1} ∧ t) - ω(t_k ∧ t)⟩$ along $π_n$.
 
-**Definition** (`follmerIntegral`). The pathwise (Föllmer) integral $∫_0^t g(ω) d^{π} ω$, defined as the limit of left Riemann sums along $(π_n)$ (Corollary 3.2, [Föl81]).
+**Definition** (`follmerIntegral`). The pathwise (Föllmer) integral $∫_0^t g(ω) d^{π} ω$, given by the limit, along $(π_n)$, of the left Riemann sums (Corollary 3.2, [Föl81]).

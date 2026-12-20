@@ -327,8 +327,9 @@ variable {d : ℕ} {T : ℝ}
 
 /-- **Lemma C.1** (v3, Appendix C, eq. (42), endpoint estimates for Brownian paths). Let
 `1 < p < ∞`, let `π` satisfy eq. (16) with `r = min(p, 2)`, and suppose that
-`M₂ := sup_{n, 1 ≤ i < m(n)} Δt_i^n / Δt_{i-1}^n < ∞`. For each fixed nonnegative finite-valued Borel
-function `g ∈ L^p(ℝ^d)` there exists a polar set of starting points outside which, almost surely,
+`M₂ := sup_{n, 1 ≤ i < m(n)} Δt_i^n / Δt_{i-1}^n < ∞`. Fix any nonnegative Borel
+function `g ∈ L^p(ℝ^d)` taking only finite values. Then, for starting points outside some polar set,
+almost surely,
 `limsup_n ∑_{i ≥ 1} |Δ_i^n B|² (g(b_i^n) + g(b_{i+1}^n)) ≤ d (1 + M₂) ∫_0^T g(B(s)) ds`.
 
 The real `limsup` is stated together with eventual boundedness of the sums, so it is the genuine

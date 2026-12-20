@@ -28,7 +28,7 @@ def closedCube (c : Rd d) (r : ℝ) : Set (Rd d) := {y | ∀ i, |Rd.coord i (y -
 
 end IsCubeOrBall
 
-/-- `Q ⊂ ℝ^d` is "either a cube or a ball" (Section 2.1, before Theorem 2.1): an open or closed
+/-- `Q ⊂ ℝ^d` is a cube or a ball (Section 2.1, before Theorem 2.1): an open or closed
 Euclidean ball, or an open or closed axis-parallel cube, of positive radius (half-side). -/
 def IsCubeOrBall {d : ℕ} (Q : Set (Rd d)) : Prop :=
   ∃ (c : Rd d) (r : ℝ), 0 < r ∧

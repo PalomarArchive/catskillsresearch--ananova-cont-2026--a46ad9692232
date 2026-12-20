@@ -147,9 +147,9 @@ theorem theorem_5_1_unique (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadratic
 any representative `𝒯` of the trace `𝒯_{ω,π}(∇²F)` (eq. (9)), the convergence in (12) holds in
 total variation on `[0, T]`, and for `t ∈ [0, T]`
 `[∇F(ω), ω]_π(t) = ∫_0^t ⟨𝒯_{ω,π}(∇²F)(ω(s)), d[ω]_π(s)⟩` (13), the matrix Stieltjes integral
-`∑_{i,j} ∫_0^t 𝒯_{ij}(ω(s)) d[ω]_{π,ij}(s)` (computed by polarization). In particular the
-generalized covariation is a continuous function of finite variation on `[0, T]`, vanishing at
-zero. -/
+`∑_{i,j} ∫_0^t 𝒯_{ij}(ω(s)) d[ω]_{π,ij}(s)` (computed by polarization). Consequently the
+generalized covariation is continuous and of finite variation on `[0, T]`, and equals zero at
+time zero. -/
 theorem theorem_5_1_covariation (hω : ContinuousOn ω (Icc 0 T)) (hQV : HasQuadraticVariation π ω)
     (hosc : pathOscillation.Vanishes ω π) {F : Rd d → ℝ} (hF : F ∈ PathwiseSobolevSpace π ω)
     {H : Rd d → (Rd d →L[ℝ] Rd d)} (hH : IsWeakHessian F H)

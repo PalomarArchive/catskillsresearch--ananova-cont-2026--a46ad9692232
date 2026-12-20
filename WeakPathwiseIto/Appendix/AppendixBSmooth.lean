@@ -10,8 +10,8 @@ public import WeakPathwiseIto.Occupation.Lemma42
 /-!
 # Theorem 5.2 (v3), Appendix B: weighted right-endpoint sums for continuous integrands
 
-Deterministic tools for the step "for each `h_j`, convergence of the three partial sums, uniformly
-in `t`" of Appendix B. If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative
+Deterministic tools for the Appendix B step in which, for each approximating function `h_j`, the
+three partial sums are shown to converge uniformly in `t`. If nonnegative weights `w_i` attached to the cells of `π_n` have cumulative
 sums `W_n(s) = ∑_{t_{i+1} ≤ s} w_i → c s` for every `s ∈ [0, T]`, then for every `g` continuous on
 `[0, T]`, `∑_{t_{i+1} ≤ t} g(t_{i+1}) w_i → c ∫_0^t g` uniformly in `t ∈ [0, T]`. With
 `w_i = Δt_i` (`c = 1`) these are the Riemann sums of the paper; with `w_i = |Δ_i B|^2` (`c = d`,

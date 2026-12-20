@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:56:49Z",
+ "updated": "2026-12-20T14:22:29Z",
  "paper": "A. Ananova and R. Cont, A pathwise Ito formula for weakly differentiable functions, arXiv:2608.07365v3",
  "sorryCount": 0,
  "counts": {
@@ -6189,7 +6189,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.1, `d ≤ 1`): \"the case `d = 1` is trivial since `ν ≡ 1`\" (and `ℝ⁰` is a point, where `ν(0) = 0`), so `E = ∅` works.",
+   "doc": "**Subgoal** (Lemma A.1, `d ≤ 1`): the one-dimensional case is immediate (and `ℝ⁰` is a point, where `ν(0) = 0`), so `E = ∅` works.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -6715,7 +6715,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma A.2 proof, \"for `d ≥ 2` the last integral is uniformly bounded\", in scaled form",
+   "paper": "subgoal of Lemma A.2 proof, in dimensions `d ≥ 2` the remaining integral admits a bound independent of the parameters, in scaled form",
    "parentGoal": "Appendix.LemmaA2",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaA2.lean",
@@ -6726,7 +6726,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.2 proof, \"for `d ≥ 2` the last integral is uniformly bounded\", in scaled form): `∫ |z - u|^{2-d} e^{-|u|²/(8τ)} du ≤ τ (∫_{B(0,1)} |v|^{2-d} dv + (8π)^{d/2})`.",
+   "doc": "**Subgoal** (Lemma A.2 proof, in dimensions `d ≥ 2` the remaining integral admits a bound independent of the parameters, in scaled form): `∫ |z - u|^{2-d} e^{-|u|²/(8τ)} du ≤ τ (∫_{B(0,1)} |v|^{2-d} dv + (8π)^{d/2})`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -6742,7 +6742,7 @@
     "Occupation.OccupationConstant::occupationConstant.integrableOn_term"
    ],
    "blockers": [],
-   "detail": "proved: lemma_A_2.lintegral_rpow_mul_exp_le — subgoal of Lemma A.2 proof, \"for `d ≥ 2` the last integral is uniformly bounded\", in scaled form (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_A_2.lintegral_rpow_mul_exp_le — subgoal of Lemma A.2 proof, in dimensions `d ≥ 2` the remaining integral admits a bound independent of the parameters, in scaled form (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaA2::lemma_A_2.lower_far",
@@ -6815,7 +6815,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma A.2 proof, lower bound near the origin, \"integrate over `[|z|², 2|z|²]`\"",
+   "paper": "subgoal of Lemma A.2 proof, lower bound near the origin, integration over the time window `[|z|², 2|z|²]`",
    "parentGoal": "Appendix.LemmaA2",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaA2.lean",
@@ -6826,7 +6826,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.2 proof, lower bound near the origin, \"integrate over `[|z|², 2|z|²]`\"): for `0 < |z|`, `2|z|² ≤ 16τ`: `|z|^{2-d} ≤ (4π)^{d/2} e^{1/2} ∫_0^{16τ} p_s(z) ds`.",
+   "doc": "**Subgoal** (Lemma A.2 proof, lower bound near the origin, integration over the time window `[|z|², 2|z|²]`): for `0 < |z|`, `2|z|² ≤ 16τ`: `|z|^{2-d} ≤ (4π)^{d/2} e^{1/2} ∫_0^{16τ} p_s(z) ds`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -6839,7 +6839,7 @@
     "Occupation.OccupationConstant"
    ],
    "blockers": [],
-   "detail": "proved: lemma_A_2.lower_near — subgoal of Lemma A.2 proof, lower bound near the origin, \"integrate over `[|z|², 2|z|²]`\" (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_A_2.lower_near — subgoal of Lemma A.2 proof, lower bound near the origin, integration over the time window `[|z|², 2|z|²]` (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaA2::lemma_A_2.lower_rpow",
@@ -6947,7 +6947,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma A.2 proof, \"the ball with diameter `[0,u]` is contained in `B̄(0,|u|",
+   "paper": "subgoal of Lemma A.2 proof, the support ball of the increment density lies inside the closed ball of radius `|u|` about the origin",
    "parentGoal": "Appendix.LemmaA2",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaA2.lean",
@@ -6958,7 +6958,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.2 proof, \"the ball with diameter `[0,u]` is contained in `B̄(0,|u|)`\"): on `Q(0,u)`, `|z| ≤ |u|` and `|z - u| ≤ |u|`.",
+   "doc": "**Subgoal** (Lemma A.2 proof, the support ball of the increment density lies inside the closed ball of radius `|u|` about the origin): on `Q(0,u)`, `|z| ≤ |u|` and `|z - u| ≤ |u|`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -6971,7 +6971,7 @@
     "Occupation.OccupationConstant"
    ],
    "blockers": [],
-   "detail": "proved: lemma_A_2.norm_le_of_mem — subgoal of Lemma A.2 proof, \"the ball with diameter `[0,u]` is contained in `B̄(0,|u| (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_A_2.norm_le_of_mem — subgoal of Lemma A.2 proof, the support ball of the increment density lies inside the closed ball of radius `|u|` about the origin (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaA2::lemma_A_2.occupationConstant_nonneg",
@@ -7011,7 +7011,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma A.2 proof, \"using the definition of `L_{0,u}`\"",
+   "paper": "subgoal of Lemma A.2 proof, from the explicit formula for `L_{0,u}`",
    "parentGoal": "Appendix.LemmaA2",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaA2.lean",
@@ -7022,7 +7022,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.2 proof, \"using the definition of `L_{0,u}`\"): `L_{0,u}(z)` vanishes unless `|z| ≤ |u|` and `|z - u| ≤ |u|`, where it is `c_d (|z|^{2-d} + |z - u|^{2-d})`.",
+   "doc": "**Subgoal** (Lemma A.2 proof, from the explicit formula for `L_{0,u}`): `L_{0,u}(z)` vanishes unless `|z| ≤ |u|` and `|z - u| ≤ |u|`, where it is `c_d (|z|^{2-d} + |z - u|^{2-d})`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -7037,7 +7037,7 @@
     "Occupation.OccupationConstant"
    ],
    "blockers": [],
-   "detail": "proved: lemma_A_2.piece_zero_le — subgoal of Lemma A.2 proof, \"using the definition of `L_{0,u}`\" (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_A_2.piece_zero_le — subgoal of Lemma A.2 proof, from the explicit formula for `L_{0,u}` (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaA2::lemma_A_2.rpow_mul_exp_le",
@@ -7045,7 +7045,7 @@
    "kind": "subgoal",
    "section": "Appendix",
    "sectionTitle": "Appendices A–B",
-   "paper": "subgoal of Lemma A.2 proof, \"absorbing the polynomial into the Gaussian\"",
+   "paper": "subgoal of Lemma A.2 proof, a polynomial factor is dominated by a Gaussian",
    "parentGoal": "Appendix.LemmaA2",
    "tagged": true,
    "file": "WeakPathwiseIto/Appendix/LemmaA2.lean",
@@ -7056,7 +7056,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Lemma A.2 proof, \"absorbing the polynomial into the Gaussian\"): for `x ≥ 0` and `0 ≤ β ≤ 2`, `x^β e^{-x/4} ≤ 32`.",
+   "doc": "**Subgoal** (Lemma A.2 proof, a polynomial factor is dominated by a Gaussian): for `x ≥ 0` and `0 ≤ β ≤ 2`, `x^β e^{-x/4} ≤ 32`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -7069,7 +7069,7 @@
     "Occupation.OccupationConstant"
    ],
    "blockers": [],
-   "detail": "proved: lemma_A_2.rpow_mul_exp_le — subgoal of Lemma A.2 proof, \"absorbing the polynomial into the Gaussian\" (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: lemma_A_2.rpow_mul_exp_le — subgoal of Lemma A.2 proof, a polynomial factor is dominated by a Gaussian (in Appendix.LemmaA2) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Appendix.LemmaA2::lemma_A_2.rpow_mul_heatKernel_le",
@@ -30913,7 +30913,7 @@
    "kind": "subgoal",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "subgoal of Corollary 5.3, \"Brownian motion spends zero Lebesgue time in each fixed Lebesgue-null set\"",
+   "paper": "subgoal of Corollary 5.3, a Brownian path visits a fixed Lebesgue-null set only on a Lebesgue-null set of times",
    "parentGoal": "Main.Corollary53Steps",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Corollary53Steps.lean",
@@ -30924,7 +30924,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Corollary 5.3, \"Brownian motion spends zero Lebesgue time in each fixed Lebesgue-null set\"): for every starting point, almost surely `B(s) ∉ N` for a.e. `s ∈ (0, T]`.",
+   "doc": "**Subgoal** (Corollary 5.3, a Brownian path visits a fixed Lebesgue-null set only on a Lebesgue-null set of times): for every starting point, almost surely `B(s) ∉ N` for a.e. `s ∈ (0, T]`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -30954,7 +30954,7 @@
     "Sobolev.Theorem21Second"
    ],
    "blockers": [],
-   "detail": "proved: corollary_5_3.ae_ae_notMem_of_null — subgoal of Corollary 5.3, \"Brownian motion spends zero Lebesgue time in each fixed Lebesgue-null set\" (in Main.Corollary53Steps) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: corollary_5_3.ae_ae_notMem_of_null — subgoal of Corollary 5.3, a Brownian path visits a fixed Lebesgue-null set only on a Lebesgue-null set of times (in Main.Corollary53Steps) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Corollary53Steps::corollary_5_3.ae_forall_path_not_mem",
@@ -32412,7 +32412,7 @@
    "kind": "subgoal",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "subgoal of Definition 4.3 prose: the finite-limit convention (3",
+   "paper": "subgoal of Definition 4.3 prose: the precise-value convention (3",
    "parentGoal": "Main.Definition43Subspace",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Definition43Subspace.lean",
@@ -32423,7 +32423,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Definition 4.3 prose: the finite-limit convention (3) is linear on its domain of existence, additivity).",
+   "doc": "**Subgoal** (Definition 4.3 prose: the precise-value convention (3) respects linear combinations wherever its limits exist; of existence, additivity).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -32437,7 +32437,7 @@
     "Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_tendsto"
    ],
    "blockers": [],
-   "detail": "proved: definition_4_3.preciseRepresentative_add — subgoal of Definition 4.3 prose: the finite-limit convention (3 (in Main.Definition43Subspace) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: definition_4_3.preciseRepresentative_add — subgoal of Definition 4.3 prose: the precise-value convention (3 (in Main.Definition43Subspace) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Definition43Subspace::definition_4_3.preciseRepresentative_smul",
@@ -32445,7 +32445,7 @@
    "kind": "subgoal",
    "section": "Main",
    "sectionTitle": "§5 Main results",
-   "paper": "subgoal of Definition 4.3 prose: the finite-limit convention (3",
+   "paper": "subgoal of Definition 4.3 prose: the precise-value convention (3",
    "parentGoal": "Main.Definition43Subspace",
    "tagged": true,
    "file": "WeakPathwiseIto/Main/Definition43Subspace.lean",
@@ -32456,7 +32456,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Definition 4.3 prose: the finite-limit convention (3) is linear on its domain of existence, homogeneity).",
+   "doc": "**Subgoal** (Definition 4.3 prose: the precise-value convention (3) respects linear combinations wherever its limits exist; of existence, homogeneity).",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -32469,7 +32469,7 @@
     "Sobolev.PreciseRepresentative::preciseRepresentative.eq_of_tendsto"
    ],
    "blockers": [],
-   "detail": "proved: definition_4_3.preciseRepresentative_smul — subgoal of Definition 4.3 prose: the finite-limit convention (3 (in Main.Definition43Subspace) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: definition_4_3.preciseRepresentative_smul — subgoal of Definition 4.3 prose: the precise-value convention (3 (in Main.Definition43Subspace) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Main.Definition43Subspace::definition_4_3.smoothHessian_add",
@@ -33318,7 +33318,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`. The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô theory is only ever applied to random variables, namely elementary integrals of \"a predictable step process\" (v2 paper, proof of Proposition 5.3: \"Since the integrand is a predictable step process\") and the stochastic integrals of the Borel integrand `∇F(B(s))` (\"Choose a finite-valued Borel representative of ∇F\"; \"Therefore the stopped stochastic integral ... is well defined\"). Correspondingly `IsL2ItoIntegral` requires `MemLp I 2` and measurable `ξ`. Without it the statement is false, since Mathlib sets `eLpNorm f 2 μ = ∞` for non-a.e.-strongly-measurable `f`.",
+   "doc": "**Subgoal** (L2.M, the `L²` norm squared): `‖f‖_2² = ∫ |f|²`. The hypothesis `hf : AEStronglyMeasurable f μ` is part of the paper's setting: the `L²` Itô theory is only ever applied to random variables, namely elementary integrals of predictable step integrands (v2 paper, proof of Proposition 5.3) and the stochastic integrals of the Borel integrand `∇F(B(s))`, where the paper first picks a finite-valued Borel representative of `∇F` and then notes that the stopped stochastic integral is well defined. Correspondingly `IsL2ItoIntegral` requires `MemLp I 2` and measurable `ξ`. Without it the statement is false, since Mathlib sets `eLpNorm f 2 μ = ∞` for non-a.e.-strongly-measurable `f`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -35371,7 +35371,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Section 5.2, after eq. (16): \"in particular `∑_n |π_n| < ∞`\"): for `1 < r ≤ 2`, mesh summability implies summability of the mesh sizes.",
+   "doc": "**Subgoal** (Section 5.2, after eq. (16): summability of the mesh sizes `∑_n |π_n|`): for `1 < r ≤ 2`, mesh summability implies summability of the mesh sizes.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -40451,7 +40451,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Theorem 5.1 proof, eq. (15)): for continuous `h`, `‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_ω`, by Lemma 4.2, since the measures `L^{π_n}_ω(z) dz` have supports in a common compact set.",
+   "doc": "**Subgoal** (Theorem 5.1 proof, eq. (15)): for continuous `h`, `‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_ω`, by Lemma 4.2, since a single compact set contains the support of every measure `L^{π_n}_ω(z) dz`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -46117,7 +46117,7 @@
    "kind": "subgoal",
    "section": "Smooth",
    "sectionTitle": "§3 Smooth change of variable",
-   "paper": "subgoal of Corollary 3.2 proof, \"by Proposition 3.1\"",
+   "paper": "subgoal of Corollary 3.2 proof, via Proposition 3.1",
    "parentGoal": "Smooth.Corollary32",
    "tagged": true,
    "file": "WeakPathwiseIto/Smooth/Corollary32.lean",
@@ -46128,7 +46128,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Corollary 3.2 proof, \"by Proposition 3.1\"): for `f ∈ C^2_b`, `[∇f(ω), ω]_π(T) = ∫_0^T ⟨∇²f(ω(t)), d[ω]_π(t)⟩`.",
+   "doc": "**Subgoal** (Corollary 3.2 proof, via Proposition 3.1): for `f ∈ C^2_b`, `[∇f(ω), ω]_π(T) = ∫_0^T ⟨∇²f(ω(t)), d[ω]_π(t)⟩`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -46146,7 +46146,7 @@
     "Smooth.Proposition31"
    ],
    "blockers": [],
-   "detail": "proved: corollary_3_2.pathwiseCovariation_eq — subgoal of Corollary 3.2 proof, \"by Proposition 3.1\" (in Smooth.Corollary32) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: corollary_3_2.pathwiseCovariation_eq — subgoal of Corollary 3.2 proof, via Proposition 3.1 (in Smooth.Corollary32) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Smooth.DiscreteQuadraticVariation",
@@ -56257,7 +56257,7 @@
    "kind": "subgoal",
    "section": "Stochastic",
    "sectionTitle": "Stochastic integration",
-   "paper": "subgoal of Appendix B, \"by conditional Jensen\"",
+   "paper": "subgoal of Appendix B, via the conditional form of Jensen's inequality",
    "parentGoal": "Stochastic.VonBahrEsseen",
    "tagged": true,
    "file": "WeakPathwiseIto/Stochastic/VonBahrEsseen.lean",
@@ -56268,7 +56268,7 @@
    },
    "paperGoal": false,
    "verified": true,
-   "doc": "**Subgoal** (Appendix B, \"by conditional Jensen\"): for `X ∈ L^r`, `r ≥ 1`, `E|X - E[X | 𝓖]|^r ≤ 2^r E|X|^r`.",
+   "doc": "**Subgoal** (Appendix B, via the conditional form of Jensen's inequality): for `X ∈ L^r`, `r ≥ 1`, `E|X - E[X | 𝓖]|^r ≤ 2^r E|X|^r`.",
    "axioms": [
     "propext",
     "Classical.choice",
@@ -56280,7 +56280,7 @@
     "Stochastic.VonBahrEsseen::vonBahrEsseen.lintegral_enorm_rpow_eq_eLpNorm"
    ],
    "blockers": [],
-   "detail": "proved: vonBahrEsseen.lintegral_rpow_sub_condExp_le — subgoal of Appendix B, \"by conditional Jensen\" (in Stochastic.VonBahrEsseen) · axioms: propext, Classical.choice, Quot.sound"
+   "detail": "proved: vonBahrEsseen.lintegral_rpow_sub_condExp_le — subgoal of Appendix B, via the conditional form of Jensen's inequality (in Stochastic.VonBahrEsseen) · axioms: propext, Classical.choice, Quot.sound"
   },
   {
    "id": "Stochastic.VonBahrEsseen::vonBahrEsseen.martingale_sum",

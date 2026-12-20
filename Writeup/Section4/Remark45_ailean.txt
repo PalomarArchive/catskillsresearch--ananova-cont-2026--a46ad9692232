@@ -1,6 +1,6 @@
 For `d = 1`, up to the choice of interval endpoints (i.e. for a.e. level `u`), `𝓛^{π_n}_ω(u) = ½ (λ^{n,+}_T(u) + λ^{n,-}_T(u))`, where `λ^{n,+}_T` is the discrete local time of `ω` along `π_n` and `λ^{n,-}_T` that of the reversed path along the reversed partition. (`ℝ` is identified with `ℝ^1` through the coordinate.)
 
-**Alignment notes.** Two readings are made explicit: $F$ is its continuous representative, and “whenever both pathwise constructions apply” is the hypothesis that the Davis–Obłój–Siorpaes formula holds with the same pathwise integral. Route note for the v3 left-sum statement: absolute continuity of $F'$ is derived from scratch (see `Sobolev/WeakDerivReal.lean`); the straddling increment is bounded by $\operatorname{osc}(\omega,\pi_n)\int_{-R}^R|F''|$, so no uniform-continuity argument is needed.
+**Alignment notes.** Two readings are made explicit: $F$ is its continuous representative, and the proviso that both pathwise constructions apply is read as the hypothesis that the Davis–Obłój–Siorpaes formula holds with the same pathwise integral. Route note for the v3 left-sum statement: absolute continuity of $F'$ is derived from scratch (see `Sobolev/WeakDerivReal.lean`); the straddling increment is bounded by $\operatorname{osc}(\omega,\pi_n)\int_{-R}^R|F''|$, so no uniform-continuity argument is needed.
 
 **Theorem** (`Rd.coord_one_apply`). The coordinate of $v ∈ ℝ^1$ is $v 0$.
 
@@ -32,7 +32,7 @@ For `d = 1`, up to the choice of interval endpoints (i.e. for a.e. level `u`), `
 
 **Theorem** (`remark_4_5.weakLpTendsto_posPart`). A weak $L^r$ limit $ℓ$, $1 < r$, of nonnegative functions is also the weak limit as $ℓ⁺ = \max  ℓ 0$.
 
-**Theorem** (`remark_4_5_seminorm`). **Remark 4.5** (convergence and seminorm). For $d = 1$, if for some $r ∈ (1, ∞]$ both discrete local-time sequences converge to the same terminal local time, $λ^{n,±}_T ⇀ ℓ_T$ in $L^r(ℝ)$, then $𝓛^{π_n}_{ω} ⇀ ℓ_T$ in $L^r(ℝ)$ and $‖h‖_{W^0_{ω,π}} = ∫ |h(u)| ℓ_T(u) du$ for $h ∈ L^{r'}(ℝ)$.
+**Theorem** (`remark_4_5_seminorm`). **Remark 4.5** (convergence and seminorm). For $d = 1$, if some $r ∈ (1, ∞]$ is such that the two discrete local-time sequences have a common weak limit $ℓ_T$, $λ^{n,±}_T ⇀ ℓ_T$ in $L^r(ℝ)$, then $𝓛^{π_n}_{ω} ⇀ ℓ_T$ in $L^r(ℝ)$ and $‖h‖_{W^0_{ω,π}} = ∫ |h(u)| ℓ_T(u) du$ for $h ∈ L^{r'}(ℝ)$.
 
 **Theorem** (`remark_4_5_subset`). **Remark 4.5** (inclusion). Under the hypotheses of Remark 4.5 (convergence and seminorm), $\{F ∈ W^{2,1}(ℝ) : F'' ∈ L^{r'}(ℝ)\} ⊆ 𝓦^2_{ω,π}$; $F$ is taken to be its continuous representative, which is what makes the trace condition automatic.
 

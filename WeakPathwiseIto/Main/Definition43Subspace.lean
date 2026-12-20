@@ -10,10 +10,10 @@ public import WeakPathwiseIto.Main.Theorem51
 
 /-! # Definition 4.3: `W^2_{ω,π}` is a vector subspace of `W^{2,1}` with finite Hessian seminorm
 
-The prose after Definition 4.3 of the v3 text: the finite-limit convention (3) is linear on its
-domain of existence; together with the triangle inequality for the Hessian seminorm this shows
-that `W^2_{ω,π}` is a vector subspace of `W^{2,1}(ℝ^d)`, and the Hessian of any member has
-finite `W^0_{ω,π}` seminorm. -/
+The paragraph following Definition 4.3 in v3 notes that the precise-value convention (3) respects
+linear combinations wherever those values exist. Combined with the triangle inequality of the
+Hessian seminorm, this makes `W^2_{ω,π}` a linear subspace of `W^{2,1}(ℝ^d)`, and every function
+in it has a Hessian whose `W^0_{ω,π}` seminorm is finite. -/
 
 @[expose] public section
 
@@ -99,7 +99,7 @@ theorem average_ball_add {f g : Rd d → ℝ} (hf : LocallyIntegrable f) (hg : L
     Metric.ball_subset_closedBall)
     ((hg.integrableOn_isCompact (isCompact_closedBall x r)).mono_set Metric.ball_subset_closedBall)
 
-/-- **Subgoal** (Definition 4.3 prose: the finite-limit convention (3) is linear on its domain
+/-- **Subgoal** (Definition 4.3 prose: the precise-value convention (3) respects linear combinations wherever its limits exist;
 of existence, additivity). -/
 theorem preciseRepresentative_add {f g : Rd d → ℝ} (hf : LocallyIntegrable f)
     (hg : LocallyIntegrable g) {x : Rd d} (hfx : preciseRepresentative.Exists f x)
@@ -114,7 +114,7 @@ theorem preciseRepresentative_add {f g : Rd d → ℝ} (hf : LocallyIntegrable f
   rw [preciseRepresentative.eq_of_tendsto h, preciseRepresentative.eq_of_tendsto ha,
     preciseRepresentative.eq_of_tendsto hb]
 
-/-- **Subgoal** (Definition 4.3 prose: the finite-limit convention (3) is linear on its domain
+/-- **Subgoal** (Definition 4.3 prose: the precise-value convention (3) respects linear combinations wherever its limits exist;
 of existence, homogeneity). -/
 theorem preciseRepresentative_smul {f : Rd d → ℝ} {x : Rd d}
     (hfx : preciseRepresentative.Exists f x) (c : ℝ) :
@@ -212,9 +212,9 @@ theorem zero_mem (π : ℕ → Partition T) (ω : ℝ → Rd d) :
 end definition_4_3
 
 open definition_4_3 in
-/-- **Definition 4.3** (subspace). The finite-limit convention (3) is linear on its domain of
-existence; together with the triangle inequality for the Hessian seminorm, `W^2_{ω,π}` is a
-vector subspace of `W^{2,1}(ℝ^d)`. -/
+/-- **Definition 4.3** (subspace). The precise-value convention (3) respects linear combinations
+wherever those values exist; combined with the triangle inequality of the Hessian seminorm,
+`W^2_{ω,π}` is a linear subspace of `W^{2,1}(ℝ^d)`. -/
 theorem definition_4_3_subspace {T : ℝ} {d : ℕ} (π : ℕ → Partition T) (ω : ℝ → Rd d) :
     PathwiseSobolevSpace π ω ⊆ {F | MemW 2 1 F} ∧
     (0 : Rd d → ℝ) ∈ PathwiseSobolevSpace π ω ∧

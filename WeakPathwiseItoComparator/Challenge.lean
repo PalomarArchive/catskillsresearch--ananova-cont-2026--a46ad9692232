@@ -523,8 +523,8 @@ def riemannSum {T : ℝ} {d : ℕ} (π : Partition T) (g : Rd d → Rd d) (ω : 
 
 end follmerIntegral
 
-/-- The pathwise (Föllmer) integral `∫_0^t g(ω) d^π ω`, defined as the limit of left Riemann
-sums along `(π_n)` (Corollary 3.2, [Föl81]). -/
+/-- The pathwise (Föllmer) integral `∫_0^t g(ω) d^π ω`, given by the limit, along `(π_n)`, of the
+left Riemann sums (Corollary 3.2, [Föl81]). -/
 def follmerIntegral {T : ℝ} {d : ℕ} (π : ℕ → Partition T) (g : Rd d → Rd d) (ω : ℝ → Rd d)
     (t : ℝ) : ℝ :=
   limUnder atTop fun n => follmerIntegral.riemannSum (π n) g ω t
@@ -805,7 +805,8 @@ there exists a polar set E_h such that, for every x not in E_h, almost surely:
 (19) sum_{t_{i+1} <= t} Delta t_i h(b_{i+1}) -> int_0^t h(B(s)) ds and
 (20) sum_{t_{i+1} <= t} |Delta_i B|^2 h(b_{i+1}) -> d int_0^t h(B(s)) ds, uniformly in t in [0, T].
 
-Proof: an **alternative proof** developed for this formalization (truncation / L^2 / Borel-Cantelli; novelty in the literature unknown),
+Proof: an **alternative proof** developed for this formalization (truncation / L^2 /
+Borel-Cantelli; novelty in the literature unknown),
 not the paper's Appendix B argument; see the module docstring. The statement matches
 Ananova & Cont's revised Theorem 5.2 verbatim, while the Lean proof delivers a
 BDG-free route which is shorter because it
@@ -860,14 +861,14 @@ section
 
 variable {d : ℕ} {T : ℝ}
 
-/-- **Corollary 5.3** (Sobolev trace along Brownian paths). Let `π` satisfy eq. (16) and let
-`F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)`, `1 < p < ∞`. Then there exists a polar set `E_F` such that for
-every `x ∉ E_F`, `F ∈ W^2_{B,π}` almost surely under `ℙ_x`. More precisely, for every `x ∉ E_F`
-there exists `A_x ∈ 𝓑(Ω)` with `ℙ_x(A_x) = 1` such that the sequence of standard mollifications
-`F_m = η_m * F` satisfies (8) on `A_x` (for every version `∇²F` of the weak Hessian), with `F`
-evaluated using its precise representative (3). We have
-`𝒯_{B,π}(∇²F) = ∇²F` in `L^1(μ_B^T)` (22) on `A_x`, where any finite-valued Borel representative
-of the weak Hessian may be used on the right-hand side (for each fixed representative, on
+/-- **Corollary 5.3** (Sobolev trace along Brownian paths). Assume that `π` meets the mesh
+condition (16), and take `F ∈ W^{2,p}(ℝ^d) ∩ W^{2,1}(ℝ^d)` with `1 < p < ∞`. Then some polar set
+`E_F` has the property that, for each starting point `x ∉ E_F`, `F ∈ W^2_{B,π}` holds `ℙ_x`-almost
+surely. More precisely, every such `x` admits an event `A_x ∈ 𝓑(Ω)` of full `ℙ_x`-probability on
+which the standard mollifications `F_m = η_m * F` obey (8) (for every version `∇²F` of the weak
+Hessian), values of `F` being those of its precise representative (3). On `A_x` one has the trace
+identity (22), `𝒯_{B,π}(∇²F) = ∇²F` in `L^1(μ_B^T)`, whose right-hand side may be evaluated with
+any finite-valued Borel version of the weak Hessian (for each fixed representative, on
 `A_x` up to a `ℙ_x`-null set): `∇²F` is `μ_B^T`-integrable, `∇²F_m → ∇²F` in `L^1(μ_B^T)`, and so
 every `L^1(μ_B^T)`-limit of `∇²F_m` (in particular the trace of Theorem 5.1) equals `∇²F`
 `μ_B^T`-a.e. -/
@@ -949,8 +950,9 @@ variable {d : ℕ} {T : ℝ}
 /-- **Proposition 5.5** (arXiv:2608.07365v3, `prop:direct-sums`). Under the assumptions of
 Corollary 5.3 (`0 < d`, `0 < T`, `1 < p`, the mesh summability (16) with `r = min(p, 2)`, a standard
 mollifier `η`, `F ∈ W^{2,p} ∩ W^{2,1}`), suppose in addition that `π` satisfies Assumption 1
-(balanced partitions, eq. (27)). Let `G` be a finite-valued Borel representative of `∇F` agreeing
-with its precise representative at Lebesgue points, and define
+(balanced partitions, eq. (27)). Let `G` be a Borel representative of `∇F` that is finite-valued
+and coincides
+with the precise representative at every Lebesgue point, and define
 `S_n(t) = ∑_{t_{i+1} ≤ t} G(b_i)·Δ_i B` and `C_n(t) = ∑_{t_{i+1} ≤ t} (G(b_{i+1}) - G(b_i))·Δ_i B`
 (completed partition intervals). Then there is a polar set `E` such that, for every `x ∉ E`,
 almost surely (with `∫_0^· ∇F(B) d^π B` and `[∇F(B), B]_π` the limits of Theorem 5.1 along the
