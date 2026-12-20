@@ -1,30 +1,18 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4, weak $L^r$ convergence (itosobolev.tex ll. 519–544)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4, weak $L^r$ convergence (AI paraphrase)**
 
-Let
+Suppose $\omega\in C([0,T];\mathbb R^d)\cap Q^\pi([0,T];\mathbb R^d)$ admits a nonnegative density $\ell_T^{\omega,\pi}\in L^r(\mathbb R^d)$ for which
 $$
-\omega\in C([0,T];\mathbb{R}^{d})
-\cap Q^{\pi}([0,T];\mathbb{R}^{d}),
+L_\omega^{\pi_n}\rightharpoonup \ell_T^{\omega,\pi}\qquad\text{in }L^r(\mathbb R^d),
 $$
-and suppose that there exists a
-nonnegative function
-$\ell^{\omega,\pi}_{T}\in L^{r}(\mathbb{R}^{d})$
-such that
-$$
-L_{\omega}^{\pi_n}
-\rightharpoonup
-\ell^{\omega,\pi}_{T}
-\qquad\text{in }L^{r}(\mathbb{R}^{d}),
-$$
-where the admissible range of exponents is
+with exponent $r$ in the range
 $$
 \begin{cases}
 1<r\leq\infty,& d=1,2,\\
 1<r<d/(d-2),& d\geq3,
 \end{cases}
 $$
-and weak convergence is replaced by weak-$*$ convergence when
-$r=\infty$.
+interpreting the limit as weak-$*$ convergence when $r=\infty$.
 
 </div>

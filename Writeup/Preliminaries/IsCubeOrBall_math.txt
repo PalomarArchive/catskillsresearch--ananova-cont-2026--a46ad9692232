@@ -1,9 +1,8 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, cubes or balls $Q$ (itosobolev.tex ll. 115–119)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, cubes or balls $Q$ (AI paraphrase)**
 
-Let $Q\subset\mathbb R^d$ be a cube or a ball. For $h\in L^1(Q)$ and
-$\alpha>0$, write
+For a cube or ball $Q\subset\mathbb R^d$, an integrable function $h\in L^1(Q)$, and an exponent $\alpha>0$, define the Riesz-type potential on $Q$ by
 $$
 I_Q^\alpha h(x):=\int_Q\frac{|h(z)|}{|x-z|^{d-\alpha}}\,dz.
 $$

@@ -1,7 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, Section 4.1, the balls $Q^n_i$ (itosobolev.tex l. 422)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, Section 4.1, the balls $Q^n_i$ (AI paraphrase)**
 
-Here, $Q^n_i:=\left\{x\colon \left|x- \frac{\omega(t^n_i)\,+\,\omega(t^n_{i+1})}{2}\right|\leq \frac{|\omega(t^n_{i+1})\,-\,\omega(t^n_i)|}2\right\}$
+The increment ball $Q_i^n$ is the closed ball with diameter $[\omega(t_i^n),\omega(t_{i+1}^n)]$:
+$$
+Q_i^n:=\left\{x:\left|x-\frac{\omega(t_i^n)+\omega(t_{i+1}^n)}{2}\right|\leq\frac{|\omega(t_{i+1}^n)-\omega(t_i^n)|}{2}\right\}.
+$$
 
 </div>

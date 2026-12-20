@@ -6,10 +6,8 @@ This formalization reconstructs, in Lean 4 [@lean4; @gh-lean4] on top of
 Mathlib [@mathlib2020; @gh-mathlib4], the proofs in Ananova and Cont,
 *A pathwise Ito formula for weakly differentiable functions*, **revised to
 arXiv:2608.07365v3** [@AnanovaCont2026v3]
-(<https://arxiv.org/abs/2608.07365v3>). Page references in the green boxes
-are to the v3 PDF compiled from the authors' LaTeX source in
-arXiv:2608.07365v3 (`https://arxiv.org/abs/2608.07365v3`), and line references are to its `.tex`
-files. An earlier version of this library and report formalized v2
+(<https://arxiv.org/abs/2608.07365v3>). Page and section references in the green boxes
+are to arXiv:2608.07365v3 (`https://arxiv.org/abs/2608.07365v3`). An earlier version of this library and report formalized v2
 [@AnanovaCont2026].
 
 The Lean library `WeakPathwiseIto` follows the paper's section order, and so
@@ -17,10 +15,10 @@ does this writeup: after this introduction come the preliminaries (the
 shared `Basic/` modules), then §2.1–§5, Appendices A–C, and a final chapter
 of stochastic-integration infrastructure. Each chapter opens with a short
 orientation and a graph of its Lean modules, followed by one subsection per
-Lean file. Each subsection has three parts. A green box quotes verbatim the
-passage of v3 that the module formalizes, with its v3 page and the TeX file
-and lines it is taken from; only non-printing markup is dropped, and
-cross-references and citations show v3's printed numbers and labels. Only the
+Lean file. Each subsection has three parts. A green box gives an original, strictly mathematically equivalent **AI
+paraphrase** of the passage of arXiv:2608.07365v3 that the module formalizes,
+citing its v3 page, section, theorem, and equation numbers (no verbatim
+excerpts from the paper are reproduced). Only the
 library root and the type alias `Basic/Rd`, which no passage of v3 states,
 have no box. Next
 comes an *AI Lean-to-English translation* of every declaration in the file,
@@ -76,7 +74,7 @@ Docstrings of relocated files state their v2 origin.
 
 ## Sources, software and prior formalizations
 
-No full copy of a third-party publication (PDF or LaTeX source) is bundled in this repository snapshot; full publications are cited by arXiv identifier, DOI, or URL. The snapshot does contain short verbatim excerpts from arXiv:2608.07365v3: the green boxes of this writeup, generated from `scripts/writeup_paper_boxes.py` into the `Writeup/*_math.txt` files, quote passages of v3, including the statements of its theorems, propositions, lemmas, corollaries and definitions (for example the full statement of Theorem 5.2), for comparison with the Lean statements. These quoted passages remain third-party material of the paper's authors, distributed under the arXiv.org perpetual, non-exclusive license to distribute (<http://arxiv.org/licenses/nonexclusive-distrib/1.0/>), and are excluded from this repository's Apache-2.0 license, which covers the original Lean formalization, scripts and original exposition (see `NOTICE` and `PROVENANCE.md`). The cited literature:
+Neither a full copy (PDF or LaTeX source) nor verbatim excerpts of any third-party publication are bundled in this repository snapshot; full publications are cited by arXiv identifier, DOI, or URL. The green boxes of this writeup (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original, strictly mathematically equivalent summaries labeled **AI paraphrase** citing arXiv:2608.07365v3, and all original Lean code, scripts, and writeup sources/PDF are licensed under Apache-2.0 (see `NOTICE` and `PROVENANCE.md`). The cited literature:
 
 - the paper itself, v3 TeX source [@AnanovaCont2026v3] and v2 PDF
   [@AnanovaCont2026];

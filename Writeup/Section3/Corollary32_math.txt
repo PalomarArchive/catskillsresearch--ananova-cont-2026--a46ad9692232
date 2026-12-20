@@ -1,17 +1,14 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2 (itosobolev.tex ll. 383–395)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2 (AI paraphrase)**
 
-**Corollary 3.2.** Let $\omega \in C([0,T], {\mathbb{R}}^d)\cap Q^\pi([0, T], \mathbb{R}^d)$ satisfy (6), and let $f\in C^2_b(\mathbb{R}^d, {\mathbb{R}})$. Then, for every $t\in[0,T]$,
+**Corollary 3.2.** Suppose $\omega\in C([0,T],\mathbb R^d)\cap Q^\pi([0,T],\mathbb R^d)$ obeys (6), and let $f\in C_b^2(\mathbb R^d,\mathbb R)$. Then for all $t\in[0,T]$,
 $$
-f(\omega(t))=f(\omega(0))+\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s)
-+\frac12[\nabla f(\omega),\omega]_\pi(t),
+f(\omega(t))=f(\omega(0))+\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s)+\frac12[\nabla f(\omega),\omega]_\pi(t),
 $$
-where the integral is the limit of the left Riemann sums
+with the pathwise integral defined as the limit of left Riemann sums
 $$
-\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s)
-:=\lim_{n\to\infty}\sum_{t_k^n<t}\nabla f(\omega(t_k^n))\cdot
-\big(\omega(t_{k+1}^n\wedge t)-\omega(t_k^n)\big).
+\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s):=\lim_{n\to\infty}\sum_{t_k^n<t}\nabla f(\omega(t_k^n))\cdot\big(\omega(t_{k+1}^n\wedge t)-\omega(t_k^n)\big).
 $$
 
 </div>

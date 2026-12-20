@@ -1,11 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AppendixB.tex ll. 90–94)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AI paraphrase)**
 
-Finally, if $h\in L^p_{\rm loc}(\mathbb R^d)$, set $h_R=h1_{\overline B(0,R)}$, $R\in\mathbb N$, $R\geq1$. Each $h_R\in L^r$, so outside a countable union of polar sets of starting points the preceding conclusions hold almost surely simultaneously for all $R$. By continuity, almost every Brownian path stays in $\overline B(0,R)$ on $[0,T]$ for some integer $R$. Since $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to0$, for all sufficiently large $n$ we have
+To extend to $h\in L^p_{\rm loc}(\mathbb R^d)$, truncate via $h_R:=h\mathbf{1}_{\overline B(0,R)}$ for each integer $R\geq 1$. Every $h_R$ lies in $L^r(\mathbb R^d)$, so outside a countable union of polar sets of starting points the global $L^r$ limits hold simultaneously for all $R\geq 1$ almost surely. By path continuity, almost every trajectory remains inside $\overline B(0,R)$ throughout $[0,T]$ for some $R\in\mathbb N$. Because $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to 0$, for all sufficiently large $n$ every ball satisfies
 $$
 Q_i^n\subseteq\overline B(0,R+1),\qquad 0\leq i<m(n).
 $$
-On that event, for all sufficiently large $n$, all the sums and time integrals for $h$ equal those for $h_{R+1}$. The conclusion follows from the convergence for $h_{R+1}$. This completes the proof.
+Hence for large $n$ all discrete sums and time integrals of $h$ agree identically with those of $h_{R+1}$, yielding the local result from the convergence for $h_{R+1}$.
 
 </div>

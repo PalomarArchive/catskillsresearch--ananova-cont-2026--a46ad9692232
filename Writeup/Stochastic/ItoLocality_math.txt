@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, stopping (FPSrecovered.tex l. 26)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, stopping (AI paraphrase)**
 
-For continuous local martingales starting at zero, uniform convergence in probability to zero implies convergence of the quadratic variation at $T$ to zero in probability. This follows, for example, by stopping when the absolute value first exceeds $\varepsilon$ and applying the $L^2$ isometry to the bounded stopped martingales.
+If a sequence of continuous local martingales starting at $0$ converges to $0$ uniformly in probability, then their quadratic variations at time $T$ converge to $0$ in probability as well—for instance, by stopping upon first reaching level $\varepsilon$ in absolute value and applying the $L^2$ Itô isometry to the resulting bounded stopped martingales.
 
 </div>

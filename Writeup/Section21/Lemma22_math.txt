@@ -1,15 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Lemma 2.2 (itosobolev.tex ll. 142–152)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Lemma 2.2 (AI paraphrase)**
 
-**Lemma 2.2.** For $\alpha>0$ there exists $C_{\alpha,d}>0$ such that for every
-$f\in L^1(Q)$ and $x\in Q$,
+**Lemma 2.2.** For any $\alpha>0$, there is a constant $C_{\alpha,d}>0$ such that every $f\in L^1(Q)$ and every $x\in Q$ satisfy
 $$
-I_Q^\alpha f(x)\leq C_{\alpha,d}\operatorname{diam}(Q)^\alpha
-M_{\operatorname{diam}(Q)}f(x),
+I_Q^\alpha f(x)\leq C_{\alpha,d}\operatorname{diam}(Q)^\alpha M_{\operatorname{diam}(Q)}f(x),
 $$
-where $f$ is extended by zero outside $Q$ when evaluating the maximal
-function. The same estimate holds with the maximal function of any
-integrable extension of $f$ to $\mathbb R^d$.
+with $f$ extended by $0$ outside $Q$ in the maximal function (or equivalently with any integrable extension of $f$ to $\mathbb R^d$).
 
 </div>

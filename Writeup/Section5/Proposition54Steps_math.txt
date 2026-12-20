@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, proof of Proposition 5.4, eq. (25) (FPSrecovered.tex l. 2)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, proof of Proposition 5.4, eq. (25) (AI paraphrase)**
 
-Let $F_m$ be the smooth mollifications of Corollary 5.3. The trace representation (13), the identity (21), and $[B]_\pi(t)=tI_d$ give (25) immediately. In particular, (22) gives uniform convergence of the integrated Laplacians of the approximants to the integrated weak Laplacian.
+With $F_m$ the smooth mollifications from Corollary 5.3, combining the Stieltjes trace identity (13), the trace identification (21), and $[B]_\pi(t)=t I_d$ directly yields (25); in particular, (22) implies uniform convergence of $\int_0^t\Delta F_m(B(s))\,ds$ to $\int_0^t\Delta F(B(s))\,ds$.
 
 </div>

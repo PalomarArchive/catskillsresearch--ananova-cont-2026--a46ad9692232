@@ -1,23 +1,23 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the conditional means and eq. (41) (AppendixB.tex ll. 56–74)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the conditional means and eq. (41) (AI paraphrase)**
 
-To estimate the conditional means, use (37) for $a=1$, change variables $s=cu$ and apply (35). It follows that
+Evaluating (37) at $a=1$, substituting $s=cu$, and invoking (35) yields the conditional-expectation bound
 \begin{align*}
 \mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]
 &\leq C\int_0^{\Delta t_i^n}P_u(Mh)(b_i^n)\,du\\
 &= C\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}],
 \end{align*}
-where $V_i(h):=\int_{t_i^n}^{t_{i+1}^n}Mh(B(s))\,ds$. The maximal inequality implies $Mh\in L^r(\mathbb R^d)$, hence Lemma A.1 applied to $(Mh)^r$ yields
+with $V_i(h):=\int_{t_i^n}^{t_{i+1}^n}Mh(B(s))\,ds$. Since the Hardy--Littlewood maximal theorem gives $Mh\in L^r(\mathbb R^d)$, Lemma A.1 applied to $(Mh)^r$ ensures
 $$
 \mathbb E_x\int_0^T (Mh)^r(B(s))\,ds<\infty
 $$
-outside a polar set. By Jensen's inequality,
+for all starting points $x$ outside a polar set. Jensen's inequality then gives
 $$
 \sum_i\mathbb E_x[V_i(h)^r]\leq|\pi_n|^{r-1}\mathbb E_x\int_0^T(Mh)^r(B(s))\,ds.
 $$
-Applying (39) and Borel--Cantelli to the martingale differences formed from $V_i(h)$, we obtain $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to0$ almost surely. Combining this with (40) gives, for each of the three sums,
-$$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds.\tag{41}$$
-The constants are independent of $h$.
+Using (39) and the Borel--Cantelli lemma on the martingale differences associated with $V_i(h)$ shows that $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to0$ almost surely. Putting this together with (40) yields, for all three families of sums,
+$$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds,\tag{41}$$
+with constants independent of $h$.
 
 </div>

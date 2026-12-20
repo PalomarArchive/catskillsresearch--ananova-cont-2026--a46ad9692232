@@ -1,12 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, the gradient $\nabla^m f$ (itosobolev.tex ll. 96–101)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, the gradient $\nabla^m f$ (AI paraphrase)**
 
-For $k\in \mathbb {N} ,p\in [1,\infty ],$ denote by $W^{k,p}({\mathbb{R}}^d)$  the Sobolev space of functions $f\in L^p({\mathbb{R}}^d)$ such that for every multi-index $\alpha=(\alpha_1, \ldots, \alpha_d)\in \mathbf{N}^d$ with $|\alpha|:=\alpha_1\,+ \ldots\,+\, \alpha_d\leq k$,
+For $k\in\mathbb N$ and $p\in[1,\infty]$, $W^{k,p}(\mathbb R^d)$ denotes the Sobolev space of functions $f\in L^p(\mathbb R^d)$ whose weak derivatives
 $$
-D^{\alpha }f=\frac {\partial ^{|\alpha |}f} { \partial x_{1}^{\alpha _{1}} \dots \partial x_{d}^{\alpha _{d}} }\in L^p({\mathbb{R}}^d).
+D^\alpha f=\frac{\partial^{|\alpha|}f}{\partial x_1^{\alpha_1}\dots\partial x_d^{\alpha_d}}
 $$
-In what follows we denote $\nabla^m f$ the vector with components $D^{\alpha }f,\, |\alpha|= m$, and we identify $\nabla^2 f$  with the matrix
-$[\frac {\partial ^{2}f} { \partial x_{i} \partial x_{j}}]_{i, j=1}^d.$
+belong to $L^p(\mathbb R^d)$ for all multi-indices $\alpha=(\alpha_1,\ldots,\alpha_d)\in\mathbb N^d$ with $|\alpha|=\alpha_1+\dots+\alpha_d\leq k$. We write $\nabla^m f$ for the tuple of all order-$m$ weak derivatives ($|\alpha|=m$) and identify $\nabla^2 f$ with the $d\times d$ Hessian matrix $\big[\frac{\partial^2 f}{\partial x_i\partial x_j}\big]_{i,j=1}^d$.
 
 </div>

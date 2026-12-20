@@ -1,12 +1,12 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Lemma A.1 (AppendixA.tex ll. 16–25)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Lemma A.1 (AI paraphrase)**
 
-**Lemma A.1.** For every $h\in L^1(\mathbb R^d)$ there exists a polar set $E\subset\mathbb R^d$ such that
+**Lemma A.1.** Given any $h\in L^1(\mathbb R^d)$, one can find a polar set $E\subset\mathbb R^d$ such that every $x\notin E$ satisfies
 $$
-\int_{\mathbb R^d}|h(z)|\nu(|z-x|)\,dz<\infty,\qquad x\notin E.
+\int_{\mathbb R^d}|h(z)|\nu(|z-x|)\,dz<\infty.
 $$
-Consequently, for each $U>0$,
-$$\int_0^U P_s|h|(x)\,ds<\infty,\qquad x\notin E.\tag{33}$$
+As a consequence, for every $U>0$ and every $x\notin E$,
+$$\int_0^U P_s|h|(x)\,ds<\infty.\tag{33}$$
 
 </div>

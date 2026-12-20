@@ -1,9 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 25, Lemma A.2 (AppendixA.tex ll. 34–41)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 25, Lemma A.2 (AI paraphrase)**
 
-For $a,b\in\mathbb R^d$, write $L_{a,b}$ for the single-increment density $L_\omega^{n,i}$ of Section 4.1, with endpoints $a,b$. In particular, $\int L_{a,b}(z)\,dz=|b-a|^2$.
-**Lemma A.2.** Let $R_\tau$ have law $N(0,\tau I_d)$, $\tau>0$. For $1\leq a\leq2$, there exists a constant $C>0$, depending only on $a,d$, such that, for every $c\geq16$ and Lebesgue-almost every $z\in\mathbb R^d$,
+Given $a,b\in\mathbb R^d$, let $L_{a,b}$ denote the single-increment occupation density $L_\omega^{n,i}$ of Section 4.1 with endpoints $a$ and $b$, which satisfies $\int L_{a,b}(z)\,dz=|b-a|^2$.
+
+**Lemma A.2.** Let $R_\tau\sim N(0,\tau I_d)$ with $\tau>0$, and let $1\leq a\leq 2$. There is a constant $C>0$, depending solely on $a$ and $d$, such that for all $c\geq 16$ and Lebesgue-almost all $z\in\mathbb R^d$,
 $$\mathbb E\big[|R_\tau|^{2(a-1)}L_{0,R_\tau}(z)\big]
 \leq C\tau^{a-1}\int_0^{c\tau}p_s(z)\,ds.\tag{34}$$
 

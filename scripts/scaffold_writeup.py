@@ -206,7 +206,7 @@ def pretty_title(mod: str) -> str:
 
 def undouble_tex(s: str) -> str:
     """Blurb raw strings doubled TeX backslashes; Markdown math wants one.
-    Not applied to the paper boxes, which quote the v3 TeX verbatim (row breaks \\\\ included)."""
+    Not applied to the paper boxes, which already use single TeX backslashes (row breaks \\\\ included)."""
     return s.replace('\\\\', '\\')
 
 
@@ -222,7 +222,7 @@ def format_math(boxes: list[dict]) -> str:
         else:
             loc = ref or "paper"
         parts.append(
-            f"{GREEN_DIV}\n\n**{SOURCE_LABEL}, {loc}**\n\n"
+            f"{GREEN_DIV}\n\n**{SOURCE_LABEL}, {loc} (AI paraphrase)**\n\n"
             f"{b['text'].strip()}\n\n</div>\n"
         )
     return "\n".join(parts)

@@ -1,11 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, the maximal functions $M_R$ and $M$ (itosobolev.tex ll. 137–141)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, the maximal functions $M_R$ and $M$ (AI paraphrase)**
 
-Recall the Hardy--Littlewood maximal functions
+The local and global Hardy--Littlewood maximal operators are defined by
 $$
-M_Rf(x):=\sup_{0<r\leq R}\fint_{B(x,r)}|f(y)|\,dy,
-\qquad Mf(x):=\sup_{r>0}\fint_{B(x,r)}|f(y)|\,dy.
+M_R f(x):=\sup_{0<r\leq R}\fint_{B(x,r)}|f(y)|\,dy,\qquad Mf(x):=\sup_{r>0}\fint_{B(x,r)}|f(y)|\,dy.
 $$
 
 </div>

@@ -1,16 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, quadratic covariation (itosobolev.tex ll. 314–323)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, quadratic covariation (AI paraphrase)**
 
-The definition in the case where the path $x$ is $d$-dimensional is slightly different. A path $x = (x^1, ..., x^d) \in C^0([0, T], \mathbb{R}^d)$ is said to have finite quadratic variation along $\pi$ if $x^i \in Q^\pi([0, T], \mathbb{R})$ for all $i = 1, \ldots, d$ and if $x^i + x^j \in Q^\pi([0, T], \mathbb{R})$ for all $i, j = 1, \ldots, d$. If this is the case, then we have:
-\begin{align*}
-\sum_{t_k^n \in \pi_n, t_{k+1}^n \leq  t} \left(x^i(t_{k+1}^n) - x^i(t_k^n)\right) \cdot \left(x^j(t_{k+1}^n) - x^j(t_k^n)\right)
-\\
-\xrightarrow{n \to\infty}[x]_{ij}(t) = \frac{[x^i+x^j](t) - [x^i](t) - [x^j](t)}{2}.
-\end{align*}
-The matrix function $[x]_\pi : [0,T]\to S_d^+$, whose elements $[x]_{ij}$
-are defined as above, is called the quadratic covariation of $x$. Its
-increments are positive semidefinite, so $d[x]_\pi$ is a positive
-semidefinite matrix-valued measure.
+In dimension $d$, a continuous path $x=(x^1,\ldots,x^d)\in C^0([0,T],\mathbb R^d)$ has finite quadratic variation along $\pi$ if $x^i\in Q^\pi([0,T],\mathbb R)$ and $x^i+x^j\in Q^\pi([0,T],\mathbb R)$ for all $1\leq i,j\leq d$. By polarization,
+$$
+\sum_{t_k^n\in\pi_n,\,t_{k+1}^n\leq t}\big(x^i(t_{k+1}^n)-x^i(t_k^n)\big)\big(x^j(t_{k+1}^n)-x^j(t_k^n)\big)\xrightarrow{n\to\infty}[x]_{ij}(t)=\frac{[x^i+x^j](t)-[x^i](t)-[x^j](t)}{2}.
+$$
+The resulting $S_d^+$-valued map $[x]_\pi:[0,T]\to S_d^+$ with entries $[x]_{ij}$ is the quadratic covariation of $x$; its increments are positive semidefinite, making $d[x]_\pi$ a positive semidefinite matrix-valued measure.
 
 </div>

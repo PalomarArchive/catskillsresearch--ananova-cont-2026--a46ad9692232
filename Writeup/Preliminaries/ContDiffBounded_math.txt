@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2, the hypothesis $f\in C^2_b$ (itosobolev.tex l. 384)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2, the hypothesis $f\in C^2_b$ (AI paraphrase)**
 
-Let $\omega \in C([0,T], {\mathbb{R}}^d)\cap Q^\pi([0, T], \mathbb{R}^d)$ satisfy (6), and let $f\in C^2_b(\mathbb{R}^d, {\mathbb{R}})$.
+Suppose $\omega\in C([0,T],\mathbb R^d)\cap Q^\pi([0,T],\mathbb R^d)$ satisfies the vanishing-oscillation condition (6), and take $f\in C_b^2(\mathbb R^d,\mathbb R)$.
 
 </div>

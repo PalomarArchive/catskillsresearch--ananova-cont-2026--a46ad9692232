@@ -1,13 +1,13 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, Theorem 5.1, eq. (11) (itosobolev.tex ll. 843–850)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, Theorem 5.1, eq. (11) (AI paraphrase)**
 
-For every $t\in[0,T]$, the limits
+For each $t\in[0,T]$, both limits
 \begin{align*}
 \int_0^t\nabla F(\omega(s))\,d^\pi\omega(s)
 &:=\lim_{m\to\infty}\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s),\tag{11}\\
 [\nabla F(\omega),\omega]_\pi(t)
 &:=\lim_{m\to\infty}[\nabla F_m(\omega),\omega]_\pi(t)\tag{12}\end{align*}
-exist and are independent of the approximating sequence.
+exist and do not depend on the approximating sequence $(F_m)$.
 
 </div>

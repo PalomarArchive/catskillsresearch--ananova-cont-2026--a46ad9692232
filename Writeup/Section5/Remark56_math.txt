@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Remark 5.6 (itosobolev.tex ll. 1034–1036)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Remark 5.6 (AI paraphrase)**
 
-**Remark 5.6.** The proof of Proposition 5.5 uses balancedness of the partition only to control the left endpoint terms in (30). In fact, it suffices that $\sup_{n,\,i\geq1}\Delta t_i^n/\Delta t_{i-1}^n<\infty$. No condition on the ratio of successive mesh sizes is imposed. For the right endpoint sums and for the generalized integral of Proposition 5.4, neither of these restrictions is needed.
+**Remark 5.6.** Balancedness of $\pi$ enters the proof of Proposition 5.5 solely to handle the left-endpoint terms in (30); indeed, the weaker bound $\sup_{n,\,i\geq 1}\Delta t_i^n/\Delta t_{i-1}^n<\infty$ already suffices, with no requirement on the ratios of consecutive mesh sizes. Neither condition is needed for the right-endpoint sums or for the generalized integral of Proposition 5.4.
 
 </div>

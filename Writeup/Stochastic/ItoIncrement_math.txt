@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, the martingale $J$ (FPSrecovered.tex l. 22)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, the martingale $J$ (AI paraphrase)**
 
-Doob's maximal inequality in $L^1$ (in its weak form) now implies that $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$, where we use the usual augmentation of the natural Brownian filtration.
+By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ with respect to the usual augmentation of the natural Brownian filtration.
 
 </div>

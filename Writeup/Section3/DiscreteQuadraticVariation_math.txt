@@ -1,9 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, eq. (5) (itosobolev.tex ll. 308–311)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, eq. (5) (AI paraphrase)**
 
-Let us recall the definition of pathwise quadratic variation along a sequence of time partitions [Föl81, AC17] in the continuous case. Consider a sequence $\pi_n = \{0 = t_0^n < t_1^n < ... < t^n_{m(n)} = T\}$ of partitions of $[0, T]$. A continuous path $x \in C^0([0, T], \mathbb{R})$ is said to have finite **quadratic variation** along the sequence of partition $\pi = (\pi_n)_{n \geq 1}$ if for all $t \in [0, T]$ the limit
-\begin{align*}
-[x]_\pi(t) := \lim_{n \rightarrow \infty} \sum_{t^n_{i + 1} \leq t}\left(x(t_{i+1}^n) - x(t_i^n)\right)^2 < \infty\tag{5}\end{align*}
+Following [Föl81, AC17], let $\pi_n=\{0=t_0^n<t_1^n<\dots<t_{m(n)}^n=T\}$ be a sequence of partitions of $[0,T]$. A continuous scalar path $x\in C^0([0,T],\mathbb R)$ has finite **quadratic variation** along $\pi=(\pi_n)_{n\geq 1}$ if for every $t\in[0,T]$ the limit
+$$[x]_\pi(t):=\lim_{n\to\infty}\sum_{t_{i+1}^n\leq t}\big(x(t_{i+1}^n)-x(t_i^n)\big)^2<\infty\tag{5}$$
+exists (and is continuous and increasing in $t$).
 
 </div>

@@ -1,13 +1,13 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the conditional means toward eq. (41) (AppendixB.tex ll. 56–62)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the conditional means toward eq. (41) (AI paraphrase)**
 
-To estimate the conditional means, use (37) for $a=1$, change variables $s=cu$ and apply (35). It follows that
+Evaluating (37) at $a=1$, substituting $s=cu$, and invoking (35) yields the conditional-expectation bound
 \begin{align*}
 \mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]
 &\leq C\int_0^{\Delta t_i^n}P_u(Mh)(b_i^n)\,du\\
 &= C\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}],
 \end{align*}
-where $V_i(h):=\int_{t_i^n}^{t_{i+1}^n}Mh(B(s))\,ds$.
+with $V_i(h):=\int_{t_i^n}^{t_{i+1}^n}Mh(B(s))\,ds$.
 
 </div>

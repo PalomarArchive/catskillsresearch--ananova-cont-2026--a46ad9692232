@@ -1,18 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 16, Remark 4.5, absolute continuity of $H'$ (itosobolev.tex ll. 785–797)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 16, Remark 4.5, absolute continuity of $H'$ (AI paraphrase)**
 
-Since $H'$ is absolutely continuous, for any completed increment
-from $a$ to $b$ we have
+Because $H'$ is absolutely continuous in dimension $d=1$, every completed increment from $a$ to $b$ satisfies
 \begin{align*}
-|(H'(b)-H'(a))(b-a)|
-&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du,\\
-|H(b)-H(a)-H'(a)(b-a)|
-&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du.
+|(H'(b)-H'(a))(b-a)|&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du,\\
+|H(b)-H(a)-H'(a)(b-a)|&\leq |b-a|\int_{a\wedge b}^{a\vee b}|H''(u)|\,du,
 \end{align*}
-In each case the sum over completed increments is bounded by
+and summing either inequality over all completed increments yields the upper bound
 $$
-\int_{\mathbb R}|H''(u)|L^{\pi_n}_\omega(u)\,du.
+\int_{\mathbb R}|H''(u)|L_\omega^{\pi_n}(u)\,du.
 $$
 
 </div>

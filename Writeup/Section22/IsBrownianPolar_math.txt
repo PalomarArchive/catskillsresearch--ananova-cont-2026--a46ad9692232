@@ -1,25 +1,14 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.8 and the following paragraph (itosobolev.tex ll. 274–294)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.8 and the following paragraph (AI paraphrase)**
 
-A probabilistic definition of a polar set, associated with Brownian motion, is the following [Fuk93]:
-**Definition 2.8 (Polar set).** A set $E\subset {\mathbb{R}}^d$ is called polar if
+Following [Fuk93], Brownian polarity is defined probabilistically as follows:
+
+**Definition 2.8 (Polar set).** A subset $E\subset\mathbb R^d$ is polar if
 $$
-\mathbb{P}_x\left( B(t)\in E \text{ for some } t>0\right)=0,\quad \forall x\in {\mathbb{R}}^d.
+\mathbb P_x\big(B(t)\in E\text{ for some }t>0\big)=0,\qquad \forall x\in\mathbb R^d.
 $$
 
-For Borel sets, Brownian polarity is equivalent to vanishing capacity for
-the Dirichlet form of Brownian motion; see [FOT11, Theorem 4.2.1 and
-Section 4.2]. This is equivalent to vanishing
-Bessel $(1,2)$-capacity: the Brownian $1$-resolvent kernel is a constant
-multiple of a spatial rescaling of $g_2=g_1*g_1$, and the corresponding
-energy capacity has the same null sets as $B_{1,2}$, since the kernels
-are comparable near the origin and bounded away from the origin, by the dual
-characterization of Bessel capacity [AH96, Sections 2.5--2.6].
-Equivalently, the Brownian Dirichlet-form norm and the Bessel $L^2_1$
-norm are equivalent on $W^{1,2}(\mathbb R^d)$. Thus $E$ is polar if and
-only if it is $(1,2)$-polar. Here and below, polarity refers to hitting at
-positive times; using a fixed positive time horizon or the infinite time
-horizon yields the same polar sets.
+On Borel sets, Brownian polarity is equivalent to zero Brownian Dirichlet-form capacity ([FOT11, Theorem 4.2.1 and Section 4.2]), and in turn to zero Bessel $(1,2)$-capacity. Specifically, up to a positive constant factor and spatial scaling, the Brownian $1$-resolvent kernel agrees with $g_2=g_1*g_1$; because both kernels match up to constants near $0$ and remain bounded away from $0$, the dual representation of Bessel capacity ([AH96, Sections 2.5--2.6]) ensures that the energy capacity and $B_{1,2}$ share the same null sets (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Hence $E$ is polar iff it is $(1,2)$-polar. Polarity always refers to hitting at strictly positive times, and finite-horizon polarity coincides with infinite-horizon polarity.
 
 </div>

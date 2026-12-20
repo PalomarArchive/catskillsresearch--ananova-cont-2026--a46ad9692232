@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Section 2.2, the law $\mathbb P_x$ of Brownian motion (itosobolev.tex l. 274)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Section 2.2, the law $\mathbb P_x$ of Brownian motion (AI paraphrase)**
 
-Hereafter, we denote $\Omega:=C([0, T], {\mathbb{R}}^d)$, let $B$ be the canonical coordinate process on $\Omega$ and $\mathbb{P}_x$ be the law of Brownian motion starting at $x$.
+Let $\Omega:=C([0,T],\mathbb R^d)$ be canonical path space, let $B$ be the coordinate process on $\Omega$, and let $\mathbb P_x$ denote the Wiener measure for Brownian motion started at $x\in\mathbb R^d$.
 
 </div>

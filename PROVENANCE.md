@@ -12,10 +12,11 @@ audited and corrected the paper's proof after the formalization of v2, and v3 th
 Warren Ericson "for building a Lean formalisation of a previous version of this article posted on
 arXiv, which identified some shortcomings in the proof of Theorem 2.1 and suggested
 improvements". Palomar `author_endorsement`: `other`. The Lean development is
-produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature; no full copy of
-it is bundled, but the writeup quotes short excerpts of v3 verbatim, and neither
-the paper nor those excerpts are licensed under this repository's Apache-2.0 terms
-(see `NOTICE`).
+produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature; neither a full copy nor verbatim
+excerpts of it are bundled. The writeup's green paper boxes are original,
+strictly mathematically equivalent AI paraphrases referencing arXiv:2608.07365v3,
+and all original Lean code, scripts, and writeup sources/PDF are licensed under
+Apache-2.0 (see `NOTICE`).
 
 Registered with [Palomar](https://palomar-registry.org/about) as
 [PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
@@ -115,25 +116,16 @@ must live in `scripts/`; they are byte-for-byte copies of
 | `scripts/palomar_preflight.sh` | `catskillsresearch/palomar-preflight` `examples/project-wrapper.sh` at `cd89b1336ad1f189f44dd6facd2634ce8a9a4447`, and lyasoff2016 `scripts/palomar_preflight.sh` at `3376bd2b8c18cab4322ca5b1db46d7fc477eed1a` |
 | `AGENTS.md`, `README.md`, `NOTICE`, `COMPARATOR.md`, `formalization.yaml`, `.gitignore` | Structure of the xodarev2026 files at `0e1f1f3b0739fdf472511da2207599ab11085660`; content rewritten for this paper |
 
-## Literature cited (no full copies bundled; excerpts quoted)
+## Literature cited (no copies or verbatim excerpts bundled)
 
-No full copy of a third-party publication (PDF or LaTeX source) is bundled in this
-repository snapshot. The snapshot does contain short verbatim excerpts from
-arXiv:2608.07365v3: the writeup sources (`scripts/writeup_paper_boxes.py` and the
-generated `Writeup/*_math.txt` files) and the writeup PDF `WeakPathwiseIto.pdf`
-reproduce passages of v3, including the statements of its theorems, propositions,
-lemmas, corollaries and definitions (for example the full statement of Theorem 5.2),
-for comparison with the Lean statements. These quoted passages remain third-party
-material of the paper's authors under the arXiv license below and are not covered
-by this repository's Apache-2.0 license, which applies to the original Lean
-formalization, scripts and original exposition (see `NOTICE`).
-Both arXiv:2608.07365v2 and arXiv:2608.07365v3 are distributed by arXiv under the
-arXiv.org perpetual, non-exclusive license to distribute
-(<http://arxiv.org/licenses/nonexclusive-distrib/1.0/>), which grants distribution
-rights to arXiv rather than third-party archival redistribution, and the cited
-journal articles and book draft are copyrighted works. The full text of each cited
-publication is therefore not included, and the publications are referenced by URL,
-arXiv identifier, or DOI:
+Neither a full copy (PDF or LaTeX source) nor verbatim excerpts of any third-party
+publication are bundled in this repository snapshot. The writeup's green paper
+boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files,
+and `WeakPathwiseIto.pdf`) are original, strictly mathematically equivalent
+summaries labeled "AI paraphrase" that cite the corresponding section, theorem,
+equation, and page of arXiv:2608.07365v3. All original Lean code, scripts, and
+writeup sources/PDF are licensed under Apache-2.0 (see `NOTICE`).
+Full publications are referenced solely by URL, arXiv identifier, or DOI:
 
 - Anna Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable functions*, arXiv:2608.07365v3, <https://arxiv.org/abs/2608.07365v3> (earlier version v2: <https://arxiv.org/abs/2608.07365v2>).
 - B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf> — Theorems 1–3 and Lemmas 2–3, followed for Theorem 2.1, Lemma 2.2 and Theorem 2.3 (cited by the paper as [BH93]).

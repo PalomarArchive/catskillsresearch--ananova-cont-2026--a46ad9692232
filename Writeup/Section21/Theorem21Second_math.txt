@@ -1,9 +1,8 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Theorem 2.1, second estimate (itosobolev.tex ll. 128–135)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Theorem 2.1, second estimate (AI paraphrase)**
 
-If $f\in W^{2,1}(\mathbb R^d)$, $x,y\in Q$ are Lebesgue points of $f$,
-and $x$ is a Lebesgue point of $\nabla f$, then
+**Theorem 2.1 (second estimate).** Whenever $f\in W^{2,1}(\mathbb R^d)$, $x,y\in Q$ are Lebesgue points of $f$, and $x$ is a Lebesgue point of $\nabla f$,
 \begin{align*}
 |f(y)-f(x)-\nabla f(x)\cdot(y-x)|
 &\leq C_d\big(I_Q^2(|\nabla^2 f|)(x)+I_Q^2(|\nabla^2 f|)(y)\\

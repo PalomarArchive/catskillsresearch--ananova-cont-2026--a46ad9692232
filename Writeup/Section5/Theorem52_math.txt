@@ -1,15 +1,14 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Theorem 5.2 (itosobolev.tex ll. 898–913)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Theorem 5.2 (AI paraphrase)**
 
-**Theorem 5.2 (Convergence of weighted occupation measures).** Let $1<p<\infty$ and let $\pi$ satisfy (16) with $r=\min(p,2)$. For each  finite-valued function $h\in L^p_{\rm loc}(\mathbb R^d)$ there exists a polar set $E_h$ such that, for every $x\notin E_h$, almost surely,
-$$\sup_{0\leq t\leq T}\left|\sum_{t_{i+1}^n\leq t}\int_{\mathbb R^d} h(z)L_B^{n,i}(z)\,dz-d\int_0^t h(B(s))\,ds\right|\longrightarrow0.\tag{17}$$
-In particular,
+**Theorem 5.2 (Convergence of weighted occupation measures).** Fix $1<p<\infty$, set $r=\min(p,2)$, and assume $\pi$ satisfies (16). For every finite-valued function $h\in L^p_{\rm loc}(\mathbb R^d)$, one can find a polar set $E_h\subset\mathbb R^d$ such that for all starting points $x\notin E_h$, almost surely under $\mathbb P_x$,
+$$\sup_{0\leq t\leq T}\left|\sum_{t_{i+1}^n\leq t}\int_{\mathbb R^d} h(z)L_B^{n,i}(z)\,dz-d\int_0^t h(B(s))\,ds\right|\longrightarrow 0.\tag{17}$$
+As a consequence,
 $$\|h\|_{W^0_{B,\pi}}=d\int_0^T|h(B(s))|\,ds<\infty.\tag{18}$$
-On the same event (enlarging $E_h$ if necessary), the right endpoint sums satisfy
+Moreover, on the same full-probability event (after enlarging $E_h$ if needed), both right-endpoint sums converge uniformly in $t\in[0,T]$:
 \begin{align*}
 \sum_{t_{i+1}^n\leq t}\Delta t_i^n h(b_{i+1}^n)&\longrightarrow\int_0^t h(B(s))\,ds,\tag{19}\\
-\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h(b_{i+1}^n)&\longrightarrow d\int_0^t h(B(s))\,ds,\tag{20}\end{align*}
-uniformly in $t\in[0,T]$.
+\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h(b_{i+1}^n)&\longrightarrow d\int_0^t h(B(s))\,ds.\tag{20}\end{align*}
 
 </div>

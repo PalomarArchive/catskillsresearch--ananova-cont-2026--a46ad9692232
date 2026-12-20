@@ -1,9 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, eq. (16) (itosobolev.tex ll. 892–896)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 18, eq. (16) (AI paraphrase)**
 
-Given $1<p<\infty$, set $r=\min(p,2)$ and assume that
+For $1<p<\infty$, set $r=\min(p,2)$ and impose the mesh summability hypothesis
 $$\sum_{n\geq1}|\pi_n|^{r-1}<\infty.\tag{16}$$
-In particular $\sum_n|\pi_n|<\infty$. Brownian paths then belong to $Q^\pi([0,T];\mathbb R^d)$ with $[B]_\pi(t)=t I_d$, almost surely for every starting point (see Appendix B).
+In particular $\sum_n|\pi_n|<\infty$, which implies (Appendix B) that for every starting point $x$, Brownian paths lie in $Q^\pi([0,T];\mathbb R^d)$ with $[B]_\pi(t)=t I_d$ almost surely.
 
 </div>

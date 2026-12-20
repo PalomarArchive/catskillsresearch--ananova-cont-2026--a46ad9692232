@@ -1,18 +1,18 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, Appendix B, Gaussian bounds and independence of increments (AppendixB.tex ll. 19–30)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 26, Appendix B, Gaussian bounds and independence of increments (AI paraphrase)**
 
-For the first variable this follows from Jensen's inequality, since
+In the first case of (36), Jensen's inequality gives
 $$
 Y_i(h)^a\leq |\Delta_i^n B|^{2(a-1)}\int h(z)^a L_B^{n,i}(z)\,dz,
 $$
-and from Lemma A.2 and independence of the Brownian increment. For the other two variables it follows from
+and the estimate follows from Lemma A.2 together with the independence of the Brownian increment from $\mathcal F_{t_i^n}$. In the remaining two cases, the Gaussian kernel inequalities
 $$
-\mathbb E_x[Y_i(h)^a\mid\mathcal F_{t_i^n}]\leq C(\Delta t_i^n)^a P_{2\Delta t_i^n}(h^a)(b_i^n),
+|u|^{2a}p_\tau(u)\leq C\tau^a p_{2\tau}(u),\qquad p_\tau\leq C_d p_{2\tau}
 $$
-using the Gaussian bounds
+yield
 $$
-|u|^{2a}p_\tau(u)\leq C\tau^a p_{2\tau}(u),\qquad p_\tau\leq C_dp_{2\tau}.
+\mathbb E_x[Y_i(h)^a\mid\mathcal F_{t_i^n}]\leq C(\Delta t_i^n)^a P_{2\Delta t_i^n}(h^a)(b_i^n).
 $$
 
 </div>

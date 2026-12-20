@@ -1,52 +1,20 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4 (itosobolev.tex ll. 517–554, 654–662)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Remark 4.4 (AI paraphrase)**
 
-**Remark 4.4 (Case of paths with weighted occupation density).**
-Let
+**Remark 4.4 (Case of paths with weighted occupation density).** Suppose $\omega\in C([0,T];\mathbb R^d)\cap Q^\pi([0,T];\mathbb R^d)$ admits a nonnegative $\ell_T^{\omega,\pi}\in L^r(\mathbb R^d)$ such that
 $$
-\omega\in C([0,T];\mathbb{R}^{d})
-\cap Q^{\pi}([0,T];\mathbb{R}^{d}),
+L_\omega^{\pi_n}\rightharpoonup \ell_T^{\omega,\pi}\qquad\text{in }L^r(\mathbb R^d)
 $$
-and suppose that there exists a
-nonnegative function
-$\ell^{\omega,\pi}_{T}\in L^{r}(\mathbb{R}^{d})$
-such that
-$$
-L_{\omega}^{\pi_n}
-\rightharpoonup
-\ell^{\omega,\pi}_{T}
-\qquad\text{in }L^{r}(\mathbb{R}^{d}),
-$$
-where the admissible range of exponents is
+(weak-$*$ convergence if $r=\infty$), where
 $$
 \begin{cases}
 1<r\leq\infty,& d=1,2,\\
-1<r<d/(d-2),& d\geq3,
+1<r<d/(d-2),& d\geq 3.
 \end{cases}
 $$
-and weak convergence is replaced by weak-$*$ convergence when
-$r=\infty$. Indeed, for $d=1,2$ each discrete density is bounded and
-has compact support. For $d\geq3$, each nonzero single-increment density
-has a singularity of order $|z-a|^{2-d}$ at an endpoint $a$ of its
-increment ball. A neighbourhood of $a$ in the ball contains a truncated
-cone of positive solid angle. Integration in polar coordinates then
-shows that this density belongs to $L^r$ if and only if $r<d/(d-2)$
-(for $1\leq r\leq\infty$). Since the densities are nonnegative,
-the same restriction holds for every nonzero $L_\omega^{\pi_n}$.
-The identically zero densities are of course an exception.
-Let $r'=r/(r-1)$, with $r'=1$ when $r=\infty$; in particular,
-$r'>d/2$ when $d\geq3$.
+For $d\in\{1,2\}$, every discrete density is bounded and compactly supported. For $d\geq 3$, any nonzero increment density blows up like $|z-a|^{2-d}$ at an endpoint $a$ of its increment ball, which contains a truncated cone of positive solid angle near $a$; integrating in polar coordinates shows that it lies in $L^r$ (for $1\leq r\leq\infty$) if and only if $r<d/(d-2)$, and by nonnegativity the same range applies to every nonzero $L_\omega^{\pi_n}$ (excluding identically zero densities). The conjugate exponent $r'=r/(r-1)$ ($r'=1$ for $r=\infty$) satisfies $r'>d/2$ when $d\geq 3$.
 
-[...]
-
-The assumption of weak $L^r$ convergence is in particular not satisfied
-by paths whose range has Lebesgue measure zero and whose quadratic variation
-has nonzero trace, since their weighted occupation measure is singular
-with respect to Lebesgue measure. This is the case almost surely for
-Brownian motion in dimension $d\geq2$: singletons are polar in these
-dimensions, so Fubini's theorem implies that the Brownian range has
-Lebesgue measure zero. The Brownian trace results in Section 5
-do not require an occupation density.
+In particular, weak $L^r$ convergence fails whenever a path has a Lebesgue-null range yet nonzero quadratic-variation trace, because its weighted occupation measure is singular with respect to Lebesgue measure. Almost every $d$-dimensional Brownian path for $d\geq 2$ has this property (points are polar, so Fubini's theorem makes the range Lebesgue-null); Section 5's Brownian trace theorems do not assume an occupation density.
 
 </div>

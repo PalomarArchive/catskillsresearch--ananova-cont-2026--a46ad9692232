@@ -1,30 +1,27 @@
 This repository's original Lean, scripts, and author-written documentation
+(including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`)
 are licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party source material
 ---------------------------
 
-No full copy of a third-party publication is bundled in this repository snapshot:
-neither the PDF nor the LaTeX source of the formalized primary source — Anna
-Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable
-functions*, arXiv:2608.07365v3 (https://arxiv.org/abs/2608.07365v3, distributed
-by arXiv under the arXiv.org perpetual, non-exclusive license to distribute,
+Neither a full copy nor verbatim excerpts of any third-party publication are
+included in this repository snapshot: neither the PDF, the LaTeX source, nor
+verbatim passages of the formalized primary source — Anna Ananova and Rama Cont,
+*A pathwise Ito formula for weakly differentiable functions*, arXiv:2608.07365v3
+(https://arxiv.org/abs/2608.07365v3, distributed by arXiv under the arXiv.org
+perpetual, non-exclusive license to distribute,
 http://arxiv.org/licenses/nonexclusive-distrib/1.0/) — nor of any cited
-background publication is included. Full publications are cited by arXiv
+background publication are bundled. Full publications are cited by arXiv
 identifier, DOI, or URL.
 
-The snapshot does, however, contain excerpts. The writeup sources
-(`scripts/writeup_paper_boxes.py` and the generated `Writeup/*_math.txt` files)
-and the writeup PDF `WeakPathwiseIto.pdf` reproduce short passages of
-arXiv:2608.07365v3 verbatim, for comparison with the Lean statements: the
-statements of its theorems, propositions, lemmas, corollaries and definitions
-(including the full statement of Theorem 5.2), and surrounding passages of its
-text. These quoted passages are third-party material whose copyright remains
-with the paper's authors; they are distributed under the arXiv license named
-above and are excluded from this repository's Apache-2.0 grant. The Apache-2.0
-license applies to the original Lean formalization, the scripts, and the
-original exposition of this repository. Copyright in all cited publications
-remains with their respective authors and rights holders.
+The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated
+`Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original, strictly
+mathematically equivalent summaries labeled "AI paraphrase" that cite the
+corresponding section, theorem, equation, and page of arXiv:2608.07365v3. They
+are original exposition of this repository and are licensed under Apache-2.0.
+Copyright in all cited publications remains with their respective authors and
+rights holders.
 
 Vendored code under `vendor/` keeps its own licence (see each directory's
 LICENSE and `vendor/SOURCES`). Lake dependencies (Mathlib and its

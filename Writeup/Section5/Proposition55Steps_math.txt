@@ -1,23 +1,23 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 22, proof of Proposition 5.5, endpoint control (30) (itosobolev.tex ll. 994–1012)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 22, proof of Proposition 5.5, endpoint control (30) (AI paraphrase)**
 
-For $i\geq1$, Theorem 2.3, applied in both directions, gives
+For every index $i\geq 1$, applying Theorem 2.3 in both endpoint directions yields
 \begin{align*}
 |H_m(b_{i+1}^n)-H_m(b_i^n)-\nabla H_m(b_i^n)\cdot\Delta_i^n B|
 &\leq C_d |\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big),\\
 |\big(\nabla H_m(b_{i+1}^n)-\nabla H_m(b_i^n)\big)\cdot\Delta_i^n B|
 &\leq 2C_d |\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big).
 \end{align*}
-By Lemma C.1 in Appendix C, since $g_m\in L^p$, outside a polar set we have, for every $m$,
-$$\limsup_n\sum_{i\geq1}|\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big)\leq C\int_0^T g_m(B(s))\,ds\tag{30}$$
-almost surely. As $\|g_m\|_{L^p}\to0$, we may pass to a deterministic subsequence with $G:=\sum_m g_m\in L^p$. Lemma A.1 applied to $G^p$ and Hölder's inequality show that $\int_0^T G(B(s))\,ds<\infty$ almost surely outside a polar set. In particular the right-hand side of (30) tends to zero along this subsequence.
+Because $g_m\in L^p(\mathbb R^d)$, Lemma C.1 implies that outside a polar set, for every $m$, almost surely,
+$$\limsup_n\sum_{i\geq1}|\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big)\leq C\int_0^T g_m(B(s))\,ds.\tag{30}$$
+Since $\|g_m\|_{L^p}\to 0$, extract a deterministic subsequence for which $G:=\sum_m g_m\in L^p(\mathbb R^d)$; Lemma A.1 applied to $G^p$ and Hölder's inequality yield $\int_0^T G(B(s))\,ds<\infty$ almost surely outside a polar set, so the right-hand side of (30) vanishes along this subsequence.
 
-It remains to consider the first interval, since $x=b_0^n$ need not be a Lebesgue point of $\nabla F$. For every fixed $m$, continuity of $H_m(B(\cdot))$ and finiteness of $\nabla H_m(x)$ show that the first Taylor remainder tends to zero. Applying the second inequality of Theorem 2.1 with the gradient evaluated at $b_1^n$ instead, and using Lemma 2.2 at $b_1^n$, we obtain
+The initial interval $i=0$ is handled separately because $x=b_0^n$ might fail to be a Lebesgue point of $\nabla F$. For fixed $m$, path continuity of $H_m(B(\cdot))$ and finiteness of $\nabla H_m(x)$ force the left-endpoint first Taylor remainder to vanish as $n\to\infty$. Applying the second estimate of Theorem 2.1 with the gradient taken at $b_1^n$ together with Lemma 2.2 at $b_1^n$ gives
 \begin{align*}
 &|H_m(x)-H_m(b_1^n)+\nabla H_m(b_1^n)\cdot\Delta_0^n B|\\
-&\qquad\leq C_d\int_{Q_0^n}\frac{|\nabla^2 H_m(z)|}{|z-x|^{d-2}}\,dz+C_d|\Delta_0^n B|^2g_m(b_1^n).
+&\qquad\leq C_d\int_{Q_0^n}\frac{|\nabla^2 H_m(z)|}{|z-x|^{d-2}}\,dz+C_d|\Delta_0^n B|^2 g_m(b_1^n).
 \end{align*}
-The first term tends to zero since $Q_0^n\subset B(x,|\Delta_0^n B|)$ shrinks to $x$ and Lemma A.1 gives integrability of $|\nabla^2 H_m(z)|\nu(|z-x|)$ outside a polar set (the order-two kernel is bounded by a constant times $\nu$ on small balls). The second term tends to zero by the uniform convergence of the nonnegative right endpoint sums (20) for $g_m$, whose limit is continuous and vanishes at zero. Adding the two Taylor remainders controls the first covariation increment, so this increment also tends to zero.
+Here the integral vanishes as $n\to\infty$ because $Q_0^n\subset B(x,|\Delta_0^n B|)$ contracts to $\{x\}$ while Lemma A.1 makes $|\nabla^2 H_m(z)|\nu(|z-x|)$ integrable outside a polar set (with the order-$2$ kernel dominated by a constant multiple of $\nu$ on small balls); the second term vanishes by the uniform convergence of the nonnegative right-endpoint sums (20) for $g_m$ to a continuous limit vanishing at $0$. Summing the two first-interval Taylor remainders bounds the $i=0$ covariation increment, which therefore also converges to $0$.
 
 </div>

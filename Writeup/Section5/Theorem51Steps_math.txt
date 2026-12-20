@@ -1,30 +1,26 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, proof of Theorem 5.1 (itosobolev.tex ll. 860–887)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 17, proof of Theorem 5.1 (AI paraphrase)**
 
-*Proof.* For continuous $h$ on $\mathbb R^d$, Lemma 4.2 yields
+*Proof outline.* Whenever $h$ is continuous on $\mathbb R^d$, Lemma 4.2 implies
 $$\|h\|_{W^0_{\omega,\pi}}=\int_{\mathbb R^d}|h(z)|\,d\mu_\omega^T(z),\tag{15}$$
-since the measures $L_\omega^{\pi_n}(z)\,dz$ have supports in a common compact set. Applying (15) to $\nabla^2 F_m-\nabla^2 F_k$, we obtain
+because all measures $L_\omega^{\pi_n}(z)\,dz$ are supported inside a single compact set. Evaluating (15) at $\nabla^2 F_m-\nabla^2 F_k$ gives
 \begin{align*}
 \|\nabla^2 F_m-\nabla^2 F_k\|_{L^1(\mu_\omega^T)}
 &=\|\nabla^2 F_m-\nabla^2 F_k\|_{W^0_{\omega,\pi}}\\
 &\leq\|\nabla^2 F_m-\nabla^2 F\|_{W^0_{\omega,\pi}}
-+\|\nabla^2 F_k-\nabla^2 F\|_{W^0_{\omega,\pi}}.
++\|\nabla^2 F_k-\nabla^2 F\|_{W^0_{\omega,\pi}},
 \end{align*}
-The right-hand side tends to zero by (8). Completeness of $L^1(\mu_\omega^T;\mathbb S^d)$ gives (9). Applying the same estimate to the difference of Hessians from two approximating sequences shows that their limits coincide. By the reverse triangle inequality for the seminorm, (15) then gives (10).
+which vanishes as $m,k\to\infty$ by (8). Completeness of $L^1(\mu_\omega^T;\mathbb S^d)$ yields (9); applying the same bound to two approximating sequences proves uniqueness of the limit, and the reverse triangle inequality for $\|\cdot\|_{W^0_{\omega,\pi}}$ together with (15) gives (10).
 
-Since the matrix-valued measure $d[\omega]_\pi$ is positive semidefinite, its Radon--Nikodym derivative with respect to $d\operatorname{tr}[\omega]_\pi$ is a positive semidefinite matrix $A_\omega(s)$ of trace one, almost everywhere with respect to the latter measure. The right-hand side of (13) is defined as
+Next, the positive semidefinite matrix measure $d[\omega]_\pi$ has a $d\operatorname{tr}[\omega]_\pi$-a.e. positive semidefinite Radon--Nikodym derivative $A_\omega(s)$ of trace $1$, defining the right-hand side of (13) as
 $$
-\int_0^t\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),A_\omega(s)\rangle\,d\operatorname{tr}[\omega]_\pi(s).
+\int_0^t\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),A_\omega(s)\rangle\,d\operatorname{tr}[\omega]_\pi(s),
 $$
-It is independent of the $\mu_\omega^T$-representative of the trace. Proposition 3.1 and $|A_\omega|\leq1$ imply that the total variation of the difference between $[\nabla F_m(\omega),\omega]_\pi$ and this function is bounded by
+independently of the $\mu_\omega^T$-representative of the trace. Proposition 3.1 and $|A_\omega|\leq 1$ bound the total variation of the error between $[\nabla F_m(\omega),\omega]_\pi$ and this integral by $\|\nabla^2 F_m-\mathcal T_{\omega,\pi}(\nabla^2 F)\|_{L^1(\mu_\omega^T)}\to 0$, proving (12) and (13); continuity follows because $d\operatorname{tr}[\omega]_\pi$ is atomless. Finally, the smooth pathwise Itô formula
 $$
-\|\nabla^2 F_m-\mathcal T_{\omega,\pi}(\nabla^2 F)\|_{L^1(\mu_\omega^T)},
+\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s)=F_m(\omega(t))-F_m(\omega(0))-\frac12[\nabla F_m(\omega),\omega]_\pi(t)
 $$
-which tends to zero. This proves (12) and (13). The limit is continuous since $d\operatorname{tr}[\omega]_\pi$ has no atoms. Finally, the smooth pathwise Ito formula gives
-$$
-\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s)=F_m(\omega(t))-F_m(\omega(0))-\frac12[\nabla F_m(\omega),\omega]_\pi(t).
-$$
-Passing to the limit using (8) and (12) proves (11) and (14), as well as independence of the approximating sequence.
+yields (11), (14), and sequence-independence upon letting $m\to\infty$ via (8) and (12).
 
 </div>

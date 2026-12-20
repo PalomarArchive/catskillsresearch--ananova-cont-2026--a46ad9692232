@@ -1,15 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Definition 4.3 (itosobolev.tex ll. 484–496)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Definition 4.3 (AI paraphrase)**
 
-**Definition 4.3 (Pathwise Sobolev space $W^2_{\omega,\pi}$).** Let $\omega\in Q^\pi([0,T],\mathbb R^d)$ satisfy (6).
-Define $W^2_{\omega,\pi}$ to be the set of $F\in W^{2,1}(\mathbb R^d)$
-for which the precise representative (3) of $F$ exists
-and is finite at every point of $\omega([0,T])$, and for which there
-exists a sequence $(F_m)_{m\geq1}\subset C_b^2(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ satisfying
+**Definition 4.3 (Pathwise Sobolev space $W^2_{\omega,\pi}$).** Given $\omega\in Q^\pi([0,T],\mathbb R^d)$ obeying (6), let $W^2_{\omega,\pi}$ consist of all $F\in W^{2,1}(\mathbb R^d)$ such that the precise representative (3) of $F$ exists and is finite at every point of the range $\omega([0,T])$, and there is a sequence $(F_m)_{m\geq 1}\subset C_b^2(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ satisfying
 $$\begin{aligned}
 F_m(\omega(t))&\longrightarrow F(\omega(t)),\qquad t\in[0,T],\\
-\|\nabla^2F_m-\nabla^2F\|_{W^0_{\omega,\pi}}&\longrightarrow0.
+\|\nabla^2 F_m-\nabla^2 F\|_{W^0_{\omega,\pi}}&\longrightarrow 0.
 \end{aligned}\tag{8}$$
 
 </div>

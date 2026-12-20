@@ -1,8 +1,8 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, the classical Itô formula for $F_m$ (FPSrecovered.tex ll. 10–13)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 21, proof of Proposition 5.4, the classical Itô formula for $F_m$ (AI paraphrase)**
 
-We show that the limit is a stochastic Ito integral. By the classical Ito formula,
+To identify the limit as a stochastic Itô integral, apply the classical Itô formula to $F_m$ at time $T$:
 $$
 J_m(T)=F_m(B(T))-F_m(x)-\frac12\int_0^T\Delta F_m(B(s))\,ds.
 $$

@@ -79,7 +79,7 @@ bash scripts/build_pdf.sh
 ```
 
 The pipeline flattens the Markdown tree (one subsection per Lean module, with GitHub
-links, verbatim v3 paper boxes, Lean-to-English accounts, and pretty-printed listings)
+links, AI paraphrase paper boxes citing arXiv:2608.07365v3, Lean-to-English accounts, and pretty-printed listings)
 and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 `scripts/build_pdf_short.sh`.
 

@@ -1,32 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 15, Remark 4.5, discrete local times (itosobolev.tex ll. 664–693)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 15, Remark 4.5, discrete local times (AI paraphrase)**
 
-**Remark 4.5 (One dimensional case).**  When $d=1$, the seminorm of Definition  4.3 may be related to the
-discrete local times of Davis--Obłój--Siorpaes [DOS18] as follows.
-Let $\lambda_T^{n,+}$ denote the discrete local time of $\omega$
-along $\pi_n$, and let $\lambda_T^{n,-}$ denote the discrete local
-time of the reversed path $\overleftarrow{\omega}(t):=\omega(T-t)$
-along the time-reversed partition $\overleftarrow{\pi}_n$. Up to the
-irrelevant choice of interval endpoints,
+**Remark 4.5 (One dimensional case).** In dimension $d=1$, the Definition 4.3 seminorm links directly to the discrete local times of Davis--Obłój--Siorpaes [DOS18]. Writing $\lambda_T^{n,+}$ for the discrete local time of $\omega$ along $\pi_n$ and $\lambda_T^{n,-}$ for that of the time-reversed path $\overleftarrow{\omega}(t):=\omega(T-t)$ along the reversed partition $\overleftarrow{\pi}_n$, one has (ignoring endpoint conventions)
 $$
-L_{\omega}^{\pi_n}(u) =
-\frac12
-\left(
-\lambda_{T}^{n,+}(u)+\lambda_{T}^{n,-}(u)
-\right).
+L_\omega^{\pi_n}(u)=\frac12\big(\lambda_T^{n,+}(u)+\lambda_T^{n,-}(u)\big).
 $$
-Indeed, for a single increment from $a$ to $b$, the forward and
-reversed discrete local-time contributions are
-$$
-2|b-u|\mathbf{1}_{[a\wedge b,a\vee b)}(u)\quad
-{\rm and}
-\quad
-2|a-u|\mathbf{1}_{[a\wedge b,a\vee b)}(u),
-$$
-respectively. Their half-sum is
-$|b-a|\mathbf{1}_{[a\wedge b,a\vee b)}(u),$
-which is precisely the corresponding contribution to
-$L_{\omega}^{\pi_n}$ in dimension one.
+Specifically, on a single step from $a$ to $b$, the forward and time-reversed discrete local-time pieces equal $2|b-u|\mathbf{1}_{[a\wedge b,a\vee b)}(u)$ and $2|a-u|\mathbf{1}_{[a\wedge b,a\vee b)}(u)$, whose average is $|b-a|\mathbf{1}_{[a\wedge b,a\vee b)}(u)$, matching the $d=1$ increment density in $L_\omega^{\pi_n}$.
 
 </div>

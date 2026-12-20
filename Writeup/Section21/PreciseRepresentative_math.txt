@@ -1,15 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, eq. (3) (itosobolev.tex ll. 103–113)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 6, Section 2.1, eq. (3) (AI paraphrase)**
 
-For a Sobolev function $f\in W^{k,p}(\mathbb R^d)$, we use the precise
-representatives of $f$ and its weak derivatives wherever the following
-limits exist and are finite:
-$$D^\alpha f(x)=\lim_{r\downarrow0}\fint_{B(x,r)}D^\alpha f(y)\,dy,
-\qquad |\alpha|\leq k.\tag{3}$$
-In particular these representatives are defined at Lebesgue points.
-Values at other points, where the limits do not exist or are infinite,
-are not specified by this convention. In statements involving only
-Lebesgue integration, any Borel representative may be used.
+For $f\in W^{k,p}(\mathbb R^d)$, the precise representatives of $f$ and its weak derivatives $D^\alpha f$ ($|\alpha|\leq k$) are assigned at every point where the ball-average limit exists and is finite:
+$$D^\alpha f(x)=\lim_{r\downarrow 0}\fint_{B(x,r)}D^\alpha f(y)\,dy,\qquad |\alpha|\leq k.\tag{3}$$
+In particular, these values are defined at all Lebesgue points; points where the limit fails to exist or diverges are left unspecified by (3), while any Borel representative may be used inside Lebesgue integrals.
 
 </div>

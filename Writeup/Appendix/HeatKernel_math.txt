@@ -1,15 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Appendix A, eq. (31) (AppendixA.tex ll. 2–14)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Appendix A, eq. (31) (AI paraphrase)**
 
-Let $p_s(z)=(2\pi s)^{-d/2}\exp(-|z|^2/(2s))$, $s>0$, denote the Brownian transition density, and let $P_s$ denote the corresponding semigroup. For every $U>0$,
+Write $p_s(z)=(2\pi s)^{-d/2}\exp(-|z|^2/(2s))$ ($s>0$) for the $d$-dimensional Brownian heat kernel and $P_s$ for its Markov semigroup. For each horizon $U>0$,
 $$\int_0^U p_s(z)\,ds\leq C_{d,U}\nu(|z|),\qquad z\ne0,\tag{31}$$
-where
+with radial profile
 $$\nu(r)=\begin{cases}
 1,&d=1,\\
 1+\log^+(1/r),&d=2,\\
 r^{2-d},&d\geq3.
 \end{cases}\tag{32}$$
-This follows by integration of the Gaussian density (for $d\geq3$, the time integral can be extended to infinity).
+This bound is obtained by integrating the Gaussian density in time (extending the upper limit to $\infty$ when $d\geq 3$).
 
 </div>

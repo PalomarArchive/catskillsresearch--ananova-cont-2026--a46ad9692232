@@ -1,19 +1,19 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the density step (AppendixB.tex ll. 76–88)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, the density step (AI paraphrase)**
 
-For general $h\in L^r(\mathbb R^d)$, choose $h_j\in C_c^\infty(\mathbb R^d)$ such that $\sum_j\|h-h_j\|_{L^r}<\infty$. Then
+Given an arbitrary $h\in L^r(\mathbb R^d)$, pick smooth compactly supported approximants $h_j\in C_c^\infty(\mathbb R^d)$ satisfying $\sum_j\|h-h_j\|_{L^r}<\infty$, and set
 $$
 G:=\sum_j M(|h-h_j|)\in L^r(\mathbb R^d).
 $$
-By Lemma A.1 applied to $G^r$ and Hölder's inequality, $\int_0^T G(B(s))\,ds<\infty$ almost surely outside a polar set. Since $M|h-h_j|\geq |h-h_j|$ almost everywhere, the time integrals of both $M|h-h_j|$ and $|h-h_j|$ along $B$ tend to zero on this event. Here we use the fact that Brownian motion spends zero Lebesgue time in any fixed Lebesgue-null set.
+Applying Lemma A.1 to $G^r$ together with Hölder's inequality yields $\int_0^T G(B(s))\,ds<\infty$ almost surely whenever the starting point lies outside a polar set. Because $M|h-h_j|\geq |h-h_j|$ almost everywhere and a Brownian path spends zero Lebesgue time in any fixed Lebesgue-null set, the time integrals along $B$ of both $M|h-h_j|$ and $|h-h_j|$ vanish in the limit $j\to\infty$ on that event.
 
-For each $h_j$, convergence of the three partial sums, uniformly in $t$, follows from the quadratic variation identity, the proof of Lemma 4.2 applied to completed increments, and uniform continuity of $h_j$ on compact sets. More explicitly, the discrepancy between the first sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2h_j(b_i^n)$ is bounded by the oscillation of $h_j$ at the largest spatial increment times the terminal quadratic variation sum. The same bound holds for the right endpoint quadratic sum. The latter weighted quadratic sums converge uniformly to $d\int_0^t h_j(B(s))\,ds$: approximate the continuous time integrand uniformly by step functions and use uniform convergence of the cumulative quadratic variation sums. The ordinary right endpoint sums are Riemann sums of a continuous time integrand, and converge uniformly to $\int_0^t h_j(B(s))\,ds$.
+For each smooth $h_j$, uniform-in-$t$ convergence of all three partial sums follows from the Brownian quadratic variation identity, the completed-increment argument of Lemma 4.2, and uniform continuity of $h_j$ on compact sets. Specifically, the error between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is controlled by the modulus of continuity of $h_j$ at the maximal spatial increment multiplied by the terminal quadratic variation sum, and the identical estimate controls the right-endpoint quadratic sum. Uniformly approximating the continuous integrand $s\mapsto h_j(B(s))$ by step functions and invoking uniform convergence of the cumulative quadratic variation sums shows that these weighted quadratic sums converge uniformly to $d\int_0^t h_j(B(s))\,ds$; meanwhile, the plain right-endpoint sums are Riemann sums of a continuous integrand and converge uniformly to $\int_0^t h_j(B(s))\,ds$.
 
-By linearity, the supremum in $t$ of the difference between each partial sum for $h$ and for $h_j$ is bounded by the terminal nonnegative sum for $|h-h_j|$. Applying (41) to this difference for every $j$ gives
+By linearity, for each of the three sums the uniform-in-$t$ discrepancy between $h$ and $h_j$ is dominated by the terminal nonnegative sum evaluated at $|h-h_j|$. Invoking (41) for each $j$ produces
 $$
 \lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
 $$
-almost surely. The time integral errors also tend to zero uniformly in $t$. Taking a countable union of the exceptional polar sets proves all three convergences for $h\in L^r$. Applying the first convergence to $|h|$ yields (18).
+almost surely, while the corresponding time-integral discrepancies also vanish uniformly in $t$. Forming the countable union of the exceptional polar sets establishes all three limits for general $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit gives (18).
 
 </div>

@@ -1,15 +1,15 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.5 (itosobolev.tex ll. 242–252)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.5 (AI paraphrase)**
 
-**Definition 2.5 (Bessel Space).** For $p\in [1, \infty]$ and $\alpha> 0$ the Bessel space $\mathcal{L}^p_{\alpha}({\mathbb{R}}^d)$ is defined by
+**Definition 2.5 (Bessel Space).** Given $p\in[1,\infty]$ and $\alpha>0$, define the Bessel potential space
 $$
-\mathcal{L}^p_{\alpha}({\mathbb{R}}^d):=\{\, g_{\alpha}\star f\colon\, f\in L^p({\mathbb{R}}^d) \,\},
+\mathcal L_\alpha^p(\mathbb R^d):=\{\,g_\alpha\star f:\, f\in L^p(\mathbb R^d)\,\},
 $$
-where $g_0:= \delta_0$, so that $g_{0}\star f =f$.  The space $\mathcal{L}^p_{\alpha}({\mathbb{R}}^d)$ is endowed with the norm
+with the convention $g_0:=\delta_0$ (so $g_0\star f=f$). Its norm is given by
 $$
-\|F\|_{\mathcal{L}^p_{\alpha}({\mathbb{R}}^d)} :=\|f\|_{L^p({\mathbb{R}}^d)}
+\|F\|_{\mathcal L_\alpha^p(\mathbb R^d)}:=\|f\|_{L^p(\mathbb R^d)}
 $$
-where $f\in L^p({\mathbb{R}}^d)$ such that $F=g_{\alpha}\star f$.
+for the function $f\in L^p(\mathbb R^d)$ representing $F=g_\alpha\star f$.
 
 </div>

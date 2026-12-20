@@ -1,11 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, partitions and mesh (itosobolev.tex l. 308, 330)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 9, Section 3, partitions and mesh (AI paraphrase)**
 
-Consider a sequence $\pi_n = \{0 = t_0^n < t_1^n < ... < t^n_{m(n)} = T\}$ of partitions of $[0, T]$.
-
-[...]
-
-Alternatively we can assume $|\pi_n| \rightarrow 0$, where $|\pi_n| := \sup\{|t_{i + 1}^n - t_i^n|, i = 0, \ldots, m(n)-1 \}$ denotes the mesh size of the partition $\pi_n$. This will imply (6) due to the continuity of $\omega.$
+Let $\pi_n=\{0=t_0^n<t_1^n<\dots<t_{m(n)}^n=T\}$ be a sequence of partitions of $[0,T]$ with mesh size
+$$
+|\pi_n|:=\sup\{\,|t_{i+1}^n-t_i^n|: i=0,\ldots,m(n)-1\,\}.
+$$
+Requiring $|\pi_n|\to 0$ is an alternative hypothesis that implies the vanishing-oscillation condition (6) by the continuity of $\omega$.
 
 </div>

@@ -1,8 +1,8 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 25, Appendix A, eq. (35) (AppendixA.tex ll. 55–58)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 25, Appendix A, eq. (35) (AI paraphrase)**
 
-We will also use the following elementary maximal-function estimate: for $h\geq0$, $c\geq1$ fixed and $u>0$,
+The following elementary semigroup-maximal bound is used: for every nonnegative $h\geq 0$, fixed $c\geq 1$, and $u>0$,
 $$P_{cu}h(x)\leq C_{c,d}P_u(Mh)(x).\tag{35}$$
 
 </div>

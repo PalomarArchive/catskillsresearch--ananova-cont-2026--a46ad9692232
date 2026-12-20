@@ -1,14 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Section 4.2, the seminorm (itosobolev.tex ll. 476–483)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, Section 4.2, the seminorm (AI paraphrase)**
 
-For a measurable scalar-, vector- or matrix-valued function $h$, define
+Given a measurable scalar-, vector-, or matrix-valued function $h$, set
 $$
-\|h\|_{W^0_{\omega,\pi}}:=\limsup_{n\to\infty}
-\int_{\mathbb R^d}|h(x)|L^{\pi_n}_\omega(x)\,dx,
+\|h\|_{W^0_{\omega,\pi}}:=\limsup_{n\to\infty}\int_{\mathbb R^d}|h(x)|L_\omega^{\pi_n}(x)\,dx,
 $$
-where $|\cdot|$ denotes the Euclidean or Frobenius norm, as appropriate.
-This is an extended-valued seminorm on equivalence classes modulo
-Lebesgue-null sets, and a seminorm on its finite domain.
+using the Euclidean or Frobenius norm $|\cdot|$ as appropriate. This defines an extended-valued seminorm on Lebesgue a.e.-equivalence classes, and a genuine seminorm where it is finite.
 
 </div>

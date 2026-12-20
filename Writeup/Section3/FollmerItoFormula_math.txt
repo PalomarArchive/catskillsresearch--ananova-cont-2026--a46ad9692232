@@ -1,10 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, proof of Corollary 3.2, the Föllmer–Itô formula (itosobolev.tex ll. 398–401)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 11, proof of Corollary 3.2, the Föllmer–Itô formula (AI paraphrase)**
 
-By the Föllmer--Itô change of variable formula [Föl81], applied to the partitions truncated at $t$,
+Applying the Föllmer--Itô change-of-variable formula [Föl81] along the partitions truncated at $t$ yields
 $$
-f(\omega(t)) = f(\omega(0)) + \int_0^t \nabla f(\omega)d^\pi\omega + \frac{1}{2}\int_0^t \langle\nabla^2 f(\omega),\, d[\omega]_\pi(s)\rangle.
+f(\omega(t))=f(\omega(0))+\int_0^t\nabla f(\omega)\,d^\pi\omega+\frac12\int_0^t\langle\nabla^2 f(\omega),\,d[\omega]_\pi(s)\rangle.
 $$
 
 </div>

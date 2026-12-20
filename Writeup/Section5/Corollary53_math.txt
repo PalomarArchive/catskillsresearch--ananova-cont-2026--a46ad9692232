@@ -1,18 +1,9 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Corollary 5.3 (itosobolev.tex ll. 916–931)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, Corollary 5.3 (AI paraphrase)**
 
-**Corollary 5.3.** Let $\pi$ satisfy (16) and let
-$$
-F\in W^{2,p}(\mathbb R^d)\cap W^{2,1}(\mathbb R^d),\qquad 1<p<\infty.
-$$
-Then there exists a polar set $E_F$ such that for every $x\notin E_F$, $F\in W^2_{B,\pi}$ almost surely under $\mathbb P_x$. More precisely, for every $x\notin E_F$, there exists
-$A_x\in\mathcal{B}(\Omega)$ with $\mathbb{P}_x(A_x)=1$
-such that the sequence of standard mollifications
-$F_m=\eta_m*F$ satisfies (8) on $A_x$,
-with $F$ evaluated using its precise representative
-(3). We have
-$$\mathcal T_{B,\pi}(\nabla^2 F)=\nabla^2 F\quad\text{in }L^1(\mu_B^T)\tag{21}$$
-on $A_x$, where any finite-valued Borel representative of the weak Hessian may be used on the right-hand side.
+**Corollary 5.3.** Suppose $\pi$ satisfies (16) and let $F\in W^{2,p}(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ for some $1<p<\infty$. Then one can find a polar set $E_F\subset\mathbb R^d$ such that for every $x\notin E_F$, $F\in W^2_{B,\pi}$ holds $\mathbb P_x$-almost surely. Specifically, for every $x\notin E_F$ there is a measurable event $A_x\in\mathcal B(\Omega)$ with $\mathbb P_x(A_x)=1$ on which the standard mollifications $F_m=\eta_m*F$ satisfy (8), using the precise representative (3) for $F$. Moreover, on $A_x$,
+$$\mathcal T_{B,\pi}(\nabla^2 F)=\nabla^2 F\quad\text{in }L^1(\mu_B^T),\tag{21}$$
+with any finite-valued Borel representative of the weak Hessian permitted on the right-hand side.
 
 </div>

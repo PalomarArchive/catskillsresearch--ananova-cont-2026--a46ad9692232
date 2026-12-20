@@ -1,10 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Section 2.2, the convolution $g_\alpha\star f$ (itosobolev.tex ll. 237–240)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 7, Section 2.2, the convolution $g_\alpha\star f$ (AI paraphrase)**
 
-To define the Bessel potential spaces, note that for any function $f\in L^p({\mathbb{R}}^d),$ where $1\leq p \leq \infty$ the convolution $g_{\alpha}\star f$ is well defined as a function in $L^p({\mathbb{R}}^d)$, since
+For any $1\leq p\leq\infty$ and $f\in L^p(\mathbb R^d)$, the convolution $g_\alpha\star f$ belongs to $L^p(\mathbb R^d)$ by Young's inequality:
 $$
-\|g_{\alpha}\star f\|_{L^p({\mathbb{R}}^d)} \leq \|g_{\alpha}\|_{L^1({\mathbb{R}}^d)} \|f\|_{L^p({\mathbb{R}}^d)} .
+\|g_\alpha\star f\|_{L^p(\mathbb R^d)}\leq \|g_\alpha\|_{L^1(\mathbb R^d)}\|f\|_{L^p(\mathbb R^d)}.
 $$
 
 </div>

@@ -243,7 +243,7 @@ _SOURCE_HEADER_RE = re.compile(
     r"^\*\*((?:Ben Yaacov|Lyasoff|Nowakowska)\b.*?)\*\*\s*$",
 )
 
-_DEFAULT_SOURCE_TITLE = r"Ananova--Cont, arXiv:2608.07365v3"
+_DEFAULT_SOURCE_TITLE = r"Ananova--Cont, arXiv:2608.07365v3 (AI paraphrase)"
 
 
 def _is_source_header(stripped: str) -> bool:

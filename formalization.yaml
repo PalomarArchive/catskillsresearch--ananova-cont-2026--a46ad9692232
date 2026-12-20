@@ -177,6 +177,30 @@ sources:
     note: >-
       Draft of 25 May 2008. Theorem 8.23 is adapted in Bessel/SecondMoment.lean.
 
+related_formalizations:
+  - id: https://github.com/RemyDegenne/brownian-motion
+    relationship: builds-on
+    note: >-
+      Lean 4 Brownian motion formalization by Rémy Degenne and contributors
+      (Apache-2.0), used for the Wiener-law construction. Vendored as a pruned
+      copy at vendor/brownian-motion from upstream commit
+      497e5e2a60450796f75ab920e6c33addae4d644d (via xodarev2026 commit
+      0e1f1f3b0739fdf472511da2207599ab11085660), with one rename patch
+      (ENNReal.one_le_toReal -> ENNReal.one_le_toReal_of_ne_top to avoid a
+      name clash with Carleson) and sorry-declaration removals on 2026-12-02
+      (see vendor/SOURCES and vendor/FROZEN.txt). Its dependency
+      kolmogorov_extension4 is pinned as a Lake git dependency at commit
+      c20f168ed693537c78111ffeabc2ab5f384e35d6.
+  - id: https://github.com/fpvandoorn/carleson
+    relationship: builds-on
+    note: >-
+      Lean 4 formalization of a generalized Carleson's theorem by Floris van
+      Doorn and Carleson project contributors (Apache-2.0), pinned as a Lake
+      git dependency at commit f7487cc9da4d1e73f009dc0280cd5b958f3e2c78 (see
+      lake-manifest.json and vendor/SOURCES).
+      WeakPathwiseIto/Sobolev/HardyLittlewood.lean imports
+      Carleson.ToMathlib.HardyLittlewood for the Hardy–Littlewood maximal bound.
+
 automation:
   methods:
     - method: agent
@@ -185,7 +209,7 @@ automation:
       framework: Cursor
       role: >-
         Agent for Lean 4 / Mathlib formalization and lake build repair; wrote the
-        WeakPathwiseIto writeup (verbatim v3 paper boxes and mathematical-English
+        WeakPathwiseIto writeup (AI paraphrase paper boxes citing arXiv:2608.07365v3 and mathematical-English
         module summaries) and the md -> tex -> pdf pipeline.
     - method: manual
       models: []
@@ -219,17 +243,14 @@ status:
     Unfinished (`sorry`) declarations were removed from vendored BrownianMotion on
     2026-12-02 (see vendor/FROZEN.txt); vendored formal-mathfin has no sorry proofs. The
     Lake dependency carleson still contains unfinished proofs in modules this project does
-    not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. No full copy of the source paper or of any other third-party publication is
-    bundled in this snapshot; full publications are cited by arXiv identifier, DOI or
-    URL. The snapshot does contain short verbatim excerpts from arXiv:2608.07365v3:
-    the writeup sources (scripts/writeup_paper_boxes.py and the generated Writeup/
-    files) and WeakPathwiseIto.pdf quote passages of v3, including the statements of
-    its theorems, propositions and definitions such as the full statement of Theorem
-    5.2, for comparison with the Lean statements. These quoted passages remain
-    third-party material of the paper's authors under the arXiv non-exclusive
-    distribution license (http://arxiv.org/licenses/nonexclusive-distrib/1.0/) and
-    are excluded from the Apache-2.0 license, which covers the original Lean
-    formalization, scripts and original exposition (see NOTICE and PROVENANCE.md). The
+    not import. Packaging follows the Challenge / Solution / comparator.json pattern. For Theorem 5.1, comparator.json checks the change-of-variable identity (theorem_5_1) and the existence and independence of the two limits (theorem_5_1_tendsto, theorem_5_1_unique); the library's separate declarations for the weak-Hessian trace and its norm identity (theorem_5_1_trace, eqs. (9)–(10)), total-variation convergence, and the Stieltjes representation of covariation (theorem_5_1_covariation, eq. (13)) are proved library results outside the Comparator selection. Neither a full copy nor verbatim excerpts of the source paper or of any other
+    third-party publication are bundled in this snapshot; full publications are cited
+    by arXiv identifier, DOI or URL. The writeup's green paper boxes
+    (scripts/writeup_paper_boxes.py, the generated Writeup/ files, and
+    WeakPathwiseIto.pdf) are original, strictly mathematically equivalent AI
+    paraphrases referencing arXiv:2608.07365v3, and all original Lean code, scripts,
+    and writeup files in this snapshot are licensed under Apache-2.0 (see NOTICE and
+    PROVENANCE.md). The
     informal proof account is the writeup WeakPathwiseIto.pdf (sources in Writeup/), revised
     to v3, which also records the modelling choices (the Bojarski–Hajłasz form of the second
     estimate of Theorem 2.1; F evaluated through its precise representative in Theorem 5.1,

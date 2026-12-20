@@ -1,22 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, after Definition 4.3 (itosobolev.tex ll. 497–514)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 13, after Definition 4.3 (AI paraphrase)**
 
-The finite-limit convention in (3) is linear on its domain
-of existence. Together with the triangle inequality for the Hessian
-seminorm, this shows that $W^2_{\omega,\pi}$ is a vector subspace of
-$W^{2,1}(\mathbb R^d)$. The Hessian of any member has finite
-$W^0_{\omega,\pi}$ seminorm, since the Hessians of the smooth approximants
-are bounded and the total masses of the discrete measures are bounded.
-No pointwise representative of the weak gradient or Hessian is required
-on the range of $\omega$.
+Because the finite-limit convention (3) is linear wherever the limits exist and the $W^0_{\omega,\pi}$ seminorm satisfies the triangle inequality, $W^2_{\omega,\pi}$ is a linear subspace of $W^{2,1}(\mathbb R^d)$. Every $F\in W^2_{\omega,\pi}$ satisfies $\|\nabla^2 F\|_{W^0_{\omega,\pi}}<\infty$, as the approximating smooth Hessians are bounded and the discrete occupation measures have uniformly bounded total mass. No pointwise representative of $\nabla F$ or $\nabla^2 F$ along the range of $\omega$ is needed.
 
-The space $W^2_{\omega,\pi}$ is a Sobolev trace domain along $(\omega,\pi)$.
-It is not the range of a classical trace operator; rather, it is the
-domain of Sobolev functions whose values along $\omega$ and whose
-second-order contribution along the quadratic-variation occupation
-measures can be defined consistently by smooth approximation.
-It is immediate that
+Rather than being the image of a classical trace map, $W^2_{\omega,\pi}$ acts as a Sobolev trace domain along $(\omega,\pi)$: it consists of those Sobolev functions whose path values and second-order quadratic-variation occupation contributions are consistently determined by smooth approximation. Clearly
 $$
 C_b^2(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)\subset W^2_{\omega,\pi}.
 $$

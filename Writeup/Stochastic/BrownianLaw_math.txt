@@ -1,7 +1,7 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Appendix A, the Brownian transition density (AppendixA.tex l. 2)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 24, Appendix A, the Brownian transition density (AI paraphrase)**
 
-Let $p_s(z)=(2\pi s)^{-d/2}\exp(-|z|^2/(2s))$, $s>0$, denote the Brownian transition density, and let $P_s$ denote the corresponding semigroup.
+Denote by $p_s(z)=(2\pi s)^{-d/2}\exp(-|z|^2/(2s))$ ($s>0$) the $d$-dimensional Brownian heat kernel and by $P_s$ the associated semigroup.
 
 </div>

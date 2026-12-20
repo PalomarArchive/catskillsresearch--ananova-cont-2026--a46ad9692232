@@ -1,11 +1,11 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.7 (itosobolev.tex ll. 265–271)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 8, Definition 2.7 (AI paraphrase)**
 
-**Definition 2.7 (Bessel capacity).** For $1\leq p<\infty$ and $\alpha>0$ the Bessel $(\alpha, p)$-capacity of a set $E\subset {\mathbb{R}}^d$ is defined as
+**Definition 2.7 (Bessel capacity).** Given $1\leq p<\infty$ and $\alpha>0$, the Bessel $(\alpha,p)$-capacity of a subset $E\subset\mathbb R^d$ is
 $$
-B_{\alpha, p}(E):=\inf\{\|h\|_{L^p}^p\colon\, g_{\alpha}\star h\geq  1_E,\, h\geq 0 \}.
+B_{\alpha,p}(E):=\inf\{\,\|h\|_{L^p}^p:\, g_\alpha\star h\geq 1_E,\; h\geq 0\,\}.
 $$
-We call a set $E$ $(\alpha, p)$-polar if $B_{\alpha, p}(E)=0.$
+A subset $E$ with $B_{\alpha,p}(E)=0$ is termed $(\alpha,p)$-polar.
 
 </div>

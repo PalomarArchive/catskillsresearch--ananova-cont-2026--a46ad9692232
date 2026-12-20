@@ -1,9 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, Section 5.3 and Proposition 5.4, eq. (23) (itosobolev.tex ll. 948–953)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 20, Section 5.3 and Proposition 5.4, eq. (23) (AI paraphrase)**
 
-We can now recover a version of the Föllmer-Protter formula for functions of multidimensional Brownian motion [FP00], without imposing a separate square-integrability condition on the weak gradient.
-**Proposition 5.4.** Under the assumptions of Corollary 5.3, there exists a polar set $E$ such that for every $x\notin E$, almost surely,
-$$\int_0^T|\nabla F(B(s))|^2\,ds<\infty,\tag{23}$$
+This yields a multidimensional Brownian Föllmer--Protter formula [FP00] without assuming a separate square-integrability condition on $\nabla F$:
+
+**Proposition 5.4 (first claim).** Under the hypotheses of Corollary 5.3, there is a polar set $E\subset\mathbb R^d$ such that for every $x\notin E$, almost surely,
+$$\int_0^T|\nabla F(B(s))|^2\,ds<\infty.\tag{23}$$
 
 </div>

@@ -1,24 +1,23 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 23, proof of Proposition 5.5, Taylor remainder and covariation sums (itosobolev.tex ll. 1014–1031)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 23, proof of Proposition 5.5, Taylor remainder and covariation sums (AI paraphrase)**
 
-Define the Taylor remainder sums for a function $H$ by
+For a function $H$, introduce the Taylor-remainder sums
 $$
 R_n(H,t):=\sum_{t_{i+1}^n\leq t}\big(H(b_{i+1}^n)-H(b_i^n)-\nabla H(b_i^n)\cdot\Delta_i^n B\big),
 $$
-and write $C_n(H,t)$ for the corresponding covariation sums. For the smooth $F_m$, Taylor's formula, the uniform continuity of the Hessian on compact sets, and $[B]_\pi(t)=tI_d$ give, uniformly in $t$,
+and let $C_n(H,t)$ denote the associated covariation sums. For each smooth mollification $F_m$, Taylor's theorem, uniform continuity of $\nabla^2 F_m$ on compact sets, and $[B]_\pi(t)=t I_d$ yield, uniformly for $t\in[0,T]$,
 \begin{align*}
 R_n(F_m,t)&\longrightarrow \frac12\int_0^t\Delta F_m(B(s))\,ds,\\
-C_n(F_m,t)&\longrightarrow\int_0^t\Delta F_m(B(s))\,ds.
+C_n(F_m,t)&\longrightarrow\int_0^t\Delta F_m(B(s))\,ds,
 \end{align*}
-Uniform convergence of the weighted quadratic sums with continuous integrands follows from the uniform convergence of quadratic variation sums and approximation of continuous integrands by step functions. The preceding estimates give
-\begin{align*}
-\lim_{m\to\infty}\limsup_{n\to\infty}\sup_{t\leq T}\big(&|R_n(H_m,t)|+|C_n(H_m,t)|\big)=0.
-\end{align*}
-The integrated Laplacians of the smooth approximants converge uniformly by (22). Thus $R_n(F,\cdot)$ and $C_n(F,\cdot)$ converge uniformly to one half of, and to, the integrated weak Laplacian, respectively. This proves (29) by (25). If $\tau_n(t)=\max\{t_i^n:t_i^n\leq t\}$, then
+using step-function approximation of continuous integrands together with uniform convergence of the quadratic variation sums. Combining these with the preceding remainder bounds gives
+$$
+\lim_{m\to\infty}\limsup_{n\to\infty}\sup_{t\leq T}\big(|R_n(H_m,t)|+|C_n(H_m,t)|\big)=0.
+$$
+Since (22) yields uniform convergence of $\int_0^t\Delta F_m(B(s))\,ds$ to $\int_0^t\Delta F(B(s))\,ds$, it follows that $R_n(F,\cdot)$ and $C_n(F,\cdot)$ converge uniformly to $\frac12\int_0^\cdot\Delta F(B(s))\,ds$ and $\int_0^\cdot\Delta F(B(s))\,ds$, respectively; combining the latter with (25) establishes (29). Setting $\tau_n(t):=\max\{t_i^n:t_i^n\leq t\}$, we have
 $$
 S_n(t)=F(B(\tau_n(t)))-F(B(0))-R_n(F,t).
 $$
-Continuity of $F(B(\cdot))$ and (26) prove (28). All exceptional sets used above form a countable union of polar sets. Any other fixed finite-valued Borel representative gives the same sums at positive partition points almost surely, and its effect on the first increment tends to zero by continuity of $B$.
 
 </div>

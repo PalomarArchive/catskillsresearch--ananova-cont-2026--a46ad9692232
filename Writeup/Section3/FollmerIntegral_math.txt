@@ -1,12 +1,10 @@
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2, the left Riemann sums (itosobolev.tex ll. 389–394)**
+**Ananova–Cont (arXiv:2608.07365v3), arXiv p. 10, Corollary 3.2, the left Riemann sums (AI paraphrase)**
 
-where the integral is the limit of the left Riemann sums
+The smooth pathwise integral is defined by the limit of left Riemann sums:
 $$
-\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s)
-:=\lim_{n\to\infty}\sum_{t_k^n<t}\nabla f(\omega(t_k^n))\cdot
-\big(\omega(t_{k+1}^n\wedge t)-\omega(t_k^n)\big).
+\int_0^t\nabla f(\omega(s))\,d^\pi\omega(s):=\lim_{n\to\infty}\sum_{t_k^n<t}\nabla f(\omega(t_k^n))\cdot\big(\omega(t_{k+1}^n\wedge t)-\omega(t_k^n)\big).
 $$
 
 </div>
