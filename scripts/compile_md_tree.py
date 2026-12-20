@@ -507,7 +507,7 @@ def expand_import(
         body = target.read_text(encoding="utf-8").rstrip() + "\n"
         return f"\n\n```mermaid\n{body}```\n\n"
 
-    # Paper quotations (`*_math.txt`): leave notes as bare @import for interactive
+    # AI paraphrase paper boxes (`*_math.txt`): leave notes as bare @import for interactive
     # viewing; wrap in ```source only when flattening for the TeX/PDF pipeline.
     if suffix == ".txt" and target.name.endswith("_math.txt"):
         body = target.read_text(encoding="utf-8").rstrip() + "\n"

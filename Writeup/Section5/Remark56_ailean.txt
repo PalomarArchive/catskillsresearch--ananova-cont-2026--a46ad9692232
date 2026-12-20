@@ -8,9 +8,9 @@ For the right endpoint sums and for the generalized integral of Proposition 5.4,
 
 **Theorem** (`remark_5_6`). **Remark 5.6** (main statement). Proposition 5.5 holds with Assumption 1 replaced by $M_2 = \sup_{n,\,i\ge1}Δt^n_i/Δt^n_{i-1}<\infty$; no condition on the ratio $|π_{n+1}|/|π_n|$ of successive mesh sizes is imposed.
 
-**Theorem** (`remark_5_6_covariation`). **Remark 5.6** (direct covariation sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ agreeing with its precise representative at Lebesgue points, off a polar set of starting points, almost surely $\sup_{t\le T}|C_n(t)-[∇F(B),B]_{π}(t)|\to0$.
+**Theorem** (`remark_5_6_covariation`). **Remark 5.6** (direct covariation sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ that coincides with its precise representative at every Lebesgue point, off a polar set of starting points, almost surely $\sup_{t\le T}|C_n(t)-[∇F(B),B]_{π}(t)|\to0$.
 
-**Theorem** (`remark_5_6_integral`). **Remark 5.6** (direct Riemann sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ agreeing with its precise representative at Lebesgue points, off a polar set of starting points, almost surely $\sup_{t\le T}|S_n(t)-\int_0^t∇F(B(s))\,d^πB(s)|\to0$.
+**Theorem** (`remark_5_6_integral`). **Remark 5.6** (direct Riemann sums under $M_2<\infty$). Under the hypotheses of Corollary 5.3 and $M_2<\infty$, for a finite-valued Borel representative $G$ of $∇F$ that coincides with its precise representative at every Lebesgue point, off a polar set of starting points, almost surely $\sup_{t\le T}|S_n(t)-\int_0^t∇F(B(s))\,d^πB(s)|\to0$.
 
 **Theorem** (`remark_5_6_right_endpoint_sums`). **Remark 5.6** (right-endpoint sums). The right-endpoint sums (19) and (20) converge uniformly on $[0,T]$ under the mesh summability (16) alone, with neither Assumption 1 nor $M_2<\infty$.
 

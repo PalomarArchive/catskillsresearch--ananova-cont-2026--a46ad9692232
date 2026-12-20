@@ -6,6 +6,6 @@ Under $\mathbb P_x$, for every starting point $x\in\mathbb R^d$, Brownian motion
 $$
 \Delta_i^n B^j\Delta_i^n B^k-\delta_{jk}\Delta t_i^n
 $$
-(where $\delta_{jk}$ is the Kronecker delta) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly in $t\in[0,T]$ for sums over completed partition intervals.
+(with $\delta_{jk}$ the Kronecker symbol) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly for $t\in[0,T]$ when the sums run over the partition intervals completed by time $t$.
 
 </div>

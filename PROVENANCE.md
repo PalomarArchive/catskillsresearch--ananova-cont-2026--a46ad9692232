@@ -8,15 +8,11 @@ Probability (math.PR), with MSC classes 60J45, 31C40, 60J65, 46E35 and 60H99
 (from https://arxiv.org/abs/2608.07365v3; the source PDF does not print an MSC line).
 
 **Anna Ananova and Rama Cont did not write or review the Lean development.** Rama Cont
-audited and corrected the paper's proof after the formalization of v2, and v3 thanks Lars
-Warren Ericson "for building a Lean formalisation of a previous version of this article posted on
-arXiv, which identified some shortcomings in the proof of Theorem 2.1 and suggested
-improvements". Palomar `author_endorsement`: `other`. The Lean development is
-produced by Lars Warren Ericson with AI-agent assistance under his direction and review. The source paper is cited as literature; neither a full copy nor verbatim
-excerpts of it are bundled. The writeup's green paper boxes are original,
-strictly mathematically equivalent AI paraphrases referencing arXiv:2608.07365v3,
-and all original Lean code, scripts, and writeup sources/PDF are licensed under
-Apache-2.0 (see `NOTICE`).
+audited and corrected the paper's proof after the formalization of v2, and in the v3
+acknowledgements Ananova and Cont thank Lars Warren Ericson for formalizing an earlier
+arXiv version of the article in Lean, which uncovered gaps in the proof of Theorem 2.1
+and led to revisions. Palomar `author_endorsement`: `other`. The Lean development is
+produced by Lars Warren Ericson with AI-agent assistance under his direction and review. No full copy and no verbatim quotations or excerpts (including the acknowledgement) of `arXiv:2608.07365v3` or of any other third-party publication are included in this repository snapshot. All cited publications are referenced by arXiv identifier, DOI, or URL. The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (`arXiv:2608.07365v3`). Therefore all original Lean code, scripts, and documentation in this snapshot (including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0, while vendored code under `vendor/` and Lake dependencies retain their own licenses (see `NOTICE`).
 
 Registered with [Palomar](https://palomar-registry.org/about) as
 [PALOMAR-2026-12-03-000043](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000043&version=1),
@@ -116,16 +112,9 @@ must live in `scripts/`; they are byte-for-byte copies of
 | `scripts/palomar_preflight.sh` | `catskillsresearch/palomar-preflight` `examples/project-wrapper.sh` at `cd89b1336ad1f189f44dd6facd2634ce8a9a4447`, and lyasoff2016 `scripts/palomar_preflight.sh` at `3376bd2b8c18cab4322ca5b1db46d7fc477eed1a` |
 | `AGENTS.md`, `README.md`, `NOTICE`, `COMPARATOR.md`, `formalization.yaml`, `.gitignore` | Structure of the xodarev2026 files at `0e1f1f3b0739fdf472511da2207599ab11085660`; content rewritten for this paper |
 
-## Literature cited (no copies or verbatim excerpts bundled)
+## Literature cited (no copies or verbatim quotations or excerpts included)
 
-Neither a full copy (PDF or LaTeX source) nor verbatim excerpts of any third-party
-publication are bundled in this repository snapshot. The writeup's green paper
-boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files,
-and `WeakPathwiseIto.pdf`) are original, strictly mathematically equivalent
-summaries labeled "AI paraphrase" that cite the corresponding section, theorem,
-equation, and page of arXiv:2608.07365v3. All original Lean code, scripts, and
-writeup sources/PDF are licensed under Apache-2.0 (see `NOTICE`).
-Full publications are referenced solely by URL, arXiv identifier, or DOI:
+No full copy and no verbatim quotations or excerpts (including the acknowledgement) of `arXiv:2608.07365v3` or of any other third-party publication are included in this repository snapshot. All cited publications are referenced by arXiv identifier, DOI, or URL. The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (`arXiv:2608.07365v3`). Therefore all original Lean code, scripts, and documentation in this snapshot (including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0, while vendored code under `vendor/` and Lake dependencies retain their own licenses. The cited literature:
 
 - Anna Ananova and Rama Cont, *A pathwise Ito formula for weakly differentiable functions*, arXiv:2608.07365v3, <https://arxiv.org/abs/2608.07365v3> (earlier version v2: <https://arxiv.org/abs/2608.07365v2>).
 - B. Bojarski and P. Hajłasz, *Pointwise inequalities for Sobolev functions and some applications*, Studia Math. 106 (1993), 77–92, doi:10.4064/sm-106-1-77-92, <https://sites.pitt.edu/~hajlasz/OriginalPublications/BojarskiH-Pointwise-StudiaMath-106-1993-77-92.pdf> — Theorems 1–3 and Lemmas 2–3, followed for Theorem 2.1, Lemma 2.2 and Theorem 2.3 (cited by the paper as [BH93]).

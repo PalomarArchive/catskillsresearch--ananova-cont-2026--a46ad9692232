@@ -13,8 +13,8 @@ $$
 1<r<d/(d-2),& d\geq 3.
 \end{cases}
 $$
-For $d\in\{1,2\}$, every discrete density is bounded and compactly supported. For $d\geq 3$, any nonzero increment density blows up like $|z-a|^{2-d}$ at an endpoint $a$ of its increment ball, which contains a truncated cone of positive solid angle near $a$; integrating in polar coordinates shows that it lies in $L^r$ (for $1\leq r\leq\infty$) if and only if $r<d/(d-2)$, and by nonnegativity the same range applies to every nonzero $L_\omega^{\pi_n}$ (excluding identically zero densities). The conjugate exponent $r'=r/(r-1)$ ($r'=1$ for $r=\infty$) satisfies $r'>d/2$ when $d\geq 3$.
+For $d\in\{1,2\}$, every discrete density is bounded and compactly supported. For $d\geq 3$, any nonzero increment density blows up like $|z-a|^{2-d}$ at an endpoint $a$ of its increment ball, and near $a$ the ball contains a truncated cone whose opening has positive solid angle; integrating in polar coordinates shows that it lies in $L^r$ (for $1\leq r\leq\infty$) if and only if $r<d/(d-2)$, and by nonnegativity the same range applies to every nonzero $L_\omega^{\pi_n}$ (excluding identically zero densities). The conjugate exponent $r'=r/(r-1)$ ($r'=1$ for $r=\infty$) satisfies $r'>d/2$ when $d\geq 3$.
 
-In particular, weak $L^r$ convergence fails whenever a path has a Lebesgue-null range yet nonzero quadratic-variation trace, because its weighted occupation measure is singular with respect to Lebesgue measure. Almost every $d$-dimensional Brownian path for $d\geq 2$ has this property (points are polar, so Fubini's theorem makes the range Lebesgue-null); Section 5's Brownian trace theorems do not assume an occupation density.
+In particular, weak $L^r$ convergence fails whenever a path has a Lebesgue-null range yet nonzero quadratic-variation trace, because its weighted occupation measure and Lebesgue measure are mutually singular. Almost every $d$-dimensional Brownian path for $d\geq 2$ has this property (points are polar, so Fubini's theorem makes the range Lebesgue-null); Section 5's Brownian trace theorems do not assume an occupation density.
 
 </div>

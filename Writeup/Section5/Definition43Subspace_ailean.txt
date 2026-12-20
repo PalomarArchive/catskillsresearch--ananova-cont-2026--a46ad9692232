@@ -32,6 +32,6 @@
 
 **Theorem** (`definition_4_3.zero_mem`). The zero function belongs to the pathwise Sobolev space $W^{2,0}_{ω,π}$.
 
-**Theorem** (`definition_4_3_subspace`). **Definition 4.3** (subspace). The finite-limit convention (3) is linear on its domain of existence; together with the triangle inequality for the Hessian seminorm, $W^2_{ω,π}$ is a vector subspace of $W^{2,1}(ℝ^d)$.
+**Theorem** (`definition_4_3_subspace`). **Definition 4.3** (subspace). Wherever the limits in the finite-value convention (3) exist, that convention respects linear combinations; combining this with the triangle inequality for the Hessian seminorm shows that $W^2_{ω,π}$ is a vector subspace of $W^{2,1}(ℝ^d)$.
 
 **Theorem** (`definition_4_3_hessian_finite`). **Definition 4.3** (finite Hessian seminorm). Let $ω ∈ Q^{π}([0,T]; ℝ^d)$ satisfy (6). The weak Hessian of any member of $W^2_{ω,π}$ has finite $W^0_{ω,π}$ seminorm.

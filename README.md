@@ -96,3 +96,7 @@ and builds the PDF with pdfLaTeX and BibTeX. The short pandoc builder is kept as
 Anna Ananova and Rama Cont did not write or review the Lean development. Rama Cont audited and
 corrected the paper's proof after the formalization, and v3 acknowledges it; Palomar
 `author_endorsement` is `other` (see `formalization.yaml`).
+
+## License and third-party material
+
+No full copy and no verbatim quotations or excerpts (including the acknowledgement) of `arXiv:2608.07365v3` or of any other third-party publication are included in this repository snapshot. All cited publications are referenced by arXiv identifier, DOI, or URL. The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (`arXiv:2608.07365v3`). Therefore all original Lean code, scripts, and documentation in this snapshot (including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0, while vendored code under `vendor/` and Lake dependencies retain their own licenses (see [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`PROVENANCE.md`](PROVENANCE.md)).

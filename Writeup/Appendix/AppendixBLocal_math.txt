@@ -2,7 +2,7 @@
 
 **Ananova–Cont (arXiv:2608.07365v3), arXiv p. 28, Appendix B, localization (AI paraphrase)**
 
-To extend to $h\in L^p_{\rm loc}(\mathbb R^d)$, truncate via $h_R:=h\mathbf{1}_{\overline B(0,R)}$ for each integer $R\geq 1$. Every $h_R$ lies in $L^r(\mathbb R^d)$, so outside a countable union of polar sets of starting points the global $L^r$ limits hold simultaneously for all $R\geq 1$ almost surely. By path continuity, almost every trajectory remains inside $\overline B(0,R)$ throughout $[0,T]$ for some $R\in\mathbb N$. Because $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to 0$, for all sufficiently large $n$ every ball satisfies
+To extend to $h\in L^p_{\rm loc}(\mathbb R^d)$, truncate via $h_R:=h\mathbf{1}_{\overline B(0,R)}$ for each integer $R\geq 1$. Every $h_R$ lies in $L^r(\mathbb R^d)$, so, outside a single polar set of starting points obtained by combining the exceptional sets of all $R\geq 1$, the global $L^r$ limits hold almost surely for every $R\geq 1$ at once. By path continuity, almost every trajectory remains inside $\overline B(0,R)$ throughout $[0,T]$ for some $R\in\mathbb N$. Because $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to 0$, for all sufficiently large $n$ every ball satisfies
 $$
 Q_i^n\subseteq\overline B(0,R+1),\qquad 0\leq i<m(n).
 $$

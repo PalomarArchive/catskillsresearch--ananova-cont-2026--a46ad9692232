@@ -6,6 +6,6 @@ By linearity, the uniform-in-$t$ difference between any of the three partial sum
 $$
 \lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
 $$
-almost surely, and the time-integral discrepancies likewise vanish uniformly in $t$. Taking the countable union of the exceptional polar sets proves all three limits for $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit yields (18).
+almost surely, and the time-integral discrepancies likewise vanish uniformly in $t$. Collecting the exceptional polar sets arising for the countably many $j$ into one polar set proves all three limits for $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit yields (18).
 
 </div>

@@ -2,12 +2,12 @@
 
 **Ananova–Cont (arXiv:2608.07365v3), arXiv p. 27, Appendix B, eqs. (39)–(41) (AI paraphrase)**
 
-Define the martingale differences $D_i(h):=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$. For $1<r\leq 2$, the discrete martingale moment inequality—obtained from discrete Burkholder--Davis--Gundy and $(\sum_i|D_i|^2)^{r/2}\leq\sum_i|D_i|^r$—yields
+Define the martingale differences $D_i(h):=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$. For $1<r\leq 2$, the moment inequality for discrete martingales—a consequence of the discrete Burkholder--Davis--Gundy inequality together with $(\sum_i|D_i|^2)^{r/2}\leq\sum_i|D_i|^r$—yields
 $$\mathbb E_x\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|^r
 \leq C_r\sum_i\mathbb E_x|D_i(h)|^r.\tag{39}$$
-By conditional Jensen, the right-hand side is dominated by a constant multiple of (38), so (16) and Borel--Cantelli imply
+Jensen's inequality for conditional expectations bounds the right-hand side by a constant times (38), so (16) and Borel--Cantelli imply
 $$\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|\longrightarrow0\tag{40}$$
-almost surely outside a polar set of starting points.
+almost surely, provided the starting point avoids a polar set.
 
 For the conditional expectations, take $a=1$ in (37), substitute $s=cu$, and apply (35) to obtain
 \begin{align*}
@@ -23,7 +23,7 @@ outside a polar set, and Jensen's inequality gives
 $$
 \sum_i\mathbb E_x[V_i(h)^r]\leq|\pi_n|^{r-1}\mathbb E_x\int_0^T(Mh)^r(B(s))\,ds.
 $$
-Applying (39) and Borel--Cantelli to the martingale differences of $V_i(h)$ yields $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to 0$ almost surely. Combining this with (40) gives, for all three choices of $Y_i(h)$,
+The estimate (39), combined with the Borel--Cantelli lemma, applied to the martingale differences built from $V_i(h)$ yields $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to 0$ almost surely. Together with (40), this gives, for each of the three choices of $Y_i(h)$,
 $$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds,\tag{41}$$
 with constants independent of $h$.
 

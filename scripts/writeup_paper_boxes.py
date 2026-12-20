@@ -3,15 +3,16 @@
 for the WeakPathwiseIto writeup scaffold.
 
 Revised to arXiv:2608.07365v3 (https://arxiv.org/abs/2608.07365v3). Each
-PAPER_BOXES entry gives a strictly mathematically equivalent AI paraphrase
-of the passage of arXiv:2608.07365v3 that the module formalizes. Page numbers are those of the v3 PDF compiled from
-arXiv:2608.07365v3 (https://arxiv.org/abs/2608.07365v3); each ref gives the TeX file and line range of
-the quoted passage. The only edits to the authors' TeX are non-printing or
-presentational: comments and labels are dropped; \\eqref, \\ref and \\cite
-are replaced by the printed numbers and bibliography labels of v3; the
-paper's own macros (\\Rr, \\d, \\epsi, \\eq, ...) and TeX accents are expanded;
-numbered displays carry their v3 number as \\tag; theorem-like environments
-become a bold heading with their v3 number; "[...]" marks an omitted stretch.
+PAPER_BOXES entry is an original AI paraphrase, written in fresh prose for
+this repository, that summarizes in mathematically equivalent form the
+content of the passage of arXiv:2608.07365v3 that the module formalizes,
+with attribution to Ananova & Cont. Page numbers are those of the v3 PDF
+(https://arxiv.org/abs/2608.07365v3); each ref names the v3 section, result
+or equation that the paraphrase summarizes. No verbatim quotation or excerpt
+of the paper is stored here: the paraphrases restate the mathematical
+content (hypotheses, quantifiers, equations, constants and conclusions) in
+the repository's own wording, and displayed formulas are written in the
+repository's own notation conventions.
 """
 
 from __future__ import annotations
@@ -563,15 +564,15 @@ PAPER_BOXES: dict[str, list[dict]] = {
 $$
 G:=\sum_j M(|h-h_j|)\in L^r(\mathbb R^d).
 $$
-Applying Lemma A.1 to $G^r$ together with Hölder's inequality yields $\int_0^T G(B(s))\,ds<\infty$ almost surely whenever the starting point lies outside a polar set. Because $M|h-h_j|\geq |h-h_j|$ almost everywhere and a Brownian path spends zero Lebesgue time in any fixed Lebesgue-null set, the time integrals along $B$ of both $M|h-h_j|$ and $|h-h_j|$ vanish in the limit $j\to\infty$ on that event.
+Applying Lemma A.1 to $G^r$ together with Hölder's inequality yields $\int_0^T G(B(s))\,ds<\infty$ almost surely whenever the starting point lies outside a polar set. Because $M|h-h_j|\geq |h-h_j|$ almost everywhere and Brownian motion almost surely visits any given set of Lebesgue measure zero only on a time set of measure zero, the time integrals along $B$ of both $M|h-h_j|$ and $|h-h_j|$ vanish in the limit $j\to\infty$ on that event.
 
-For each smooth $h_j$, uniform-in-$t$ convergence of all three partial sums follows from the Brownian quadratic variation identity, the completed-increment argument of Lemma 4.2, and uniform continuity of $h_j$ on compact sets. Specifically, the error between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is controlled by the modulus of continuity of $h_j$ at the maximal spatial increment multiplied by the terminal quadratic variation sum, and the identical estimate controls the right-endpoint quadratic sum. Uniformly approximating the continuous integrand $s\mapsto h_j(B(s))$ by step functions and invoking uniform convergence of the cumulative quadratic variation sums shows that these weighted quadratic sums converge uniformly to $d\int_0^t h_j(B(s))\,ds$; meanwhile, the plain right-endpoint sums are Riemann sums of a continuous integrand and converge uniformly to $\int_0^t h_j(B(s))\,ds$.
+For each smooth $h_j$, uniform-in-$t$ convergence of all three partial sums follows from the Brownian quadratic variation identity, the completed-increment argument of Lemma 4.2, and the fact that $h_j$ is uniformly continuous on compact sets. Specifically, the error between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is at most the oscillation of $h_j$ over distances up to the largest spatial increment, multiplied by the sum of the squared increments up to time $T$, and the identical estimate controls the right-endpoint quadratic sum. Uniformly approximating the continuous integrand $s\mapsto h_j(B(s))$ by step functions and using that the cumulative sums of squared Brownian increments converge uniformly in $t$ shows that these weighted quadratic sums converge, uniformly in $t$, to $d\int_0^t h_j(B(s))\,ds$; meanwhile, the plain right-endpoint sums are Riemann sums for a continuous function of time and therefore converge, uniformly in $t$, to $\int_0^t h_j(B(s))\,ds$.
 
 By linearity, for each of the three sums the uniform-in-$t$ discrepancy between $h$ and $h_j$ is dominated by the terminal nonnegative sum evaluated at $|h-h_j|$. Invoking (41) for each $j$ produces
 $$
 \lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
 $$
-almost surely, while the corresponding time-integral discrepancies also vanish uniformly in $t$. Forming the countable union of the exceptional polar sets establishes all three limits for general $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit gives (18)."""),
+almost surely, while the corresponding time-integral discrepancies also vanish uniformly in $t$. Collecting the exceptional polar sets arising for the countably many $j$ into one polar set establishes all three limits for general $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit gives (18)."""),
     ],
     "Appendix/AppendixBDomination": [
         _box(27, r"""Appendix B, the conditional means toward eq. (41)""",
@@ -635,7 +636,7 @@ $$"""),
     ],
     "Appendix/AppendixBLocal": [
         _box(28, r"""Appendix B, localization""",
-             r"""To extend to $h\in L^p_{\rm loc}(\mathbb R^d)$, truncate via $h_R:=h\mathbf{1}_{\overline B(0,R)}$ for each integer $R\geq 1$. Every $h_R$ lies in $L^r(\mathbb R^d)$, so outside a countable union of polar sets of starting points the global $L^r$ limits hold simultaneously for all $R\geq 1$ almost surely. By path continuity, almost every trajectory remains inside $\overline B(0,R)$ throughout $[0,T]$ for some $R\in\mathbb N$. Because $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to 0$, for all sufficiently large $n$ every ball satisfies
+             r"""To extend to $h\in L^p_{\rm loc}(\mathbb R^d)$, truncate via $h_R:=h\mathbf{1}_{\overline B(0,R)}$ for each integer $R\geq 1$. Every $h_R$ lies in $L^r(\mathbb R^d)$, so, outside a single polar set of starting points obtained by combining the exceptional sets of all $R\geq 1$, the global $L^r$ limits hold almost surely for every $R\geq 1$ at once. By path continuity, almost every trajectory remains inside $\overline B(0,R)$ throughout $[0,T]$ for some $R\in\mathbb N$. Because $Q_i^n\subseteq\overline B(b_i^n,|\Delta_i^n B|)$ and $\max_i|\Delta_i^n B|\to 0$, for all sufficiently large $n$ every ball satisfies
 $$
 Q_i^n\subseteq\overline B(0,R+1),\qquad 0\leq i<m(n).
 $$
@@ -647,7 +648,7 @@ Hence for large $n$ all discrete sums and time integrals of $h$ agree identicall
 $$
 \lim_{j\to\infty}\limsup_n\sum_i Y_i(|h-h_j|)=0
 $$
-almost surely, and the time-integral discrepancies likewise vanish uniformly in $t$. Taking the countable union of the exceptional polar sets proves all three limits for $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit yields (18)."""),
+almost surely, and the time-integral discrepancies likewise vanish uniformly in $t$. Collecting the exceptional polar sets arising for the countably many $j$ into one polar set proves all three limits for $h\in L^r(\mathbb R^d)$, and substituting $|h|$ into the first limit yields (18)."""),
     ],
     "Appendix/AppendixBMoments": [
         _box(26, r"""Appendix B, eqs. (36)–(37)""",
@@ -678,12 +679,12 @@ establishes (37) upon enlarging $c$ if needed."""),
     ],
     "Appendix/AppendixBOriginal": [
         _box(27, r"""Appendix B, eqs. (39)–(41)""",
-             r"""Define the martingale differences $D_i(h):=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$. For $1<r\leq 2$, the discrete martingale moment inequality—obtained from discrete Burkholder--Davis--Gundy and $(\sum_i|D_i|^2)^{r/2}\leq\sum_i|D_i|^r$—yields
+             r"""Define the martingale differences $D_i(h):=Y_i(h)-\mathbb E_x[Y_i(h)\mid\mathcal F_{t_i^n}]$. For $1<r\leq 2$, the moment inequality for discrete martingales—a consequence of the discrete Burkholder--Davis--Gundy inequality together with $(\sum_i|D_i|^2)^{r/2}\leq\sum_i|D_i|^r$—yields
 $$\mathbb E_x\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|^r
 \leq C_r\sum_i\mathbb E_x|D_i(h)|^r.\tag{39}$$
-By conditional Jensen, the right-hand side is dominated by a constant multiple of (38), so (16) and Borel--Cantelli imply
+Jensen's inequality for conditional expectations bounds the right-hand side by a constant times (38), so (16) and Borel--Cantelli imply
 $$\max_{k\leq m(n)}\left|\sum_{i<k}D_i(h)\right|\longrightarrow0\tag{40}$$
-almost surely outside a polar set of starting points.
+almost surely, provided the starting point avoids a polar set.
 
 For the conditional expectations, take $a=1$ in (37), substitute $s=cu$, and apply (35) to obtain
 \begin{align*}
@@ -699,17 +700,17 @@ outside a polar set, and Jensen's inequality gives
 $$
 \sum_i\mathbb E_x[V_i(h)^r]\leq|\pi_n|^{r-1}\mathbb E_x\int_0^T(Mh)^r(B(s))\,ds.
 $$
-Applying (39) and Borel--Cantelli to the martingale differences of $V_i(h)$ yields $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to 0$ almost surely. Combining this with (40) gives, for all three choices of $Y_i(h)$,
+The estimate (39), combined with the Borel--Cantelli lemma, applied to the martingale differences built from $V_i(h)$ yields $\sum_i(\mathbb E_x[V_i(h)\mid\mathcal F_{t_i^n}]-V_i(h))\to 0$ almost surely. Together with (40), this gives, for each of the three choices of $Y_i(h)$,
 $$\limsup_n\sum_i Y_i(h)\leq C\int_0^T Mh(B(s))\,ds,\tag{41}$$
 with constants independent of $h$."""),
     ],
     "Appendix/AppendixBSmooth": [
         _box(28, r"""Appendix B, weighted quadratic sums for continuous integrands""",
-             r"""For smooth $h_j\in C_c^\infty(\mathbb R^d)$, the difference between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ does not exceed the oscillation of $h_j$ across the largest spatial increment times the terminal quadratic variation sum, and the right-endpoint quadratic sum satisfies the same estimate. Uniform approximation of $s\mapsto h_j(B(s))$ by step functions together with uniform convergence of the cumulative quadratic variation sums yields uniform convergence of these weighted quadratic sums to $d\int_0^t h_j(B(s))\,ds$. Likewise, the plain right-endpoint sums are Riemann sums of a continuous integrand and converge uniformly to $\int_0^t h_j(B(s))\,ds$."""),
+             r"""For smooth $h_j\in C_c^\infty(\mathbb R^d)$, the difference between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is at most the oscillation of $h_j$ over distances up to the largest spatial increment, multiplied by the sum of the squared increments up to time $T$, and the right-endpoint quadratic sum satisfies the same estimate. Uniform approximation of $s\mapsto h_j(B(s))$ by step functions together with the uniform-in-$t$ convergence of the cumulative sums of squared Brownian increments yields uniform convergence of these weighted quadratic sums to $d\int_0^t h_j(B(s))\,ds$. Likewise, the plain right-endpoint sums are Riemann sums for a continuous function of time and therefore converge, uniformly in $t$, to $\int_0^t h_j(B(s))\,ds$."""),
     ],
     "Appendix/AppendixBSmoothSums": [
         _box(28, r"""Appendix B, the continuous case""",
-             r"""For each $h_j\in C_c^\infty(\mathbb R^d)$, uniform convergence in $t\in[0,T]$ of all three partial sums is deduced from the Brownian quadratic variation identity, the completed-increment argument of Lemma 4.2, and uniform continuity of $h_j$ on compact sets. Explicitly, the discrepancy between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is bounded by the oscillation of $h_j$ at the maximal spatial increment multiplied by the terminal quadratic variation sum, and the identical bound applies to the right-endpoint quadratic sum. Approximating the continuous integrand $s\mapsto h_j(B(s))$ uniformly by step functions and using uniform convergence of the cumulative quadratic variation sums shows that the weighted quadratic sums converge uniformly to $d\int_0^t h_j(B(s))\,ds$, while the plain right-endpoint sums are Riemann sums converging uniformly to $\int_0^t h_j(B(s))\,ds$."""),
+             r"""For each $h_j\in C_c^\infty(\mathbb R^d)$, uniform convergence in $t\in[0,T]$ of all three partial sums is deduced from the Brownian quadratic variation identity, the completed-increment argument of Lemma 4.2, and the fact that $h_j$ is uniformly continuous on compact sets. Explicitly, the discrepancy between the first partial sum in (36) and $\sum_{t_{i+1}^n\leq t}|\Delta_i^n B|^2 h_j(b_i^n)$ is at most the oscillation of $h_j$ over distances up to the largest spatial increment, multiplied by the sum of the squared increments up to time $T$, and the identical bound applies to the right-endpoint quadratic sum. Approximating the continuous integrand $s\mapsto h_j(B(s))$ uniformly by step functions and using that the cumulative sums of squared Brownian increments converge uniformly in $t$ shows that the weighted quadratic sums converge, uniformly in $t$, to $d\int_0^t h_j(B(s))\,ds$, while the plain right-endpoint sums are Riemann sums for a continuous function of time and therefore converge, uniformly in $t$, to $\int_0^t h_j(B(s))\,ds$."""),
     ],
     "Appendix/AppendixBSums": [
         _box(26, r"""Appendix B, eq. (38)""",
@@ -738,7 +739,7 @@ Invoking (39) and Borel--Cantelli for the martingale differences of $V_i(h)$ yie
 $$
 \Delta_i^n B^j\Delta_i^n B^k-\delta_{jk}\Delta t_i^n
 $$
-(where $\delta_{jk}$ is the Kronecker delta) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly in $t\in[0,T]$ for sums over completed partition intervals."""),
+(with $\delta_{jk}$ the Kronecker symbol) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly for $t\in[0,T]$ when the sums run over the partition intervals completed by time $t$."""),
     ],
     "Appendix/HeatKernel": [
         _box(24, r"""Appendix A, eq. (31)""",
@@ -783,7 +784,7 @@ $$\mathbb E\big[|R_\tau|^{2(a-1)}L_{0,R_\tau}(z)\big]
 $$
 M_2:=\sup_{n,\,1\leq i<m(n)}\frac{\Delta t_i^n}{\Delta t_{i-1}^n}<\infty.
 $$
-Then for any fixed finite-valued nonnegative Borel function $g\in L^p(\mathbb R^d)$, there is a polar set of starting points outside which, almost surely,
+Then for any fixed finite-valued nonnegative Borel function $g\in L^p(\mathbb R^d)$, there is a polar set such that, for every starting point outside it, almost surely,
 $$\limsup_n\sum_{i\geq1}|\Delta_i^n B|^2\big(g(b_i^n)+g(b_{i+1}^n)\big)
 \leq d(1+M_2)\int_0^T g(B(s))\,ds.\tag{42}$$"""),
     ],
@@ -880,15 +881,15 @@ for the function $f\in L^p(\mathbb R^d)$ representing $F=g_\alpha\star f$."""),
     ],
     "Bessel/Capacitability": [
         _box(8, r"""Section 2.2, polarity and $B_{1,2}$-capacity""",
-             r"""For Borel subsets of $\mathbb R^d$, being Brownian polar is equivalent to having zero capacity with respect to the Brownian Dirichlet form ([FOT11, Theorem 4.2.1 and Section 4.2]), which in turn is equivalent to having zero Bessel $(1,2)$-capacity: the $1$-resolvent kernel of Brownian motion is a scalar multiple of a rescaled version of $g_2=g_1*g_1$, and because the two kernels are comparable near the origin and bounded away from it, the dual characterization of Bessel capacity ([AH96, Sections 2.5--2.6]) implies that the associated energy capacity shares the same null sets as $B_{1,2}$ (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Consequently $E$ is polar if and only if $E$ is $(1,2)$-polar. Throughout, polarity refers to hitting at strictly positive times, and yields the same class of sets on any fixed finite horizon $T>0$ as on $(0,\infty)$."""),
+             r"""When $E\subset\mathbb R^d$ is a Borel set, $E$ is polar for Brownian motion exactly when its capacity for the Dirichlet form of Brownian motion vanishes ([FOT11, Theorem 4.2.1 and Section 4.2]); and that happens exactly when its Bessel $(1,2)$-capacity vanishes. The reason is that the $1$-resolvent kernel of Brownian motion differs from $g_2=g_1*g_1$ only by multiplication by a constant and a rescaling of the space variable. Each of these two kernels is bounded above and below by constant multiples of the other near the origin, and both stay bounded away from the origin; hence the dual description of Bessel capacity ([AH96, Sections 2.5--2.6]) shows that the energy capacity built from the resolvent kernel and $B_{1,2}$ vanish on precisely the same sets (equivalently, on $W^{1,2}(\mathbb R^d)$ the norm induced by the Brownian Dirichlet form is equivalent to the norm of $\mathcal L_1^2$). Therefore $E$ is polar precisely when it is $(1,2)$-polar. In this discussion polarity always means that Brownian motion meets the set at some strictly positive time, and the polar sets are the same whether one uses a fixed finite horizon $T>0$ or the whole half-line $(0,\infty)$."""),
     ],
     "Bessel/FiniteEnergy": [
         _box(8, r"""Section 2.2, polarity and $B_{1,2}$-capacity""",
-             r"""For Borel subsets of $\mathbb R^d$, being Brownian polar is equivalent to having zero capacity with respect to the Brownian Dirichlet form ([FOT11, Theorem 4.2.1 and Section 4.2]), which in turn is equivalent to having zero Bessel $(1,2)$-capacity: the $1$-resolvent kernel of Brownian motion is a scalar multiple of a rescaled version of $g_2=g_1*g_1$, and because the two kernels are comparable near the origin and bounded away from it, the dual characterization of Bessel capacity ([AH96, Sections 2.5--2.6]) implies that the associated energy capacity shares the same null sets as $B_{1,2}$ (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Consequently $E$ is polar if and only if $E$ is $(1,2)$-polar. Throughout, polarity refers to hitting at strictly positive times, and yields the same class of sets on any fixed finite horizon $T>0$ as on $(0,\infty)$."""),
+             r"""When $E\subset\mathbb R^d$ is a Borel set, $E$ is polar for Brownian motion exactly when its capacity for the Dirichlet form of Brownian motion vanishes ([FOT11, Theorem 4.2.1 and Section 4.2]); and that happens exactly when its Bessel $(1,2)$-capacity vanishes. The reason is that the $1$-resolvent kernel of Brownian motion differs from $g_2=g_1*g_1$ only by multiplication by a constant and a rescaling of the space variable. Each of these two kernels is bounded above and below by constant multiples of the other near the origin, and both stay bounded away from the origin; hence the dual description of Bessel capacity ([AH96, Sections 2.5--2.6]) shows that the energy capacity built from the resolvent kernel and $B_{1,2}$ vanish on precisely the same sets (equivalently, on $W^{1,2}(\mathbb R^d)$ the norm induced by the Brownian Dirichlet form is equivalent to the norm of $\mathcal L_1^2$). Therefore $E$ is polar precisely when it is $(1,2)$-polar. In this discussion polarity always means that Brownian motion meets the set at some strictly positive time, and the polar sets are the same whether one uses a fixed finite horizon $T>0$ or the whole half-line $(0,\infty)$."""),
     ],
     "Bessel/HittingSteps": [
         _box(8, r"""Section 2.2, polarity and $B_{1,2}$-capacity""",
-             r"""For Borel subsets of $\mathbb R^d$, being Brownian polar is equivalent to having zero capacity with respect to the Brownian Dirichlet form ([FOT11, Theorem 4.2.1 and Section 4.2]), which in turn is equivalent to having zero Bessel $(1,2)$-capacity: the $1$-resolvent kernel of Brownian motion is a scalar multiple of a rescaled version of $g_2=g_1*g_1$, and because the two kernels are comparable near the origin and bounded away from it, the dual characterization of Bessel capacity ([AH96, Sections 2.5--2.6]) implies that the associated energy capacity shares the same null sets as $B_{1,2}$ (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Consequently $E$ is polar if and only if $E$ is $(1,2)$-polar. Throughout, polarity refers to hitting at strictly positive times, and yields the same class of sets on any fixed finite horizon $T>0$ as on $(0,\infty)$."""),
+             r"""When $E\subset\mathbb R^d$ is a Borel set, $E$ is polar for Brownian motion exactly when its capacity for the Dirichlet form of Brownian motion vanishes ([FOT11, Theorem 4.2.1 and Section 4.2]); and that happens exactly when its Bessel $(1,2)$-capacity vanishes. The reason is that the $1$-resolvent kernel of Brownian motion differs from $g_2=g_1*g_1$ only by multiplication by a constant and a rescaling of the space variable. Each of these two kernels is bounded above and below by constant multiples of the other near the origin, and both stay bounded away from the origin; hence the dual description of Bessel capacity ([AH96, Sections 2.5--2.6]) shows that the energy capacity built from the resolvent kernel and $B_{1,2}$ vanish on precisely the same sets (equivalently, on $W^{1,2}(\mathbb R^d)$ the norm induced by the Brownian Dirichlet form is equivalent to the norm of $\mathcal L_1^2$). Therefore $E$ is polar precisely when it is $(1,2)$-polar. In this discussion polarity always means that Brownian motion meets the set at some strictly positive time, and the polar sets are the same whether one uses a fixed finite horizon $T>0$ or the whole half-line $(0,\infty)$."""),
     ],
     "Bessel/IsBrownianPolar": [
         _box(8, r"""Definition 2.8 and the following paragraph""",
@@ -899,7 +900,7 @@ $$
 \mathbb P_x\big(B(t)\in E\text{ for some }t>0\big)=0,\qquad \forall x\in\mathbb R^d.
 $$
 
-On Borel sets, Brownian polarity is equivalent to zero Brownian Dirichlet-form capacity ([FOT11, Theorem 4.2.1 and Section 4.2]), and in turn to zero Bessel $(1,2)$-capacity. Specifically, up to a positive constant factor and spatial scaling, the Brownian $1$-resolvent kernel agrees with $g_2=g_1*g_1$; because both kernels match up to constants near $0$ and remain bounded away from $0$, the dual representation of Bessel capacity ([AH96, Sections 2.5--2.6]) ensures that the energy capacity and $B_{1,2}$ share the same null sets (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Hence $E$ is polar iff it is $(1,2)$-polar. Polarity always refers to hitting at strictly positive times, and finite-horizon polarity coincides with infinite-horizon polarity."""),
+When the set is Borel, it is polar for Brownian motion exactly when its capacity for the Dirichlet form of Brownian motion vanishes ([FOT11, Theorem 4.2.1 and Section 4.2]), and that happens exactly when its Bessel $(1,2)$-capacity vanishes. Indeed, the $1$-resolvent kernel of Brownian motion differs from $g_2=g_1*g_1$ only by multiplication by a positive constant and a rescaling of the space variable; each kernel is bounded above and below by constant multiples of the other near $0$, and both stay bounded away from $0$, so the dual description of Bessel capacity ([AH96, Sections 2.5--2.6]) shows that the energy capacity built from the resolvent kernel and $B_{1,2}$ vanish on precisely the same sets (equivalently, on $W^{1,2}(\mathbb R^d)$ the norm induced by the Brownian Dirichlet form is equivalent to the norm of $\mathcal L_1^2$). Therefore $E$ is polar precisely when it is $(1,2)$-polar. Polarity always means that Brownian motion meets the set at some strictly positive time, and the polar sets do not change if hitting is only considered up to a finite time horizon."""),
     ],
     "Bessel/NonnegPotential": [
         _box(7, r"""Section 2.2, the convolution $g_\alpha\star f$""",
@@ -918,7 +919,7 @@ A subset $E$ with $B_{\alpha,p}(E)=0$ is termed $(\alpha,p)$-polar."""),
     ],
     "Bessel/SecondMoment": [
         _box(8, r"""Section 2.2, polarity and $B_{1,2}$-capacity""",
-             r"""For Borel subsets of $\mathbb R^d$, being Brownian polar is equivalent to having zero capacity with respect to the Brownian Dirichlet form ([FOT11, Theorem 4.2.1 and Section 4.2]), which in turn is equivalent to having zero Bessel $(1,2)$-capacity: the $1$-resolvent kernel of Brownian motion is a scalar multiple of a rescaled version of $g_2=g_1*g_1$, and because the two kernels are comparable near the origin and bounded away from it, the dual characterization of Bessel capacity ([AH96, Sections 2.5--2.6]) implies that the associated energy capacity shares the same null sets as $B_{1,2}$ (equivalently, the Brownian Dirichlet-form norm and the $\mathcal L_1^2$ norm are equivalent on $W^{1,2}(\mathbb R^d)$). Consequently $E$ is polar if and only if $E$ is $(1,2)$-polar. Throughout, polarity refers to hitting at strictly positive times, and yields the same class of sets on any fixed finite horizon $T>0$ as on $(0,\infty)$."""),
+             r"""When $E\subset\mathbb R^d$ is a Borel set, $E$ is polar for Brownian motion exactly when its capacity for the Dirichlet form of Brownian motion vanishes ([FOT11, Theorem 4.2.1 and Section 4.2]); and that happens exactly when its Bessel $(1,2)$-capacity vanishes. The reason is that the $1$-resolvent kernel of Brownian motion differs from $g_2=g_1*g_1$ only by multiplication by a constant and a rescaling of the space variable. Each of these two kernels is bounded above and below by constant multiples of the other near the origin, and both stay bounded away from the origin; hence the dual description of Bessel capacity ([AH96, Sections 2.5--2.6]) shows that the energy capacity built from the resolvent kernel and $B_{1,2}$ vanish on precisely the same sets (equivalently, on $W^{1,2}(\mathbb R^d)$ the norm induced by the Brownian Dirichlet form is equivalent to the norm of $\mathcal L_1^2$). Therefore $E$ is polar precisely when it is $(1,2)$-polar. In this discussion polarity always means that Brownian motion meets the set at some strictly positive time, and the polar sets are the same whether one uses a fixed finite horizon $T>0$ or the whole half-line $(0,\infty)$."""),
     ],
     "Bessel/Theorem26": [
         _box(8, r"""Theorem 2.6""",
@@ -969,7 +970,7 @@ $$M_1:=\sup_n\frac{|\pi_n|}{|\underline\pi_n|}<\infty,
         _box(19, r"""Corollary 5.3""",
              r"""**Corollary 5.3.** Suppose $\pi$ satisfies (16) and let $F\in W^{2,p}(\mathbb R^d)\cap W^{2,1}(\mathbb R^d)$ for some $1<p<\infty$. Then one can find a polar set $E_F\subset\mathbb R^d$ such that for every $x\notin E_F$, $F\in W^2_{B,\pi}$ holds $\mathbb P_x$-almost surely. Specifically, for every $x\notin E_F$ there is a measurable event $A_x\in\mathcal B(\Omega)$ with $\mathbb P_x(A_x)=1$ on which the standard mollifications $F_m=\eta_m*F$ satisfy (8), using the precise representative (3) for $F$. Moreover, on $A_x$,
 $$\mathcal T_{B,\pi}(\nabla^2 F)=\nabla^2 F\quad\text{in }L^1(\mu_B^T),\tag{21}$$
-with any finite-valued Borel representative of the weak Hessian permitted on the right-hand side."""),
+where the right-hand side may be computed with any Borel representative of the weak Hessian that takes only finite values."""),
     ],
     "Main/Corollary53Mollify": [
         _box(20, r"""proof of Corollary 5.3, the mollification estimates""",
@@ -981,15 +982,15 @@ where $G\in L^p(\mathbb R^d)$ by the Hardy--Littlewood maximal theorem."""),
     ],
     "Main/Corollary53Steps": [
         _box(19, r"""proof of Corollary 5.3""",
-             r"""*Proof outline.* By Theorem 2.9, the non-Lebesgue points of $F$ form a $(2,p)$-polar set, which is $(1,2)$-polar by [AM71, Theorem 1] because $2p>2$. For starting points outside this polar set, Brownian motion almost surely avoids it at all times $t\in[0,T]$, so $F_m(B(t))\to F(B(t))$ for all $t\in[0,T]$ and the precise representative is finite along the path.
+             r"""*Proof outline.* By Theorem 2.9, the non-Lebesgue points of $F$ form a $(2,p)$-polar set, which is $(1,2)$-polar by [AM71, Theorem 1] because $2p>2$. For starting points outside this polar set, Brownian motion almost surely avoids it at all times $t\in[0,T]$, so $F_m(B(t))\to F(B(t))$ for all $t\in[0,T]$ and the precise representative takes finite values at every point of the path.
 
-Put $u_m:=|\nabla^2 F_m-\nabla^2 F|\in L^p\cap L^1$. Theorem 5.2 yields, outside a countable union of polar sets,
+Put $u_m:=|\nabla^2 F_m-\nabla^2 F|\in L^p\cap L^1$. Theorem 5.2 yields, outside a polar set formed as a countable union,
 $$\|\nabla^2 F_m-\nabla^2 F\|_{W^0_{B,\pi}}=d\int_0^T u_m(B(s))\,ds,\qquad m\geq 1,\tag{22}$$
 almost surely. By Lebesgue differentiation, $u_m\to 0$ a.e. on $\mathbb R^d$ and thus $u_m(B(s))\to 0$ for a.e. $s$, almost surely. Furthermore,
 $$
 u_m\leq C M(|\nabla^2 F|)+|\nabla^2 F|=:G\quad\text{a.e.},
 $$
-with $G\in L^p(\mathbb R^d)$ by the maximal inequality. Applying Lemma A.1 to $G^p$ gives $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so dominated convergence yields $\int_0^T u_m(B(s))\,ds\to 0$ almost surely, proving (8). Because $\mu_B^T=d\int_0^T\delta_{B(s)}\,ds$, uniqueness in Theorem 5.1 then yields (21); any fixed representative works since Brownian motion spends zero Lebesgue time in any fixed Lebesgue-null set."""),
+with $G\in L^p(\mathbb R^d)$ by the maximal inequality. Applying Lemma A.1 to $G^p$ gives $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so the dominated convergence theorem yields $\int_0^T u_m(B(s))\,ds\to 0$ almost surely, proving (8). Because $\mu_B^T=d\int_0^T\delta_{B(s)}\,ds$, uniqueness in Theorem 5.1 then yields (21); the choice of representative does not matter, because for any given set of Lebesgue measure zero, Brownian motion almost surely spends only a null amount of time in it."""),
     ],
     "Main/Definition43Subspace": [
         _box(13, r"""after Definition 4.3""",
@@ -1021,7 +1022,7 @@ $$"""),
     ],
     "Main/IsProgressive": [
         _box(21, r"""proof of Proposition 5.4, the Brownian filtration""",
-             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ with respect to the usual augmentation of the natural Brownian filtration."""),
+             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ where $(\mathcal F_t)$ is the usual augmentation of the filtration generated by Brownian motion."""),
     ],
     "Main/ItoL2Theory": [
         _box(21, r"""proof of Proposition 5.4, the classical Itô formula for $F_m$""",
@@ -1072,7 +1073,7 @@ Next, apply the classical Itô formula at $t=T$:
 $$
 J_m(T)=F_m(B(T))-F_m(x)-\frac12\int_0^T\Delta F_m(B(s))\,ds.
 $$
-Because $F_m\to F$ in $L^1(\mathbb R^d)$ and the heat kernel $p_T$ is bounded, $F_m(B(T))\to F(B(T))$ in $L^1(\mathbb P_x)$; moreover $F_m(x)\to F(x)$ outside the polar set of Corollary 5.3. From the proof of Corollary 5.3, $|\nabla^2 F_m-\nabla^2 F|\leq G\in L^p$ with $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so dominated convergence on $[0,T]\times\Omega$ yields
+Because $F_m\to F$ in $L^1(\mathbb R^d)$ and the heat kernel $p_T$ is bounded, $F_m(B(T))\to F(B(T))$ in $L^1(\mathbb P_x)$; moreover $F_m(x)\to F(x)$ outside the polar set of Corollary 5.3. From the proof of Corollary 5.3, $|\nabla^2 F_m-\nabla^2 F|\leq G\in L^p$ with $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so the dominated convergence theorem on $[0,T]\times\Omega$ yields
 $$
 \mathbb E_x\int_0^T|\Delta F_m-\Delta F|(B(s))\,ds\longrightarrow 0.
 $$
@@ -1123,16 +1124,16 @@ $$"""),
 |\big(\nabla H_m(b_{i+1}^n)-\nabla H_m(b_i^n)\big)\cdot\Delta_i^n B|
 &\leq 2C_d |\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big).
 \end{align*}
-Because $g_m\in L^p(\mathbb R^d)$, Lemma C.1 implies that outside a polar set, for every $m$, almost surely,
+Because $g_m\in L^p(\mathbb R^d)$, Lemma C.1 supplies a polar set such that, for every $m$ and every starting point outside it, almost surely,
 $$\limsup_n\sum_{i\geq1}|\Delta_i^n B|^2\big(g_m(b_i^n)+g_m(b_{i+1}^n)\big)\leq C\int_0^T g_m(B(s))\,ds.\tag{30}$$
 Since $\|g_m\|_{L^p}\to 0$, extract a deterministic subsequence for which $G:=\sum_m g_m\in L^p(\mathbb R^d)$; Lemma A.1 applied to $G^p$ and Hölder's inequality yield $\int_0^T G(B(s))\,ds<\infty$ almost surely outside a polar set, so the right-hand side of (30) vanishes along this subsequence.
 
-The initial interval $i=0$ is handled separately because $x=b_0^n$ might fail to be a Lebesgue point of $\nabla F$. For fixed $m$, path continuity of $H_m(B(\cdot))$ and finiteness of $\nabla H_m(x)$ force the left-endpoint first Taylor remainder to vanish as $n\to\infty$. Applying the second estimate of Theorem 2.1 with the gradient taken at $b_1^n$ together with Lemma 2.2 at $b_1^n$ gives
+The initial interval $i=0$ is handled separately because $x=b_0^n$ might fail to be a Lebesgue point of $\nabla F$. For fixed $m$, path continuity of $H_m(B(\cdot))$ and finiteness of $\nabla H_m(x)$ make the first-order Taylor remainder based at the left endpoint tend to $0$ as $n\to\infty$. Applying the second estimate of Theorem 2.1 with the gradient taken at $b_1^n$ together with Lemma 2.2 at $b_1^n$ gives
 \begin{align*}
 &|H_m(x)-H_m(b_1^n)+\nabla H_m(b_1^n)\cdot\Delta_0^n B|\\
 &\qquad\leq C_d\int_{Q_0^n}\frac{|\nabla^2 H_m(z)|}{|z-x|^{d-2}}\,dz+C_d|\Delta_0^n B|^2 g_m(b_1^n).
 \end{align*}
-Here the integral vanishes as $n\to\infty$ because $Q_0^n\subset B(x,|\Delta_0^n B|)$ contracts to $\{x\}$ while Lemma A.1 makes $|\nabla^2 H_m(z)|\nu(|z-x|)$ integrable outside a polar set (with the order-$2$ kernel dominated by a constant multiple of $\nu$ on small balls); the second term vanishes by the uniform convergence of the nonnegative right-endpoint sums (20) for $g_m$ to a continuous limit vanishing at $0$. Summing the two first-interval Taylor remainders bounds the $i=0$ covariation increment, which therefore also converges to $0$."""),
+Here the integral vanishes as $n\to\infty$ because $Q_0^n\subset B(x,|\Delta_0^n B|)$ contracts to $\{x\}$ while Lemma A.1 makes $|\nabla^2 H_m(z)|\nu(|z-x|)$ integrable outside a polar set (with the order-$2$ kernel dominated by a constant multiple of $\nu$ on small balls); the second term tends to $0$ because, by (20), the nonnegative right-endpoint sums for $g_m$ converge uniformly in $t$ to a limit that is continuous in $t$ and equals $0$ at $t=0$. Summing the two first-interval Taylor remainders bounds the $i=0$ covariation increment, which therefore also converges to $0$."""),
     ],
     "Main/Remark56": [
         _box(24, r"""Remark 5.6""",
@@ -1168,7 +1169,7 @@ Moreover, for each $t\in[0,T]$, both limits
 &:=\lim_{m\to\infty}\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s),\tag{11}\\
 [\nabla F(\omega),\omega]_\pi(t)
 &:=\lim_{m\to\infty}[\nabla F_m(\omega),\omega]_\pi(t)\tag{12}\end{align*}
-exist and are independent of the approximating sequence. The limit in (12) holds in total variation on $[0,T]$ and admits the Stieltjes representation
+exist, and neither limit depends on which approximating sequence is used. Moreover, the convergence in (12) takes place in the total variation norm on $[0,T]$, and the covariation has the Stieltjes representation
 $$[\nabla F(\omega),\omega]_\pi(t)=\int_0^t
 \left\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),d[\omega]_\pi(s)\right\rangle,\tag{13}$$
 so $[\nabla F(\omega),\omega]_\pi$ is continuous, of finite variation, and vanishes at $t=0$. Finally, the change-of-variable identity holds:
@@ -1252,7 +1253,7 @@ Moreover, on the same full-probability event (after enlarging $E_h$ if needed), 
 &:=\lim_{m\to\infty}\int_0^t\nabla F_m(\omega(s))\,d^\pi\omega(s),\tag{11}\\
 [\nabla F(\omega),\omega]_\pi(t)
 &:=\lim_{m\to\infty}[\nabla F_m(\omega),\omega]_\pi(t)\tag{12}\end{align*}
-exist independently of the approximating sequence $(F_m)$; moreover, (12) converges in total variation on $[0,T]$ and satisfies the Stieltjes representation
+exist, and do not depend on which approximating sequence $(F_m)$ is used; moreover, (12) converges in total variation on $[0,T]$ and satisfies the Stieltjes representation
 $$[\nabla F(\omega),\omega]_\pi(t)=\int_0^t
 \left\langle\mathcal T_{\omega,\pi}(\nabla^2 F)(\omega(s)),d[\omega]_\pi(s)\right\rangle.\tag{13}$$"""),
     ],
@@ -1347,9 +1348,9 @@ $$
 1<r<d/(d-2),& d\geq 3.
 \end{cases}
 $$
-For $d\in\{1,2\}$, every discrete density is bounded and compactly supported. For $d\geq 3$, any nonzero increment density blows up like $|z-a|^{2-d}$ at an endpoint $a$ of its increment ball, which contains a truncated cone of positive solid angle near $a$; integrating in polar coordinates shows that it lies in $L^r$ (for $1\leq r\leq\infty$) if and only if $r<d/(d-2)$, and by nonnegativity the same range applies to every nonzero $L_\omega^{\pi_n}$ (excluding identically zero densities). The conjugate exponent $r'=r/(r-1)$ ($r'=1$ for $r=\infty$) satisfies $r'>d/2$ when $d\geq 3$.
+For $d\in\{1,2\}$, every discrete density is bounded and compactly supported. For $d\geq 3$, any nonzero increment density blows up like $|z-a|^{2-d}$ at an endpoint $a$ of its increment ball, and near $a$ the ball contains a truncated cone whose opening has positive solid angle; integrating in polar coordinates shows that it lies in $L^r$ (for $1\leq r\leq\infty$) if and only if $r<d/(d-2)$, and by nonnegativity the same range applies to every nonzero $L_\omega^{\pi_n}$ (excluding identically zero densities). The conjugate exponent $r'=r/(r-1)$ ($r'=1$ for $r=\infty$) satisfies $r'>d/2$ when $d\geq 3$.
 
-In particular, weak $L^r$ convergence fails whenever a path has a Lebesgue-null range yet nonzero quadratic-variation trace, because its weighted occupation measure is singular with respect to Lebesgue measure. Almost every $d$-dimensional Brownian path for $d\geq 2$ has this property (points are polar, so Fubini's theorem makes the range Lebesgue-null); Section 5's Brownian trace theorems do not assume an occupation density."""),
+In particular, weak $L^r$ convergence fails whenever a path has a Lebesgue-null range yet nonzero quadratic-variation trace, because its weighted occupation measure and Lebesgue measure are mutually singular. Almost every $d$-dimensional Brownian path for $d\geq 2$ has this property (points are polar, so Fubini's theorem makes the range Lebesgue-null); Section 5's Brownian trace theorems do not assume an occupation density."""),
     ],
     "Occupation/Remark45": [
         _box(16, r"""Remark 4.5, left sums and covariation sums""",
@@ -1404,7 +1405,7 @@ $$"""),
 $$
 \sum_{t_k^n\in\pi_n,\,t_{k+1}^n\leq t}\big(x^i(t_{k+1}^n)-x^i(t_k^n)\big)\big(x^j(t_{k+1}^n)-x^j(t_k^n)\big)\xrightarrow{n\to\infty}[x]_{ij}(t)=\frac{[x^i+x^j](t)-[x^i](t)-[x^j](t)}{2}.
 $$
-The resulting $S_d^+$-valued map $[x]_\pi:[0,T]\to S_d^+$ with entries $[x]_{ij}$ is the quadratic covariation of $x$; its increments are positive semidefinite, making $d[x]_\pi$ a positive semidefinite matrix-valued measure."""),
+The resulting $S_d^+$-valued map $[x]_\pi:[0,T]\to S_d^+$ with entries $[x]_{ij}$ is the quadratic covariation of $x$; the increment of $[x]_\pi$ over any subinterval is a positive semidefinite matrix, so $d[x]_\pi$ is a matrix-valued measure taking positive semidefinite values."""),
     ],
     "Smooth/HasScalarQuadraticVariation": [
         _box(9, r"""Section 3, eq. (5)""",
@@ -1538,7 +1539,7 @@ $$"""),
     ],
     "Sobolev/Theorem21Second": [
         _box(6, r"""Theorem 2.1, second estimate""",
-             r"""**Theorem 2.1 (second estimate).** Whenever $f\in W^{2,1}(\mathbb R^d)$, $x,y\in Q$ are Lebesgue points of $f$, and $x$ is a Lebesgue point of $\nabla f$,
+             r"""**Theorem 2.1 (second estimate).** Whenever $f\in W^{2,1}(\mathbb R^d)$, the points $x,y\in Q$ are Lebesgue points of $f$, and $\nabla f$ has a Lebesgue point at $x$,
 \begin{align*}
 |f(y)-f(x)-\nabla f(x)\cdot(y-x)|
 &\leq C_d\big(I_Q^2(|\nabla^2 f|)(x)+I_Q^2(|\nabla^2 f|)(y)\\
@@ -1603,7 +1604,7 @@ lie in $L^p(\mathbb R^d)$ for every multi-index $\alpha=(\alpha_1,\ldots,\alpha_
 $$
 \Delta_i^n B^j\Delta_i^n B^k-\delta_{jk}\Delta t_i^n
 $$
-(where $\delta_{jk}$ is the Kronecker delta) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly in $t\in[0,T]$ for sums over completed partition intervals."""),
+(with $\delta_{jk}$ the Kronecker symbol) are independent, mean-zero random variables whose summed variances are bounded by $C_d T|\pi_n|$. Applying Doob's $L^2$ maximal inequality together with Borel--Cantelli and $\sum_n|\pi_n|<\infty$ shows that the partial sums vanish uniformly over the partition nodes; since $|\pi_n|\to 0$, the quadratic variation identity holds uniformly for $t\in[0,T]$ when the sums run over the partition intervals completed by time $t$."""),
     ],
     "Stochastic/BrownianLaw": [
         _box(24, r"""Appendix A, the Brownian transition density""",
@@ -1631,7 +1632,7 @@ $$"""),
     ],
     "Stochastic/ItoIncrement": [
         _box(21, r"""proof of Proposition 5.4, the martingale $J$""",
-             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ with respect to the usual augmentation of the natural Brownian filtration."""),
+             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ where $(\mathcal F_t)$ is the usual augmentation of the filtration generated by Brownian motion."""),
     ],
     "Stochastic/ItoLimit": [
         _box(21, r"""proof of Proposition 5.4, limits of $J_m$""",
@@ -1647,7 +1648,7 @@ in probability. Meanwhile, $\nabla F_m\to\nabla F$ almost everywhere on $\mathbb
     ],
     "Stochastic/ItoMaximal": [
         _box(21, r"""proof of Proposition 5.4, Doob's maximal inequality""",
-             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ with respect to the usual augmentation of the natural Brownian filtration."""),
+             r"""By the weak $L^1$ Doob maximal inequality, $J_m$ converges uniformly in probability to the martingale $J(t)=\mathbb E_x[Y\mid\mathcal F_t]$ where $(\mathcal F_t)$ is the usual augmentation of the filtration generated by Brownian motion."""),
     ],
     "Stochastic/ItoRiemannSums": [
         _box(21, r"""proof of Proposition 5.4, stochastic and pathwise integrals of $F_m$""",

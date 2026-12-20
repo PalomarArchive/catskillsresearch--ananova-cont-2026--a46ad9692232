@@ -8,7 +8,7 @@
 
 **Theorem** (`theorem_5_1.ae_norm_le`). If $ω$ is continuous on $[0,T]$ with quadratic variation along $π$ and $|ω(t)|\le R$ there, then $|x|\le R$ for $μ^T_{ω}$-almost every $x$.
 
-**Theorem** (`theorem_5_1.occupationSeminorm_eq_lintegral`). For continuous $h$, $‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_{ω}$, by Lemma 4.2, since the measures $L^{π_n}_{ω}(z) dz$ have supports in a common compact set.
+**Theorem** (`theorem_5_1.occupationSeminorm_eq_lintegral`). For continuous $h$, $‖h‖_{W^0_{ω,π}} = ∫ |h| dμ^T_{ω}$, by Lemma 4.2, since a single compact set contains the supports of all the measures $L^{π_n}_{ω}(z) dz$.
 
 **Theorem** (`theorem_5_1.smoothHessian_continuous_bounded`). For $F\in C^2_b$, the Hessian $∇^2F$ is continuous and bounded.
 

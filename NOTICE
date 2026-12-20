@@ -5,23 +5,24 @@ are licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party source material
 ---------------------------
 
-Neither a full copy nor verbatim excerpts of any third-party publication are
-included in this repository snapshot: neither the PDF, the LaTeX source, nor
-verbatim passages of the formalized primary source — Anna Ananova and Rama Cont,
-*A pathwise Ito formula for weakly differentiable functions*, arXiv:2608.07365v3
-(https://arxiv.org/abs/2608.07365v3, distributed by arXiv under the arXiv.org
-perpetual, non-exclusive license to distribute,
-http://arxiv.org/licenses/nonexclusive-distrib/1.0/) — nor of any cited
-background publication are bundled. Full publications are cited by arXiv
-identifier, DOI, or URL.
+No full copy and no verbatim quotations or excerpts (including the
+acknowledgement) of arXiv:2608.07365v3 or of any other third-party publication
+are included in this repository snapshot. All cited publications are referenced
+by arXiv identifier, DOI, or URL. For reference, the formalized primary source
+is Anna Ananova and Rama Cont, *A pathwise Ito formula for weakly
+differentiable functions*, arXiv:2608.07365v3
+(https://arxiv.org/abs/2608.07365v3).
 
-The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated
-`Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original, strictly
-mathematically equivalent summaries labeled "AI paraphrase" that cite the
-corresponding section, theorem, equation, and page of arXiv:2608.07365v3. They
-are original exposition of this repository and are licensed under Apache-2.0.
-Copyright in all cited publications remains with their respective authors and
-rights holders.
+The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the
+generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original
+AI paraphrases written in fresh prose for this repository to present
+mathematically equivalent summaries of the cited v3 results alongside their
+Lean counterparts, with attribution to Ananova & Cont (arXiv:2608.07365v3).
+Therefore all original Lean code, scripts, and documentation in this snapshot
+(including `scripts/writeup_paper_boxes.py`, `Writeup/`, and
+`WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0. Copyright
+in all cited publications remains with their respective authors and rights
+holders.
 
 Vendored code under `vendor/` keeps its own licence (see each directory's
 LICENSE and `vendor/SOURCES`). Lake dependencies (Mathlib and its

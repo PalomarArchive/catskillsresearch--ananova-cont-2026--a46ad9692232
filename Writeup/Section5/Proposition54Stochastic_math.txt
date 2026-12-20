@@ -12,7 +12,7 @@ Next, apply the classical Itô formula at $t=T$:
 $$
 J_m(T)=F_m(B(T))-F_m(x)-\frac12\int_0^T\Delta F_m(B(s))\,ds.
 $$
-Because $F_m\to F$ in $L^1(\mathbb R^d)$ and the heat kernel $p_T$ is bounded, $F_m(B(T))\to F(B(T))$ in $L^1(\mathbb P_x)$; moreover $F_m(x)\to F(x)$ outside the polar set of Corollary 5.3. From the proof of Corollary 5.3, $|\nabla^2 F_m-\nabla^2 F|\leq G\in L^p$ with $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so dominated convergence on $[0,T]\times\Omega$ yields
+Because $F_m\to F$ in $L^1(\mathbb R^d)$ and the heat kernel $p_T$ is bounded, $F_m(B(T))\to F(B(T))$ in $L^1(\mathbb P_x)$; moreover $F_m(x)\to F(x)$ outside the polar set of Corollary 5.3. From the proof of Corollary 5.3, $|\nabla^2 F_m-\nabla^2 F|\leq G\in L^p$ with $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so the dominated convergence theorem on $[0,T]\times\Omega$ yields
 $$
 \mathbb E_x\int_0^T|\Delta F_m-\Delta F|(B(s))\,ds\longrightarrow 0.
 $$

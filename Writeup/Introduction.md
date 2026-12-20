@@ -17,8 +17,8 @@ of stochastic-integration infrastructure. Each chapter opens with a short
 orientation and a graph of its Lean modules, followed by one subsection per
 Lean file. Each subsection has three parts. A green box gives an original, strictly mathematically equivalent **AI
 paraphrase** of the passage of arXiv:2608.07365v3 that the module formalizes,
-citing its v3 page, section, theorem, and equation numbers (no verbatim
-excerpts from the paper are reproduced). Only the
+citing its v3 page, section, theorem, and equation numbers (it is an AI
+paraphrase, not a verbatim excerpt from the paper). Only the
 library root and the type alias `Basic/Rd`, which no passage of v3 states,
 have no box. Next
 comes an *AI Lean-to-English translation* of every declaration in the file,
@@ -34,11 +34,10 @@ recorded below and in the module subsections; they are not smoothed over.
 
 ## Revision to v3
 
-Rama Cont audited and corrected the paper using the v2 formalization. The
-v3 acknowledgements read: “The authors thank Lars Warren Ericson for building
-a Lean formalisation of a previous version of this article posted on arXiv,
-which identified some shortcomings in the proof of Theorem 2.1 and suggested
-improvements.” This report is revised to v3. The main changes, and what the
+Rama Cont audited and corrected the paper using the v2 formalization. In the
+v3 acknowledgements, Ananova and Cont thank Lars Warren Ericson for formalizing
+an earlier arXiv version of the article in Lean, which uncovered gaps in the
+proof of Theorem 2.1 and led to revisions. This report is revised to v3. The main changes, and what the
 Lean library does about them:
 
 - **Theorem 2.1** now states the second estimate with the term
@@ -74,10 +73,10 @@ Docstrings of relocated files state their v2 origin.
 
 ## Sources, software and prior formalizations
 
-Neither a full copy (PDF or LaTeX source) nor verbatim excerpts of any third-party publication are bundled in this repository snapshot; full publications are cited by arXiv identifier, DOI, or URL. The green boxes of this writeup (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original, strictly mathematically equivalent summaries labeled **AI paraphrase** citing arXiv:2608.07365v3, and all original Lean code, scripts, and writeup sources/PDF are licensed under Apache-2.0 (see `NOTICE` and `PROVENANCE.md`). The cited literature:
+No full copy and no verbatim quotations or excerpts (including the acknowledgement) of `arXiv:2608.07365v3` or of any other third-party publication are included in this repository snapshot. All cited publications are referenced by arXiv identifier, DOI, or URL. The writeup's green paper boxes (`scripts/writeup_paper_boxes.py`, the generated `Writeup/*_math.txt` files, and `WeakPathwiseIto.pdf`) are original AI paraphrases written in fresh prose for this repository to present mathematically equivalent summaries of the cited v3 results alongside their Lean counterparts, with attribution to Ananova & Cont (`arXiv:2608.07365v3`). Therefore all original Lean code, scripts, and documentation in this snapshot (including `scripts/writeup_paper_boxes.py`, `Writeup/`, and `WeakPathwiseIto.pdf`) are original work licensed under Apache-2.0, while vendored code under `vendor/` and Lake dependencies retain their own licenses (see `NOTICE` and `PROVENANCE.md`). The cited literature:
 
-- the paper itself, v3 TeX source [@AnanovaCont2026v3] and v2 PDF
-  [@AnanovaCont2026];
+- the paper itself, v3 [@AnanovaCont2026v3] and the earlier v2
+  [@AnanovaCont2026], cited by arXiv identifier and URL;
 - Bojarski–Hajłasz [@BH93], the source of Theorems 2.1 and 2.3, Lemma 2.2
   and the precise representative;
 - Stein [@Ste70], cited by the paper for Bessel potentials (Definition 2.4);
@@ -380,7 +379,7 @@ and scott1964 pipelines.
 Lars Warren Ericson directed and reviewed the development and takes
 responsibility for the mathematical claims. As recorded in
 `scripts/ai_model_cards.py`, AI assistance came from Grok Bot
-[@ai-grok-bot]. Grok Bot selected the v3 passages quoted in the paper boxes and wrote the
+[@ai-grok-bot]. Grok Bot wrote the AI paraphrase paper boxes summarizing the v3 passages and wrote the
 mathematical-English module summaries from the Lean source. Following COPE
 guidance [@COPE24], no AI system is listed as an author.
 

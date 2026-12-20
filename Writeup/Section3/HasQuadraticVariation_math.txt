@@ -6,6 +6,6 @@ In dimension $d$, a continuous path $x=(x^1,\ldots,x^d)\in C^0([0,T],\mathbb R^d
 $$
 \sum_{t_k^n\in\pi_n,\,t_{k+1}^n\leq t}\big(x^i(t_{k+1}^n)-x^i(t_k^n)\big)\big(x^j(t_{k+1}^n)-x^j(t_k^n)\big)\xrightarrow{n\to\infty}[x]_{ij}(t)=\frac{[x^i+x^j](t)-[x^i](t)-[x^j](t)}{2}.
 $$
-The resulting $S_d^+$-valued map $[x]_\pi:[0,T]\to S_d^+$ with entries $[x]_{ij}$ is the quadratic covariation of $x$; its increments are positive semidefinite, making $d[x]_\pi$ a positive semidefinite matrix-valued measure.
+The resulting $S_d^+$-valued map $[x]_\pi:[0,T]\to S_d^+$ with entries $[x]_{ij}$ is the quadratic covariation of $x$; the increment of $[x]_\pi$ over any subinterval is a positive semidefinite matrix, so $d[x]_\pi$ is a matrix-valued measure taking positive semidefinite values.
 
 </div>

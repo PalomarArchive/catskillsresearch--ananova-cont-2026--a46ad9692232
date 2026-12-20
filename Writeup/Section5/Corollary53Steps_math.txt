@@ -2,14 +2,14 @@
 
 **Ananova–Cont (arXiv:2608.07365v3), arXiv p. 19, proof of Corollary 5.3 (AI paraphrase)**
 
-*Proof outline.* By Theorem 2.9, the non-Lebesgue points of $F$ form a $(2,p)$-polar set, which is $(1,2)$-polar by [AM71, Theorem 1] because $2p>2$. For starting points outside this polar set, Brownian motion almost surely avoids it at all times $t\in[0,T]$, so $F_m(B(t))\to F(B(t))$ for all $t\in[0,T]$ and the precise representative is finite along the path.
+*Proof outline.* By Theorem 2.9, the non-Lebesgue points of $F$ form a $(2,p)$-polar set, which is $(1,2)$-polar by [AM71, Theorem 1] because $2p>2$. For starting points outside this polar set, Brownian motion almost surely avoids it at all times $t\in[0,T]$, so $F_m(B(t))\to F(B(t))$ for all $t\in[0,T]$ and the precise representative takes finite values at every point of the path.
 
-Put $u_m:=|\nabla^2 F_m-\nabla^2 F|\in L^p\cap L^1$. Theorem 5.2 yields, outside a countable union of polar sets,
+Put $u_m:=|\nabla^2 F_m-\nabla^2 F|\in L^p\cap L^1$. Theorem 5.2 yields, outside a polar set formed as a countable union,
 $$\|\nabla^2 F_m-\nabla^2 F\|_{W^0_{B,\pi}}=d\int_0^T u_m(B(s))\,ds,\qquad m\geq 1,\tag{22}$$
 almost surely. By Lebesgue differentiation, $u_m\to 0$ a.e. on $\mathbb R^d$ and thus $u_m(B(s))\to 0$ for a.e. $s$, almost surely. Furthermore,
 $$
 u_m\leq C M(|\nabla^2 F|)+|\nabla^2 F|=:G\quad\text{a.e.},
 $$
-with $G\in L^p(\mathbb R^d)$ by the maximal inequality. Applying Lemma A.1 to $G^p$ gives $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so dominated convergence yields $\int_0^T u_m(B(s))\,ds\to 0$ almost surely, proving (8). Because $\mu_B^T=d\int_0^T\delta_{B(s)}\,ds$, uniqueness in Theorem 5.1 then yields (21); any fixed representative works since Brownian motion spends zero Lebesgue time in any fixed Lebesgue-null set.
+with $G\in L^p(\mathbb R^d)$ by the maximal inequality. Applying Lemma A.1 to $G^p$ gives $\mathbb E_x\int_0^T G^p(B(s))\,ds<\infty$ outside a polar set, so the dominated convergence theorem yields $\int_0^T u_m(B(s))\,ds\to 0$ almost surely, proving (8). Because $\mu_B^T=d\int_0^T\delta_{B(s)}\,ds$, uniqueness in Theorem 5.1 then yields (21); the choice of representative does not matter, because for any given set of Lebesgue measure zero, Brownian motion almost surely spends only a null amount of time in it.
 
 </div>

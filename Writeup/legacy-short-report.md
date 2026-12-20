@@ -27,8 +27,8 @@ Mörters–Peres Thm 8.23.
 
 # The paper in one paragraph
 
-For a continuous path $\omega$ with finite quadratic variation along a sequence of
-partitions $\pi = (\pi_n)$, the paper introduces discrete weighted occupation densities
+Let $\omega$ be a continuous path whose quadratic variation along a sequence of
+partitions $\pi = (\pi_n)$ is finite. For such paths the paper introduces discrete weighted occupation densities
 $\mathcal L^{\pi_n}_\omega$ (eq. (7)), the seminorm
 $\|f\|_{\mathcal W^0_{\omega,\pi}} = \limsup_n \int |f|\,\mathcal L^{\pi_n}_\omega$, and the
 path-dependent Sobolev space $\mathcal W^2_{\omega,\pi} \subset W^{2,1}(\mathbb R^d)$
@@ -37,7 +37,7 @@ $\int \nabla F(\omega)\,d^\pi\omega$ and the covariation $[\nabla F(\omega),\ome
 proves $F(\omega(t)) - F(\omega(0)) = \int_0^t \nabla F(\omega)\,d^\pi\omega +
 \tfrac12 [\nabla F(\omega),\omega]_\pi(t)$ (Theorem 5.1). For Brownian paths,
 $W^{2+,p} \cap W^{2,1} \subset \mathcal W^2_{B,\pi}$ almost surely outside a polar set of
-starting points (Theorem 5.2), and the pathwise integral agrees with the Itô integral
+starting points (Theorem 5.2), and the pathwise integral coincides with the Itô integral
 (Proposition 5.3).
 
 # Map from the paper to Lean
@@ -140,8 +140,8 @@ own text.
   Lean sequences on $\mathbb N$ whose entry at $0$ is unconstrained: Assumptions 1 and 2,
   eq. (31), the summability of Lemma A.1 and the conditions in eq. (8), Theorem 5.2 and
   Lemma B.2 are imposed for $n, m \ge 1$ only; limits along `atTop` ignore the $0$-th entry.
-* **Corollary 3.2** carries hypothesis (6). This is not an addition: Section 3 states
-  "in the sequel we will fix a sequence of partitions $\pi$ and assume that (6)", so (6) is a
+* **Corollary 3.2** carries hypothesis (6). This is not an addition: from that point on,
+  Section 3 works with a fixed sequence of partitions $\pi$ for which (6) is assumed, so (6) is a
   standing assumption of Proposition 3.1 and Corollary 3.2.
 * **Section 4.2 seminorm helpers** (`occupationSeminorm.add_le`, estimates (10) and (11)) carry
   the paper's standing assumptions explicitly: `add_le` assumes `f, g` a.e.-strongly measurable
